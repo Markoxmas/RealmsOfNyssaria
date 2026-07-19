@@ -1,5 +1,7 @@
+import { AppRouter } from '@/app/router'
+
 function App() {
-  return <h1 className="p-8 text-2xl font-semibold">Hello World</h1>
+  return <AppRouter />
 }
 
 export default App

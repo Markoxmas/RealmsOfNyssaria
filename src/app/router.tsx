@@ -1,0 +1,29 @@
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { AppShell } from '@/components/AppShell'
+import { BookOfKnowledgePage } from '@/pages/BookOfKnowledgePage'
+import { CharacterPage } from '@/pages/CharacterPage'
+import { InventoryPage } from '@/pages/InventoryPage'
+import { MapPage } from '@/pages/MapPage'
+import { ProfessionsPage } from '@/pages/ProfessionsPage'
+import { QuestsPage } from '@/pages/QuestsPage'
+import { TasksPage } from '@/pages/TasksPage'
+
+export function AppRouter() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route element={<AppShell />}>
+          <Route index element={<Navigate to="/character" replace />} />
+          <Route path="character" element={<CharacterPage />} />
+          <Route path="tasks" element={<TasksPage />} />
+          <Route path="map" element={<MapPage />} />
+          <Route path="inventory" element={<InventoryPage />} />
+          <Route path="professions" element={<ProfessionsPage />} />
+          <Route path="quests" element={<QuestsPage />} />
+          <Route path="book-of-knowledge" element={<BookOfKnowledgePage />} />
+          <Route path="*" element={<Navigate to="/character" replace />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  )
+}

@@ -1,0 +1,33 @@
+import { Outlet } from 'react-router-dom'
+import { MainNav } from './MainNav'
+
+export function AppShell() {
+  return (
+    <div className="min-h-dvh bg-[radial-gradient(ellipse_at_top,_#2a3328_0%,_#141816_45%,_#0c0e0d_100%)] text-stone-100">
+      <div className="mx-auto flex min-h-dvh max-w-6xl md:gap-0">
+        <aside className="hidden w-56 shrink-0 border-r border-stone-700/60 bg-stone-950/35 md:flex md:flex-col">
+          <div className="border-b border-stone-700/60 px-4 py-4 font-serif text-lg tracking-wide text-amber-100/95">
+            Realms of Nyssaria
+          </div>
+          <MainNav variant="sidebar" />
+        </aside>
+
+        <div className="flex min-w-0 flex-1 flex-col">
+          <header className="border-b border-stone-700/60 bg-stone-950/40 px-4 py-3 md:hidden">
+            <div className="font-serif text-base tracking-wide text-amber-100/95">
+              Realms of Nyssaria
+            </div>
+          </header>
+
+          <main className="flex-1 px-4 py-6 pb-24 md:px-8 md:pb-8">
+            <Outlet />
+          </main>
+        </div>
+      </div>
+
+      <div className="fixed inset-x-0 bottom-0 z-10 md:hidden">
+        <MainNav variant="bottom" />
+      </div>
+    </div>
+  )
+}
