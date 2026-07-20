@@ -15,6 +15,12 @@ function isMapTilePlacement(value: unknown): value is MapTilePlacement {
   const hasValidPlace =
     tile.place === undefined ||
     (typeof tile.place === 'string' && tile.place.length > 0)
+  const hasValidRotate =
+    tile.rotate === undefined ||
+    (typeof tile.rotate === 'number' &&
+      Number.isInteger(tile.rotate) &&
+      tile.rotate >= 1 &&
+      tile.rotate <= 3)
 
   return (
     typeof tile.asset === 'string' &&
@@ -23,7 +29,8 @@ function isMapTilePlacement(value: unknown): value is MapTilePlacement {
     Number.isInteger(tile.row) &&
     typeof tile.col === 'number' &&
     Number.isInteger(tile.col) &&
-    hasValidPlace
+    hasValidPlace &&
+    hasValidRotate
   )
 }
 

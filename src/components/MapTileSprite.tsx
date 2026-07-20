@@ -8,6 +8,7 @@ type MapTileSpriteProps = {
 
 export function MapTileSprite({ tile, tileGridSize }: MapTileSpriteProps) {
   const cellPercent = 100 / tileGridSize
+  const rotationDegrees = (tile.rotate ?? 0) * 90
 
   return (
     <img
@@ -20,6 +21,7 @@ export function MapTileSprite({ tile, tileGridSize }: MapTileSpriteProps) {
         top: `${tile.row * cellPercent}%`,
         width: `${cellPercent}%`,
         height: `${cellPercent}%`,
+        transform: rotationDegrees ? `rotate(${rotationDegrees}deg)` : undefined,
       }}
     />
   )
