@@ -1,4 +1,5 @@
 import { configureStore, createSlice } from '@reduxjs/toolkit'
+import mapReducer from '@/features/map/mapSlice'
 
 const appSlice = createSlice({
   name: 'app',
@@ -9,6 +10,7 @@ const appSlice = createSlice({
 export const store = configureStore({
   reducer: {
     app: appSlice.reducer,
+    map: mapReducer,
   },
 })
 
