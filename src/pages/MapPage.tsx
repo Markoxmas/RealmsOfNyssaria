@@ -1,5 +1,9 @@
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
-import { defaultMapConfig, defaultMapGrid } from '@/config/default/map'
+import {
+  defaultMapConfig,
+  defaultMapGrid,
+  defaultMapPartTilesById,
+} from '@/config/default/map'
 import { MapNavArrow } from '@/components/MapNavArrow'
 import { MapPartView } from '@/components/MapPartView'
 import { partEntered, selectMapCol, selectMapRow } from '@/features/map/mapSlice'
@@ -13,6 +17,7 @@ export function MapPage() {
   const row = useAppSelector(selectMapRow)
   const col = useAppSelector(selectMapCol)
   const part = getMapPartAt(defaultMapGrid, row, col)
+  const tiles = part ? (defaultMapPartTilesById[part.id] ?? []) : []
 
   function handleNavigate(direction: MapDirection) {
     if (!canNavigateMapDirection(defaultMapGrid, row, col, direction)) {
@@ -49,6 +54,9 @@ export function MapPage() {
               row={part.row}
               col={part.col}
               size={defaultMapConfig.size}
+              tileGridSize={defaultMapConfig.tileGridSize}
+              backgroundAsset={defaultMapConfig.backgroundAsset}
+              tiles={tiles}
             />
           ) : (
             <div className="flex aspect-square w-full items-center justify-center rounded-sm border border-dashed border-stone-700 text-sm text-stone-500">

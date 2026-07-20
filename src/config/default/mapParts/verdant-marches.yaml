@@ -1,0 +1,31 @@
+# Tile decorations for Verdant Marches (map part row 0, col 0 / display 1,1).
+# asset names match files in /assets/mapAssets/{asset}.png
+# row/col are 0-based indices on the part's tileGridSize grid (default 5x5).
+tiles:
+  - asset: treePine
+    row: 0
+    col: 1
+  - asset: treePines
+    row: 0
+    col: 3
+  - asset: bush
+    row: 1
+    col: 0
+  - asset: house
+    row: 2
+    col: 2
+  - asset: well
+    row: 2
+    col: 4
+  - asset: campfire
+    row: 3
+    col: 1
+  - asset: rocks
+    row: 3
+    col: 3
+  - asset: tent
+    row: 4
+    col: 0
+  - asset: treeTall
+    row: 4
+    col: 4

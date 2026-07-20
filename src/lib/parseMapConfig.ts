@@ -4,6 +4,8 @@ import type { MapPart } from '@/types/mapPart'
 
 type RawMapConfig = {
   size?: unknown
+  tileGridSize?: unknown
+  backgroundAsset?: unknown
   parts?: unknown
 }
 
@@ -30,12 +32,26 @@ export function parseMapConfig(yamlText: string): MapConfig {
     throw new Error('Map config "size" must be a positive whole number.')
   }
 
+  if (
+    typeof raw.tileGridSize !== 'number' ||
+    !Number.isInteger(raw.tileGridSize) ||
+    raw.tileGridSize < 1
+  ) {
+    throw new Error('Map config "tileGridSize" must be a positive whole number.')
+  }
+
+  if (typeof raw.backgroundAsset !== 'string' || raw.backgroundAsset.length === 0) {
+    throw new Error('Map config "backgroundAsset" must be a non-empty string.')
+  }
+
   if (!Array.isArray(raw.parts) || !raw.parts.every(isMapPart)) {
     throw new Error('Map config "parts" must be an array of map parts.')
   }
 
   return {
     size: raw.size,
+    tileGridSize: raw.tileGridSize,
+    backgroundAsset: raw.backgroundAsset,
     parts: raw.parts,
   }
 }

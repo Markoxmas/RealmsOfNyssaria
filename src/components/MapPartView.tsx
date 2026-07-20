@@ -1,17 +1,49 @@
+import { MapTileSprite } from '@/components/MapTileSprite'
+import { getMapAssetUrl } from '@/lib/getMapAssetUrl'
+import type { MapTilePlacement } from '@/types/mapTilePlacement'
+
 type MapPartViewProps = {
   name: string
   row: number
   col: number
   size: number
+  tileGridSize: number
+  backgroundAsset: string
+  tiles: MapTilePlacement[]
 }
 
-export function MapPartView({ name, row, col, size }: MapPartViewProps) {
+export function MapPartView({
+  name,
+  row,
+  col,
+  size,
+  tileGridSize,
+  backgroundAsset,
+  tiles,
+}: MapPartViewProps) {
   return (
-    <div className="flex aspect-square w-full max-w-md flex-col items-center justify-center gap-3 rounded-sm border border-stone-700/80 bg-[linear-gradient(160deg,#243028_0%,#1a221c_45%,#121814_100%)] p-6 text-center shadow-[inset_0_0_0_1px_rgba(255,255,255,0.03)]">
-      <p className="font-serif text-2xl text-amber-50 sm:text-3xl">{name}</p>
-      <p className="text-sm text-stone-400">
-        Part {row + 1},{col + 1} of {size}×{size}
-      </p>
+    <div className="relative aspect-square w-full max-w-md overflow-hidden rounded-sm border border-stone-700/80 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.03)]">
+      <img
+        src={getMapAssetUrl(backgroundAsset)}
+        alt=""
+        draggable={false}
+        className="absolute inset-0 h-full w-full object-cover"
+      />
+
+      {tiles.map((tile) => (
+        <MapTileSprite
+          key={`${tile.asset}-${tile.row}-${tile.col}`}
+          tile={tile}
+          tileGridSize={tileGridSize}
+        />
+      ))}
+
+      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-stone-950/70 to-transparent px-3 pb-3 pt-8 text-center">
+        <p className="font-serif text-lg text-amber-50 sm:text-xl">{name}</p>
+        <p className="text-xs text-stone-300">
+          Part {row + 1},{col + 1} of {size}×{size}
+        </p>
+      </div>
     </div>
   )
 }
