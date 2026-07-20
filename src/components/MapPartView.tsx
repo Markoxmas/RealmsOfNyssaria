@@ -1,3 +1,4 @@
+import { MapPlaceMarker } from '@/components/MapPlaceMarker'
 import { MapTileSprite } from '@/components/MapTileSprite'
 import { getMapAssetUrl } from '@/lib/getMapAssetUrl'
 import type { MapTilePlacement } from '@/types/mapTilePlacement'
@@ -25,6 +26,18 @@ export function MapPartView({ tileGridSize, backgroundAsset, tiles }: MapPartVie
           tileGridSize={tileGridSize}
         />
       ))}
+
+      {tiles.map((tile) =>
+        tile.place ? (
+          <MapPlaceMarker
+            key={`place-${tile.row}-${tile.col}-${tile.place}`}
+            name={tile.place}
+            row={tile.row}
+            col={tile.col}
+            tileGridSize={tileGridSize}
+          />
+        ) : null,
+      )}
     </div>
   )
 }

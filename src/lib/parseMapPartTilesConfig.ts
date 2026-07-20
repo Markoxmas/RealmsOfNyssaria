@@ -12,13 +12,18 @@ function isMapTilePlacement(value: unknown): value is MapTilePlacement {
   }
 
   const tile = value as Record<string, unknown>
+  const hasValidPlace =
+    tile.place === undefined ||
+    (typeof tile.place === 'string' && tile.place.length > 0)
+
   return (
     typeof tile.asset === 'string' &&
     tile.asset.length > 0 &&
     typeof tile.row === 'number' &&
     Number.isInteger(tile.row) &&
     typeof tile.col === 'number' &&
-    Number.isInteger(tile.col)
+    Number.isInteger(tile.col) &&
+    hasValidPlace
   )
 }
 

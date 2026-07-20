@@ -1,6 +1,7 @@
 # Tile decorations for Verdant Marches (map part row 0, col 0 / display 1,1).
 # asset names match files in /assets/mapAssets/{asset}.png
 # row/col are 0-based indices on the part's tileGridSize grid (10x10).
+# Optional place: marks a travel location (red clickable dot) on that tile.
 tiles:
   - asset: treePineTall
     row: 0
@@ -53,18 +54,21 @@ tiles:
   - asset: houseSmall
     row: 3
     col: 4
+    place: Millbrook Hamlet
   - asset: well
     row: 3
     col: 5
   - asset: houseChimney
     row: 3
     col: 7
+    place: Ember Hearth
   - asset: fence
     row: 4
     col: 1
   - asset: campfire
     row: 4
     col: 4
+    place: Wayfarer's Rest
   - asset: tent
     row: 4
     col: 6
@@ -77,12 +81,14 @@ tiles:
   - asset: mill
     row: 5
     col: 3
+    place: Greenwheel Mill
   - asset: waterWheel
     row: 5
     col: 5
   - asset: stable
     row: 5
     col: 8
+    place: Meadow Stables
   - asset: treePineTallLow
     row: 6
     col: 2
@@ -104,6 +110,7 @@ tiles:
   - asset: dock
     row: 7
     col: 5
+    place: Reed Dock
   - asset: rocksB
     row: 7
     col: 9
@@ -113,9 +120,11 @@ tiles:
   - asset: ruins
     row: 8
     col: 4
+    place: Old Watch Ruins
   - asset: watchtower
     row: 8
     col: 7
+    place: Sentinel Tower
   - asset: treePines
     row: 8
     col: 9
@@ -125,6 +134,7 @@ tiles:
   - asset: graveyard
     row: 9
     col: 5
+    place: Quiet Graves
   - asset: treeTall
     row: 9
     col: 8
