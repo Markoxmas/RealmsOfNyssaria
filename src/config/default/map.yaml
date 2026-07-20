@@ -1,5 +1,5 @@
 size: 3
-tileGridSize: 5
+tileGridSize: 10
 backgroundAsset: parchmentAncient
 parts:
   - id: verdant-marches

@@ -1,31 +1,130 @@
 # Tile decorations for Verdant Marches (map part row 0, col 0 / display 1,1).
 # asset names match files in /assets/mapAssets/{asset}.png
-# row/col are 0-based indices on the part's tileGridSize grid (default 5x5).
+# row/col are 0-based indices on the part's tileGridSize grid (10x10).
 tiles:
-  - asset: treePine
+  - asset: treePineTall
     row: 0
-    col: 1
+    col: 0
   - asset: treePines
     row: 0
-    col: 3
+    col: 2
+  - asset: treePine
+    row: 0
+    col: 5
+  - asset: treeTall
+    row: 0
+    col: 8
   - asset: bush
     row: 1
-    col: 0
-  - asset: house
-    row: 2
-    col: 2
-  - asset: well
-    row: 2
-    col: 4
-  - asset: campfire
-    row: 3
     col: 1
+  - asset: bush
+    row: 1
+    col: 4
+  - asset: treePinesSmall
+    row: 1
+    col: 7
   - asset: rocks
+    row: 1
+    col: 9
+  - asset: pathStraight
+    row: 2
+    col: 3
+  - asset: arrowCrossing
     row: 3
     col: 3
-  - asset: tent
+  - asset: pathCorner
     row: 4
-    col: 0
-  - asset: treeTall
+    col: 3
+  - asset: pathStraight
+    row: 2
+    col: 4
+  - asset: pathCrossing
+    row: 2
+    col: 5
+  - asset: pathStraight
+    row: 2
+    col: 6
+  - asset: arrowSplit
+    row: 3
+    col: 1
+  - asset: pathCrossing
+    row: 3
+    col: 2
+  - asset: houseSmall
+    row: 3
+    col: 4
+  - asset: well
+    row: 3
+    col: 5
+  - asset: houseChimney
+    row: 3
+    col: 7
+  - asset: fence
+    row: 4
+    col: 1
+  - asset: campfire
     row: 4
     col: 4
+  - asset: tent
+    row: 4
+    col: 6
+  - asset: treePineLarge
+    row: 4
+    col: 9
+  - asset: rocksA
+    row: 5
+    col: 0
+  - asset: mill
+    row: 5
+    col: 3
+  - asset: waterWheel
+    row: 5
+    col: 5
+  - asset: stable
+    row: 5
+    col: 8
+  - asset: treePineTallLow
+    row: 6
+    col: 2
+  - asset: chest
+    row: 6
+    col: 4
+  - asset: flag
+    row: 6
+    col: 6
+  - asset: bush
+    row: 6
+    col: 8
+  - asset: lakeRound
+    row: 7
+    col: 1
+  - asset: bridge
+    row: 7
+    col: 3
+  - asset: dock
+    row: 7
+    col: 5
+  - asset: rocksB
+    row: 7
+    col: 9
+  - asset: treePine
+    row: 8
+    col: 0
+  - asset: ruins
+    row: 8
+    col: 4
+  - asset: watchtower
+    row: 8
+    col: 7
+  - asset: treePines
+    row: 8
+    col: 9
+  - asset: rocksMountain
+    row: 9
+    col: 2
+  - asset: graveyard
+    row: 9
+    col: 5
+  - asset: treeTall
+    row: 9
+    col: 8
