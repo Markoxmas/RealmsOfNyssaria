@@ -1,0 +1,65 @@
+import { useEffect, useState } from 'react'
+import { Link, Navigate, useParams } from 'react-router-dom'
+import { useAppSelector } from '@/app/hooks'
+import { CombatantStatus } from '@/components/battle/CombatantStatus'
+import { getBattleViewState } from '@/lib/battle/getBattleViewState'
+
+export function BattlePage() {
+  const { taskId } = useParams()
+  const task = useAppSelector((state) =>
+    taskId ? state.tasks.items.find((item) => item.id === taskId) : undefined,
+  )
+  const [nowMs, setNowMs] = useState(() => Date.now())
+
+  useEffect(() => {
+    let frameId = 0
+
+    function tick() {
+      setNowMs(Date.now())
+      frameId = window.requestAnimationFrame(tick)
+    }
+
+    frameId = window.requestAnimationFrame(tick)
+
+    return () => {
+      window.cancelAnimationFrame(frameId)
+    }
+  }, [])
+
+  if (!taskId || !task || task.kind !== 'battle') {
+    return <Navigate to="/tasks" replace />
+  }
+
+  const view = getBattleViewState(task, nowMs)
+
+  return (
+    <section className="mx-auto flex w-full max-w-lg flex-col gap-5">
+      <div>
+        <Link
+          to="/tasks"
+          className="text-sm text-stone-400 transition-colors hover:text-amber-100"
+        >
+          ← Back to tasks
+        </Link>
+        <h1 className="mt-3 font-serif text-2xl text-amber-50 md:text-3xl">Battle</h1>
+        <p className="mt-1 text-sm text-stone-400">
+          Fighting {task.monsterName} ({view.battleIndex + 1}/{task.amount})
+          {view.isComplete ? ' · Finished' : ''}
+        </p>
+      </div>
+
+      <CombatantStatus
+        name={task.monsterName}
+        hp={view.monsterHp}
+        totalHp={task.monsterMaxHp}
+        detail={`Enemy ${view.battleIndex + 1}/${task.amount}`}
+      />
+
+      <CombatantStatus
+        name={task.characterName}
+        hp={view.characterHp}
+        totalHp={task.characterTotalHp}
+      />
+    </section>
+  )
+}

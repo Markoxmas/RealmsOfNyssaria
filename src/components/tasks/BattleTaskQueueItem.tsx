@@ -1,0 +1,40 @@
+import { Link } from 'react-router-dom'
+import { TaskProgressBar } from '@/components/tasks/TaskProgressBar'
+import { formatTaskCompletionTime } from '@/lib/tasks/formatTaskCompletionTime'
+import { formatTaskCountdown } from '@/lib/tasks/formatTaskCountdown'
+import { getBattleTaskProgress } from '@/lib/tasks/getBattleTaskProgress'
+import type { BattleTask } from '@/types/tasks/battleTask'
+
+type BattleTaskQueueItemProps = {
+  task: BattleTask
+  nowMs: number
+}
+
+export function BattleTaskQueueItem({ task, nowMs }: BattleTaskQueueItemProps) {
+  const progress = getBattleTaskProgress(task, nowMs)
+
+  return (
+    <Link
+      to={`/tasks/${task.id}/battle`}
+      className="block rounded-sm border border-stone-700/70 bg-stone-950/40 px-4 py-4 transition-colors hover:border-amber-700/50 hover:bg-stone-900/50"
+    >
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <div>
+          <h2 className="font-serif text-lg text-amber-50">Battle: {task.monsterName}</h2>
+          <p className="mt-1 text-sm text-stone-300">
+            {progress.defeated}/{progress.amount} defeated
+            {progress.isComplete ? ' · Complete' : ''}
+          </p>
+        </div>
+        <div className="text-right text-sm text-stone-400">
+          <p>{progress.isComplete ? 'Done' : formatTaskCountdown(progress.remainingMs)}</p>
+          <p className="mt-1">{formatTaskCompletionTime(task.endsAt)}</p>
+        </div>
+      </div>
+
+      <div className="mt-3">
+        <TaskProgressBar fraction={progress.fraction} label="Monsters defeated" />
+      </div>
+    </Link>
+  )
+}

@@ -18,7 +18,6 @@ const preloadedState = loadedState
       map: loadedState.map,
       tasks: {
         items: loadedState.tasks.items,
-        battleSimulations: [],
       },
     }
   : undefined

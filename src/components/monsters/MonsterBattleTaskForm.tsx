@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
 import { MonsterAmountRow } from '@/components/monsters/MonsterAmountRow'
 import { selectCharacter } from '@/features/character/characterSlice'
@@ -11,6 +12,7 @@ type MonsterBattleTaskFormProps = {
 
 export function MonsterBattleTaskForm({ monsters }: MonsterBattleTaskFormProps) {
   const dispatch = useAppDispatch()
+  const navigate = useNavigate()
   const character = useAppSelector(selectCharacter)
   const [amounts, setAmounts] = useState<Record<string, number>>(() =>
     Object.fromEntries(monsters.map((monster) => [monster.id, 0])),
@@ -26,6 +28,8 @@ export function MonsterBattleTaskForm({ monsters }: MonsterBattleTaskFormProps) 
     dispatch(
       battleQueued({
         queuedAt: Date.now(),
+        characterName: character.name,
+        characterTotalHp: character.totalHp,
         character: {
           atk: character.atk,
           lowAtk: character.lowAtk,
@@ -58,6 +62,7 @@ export function MonsterBattleTaskForm({ monsters }: MonsterBattleTaskFormProps) 
     )
 
     setAmounts(Object.fromEntries(monsters.map((monster) => [monster.id, 0])))
+    navigate('/tasks')
   }
 
   return (

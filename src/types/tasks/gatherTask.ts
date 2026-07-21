@@ -1,4 +1,5 @@
 export type GatherTask = {
+  kind: 'gather'
   id: string
   professionName: string
   itemId: string

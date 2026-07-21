@@ -4,6 +4,7 @@ import { BookOfKnowledgePage } from '@/pages/BookOfKnowledgePage'
 import { CharacterPage } from '@/pages/CharacterPage'
 import { InventoryPage } from '@/pages/InventoryPage'
 import { MapPage } from '@/pages/map/MapPage'
+import { BattlePage } from '@/pages/tasks/BattlePage'
 import { PlaceTasksPage } from '@/pages/tasks/PlaceTasksPage'
 import { ProfessionsPage } from '@/pages/professions/ProfessionsPage'
 import { QuestsPage } from '@/pages/QuestsPage'
@@ -17,6 +18,7 @@ export function AppRouter() {
           <Route index element={<Navigate to="/character" replace />} />
           <Route path="character" element={<CharacterPage />} />
           <Route path="tasks" element={<TasksPage />} />
+          <Route path="tasks/:taskId/battle" element={<BattlePage />} />
           <Route path="map" element={<MapPage />} />
           <Route path="map/:partId/place/:row/:col" element={<PlaceTasksPage />} />
           <Route path="inventory" element={<InventoryPage />} />

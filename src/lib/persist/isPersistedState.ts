@@ -1,5 +1,8 @@
 import type { PersistedState } from '@/types/persist/persistedState'
+import type { BattleEvent } from '@/types/battle/battleEvent'
+import type { BattleTask } from '@/types/tasks/battleTask'
 import type { GatherTask } from '@/types/tasks/gatherTask'
+import type { TaskItem } from '@/types/tasks/taskItem'
 
 function isGatherTask(value: unknown): value is GatherTask {
   if (typeof value !== 'object' || value === null) {
@@ -9,6 +12,7 @@ function isGatherTask(value: unknown): value is GatherTask {
   const task = value as Record<string, unknown>
 
   return (
+    task.kind === 'gather' &&
     typeof task.id === 'string' &&
     task.id.length > 0 &&
     typeof task.professionName === 'string' &&
@@ -25,6 +29,67 @@ function isGatherTask(value: unknown): value is GatherTask {
     typeof task.endsAt === 'number' &&
     Number.isFinite(task.endsAt)
   )
+}
+
+function isBattleEvent(value: unknown): value is BattleEvent {
+  if (typeof value !== 'object' || value === null) {
+    return false
+  }
+
+  const event = value as Record<string, unknown>
+
+  return (
+    typeof event.at === 'number' &&
+    Number.isFinite(event.at) &&
+    typeof event.battleIndex === 'number' &&
+    Number.isInteger(event.battleIndex) &&
+    (event.attacker === 'character' || event.attacker === 'monster') &&
+    typeof event.damage === 'number' &&
+    Number.isFinite(event.damage) &&
+    typeof event.characterHp === 'number' &&
+    Number.isFinite(event.characterHp) &&
+    typeof event.monsterHp === 'number' &&
+    Number.isFinite(event.monsterHp)
+  )
+}
+
+function isBattleTask(value: unknown): value is BattleTask {
+  if (typeof value !== 'object' || value === null) {
+    return false
+  }
+
+  const task = value as Record<string, unknown>
+
+  return (
+    task.kind === 'battle' &&
+    typeof task.id === 'string' &&
+    task.id.length > 0 &&
+    typeof task.monsterId === 'string' &&
+    typeof task.monsterName === 'string' &&
+    typeof task.amount === 'number' &&
+    Number.isInteger(task.amount) &&
+    task.amount > 0 &&
+    typeof task.monsterMaxHp === 'number' &&
+    Number.isFinite(task.monsterMaxHp) &&
+    typeof task.characterName === 'string' &&
+    typeof task.characterTotalHp === 'number' &&
+    Number.isFinite(task.characterTotalHp) &&
+    typeof task.characterHpAtStart === 'number' &&
+    Number.isFinite(task.characterHpAtStart) &&
+    typeof task.startedAt === 'number' &&
+    Number.isFinite(task.startedAt) &&
+    typeof task.endsAt === 'number' &&
+    Number.isFinite(task.endsAt) &&
+    Array.isArray(task.events) &&
+    task.events.every(isBattleEvent) &&
+    (task.outcome === 'characterWon' ||
+      task.outcome === 'monsterWon' ||
+      task.outcome === 'maxEventsReached')
+  )
+}
+
+function isTaskItem(value: unknown): value is TaskItem {
+  return isGatherTask(value) || isBattleTask(value)
 }
 
 export function isPersistedState(value: unknown): value is PersistedState {
@@ -53,6 +118,6 @@ export function isPersistedState(value: unknown): value is PersistedState {
     typeof mapRecord.col === 'number' &&
     Number.isInteger(mapRecord.col) &&
     Array.isArray(tasksRecord.items) &&
-    tasksRecord.items.every(isGatherTask)
+    tasksRecord.items.every(isTaskItem)
   )
 }

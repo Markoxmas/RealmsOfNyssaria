@@ -1,4 +1,4 @@
-import type { GatherTask } from '@/types/tasks/gatherTask'
+import type { TaskItem } from '@/types/tasks/taskItem'
 
 /** Slices written to and restored from localStorage when persistence is enabled. */
 export type PersistedState = {
@@ -7,6 +7,6 @@ export type PersistedState = {
     col: number
   }
   tasks: {
-    items: GatherTask[]
+    items: TaskItem[]
   }
 }

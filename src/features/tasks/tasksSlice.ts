@@ -1,14 +1,13 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
 import { simulateBattleTask } from '@/lib/battle/simulateBattleTask'
 import { buildGatherTasks, type GatherQueueItem } from '@/lib/tasks/buildGatherTasks'
+import { getTaskQueueEndsAt } from '@/lib/tasks/getTaskQueueEndsAt'
 import type { BattleCombatant } from '@/types/battle/battleCombatant'
-import type { BattleTaskSimulation } from '@/types/battle/battleTaskSimulation'
-import type { GatherTask } from '@/types/tasks/gatherTask'
+import type { BattleTask } from '@/types/tasks/battleTask'
+import type { TaskItem } from '@/types/tasks/taskItem'
 
 type TasksState = {
-  items: GatherTask[]
-  /** Latest battle simulations for inspection / upcoming battle UI. */
-  battleSimulations: BattleTaskSimulation[]
+  items: TaskItem[]
 }
 
 type GatherQueuedPayload = {
@@ -25,6 +24,8 @@ export type BattleQueueMonster = {
 }
 
 type BattleQueuedPayload = {
+  characterName: string
+  characterTotalHp: number
   character: BattleCombatant
   monsters: BattleQueueMonster[]
   queuedAt: number
@@ -32,7 +33,6 @@ type BattleQueuedPayload = {
 
 const initialState: TasksState = {
   items: [],
-  battleSimulations: [],
 }
 
 const tasksSlice = createSlice({
@@ -40,8 +40,7 @@ const tasksSlice = createSlice({
   initialState,
   reducers: {
     gatherQueued(state, action: PayloadAction<GatherQueuedPayload>) {
-      const lastEndsAt =
-        state.items.length > 0 ? state.items[state.items.length - 1].endsAt : undefined
+      const lastEndsAt = getTaskQueueEndsAt(state.items)
       const queueStartsAt =
         lastEndsAt === undefined ? action.payload.queuedAt : Math.max(lastEndsAt, action.payload.queuedAt)
 
@@ -55,9 +54,10 @@ const tasksSlice = createSlice({
       state.items.push(...nextTasks)
     },
     battleQueued(state, action: PayloadAction<BattleQueuedPayload>) {
-      let cursor = action.payload.queuedAt
+      const lastEndsAt = getTaskQueueEndsAt(state.items)
+      let cursor =
+        lastEndsAt === undefined ? action.payload.queuedAt : Math.max(lastEndsAt, action.payload.queuedAt)
       let characterHp = action.payload.character.hp
-      const simulations: BattleTaskSimulation[] = []
 
       for (const entry of action.payload.monsters) {
         if (entry.amount <= 0 || characterHp <= 0) {
@@ -78,12 +78,26 @@ const tasksSlice = createSlice({
           nextRandom: () => Math.random(),
         })
 
-        simulations.push(simulation)
+        const battleTask: BattleTask = {
+          kind: 'battle',
+          id: simulation.id,
+          monsterId: simulation.monsterId,
+          monsterName: simulation.monsterName,
+          amount: simulation.amount,
+          monsterMaxHp: entry.monster.hp,
+          characterName: action.payload.characterName,
+          characterTotalHp: action.payload.characterTotalHp,
+          characterHpAtStart: characterHp,
+          startedAt: simulation.startedAt,
+          endsAt: simulation.endedAt,
+          events: simulation.events,
+          outcome: simulation.outcome,
+        }
+
+        state.items.push(battleTask)
         characterHp = simulation.characterHpAtEnd
         cursor = simulation.endedAt
       }
-
-      state.battleSimulations = simulations
     },
   },
 })
@@ -91,7 +105,7 @@ const tasksSlice = createSlice({
 export const { gatherQueued, battleQueued } = tasksSlice.actions
 
 export const selectTasks = (state: { tasks: TasksState }) => state.tasks.items
-export const selectBattleSimulations = (state: { tasks: TasksState }) =>
-  state.tasks.battleSimulations
+export const selectTaskById = (state: { tasks: TasksState }, taskId: string) =>
+  state.tasks.items.find((task) => task.id === taskId)
 
 export default tasksSlice.reducer

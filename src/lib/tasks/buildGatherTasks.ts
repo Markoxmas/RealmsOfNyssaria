@@ -25,6 +25,7 @@ export function buildGatherTasks(args: {
     const endsAt = startedAt + item.amount * item.durationMs
 
     tasks.push({
+      kind: 'gather',
       id: args.createId(),
       professionName: args.professionName,
       itemId: item.itemId,
