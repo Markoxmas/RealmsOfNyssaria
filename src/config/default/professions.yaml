@@ -3,3 +3,5 @@
 professions:
   - id: woodcutting
     name: Woodcutting
+  - id: mining
+    name: Mining

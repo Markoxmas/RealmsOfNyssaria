@@ -10,3 +10,7 @@ items:
     name: Super Palm Log
     duration: 5000
     professionId: woodcutting
+  - id: sand-ore
+    name: Sand Ore
+    duration: 1000
+    professionId: mining
