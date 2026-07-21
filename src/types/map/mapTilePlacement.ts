@@ -1,4 +1,4 @@
-import type { MapTileRotate } from '@/types/mapTileRotate'
+import type { MapTileRotate } from '@/types/map/mapTileRotate'
 
 export type MapTilePlacement = {
   asset: string

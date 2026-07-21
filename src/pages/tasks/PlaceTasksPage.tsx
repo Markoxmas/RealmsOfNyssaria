@@ -1,9 +1,9 @@
 import { Link, Navigate, useParams } from 'react-router-dom'
-import { ActivityAccordion } from '@/components/ActivityAccordion'
-import { ProfessionTaskForm } from '@/components/ProfessionTaskForm'
+import { ActivityAccordion } from '@/components/tasks/ActivityAccordion'
+import { ProfessionTaskForm } from '@/components/professions/ProfessionTaskForm'
 import { defaultCollectablesById } from '@/config/default/collectables'
 import { defaultMapPartTilesById } from '@/config/default/map'
-import type { CollectableItem } from '@/types/collectableItem'
+import type { CollectableItem } from '@/types/professions/collectableItem'
 
 function resolveCollectables(ids: string[]): CollectableItem[] {
   return ids.flatMap((id) => {

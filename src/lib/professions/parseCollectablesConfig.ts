@@ -1,6 +1,6 @@
 import { parse } from 'yaml'
-import type { CollectableItem } from '@/types/collectableItem'
-import type { CollectablesConfig } from '@/types/collectablesConfig'
+import type { CollectableItem } from '@/types/professions/collectableItem'
+import type { CollectablesConfig } from '@/types/professions/collectablesConfig'
 
 type RawCollectablesConfig = {
   items?: unknown

@@ -1,6 +1,6 @@
 import { parse } from 'yaml'
-import type { MapConfig } from '@/types/mapConfig'
-import type { MapPart } from '@/types/mapPart'
+import type { MapConfig } from '@/types/map/mapConfig'
+import type { MapPart } from '@/types/map/mapPart'
 
 type RawMapConfig = {
   size?: unknown

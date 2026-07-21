@@ -3,11 +3,11 @@ import { AppShell } from '@/components/AppShell'
 import { BookOfKnowledgePage } from '@/pages/BookOfKnowledgePage'
 import { CharacterPage } from '@/pages/CharacterPage'
 import { InventoryPage } from '@/pages/InventoryPage'
-import { MapPage } from '@/pages/MapPage'
-import { PlaceTasksPage } from '@/pages/PlaceTasksPage'
-import { ProfessionsPage } from '@/pages/ProfessionsPage'
+import { MapPage } from '@/pages/map/MapPage'
+import { PlaceTasksPage } from '@/pages/tasks/PlaceTasksPage'
+import { ProfessionsPage } from '@/pages/professions/ProfessionsPage'
 import { QuestsPage } from '@/pages/QuestsPage'
-import { TasksPage } from '@/pages/TasksPage'
+import { TasksPage } from '@/pages/tasks/TasksPage'
 
 export function AppRouter() {
   return (

@@ -1,6 +1,6 @@
 import collectablesYaml from './collectables.yaml?raw'
-import { parseCollectablesConfig } from '@/lib/parseCollectablesConfig'
-import type { CollectableItem } from '@/types/collectableItem'
+import { parseCollectablesConfig } from '@/lib/professions/parseCollectablesConfig'
+import type { CollectableItem } from '@/types/professions/collectableItem'
 
 export const defaultCollectablesConfig = parseCollectablesConfig(collectablesYaml)
 

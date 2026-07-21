@@ -1,4 +1,4 @@
-import type { MapDirection } from '@/types/mapDirection'
+import type { MapDirection } from '@/types/map/mapDirection'
 
 type MapNavArrowProps = {
   direction: MapDirection

@@ -1,6 +1,6 @@
-import { parseMapPartTilesConfig } from '@/lib/parseMapPartTilesConfig'
-import { validateMapTilePlacement } from '@/lib/validateMapTilePlacement'
-import type { MapTilePlacement } from '@/types/mapTilePlacement'
+import { parseMapPartTilesConfig } from '@/lib/map/parseMapPartTilesConfig'
+import { validateMapTilePlacement } from '@/lib/map/validateMapTilePlacement'
+import type { MapTilePlacement } from '@/types/map/mapTilePlacement'
 
 const partTilesYamlModules = import.meta.glob<string>('./mapParts/*.yaml', {
   query: '?raw',

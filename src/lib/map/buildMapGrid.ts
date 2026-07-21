@@ -1,5 +1,5 @@
-import type { MapConfig } from '@/types/mapConfig'
-import type { MapGrid } from '@/types/mapGrid'
+import type { MapConfig } from '@/types/map/mapConfig'
+import type { MapGrid } from '@/types/map/mapGrid'
 
 export function buildMapGrid(config: MapConfig): MapGrid {
   const grid: MapGrid = Array.from({ length: config.size }, () =>

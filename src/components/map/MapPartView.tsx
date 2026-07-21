@@ -1,7 +1,7 @@
-import { MapPlaceMarker } from '@/components/MapPlaceMarker'
-import { MapTileSprite } from '@/components/MapTileSprite'
-import { getMapAssetUrl } from '@/lib/getMapAssetUrl'
-import type { MapTilePlacement } from '@/types/mapTilePlacement'
+import { MapPlaceMarker } from '@/components/map/MapPlaceMarker'
+import { MapTileSprite } from '@/components/map/MapTileSprite'
+import { getMapAssetUrl } from '@/lib/map/getMapAssetUrl'
+import type { MapTilePlacement } from '@/types/map/mapTilePlacement'
 
 type MapPartViewProps = {
   tileGridSize: number

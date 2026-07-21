@@ -1,5 +1,5 @@
-import { formatDurationMs } from '@/lib/formatDurationMs'
-import type { CollectableItem } from '@/types/collectableItem'
+import { formatDurationMs } from '@/lib/professions/formatDurationMs'
+import type { CollectableItem } from '@/types/professions/collectableItem'
 
 type CollectableAmountRowProps = {
   item: CollectableItem

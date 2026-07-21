@@ -1,5 +1,5 @@
-import { getMapAssetUrl } from '@/lib/getMapAssetUrl'
-import type { MapTilePlacement } from '@/types/mapTilePlacement'
+import { getMapAssetUrl } from '@/lib/map/getMapAssetUrl'
+import type { MapTilePlacement } from '@/types/map/mapTilePlacement'
 
 type MapTileSpriteProps = {
   tile: MapTilePlacement

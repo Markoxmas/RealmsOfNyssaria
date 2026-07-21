@@ -1,4 +1,4 @@
-import type { MapTilePlacement } from '@/types/mapTilePlacement'
+import type { MapTilePlacement } from '@/types/map/mapTilePlacement'
 
 export function validateMapTilePlacement(
   tile: MapTilePlacement,

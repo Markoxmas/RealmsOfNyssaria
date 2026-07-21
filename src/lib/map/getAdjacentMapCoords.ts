@@ -1,4 +1,4 @@
-import type { MapDirection } from '@/types/mapDirection'
+import type { MapDirection } from '@/types/map/mapDirection'
 
 export function getAdjacentMapCoords(
   row: number,

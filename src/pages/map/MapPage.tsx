@@ -5,14 +5,14 @@ import {
   defaultMapGrid,
   defaultMapPartTilesById,
 } from '@/config/default/map'
-import { MapNavArrow } from '@/components/MapNavArrow'
-import { MapPartView } from '@/components/MapPartView'
+import { MapNavArrow } from '@/components/map/MapNavArrow'
+import { MapPartView } from '@/components/map/MapPartView'
 import { partEntered, selectMapCol, selectMapRow } from '@/features/map/mapSlice'
-import { canNavigateMapDirection } from '@/lib/canNavigateMapDirection'
-import { getAdjacentMapCoords } from '@/lib/getAdjacentMapCoords'
-import { getMapPartAt } from '@/lib/getMapPartAt'
-import type { MapDirection } from '@/types/mapDirection'
-import type { MapTilePlacement } from '@/types/mapTilePlacement'
+import { canNavigateMapDirection } from '@/lib/map/canNavigateMapDirection'
+import { getAdjacentMapCoords } from '@/lib/map/getAdjacentMapCoords'
+import { getMapPartAt } from '@/lib/map/getMapPartAt'
+import type { MapDirection } from '@/types/map/mapDirection'
+import type { MapTilePlacement } from '@/types/map/mapTilePlacement'
 
 export function MapPage() {
   const dispatch = useAppDispatch()

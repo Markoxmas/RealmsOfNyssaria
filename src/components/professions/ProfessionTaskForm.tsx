@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { CollectableAmountRow } from '@/components/CollectableAmountRow'
-import type { CollectableItem } from '@/types/collectableItem'
+import { CollectableAmountRow } from '@/components/professions/CollectableAmountRow'
+import type { CollectableItem } from '@/types/professions/collectableItem'
 
 type ProfessionTaskFormProps = {
   items: CollectableItem[]

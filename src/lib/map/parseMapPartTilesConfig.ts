@@ -1,6 +1,6 @@
 import { parse } from 'yaml'
-import type { MapPartTilesConfig } from '@/types/mapPartTilesConfig'
-import type { MapTilePlacement } from '@/types/mapTilePlacement'
+import type { MapPartTilesConfig } from '@/types/map/mapPartTilesConfig'
+import type { MapTilePlacement } from '@/types/map/mapTilePlacement'
 
 type RawMapPartTilesConfig = {
   tiles?: unknown

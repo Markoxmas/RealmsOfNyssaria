@@ -1,5 +1,5 @@
-import type { MapDirection } from '@/types/mapDirection'
-import type { MapGrid } from '@/types/mapGrid'
+import type { MapDirection } from '@/types/map/mapDirection'
+import type { MapGrid } from '@/types/map/mapGrid'
 import { getAdjacentMapCoords } from './getAdjacentMapCoords'
 
 export function canNavigateMapDirection(
