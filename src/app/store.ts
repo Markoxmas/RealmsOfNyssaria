@@ -1,6 +1,9 @@
 import { configureStore, createSlice } from '@reduxjs/toolkit'
+import { persistEnabled } from '@/app/persistEnabled'
 import mapReducer from '@/features/map/mapSlice'
 import tasksReducer from '@/features/tasks/tasksSlice'
+import { createPersistMiddleware } from '@/lib/persist/createPersistMiddleware'
+import { loadPersistedState } from '@/lib/persist/loadPersistedState'
 
 const appSlice = createSlice({
   name: 'app',
@@ -8,11 +11,21 @@ const appSlice = createSlice({
   reducers: {},
 })
 
+const preloadedState = persistEnabled ? loadPersistedState() : undefined
+
 export const store = configureStore({
   reducer: {
     app: appSlice.reducer,
     map: mapReducer,
     tasks: tasksReducer,
+  },
+  preloadedState,
+  middleware: (getDefaultMiddleware) => {
+    if (!persistEnabled) {
+      return getDefaultMiddleware()
+    }
+
+    return getDefaultMiddleware().concat(createPersistMiddleware())
   },
 })
 
