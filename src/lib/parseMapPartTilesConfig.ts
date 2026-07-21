@@ -6,6 +6,10 @@ type RawMapPartTilesConfig = {
   tiles?: unknown
 }
 
+function isNonEmptyString(value: unknown): value is string {
+  return typeof value === 'string' && value.length > 0
+}
+
 function isMapTilePlacement(value: unknown): value is MapTilePlacement {
   if (typeof value !== 'object' || value === null) {
     return false
@@ -21,6 +25,9 @@ function isMapTilePlacement(value: unknown): value is MapTilePlacement {
       Number.isInteger(tile.rotate) &&
       tile.rotate >= 1 &&
       tile.rotate <= 3)
+  const hasValidCollectables =
+    tile.collectables === undefined ||
+    (Array.isArray(tile.collectables) && tile.collectables.every(isNonEmptyString))
 
   return (
     typeof tile.asset === 'string' &&
@@ -30,7 +37,8 @@ function isMapTilePlacement(value: unknown): value is MapTilePlacement {
     typeof tile.col === 'number' &&
     Number.isInteger(tile.col) &&
     hasValidPlace &&
-    hasValidRotate
+    hasValidRotate &&
+    hasValidCollectables
   )
 }
 

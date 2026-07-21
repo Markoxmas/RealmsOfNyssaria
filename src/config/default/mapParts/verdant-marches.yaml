@@ -1,10 +1,14 @@
-# Tile decorations for Verdant Marches (map part row 0, col 0 / display 1,1).
+# Tile decorations for Verdant Marches (map part row 0, col 0 / view 1,1).
 # asset names match files in /assets/mapAssets/{asset}.png
 # row/col are 0-based indices on the part's tileGridSize grid (10x10).
 # Optional place: marks a travel location (red clickable dot) on that tile.
 # Optional rotate: 1=90deg, 2=180deg, 3=270deg clockwise.
+# Optional collectables: ids from collectables.yaml available at this place.
 tiles:
   - asset: palm
     row: 3
     col: 3
     place: Palm Beach
+    collectables:
+      - palm-log
+      - super-palm-log

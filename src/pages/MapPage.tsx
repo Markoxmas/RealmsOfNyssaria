@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom'
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
 import {
   defaultMapConfig,
@@ -11,9 +12,11 @@ import { canNavigateMapDirection } from '@/lib/canNavigateMapDirection'
 import { getAdjacentMapCoords } from '@/lib/getAdjacentMapCoords'
 import { getMapPartAt } from '@/lib/getMapPartAt'
 import type { MapDirection } from '@/types/mapDirection'
+import type { MapTilePlacement } from '@/types/mapTilePlacement'
 
 export function MapPage() {
   const dispatch = useAppDispatch()
+  const navigate = useNavigate()
   const row = useAppSelector(selectMapRow)
   const col = useAppSelector(selectMapCol)
   const part = getMapPartAt(defaultMapGrid, row, col)
@@ -26,6 +29,14 @@ export function MapPage() {
 
     const next = getAdjacentMapCoords(row, col, direction)
     dispatch(partEntered(next))
+  }
+
+  function handlePlaceSelect(tile: MapTilePlacement) {
+    if (!part) {
+      return
+    }
+
+    navigate(`/map/${part.id}/place/${tile.row}/${tile.col}`)
   }
 
   return (
@@ -64,6 +75,7 @@ export function MapPage() {
                 tileGridSize={defaultMapConfig.tileGridSize}
                 backgroundAsset={defaultMapConfig.backgroundAsset}
                 tiles={tiles}
+                onPlaceSelect={handlePlaceSelect}
               />
             ) : (
               <div className="flex h-full w-full items-center justify-center rounded-sm border border-dashed border-stone-700 text-sm text-stone-500">

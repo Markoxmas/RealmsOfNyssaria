@@ -7,9 +7,15 @@ type MapPartViewProps = {
   tileGridSize: number
   backgroundAsset: string
   tiles: MapTilePlacement[]
+  onPlaceSelect: (tile: MapTilePlacement) => void
 }
 
-export function MapPartView({ tileGridSize, backgroundAsset, tiles }: MapPartViewProps) {
+export function MapPartView({
+  tileGridSize,
+  backgroundAsset,
+  tiles,
+  onPlaceSelect,
+}: MapPartViewProps) {
   return (
     <div className="relative h-full w-full overflow-visible rounded-sm border border-stone-700/80 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.03)]">
       <div className="absolute inset-0 overflow-hidden rounded-sm">
@@ -37,6 +43,7 @@ export function MapPartView({ tileGridSize, backgroundAsset, tiles }: MapPartVie
             row={tile.row}
             col={tile.col}
             tileGridSize={tileGridSize}
+            onSelect={() => onPlaceSelect(tile)}
           />
         ) : null,
       )}

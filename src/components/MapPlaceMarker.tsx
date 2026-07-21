@@ -3,9 +3,16 @@ type MapPlaceMarkerProps = {
   row: number
   col: number
   tileGridSize: number
+  onSelect: () => void
 }
 
-export function MapPlaceMarker({ name, row, col, tileGridSize }: MapPlaceMarkerProps) {
+export function MapPlaceMarker({
+  name,
+  row,
+  col,
+  tileGridSize,
+  onSelect,
+}: MapPlaceMarkerProps) {
   const cellPercent = 100 / tileGridSize
 
   return (
@@ -24,6 +31,7 @@ export function MapPlaceMarker({ name, row, col, tileGridSize }: MapPlaceMarkerP
       <button
         type="button"
         aria-label={name}
+        onClick={onSelect}
         className="pointer-events-auto absolute left-1/2 top-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-red-600 shadow-[0_0_0_1.5px_rgba(255,255,255,0.85)] transition-transform hover:scale-125 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-300 sm:size-3"
       />
     </div>

@@ -1,0 +1,9 @@
+# Collectable profession supply items.
+# duration is milliseconds to gather one unit of the item.
+items:
+  - id: palm-log
+    name: Palm Log
+    duration: 3000
+  - id: super-palm-log
+    name: Super Palm Log
+    duration: 5000
