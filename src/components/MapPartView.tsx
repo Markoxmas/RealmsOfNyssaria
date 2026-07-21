@@ -11,21 +11,23 @@ type MapPartViewProps = {
 
 export function MapPartView({ tileGridSize, backgroundAsset, tiles }: MapPartViewProps) {
   return (
-    <div className="relative h-full w-full overflow-hidden rounded-sm border border-stone-700/80 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.03)]">
-      <img
-        src={getMapAssetUrl(backgroundAsset)}
-        alt=""
-        draggable={false}
-        className="absolute inset-0 h-full w-full object-cover"
-      />
-
-      {tiles.map((tile) => (
-        <MapTileSprite
-          key={`${tile.asset}-${tile.row}-${tile.col}`}
-          tile={tile}
-          tileGridSize={tileGridSize}
+    <div className="relative h-full w-full overflow-visible rounded-sm border border-stone-700/80 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.03)]">
+      <div className="absolute inset-0 overflow-hidden rounded-sm">
+        <img
+          src={getMapAssetUrl(backgroundAsset)}
+          alt=""
+          draggable={false}
+          className="absolute inset-0 h-full w-full object-cover"
         />
-      ))}
+
+        {tiles.map((tile) => (
+          <MapTileSprite
+            key={`${tile.asset}-${tile.row}-${tile.col}`}
+            tile={tile}
+            tileGridSize={tileGridSize}
+          />
+        ))}
+      </div>
 
       {tiles.map((tile) =>
         tile.place ? (
