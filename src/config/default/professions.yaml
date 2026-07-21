@@ -1,0 +1,5 @@
+# Profession definitions.
+# Later: level gates, tool requirements, and gathering rules per profession.
+professions:
+  - id: woodcutting
+    name: Woodcutting

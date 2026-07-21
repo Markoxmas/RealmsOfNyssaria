@@ -3,6 +3,8 @@ import { ActivityAccordion } from '@/components/tasks/ActivityAccordion'
 import { ProfessionTaskForm } from '@/components/professions/ProfessionTaskForm'
 import { defaultCollectablesById } from '@/config/default/collectables'
 import { defaultMapPartTilesById } from '@/config/default/map'
+import { defaultProfessionsConfig } from '@/config/default/professions'
+import { groupCollectablesByProfession } from '@/lib/professions/groupCollectablesByProfession'
 import type { CollectableItem } from '@/types/professions/collectableItem'
 
 function resolveCollectables(ids: string[]): CollectableItem[] {
@@ -30,7 +32,10 @@ export function PlaceTasksPage() {
     return <Navigate to="/map" replace />
   }
 
-  const collectables = resolveCollectables(tile.collectables ?? [])
+  const professionGroups = groupCollectablesByProfession(
+    resolveCollectables(tile.collectables ?? []),
+    defaultProfessionsConfig.professions,
+  )
 
   return (
     <section className="mx-auto flex w-full max-w-xl flex-col gap-5">
@@ -46,10 +51,12 @@ export function PlaceTasksPage() {
       </div>
 
       <div className="flex flex-col gap-3">
-        {collectables.length > 0 ? (
-          <ActivityAccordion title="Woodcutting">
-            <ProfessionTaskForm items={collectables} />
-          </ActivityAccordion>
+        {professionGroups.length > 0 ? (
+          professionGroups.map(({ profession, items }) => (
+            <ActivityAccordion key={profession.id} title={profession.name}>
+              <ProfessionTaskForm professionName={profession.name} items={items} />
+            </ActivityAccordion>
+          ))
         ) : (
           <p className="text-sm text-stone-500">No activities available here yet.</p>
         )}

@@ -1,15 +1,45 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { useAppDispatch } from '@/app/hooks'
 import { CollectableAmountRow } from '@/components/professions/CollectableAmountRow'
+import { gatherQueued } from '@/features/tasks/tasksSlice'
 import type { CollectableItem } from '@/types/professions/collectableItem'
 
 type ProfessionTaskFormProps = {
+  professionName: string
   items: CollectableItem[]
 }
 
-export function ProfessionTaskForm({ items }: ProfessionTaskFormProps) {
+export function ProfessionTaskForm({ professionName, items }: ProfessionTaskFormProps) {
+  const dispatch = useAppDispatch()
+  const navigate = useNavigate()
   const [amounts, setAmounts] = useState<Record<string, number>>(() =>
     Object.fromEntries(items.map((item) => [item.id, 0])),
   )
+
+  const hasSelectedAmount = items.some((item) => (amounts[item.id] ?? 0) > 0)
+
+  function handleStart() {
+    if (!hasSelectedAmount) {
+      return
+    }
+
+    dispatch(
+      gatherQueued({
+        professionName,
+        queuedAt: Date.now(),
+        items: items.map((item) => ({
+          itemId: item.id,
+          itemName: item.name,
+          amount: amounts[item.id] ?? 0,
+          durationMs: item.duration,
+        })),
+      }),
+    )
+
+    setAmounts(Object.fromEntries(items.map((item) => [item.id, 0])))
+    navigate('/tasks')
+  }
 
   return (
     <div className="flex flex-col gap-4">
@@ -32,7 +62,9 @@ export function ProfessionTaskForm({ items }: ProfessionTaskFormProps) {
 
       <button
         type="button"
-        className="self-start rounded-sm border border-amber-700/60 bg-amber-900/40 px-4 py-2 text-sm text-amber-50 transition-colors hover:bg-amber-800/50"
+        disabled={!hasSelectedAmount}
+        onClick={handleStart}
+        className="self-start rounded-sm border border-amber-700/60 bg-amber-900/40 px-4 py-2 text-sm text-amber-50 transition-colors hover:bg-amber-800/50 disabled:cursor-not-allowed disabled:border-stone-700 disabled:bg-stone-900/40 disabled:text-stone-500"
       >
         Start
       </button>

@@ -1,0 +1,42 @@
+import type { GatherTask } from '@/types/tasks/gatherTask'
+
+export type GatherQueueItem = {
+  itemId: string
+  itemName: string
+  amount: number
+  durationMs: number
+}
+
+export function buildGatherTasks(args: {
+  professionName: string
+  items: GatherQueueItem[]
+  queueStartsAt: number
+  createId: () => string
+}): GatherTask[] {
+  let cursor = args.queueStartsAt
+  const tasks: GatherTask[] = []
+
+  for (const item of args.items) {
+    if (item.amount <= 0) {
+      continue
+    }
+
+    const startedAt = cursor
+    const endsAt = startedAt + item.amount * item.durationMs
+
+    tasks.push({
+      id: args.createId(),
+      professionName: args.professionName,
+      itemId: item.itemId,
+      itemName: item.itemName,
+      amount: item.amount,
+      durationMs: item.durationMs,
+      startedAt,
+      endsAt,
+    })
+
+    cursor = endsAt
+  }
+
+  return tasks
+}
