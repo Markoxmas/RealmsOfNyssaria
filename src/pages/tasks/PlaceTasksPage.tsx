@@ -1,9 +1,12 @@
 import { Link, Navigate, useParams } from 'react-router-dom'
-import { ActivityAccordion } from '@/components/tasks/ActivityAccordion'
+import { MonsterBattleTaskForm } from '@/components/monsters/MonsterBattleTaskForm'
 import { ProfessionTaskForm } from '@/components/professions/ProfessionTaskForm'
+import { ActivityAccordion } from '@/components/tasks/ActivityAccordion'
 import { defaultCollectablesById } from '@/config/default/collectables'
 import { defaultMapPartTilesById } from '@/config/default/map'
+import { defaultMonstersById } from '@/config/default/monsters'
 import { defaultProfessionsConfig } from '@/config/default/professions'
+import { resolveMonsters } from '@/lib/monsters/resolveMonsters'
 import { groupCollectablesByProfession } from '@/lib/professions/groupCollectablesByProfession'
 import type { CollectableItem } from '@/types/professions/collectableItem'
 
@@ -32,10 +35,12 @@ export function PlaceTasksPage() {
     return <Navigate to="/map" replace />
   }
 
+  const monsters = resolveMonsters(tile.monsterBattle ?? [], defaultMonstersById)
   const professionGroups = groupCollectablesByProfession(
     resolveCollectables(tile.collectables ?? []),
     defaultProfessionsConfig.professions,
   )
+  const hasActivities = monsters.length > 0 || professionGroups.length > 0
 
   return (
     <section className="mx-auto flex w-full max-w-xl flex-col gap-5">
@@ -51,15 +56,21 @@ export function PlaceTasksPage() {
       </div>
 
       <div className="flex flex-col gap-3">
-        {professionGroups.length > 0 ? (
-          professionGroups.map(({ profession, items }) => (
-            <ActivityAccordion key={profession.id} title={profession.name}>
-              <ProfessionTaskForm professionName={profession.name} items={items} />
-            </ActivityAccordion>
-          ))
-        ) : (
+        {monsters.length > 0 ? (
+          <ActivityAccordion title="Monsters">
+            <MonsterBattleTaskForm monsters={monsters} />
+          </ActivityAccordion>
+        ) : null}
+
+        {professionGroups.map(({ profession, items }) => (
+          <ActivityAccordion key={profession.id} title={profession.name}>
+            <ProfessionTaskForm professionName={profession.name} items={items} />
+          </ActivityAccordion>
+        ))}
+
+        {!hasActivities ? (
           <p className="text-sm text-stone-500">No activities available here yet.</p>
-        )}
+        ) : null}
       </div>
     </section>
   )
