@@ -28,6 +28,9 @@ function isMapTilePlacement(value: unknown): value is MapTilePlacement {
   const hasValidCollectables =
     tile.collectables === undefined ||
     (Array.isArray(tile.collectables) && tile.collectables.every(isNonEmptyString))
+  const hasValidMonsterBattle =
+    tile.monsterBattle === undefined ||
+    (Array.isArray(tile.monsterBattle) && tile.monsterBattle.every(isNonEmptyString))
 
   return (
     typeof tile.asset === 'string' &&
@@ -38,7 +41,8 @@ function isMapTilePlacement(value: unknown): value is MapTilePlacement {
     Number.isInteger(tile.col) &&
     hasValidPlace &&
     hasValidRotate &&
-    hasValidCollectables
+    hasValidCollectables &&
+    hasValidMonsterBattle
   )
 }
 

@@ -4,6 +4,7 @@
 # Optional place: marks a travel location (red clickable dot) on that tile.
 # Optional rotate: 1=90deg, 2=180deg, 3=270deg clockwise.
 # Optional collectables: ids from collectables.yaml available at this place.
+# Optional monsterBattle: monster ids from monsters.yaml that can be fought here.
 tiles:
   - asset: palm
     row: 3
@@ -13,3 +14,6 @@ tiles:
       - palm-log
       - super-palm-log
       - sand-ore
+    monsterBattle:
+      - monkey
+      - pirate

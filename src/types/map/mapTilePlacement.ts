@@ -10,4 +10,6 @@ export type MapTilePlacement = {
   rotate?: MapTileRotate
   /** Optional collectable item ids available at this place. */
   collectables?: string[]
+  /** Optional monster ids that can be fought at this place. */
+  monsterBattle?: string[]
 }

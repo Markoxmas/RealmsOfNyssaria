@@ -1,0 +1,57 @@
+import { parse } from 'yaml'
+import type { Monster } from '@/types/monsters/monster'
+import type { MonstersConfig } from '@/types/monsters/monstersConfig'
+
+type RawMonstersConfig = {
+  monsters?: unknown
+}
+
+function isMonster(value: unknown): value is Monster {
+  if (typeof value !== 'object' || value === null) {
+    return false
+  }
+
+  const monster = value as Record<string, unknown>
+
+  return (
+    typeof monster.id === 'string' &&
+    monster.id.length > 0 &&
+    typeof monster.name === 'string' &&
+    monster.name.length > 0 &&
+    typeof monster.level === 'number' &&
+    Number.isInteger(monster.level) &&
+    monster.level > 0 &&
+    typeof monster.hp === 'number' &&
+    Number.isFinite(monster.hp) &&
+    monster.hp > 0 &&
+    typeof monster.atk === 'number' &&
+    Number.isFinite(monster.atk) &&
+    monster.atk >= 0 &&
+    typeof monster.lowAtk === 'number' &&
+    Number.isFinite(monster.lowAtk) &&
+    monster.lowAtk > 0 &&
+    typeof monster.highAtk === 'number' &&
+    Number.isFinite(monster.highAtk) &&
+    monster.highAtk > 0 &&
+    typeof monster.speed === 'number' &&
+    Number.isFinite(monster.speed) &&
+    monster.speed > 0
+  )
+}
+
+export function parseMonstersConfig(yamlText: string): MonstersConfig {
+  const raw = parse(yamlText) as RawMonstersConfig
+
+  if (!Array.isArray(raw.monsters) || !raw.monsters.every(isMonster)) {
+    throw new Error('Monsters config "monsters" must be an array of monsters.')
+  }
+
+  const ids = raw.monsters.map((monster) => monster.id)
+  if (new Set(ids).size !== ids.length) {
+    throw new Error('Monsters config monster ids must be unique.')
+  }
+
+  return {
+    monsters: raw.monsters,
+  }
+}
