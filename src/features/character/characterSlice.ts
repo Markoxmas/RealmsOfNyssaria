@@ -14,7 +14,7 @@ const initialState: CharacterState = {
     atk: 10,
     lowAtk: 0.8,
     highAtk: 1.2,
-    speed: 1000,
+    speed: 800,
   },
 }
 

@@ -12,7 +12,16 @@ const appSlice = createSlice({
   reducers: {},
 })
 
-const preloadedState = persistEnabled ? loadPersistedState() : undefined
+const loadedState = persistEnabled ? loadPersistedState() : undefined
+const preloadedState = loadedState
+  ? {
+      map: loadedState.map,
+      tasks: {
+        items: loadedState.tasks.items,
+        battleSimulations: [],
+      },
+    }
+  : undefined
 
 export const store = configureStore({
   reducer: {

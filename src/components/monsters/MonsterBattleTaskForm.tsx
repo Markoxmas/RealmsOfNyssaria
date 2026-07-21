@@ -1,5 +1,8 @@
 import { useState } from 'react'
+import { useAppDispatch, useAppSelector } from '@/app/hooks'
 import { MonsterAmountRow } from '@/components/monsters/MonsterAmountRow'
+import { selectCharacter } from '@/features/character/characterSlice'
+import { battleQueued } from '@/features/tasks/tasksSlice'
 import type { Monster } from '@/types/monsters/monster'
 
 type MonsterBattleTaskFormProps = {
@@ -7,6 +10,8 @@ type MonsterBattleTaskFormProps = {
 }
 
 export function MonsterBattleTaskForm({ monsters }: MonsterBattleTaskFormProps) {
+  const dispatch = useAppDispatch()
+  const character = useAppSelector(selectCharacter)
   const [amounts, setAmounts] = useState<Record<string, number>>(() =>
     Object.fromEntries(monsters.map((monster) => [monster.id, 0])),
   )
@@ -17,6 +22,42 @@ export function MonsterBattleTaskForm({ monsters }: MonsterBattleTaskFormProps) 
     if (!hasSelectedAmount) {
       return
     }
+
+    dispatch(
+      battleQueued({
+        queuedAt: Date.now(),
+        character: {
+          atk: character.atk,
+          lowAtk: character.lowAtk,
+          highAtk: character.highAtk,
+          speed: character.speed,
+          hp: character.hp,
+        },
+        monsters: monsters.flatMap((monster) => {
+          const amount = amounts[monster.id] ?? 0
+          if (amount <= 0) {
+            return []
+          }
+
+          return [
+            {
+              monsterId: monster.id,
+              monsterName: monster.name,
+              amount,
+              monster: {
+                atk: monster.atk,
+                lowAtk: monster.lowAtk,
+                highAtk: monster.highAtk,
+                speed: monster.speed,
+                hp: monster.hp,
+              },
+            },
+          ]
+        }),
+      }),
+    )
+
+    setAmounts(Object.fromEntries(monsters.map((monster) => [monster.id, 0])))
   }
 
   return (

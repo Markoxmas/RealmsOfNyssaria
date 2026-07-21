@@ -2,14 +2,23 @@ import type { Middleware } from '@reduxjs/toolkit'
 import { savePersistedState } from '@/lib/persist/savePersistedState'
 import type { PersistedState } from '@/types/persist/persistedState'
 
+type StoreStateWithPersistedSlices = {
+  map: PersistedState['map']
+  tasks: {
+    items: PersistedState['tasks']['items']
+  }
+}
+
 export function createPersistMiddleware(): Middleware {
   return (storeApi) => (next) => (action) => {
     const result = next(action)
-    const state = storeApi.getState() as PersistedState
+    const state = storeApi.getState() as StoreStateWithPersistedSlices
 
     savePersistedState({
       map: state.map,
-      tasks: state.tasks,
+      tasks: {
+        items: state.tasks.items,
+      },
     })
 
     return result
