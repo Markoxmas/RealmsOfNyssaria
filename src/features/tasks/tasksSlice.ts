@@ -99,10 +99,13 @@ const tasksSlice = createSlice({
         cursor = simulation.endedAt
       }
     },
+    completedTaskDismissed(state, action: PayloadAction<{ taskId: string }>) {
+      state.items = state.items.filter((task) => task.id !== action.payload.taskId)
+    },
   },
 })
 
-export const { gatherQueued, battleQueued } = tasksSlice.actions
+export const { gatherQueued, battleQueued, completedTaskDismissed } = tasksSlice.actions
 
 export const selectTasks = (state: { tasks: TasksState }) => state.tasks.items
 export const selectTaskById = (state: { tasks: TasksState }, taskId: string) =>

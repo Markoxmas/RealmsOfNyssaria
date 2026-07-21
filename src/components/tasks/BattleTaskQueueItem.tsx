@@ -1,5 +1,7 @@
-import { Link } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
+import { useAppDispatch } from '@/app/hooks'
 import { TaskProgressBar } from '@/components/tasks/TaskProgressBar'
+import { completedTaskDismissed } from '@/features/tasks/tasksSlice'
 import { formatTaskCompletionTime } from '@/lib/tasks/formatTaskCompletionTime'
 import { formatTaskCountdown } from '@/lib/tasks/formatTaskCountdown'
 import { getBattleTaskProgress } from '@/lib/tasks/getBattleTaskProgress'
@@ -11,12 +13,24 @@ type BattleTaskQueueItemProps = {
 }
 
 export function BattleTaskQueueItem({ task, nowMs }: BattleTaskQueueItemProps) {
+  const dispatch = useAppDispatch()
+  const navigate = useNavigate()
   const progress = getBattleTaskProgress(task, nowMs)
 
+  function handleClick() {
+    if (progress.isComplete) {
+      dispatch(completedTaskDismissed({ taskId: task.id }))
+      return
+    }
+
+    navigate(`/tasks/${task.id}/battle`)
+  }
+
   return (
-    <Link
-      to={`/tasks/${task.id}/battle`}
-      className="block rounded-sm border border-stone-700/70 bg-stone-950/40 px-4 py-4 transition-colors hover:border-amber-700/50 hover:bg-stone-900/50"
+    <button
+      type="button"
+      onClick={handleClick}
+      className="block w-full rounded-sm border border-stone-700/70 bg-stone-950/40 px-4 py-4 text-left transition-colors hover:border-amber-700/50 hover:bg-stone-900/50"
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
@@ -35,6 +49,6 @@ export function BattleTaskQueueItem({ task, nowMs }: BattleTaskQueueItemProps) {
       <div className="mt-3">
         <TaskProgressBar fraction={progress.fraction} label="Monsters defeated" />
       </div>
-    </Link>
+    </button>
   )
 }
