@@ -3,10 +3,10 @@ import { MainNav } from './MainNav'
 
 export function AppShell() {
   return (
-    <div className="flex h-dvh flex-col bg-[radial-gradient(ellipse_at_top,_#2a3328_0%,_#141816_45%,_#0c0e0d_100%)] text-stone-100">
-      <div className="mx-auto flex min-h-0 w-full max-w-7xl flex-1 md:gap-0">
-        <aside className="hidden w-56 shrink-0 border-r border-stone-700/60 bg-stone-950/35 md:flex md:flex-col">
-          <div className="border-b border-stone-700/60 px-4 py-4 font-serif text-lg tracking-wide text-amber-100/95">
+    <div className="flex h-dvh flex-col overflow-hidden bg-[radial-gradient(ellipse_at_top,_#2a3328_0%,_#141816_45%,_#0c0e0d_100%)] text-stone-100">
+      <div className="mx-auto flex min-h-0 w-full max-w-7xl flex-1">
+        <aside className="hidden w-56 shrink-0 flex-col border-r border-stone-700/60 bg-stone-950/35 md:flex">
+          <div className="shrink-0 border-b border-stone-700/60 px-4 py-4 font-serif text-lg tracking-wide text-amber-100/95">
             Realms of Nyssaria
           </div>
           <MainNav variant="sidebar" />
@@ -19,7 +19,7 @@ export function AppShell() {
             </div>
           </header>
 
-          <main className="flex min-h-0 flex-1 flex-col px-4 py-4 pb-24 md:px-8 md:pb-6">
+          <main className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-4 py-4 pb-24 md:px-8 md:pb-6">
             <Outlet />
           </main>
         </div>
