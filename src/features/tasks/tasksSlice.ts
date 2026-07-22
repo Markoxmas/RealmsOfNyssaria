@@ -1,4 +1,5 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
+import { gatherUnitsCompleted } from '@/features/tasks/gatherUnitsCompleted'
 import { simulateBattleTask } from '@/lib/battle/simulateBattleTask'
 import { buildGatherTasks, type GatherQueueItem } from '@/lib/tasks/buildGatherTasks'
 import { getTaskQueueEndsAt } from '@/lib/tasks/getTaskQueueEndsAt'
@@ -102,6 +103,16 @@ const tasksSlice = createSlice({
     completedTaskDismissed(state, action: PayloadAction<{ taskId: string }>) {
       state.items = state.items.filter((task) => task.id !== action.payload.taskId)
     },
+  },
+  extraReducers: (builder) => {
+    builder.addCase(gatherUnitsCompleted, (state, action) => {
+      const task = state.items.find((item) => item.id === action.payload.taskId)
+      if (!task || task.kind !== 'gather' || action.payload.amount <= 0) {
+        return
+      }
+
+      task.grantedAmount = Math.min(task.amount, task.grantedAmount + action.payload.amount)
+    })
   },
 })
 

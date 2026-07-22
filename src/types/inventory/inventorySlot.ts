@@ -1,5 +1,7 @@
+import type { InventoryFilledSlot } from '@/types/inventory/inventoryFilledSlot'
+
 /**
  * Contents of a single inventory slot.
- * `null` means empty. Item stacks will be added with the items config later.
+ * `null` means empty.
  */
-export type InventorySlot = null
+export type InventorySlot = InventoryFilledSlot | null

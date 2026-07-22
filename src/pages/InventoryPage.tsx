@@ -24,9 +24,9 @@ export function InventoryPage() {
       </div>
 
       <div className="grid grid-cols-5 gap-2 sm:grid-cols-10">
-        {pageSlots.map((_, offset) => {
+        {pageSlots.map((slot, offset) => {
           const slotIndex = pageStart + offset
-          return <InventorySlotCell key={slotIndex} index={slotIndex} />
+          return <InventorySlotCell key={slotIndex} index={slotIndex} slot={slot} />
         })}
       </div>
 

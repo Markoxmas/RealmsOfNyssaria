@@ -34,6 +34,7 @@ export function buildGatherTasks(args: {
       durationMs: item.durationMs,
       startedAt,
       endsAt,
+      grantedAmount: 0,
     })
 
     cursor = endsAt

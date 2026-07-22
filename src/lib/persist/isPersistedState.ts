@@ -27,7 +27,10 @@ function isGatherTask(value: unknown): value is GatherTask {
     typeof task.startedAt === 'number' &&
     Number.isFinite(task.startedAt) &&
     typeof task.endsAt === 'number' &&
-    Number.isFinite(task.endsAt)
+    Number.isFinite(task.endsAt) &&
+    typeof task.grantedAmount === 'number' &&
+    Number.isInteger(task.grantedAmount) &&
+    task.grantedAmount >= 0
   )
 }
 

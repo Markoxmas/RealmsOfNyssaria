@@ -9,4 +9,6 @@ export type GatherTask = {
   durationMs: number
   startedAt: number
   endsAt: number
+  /** How many completed units have already been granted to inventory. */
+  grantedAmount: number
 }

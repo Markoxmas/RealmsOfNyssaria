@@ -12,6 +12,7 @@ function isItem(value: unknown): value is Item {
   }
 
   const item = value as Record<string, unknown>
+  const hasValidIcon = item.icon === undefined || (typeof item.icon === 'string' && item.icon.length > 0)
   const hasValidStackable = item.stackable === undefined || typeof item.stackable === 'boolean'
   const hasValidMaxStack =
     item.maxStack === undefined ||
@@ -22,6 +23,7 @@ function isItem(value: unknown): value is Item {
     item.id.length > 0 &&
     typeof item.name === 'string' &&
     item.name.length > 0 &&
+    hasValidIcon &&
     hasValidStackable &&
     hasValidMaxStack
   )
