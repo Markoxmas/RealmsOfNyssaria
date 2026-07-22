@@ -1,7 +1,16 @@
 # Profession definitions.
+# items: gatherable item ids from items.yaml, with duration in milliseconds per unit.
 # Later: level gates, tool requirements, and gathering rules per profession.
 professions:
   - id: woodcutting
     name: Woodcutting
+    items:
+      - id: palm-log
+        duration: 3000
+      - id: super-palm-log
+        duration: 5000
   - id: mining
     name: Mining
+    items:
+      - id: sand-ore
+        duration: 1000

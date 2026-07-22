@@ -1,0 +1,16 @@
+# All game items.
+# id and name are required.
+# stackable / maxStack are optional inventory stacking rules.
+items:
+  - id: palm-log
+    name: Palm Log
+    stackable: true
+    maxStack: 9999
+  - id: super-palm-log
+    name: Super Palm Log
+    stackable: true
+    maxStack: 9999
+  - id: sand-ore
+    name: Sand Ore
+    stackable: true
+    maxStack: 9999

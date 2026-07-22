@@ -2,20 +2,12 @@ import { Link, Navigate, useParams } from 'react-router-dom'
 import { MonsterBattleTaskForm } from '@/components/monsters/MonsterBattleTaskForm'
 import { ProfessionTaskForm } from '@/components/professions/ProfessionTaskForm'
 import { ActivityAccordion } from '@/components/tasks/ActivityAccordion'
-import { defaultCollectablesById } from '@/config/default/collectables'
+import { defaultItemsById } from '@/config/default/items'
 import { defaultMapPartTilesById } from '@/config/default/map'
 import { defaultMonstersById } from '@/config/default/monsters'
 import { defaultProfessionsConfig } from '@/config/default/professions'
 import { resolveMonsters } from '@/lib/monsters/resolveMonsters'
-import { groupCollectablesByProfession } from '@/lib/professions/groupCollectablesByProfession'
-import type { CollectableItem } from '@/types/professions/collectableItem'
-
-function resolveCollectables(ids: string[]): CollectableItem[] {
-  return ids.flatMap((id) => {
-    const item = defaultCollectablesById[id]
-    return item ? [item] : []
-  })
-}
+import { resolveProfessionGatherGroups } from '@/lib/professions/resolveProfessionGatherGroups'
 
 export function PlaceTasksPage() {
   const { partId, row: rowParam, col: colParam } = useParams()
@@ -36,9 +28,10 @@ export function PlaceTasksPage() {
   }
 
   const monsters = resolveMonsters(tile.monsterBattle ?? [], defaultMonstersById)
-  const professionGroups = groupCollectablesByProfession(
-    resolveCollectables(tile.collectables ?? []),
+  const professionGroups = resolveProfessionGatherGroups(
+    tile.items ?? [],
     defaultProfessionsConfig.professions,
+    defaultItemsById,
   )
   const hasActivities = monsters.length > 0 || professionGroups.length > 0
 

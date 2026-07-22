@@ -1,13 +1,13 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAppDispatch } from '@/app/hooks'
-import { CollectableAmountRow } from '@/components/professions/CollectableAmountRow'
+import { GatherItemAmountRow } from '@/components/professions/GatherItemAmountRow'
 import { gatherQueued } from '@/features/tasks/tasksSlice'
-import type { CollectableItem } from '@/types/professions/collectableItem'
+import type { ProfessionGatherItem } from '@/types/professions/professionGatherItem'
 
 type ProfessionTaskFormProps = {
   professionName: string
-  items: CollectableItem[]
+  items: ProfessionGatherItem[]
 }
 
 export function ProfessionTaskForm({ professionName, items }: ProfessionTaskFormProps) {
@@ -46,7 +46,7 @@ export function ProfessionTaskForm({ professionName, items }: ProfessionTaskForm
       <ul className="flex flex-col gap-3">
         {items.map((item) => (
           <li key={item.id}>
-            <CollectableAmountRow
+            <GatherItemAmountRow
               item={item}
               amount={amounts[item.id] ?? 0}
               onAmountChange={(amount) =>

@@ -25,9 +25,9 @@ function isMapTilePlacement(value: unknown): value is MapTilePlacement {
       Number.isInteger(tile.rotate) &&
       tile.rotate >= 1 &&
       tile.rotate <= 3)
-  const hasValidCollectables =
-    tile.collectables === undefined ||
-    (Array.isArray(tile.collectables) && tile.collectables.every(isNonEmptyString))
+  const hasValidItems =
+    tile.items === undefined ||
+    (Array.isArray(tile.items) && tile.items.every(isNonEmptyString))
   const hasValidMonsterBattle =
     tile.monsterBattle === undefined ||
     (Array.isArray(tile.monsterBattle) && tile.monsterBattle.every(isNonEmptyString))
@@ -41,7 +41,7 @@ function isMapTilePlacement(value: unknown): value is MapTilePlacement {
     Number.isInteger(tile.col) &&
     hasValidPlace &&
     hasValidRotate &&
-    hasValidCollectables &&
+    hasValidItems &&
     hasValidMonsterBattle
   )
 }
