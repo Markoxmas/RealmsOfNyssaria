@@ -1,0 +1,6 @@
+# Currency definitions (not inventory items).
+# icon is an asset name under public/assets/items/ (always .png).
+currencies:
+  - id: gold
+    name: Gold
+    icon: gold

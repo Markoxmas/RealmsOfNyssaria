@@ -1,12 +1,14 @@
 import { useState } from 'react'
 import { useAppSelector } from '@/app/hooks'
+import { InventoryGoldDisplay } from '@/components/inventory/InventoryGoldDisplay'
 import { InventoryPagination } from '@/components/inventory/InventoryPagination'
 import { InventorySlotCell } from '@/components/inventory/InventorySlotCell'
-import { selectInventorySlots } from '@/features/inventory/inventorySlice'
+import { selectInventoryGold, selectInventorySlots } from '@/features/inventory/inventorySlice'
 import { inventoryPageSize } from '@/lib/inventory/inventoryPageSize'
 
 export function InventoryPage() {
   const slots = useAppSelector(selectInventorySlots)
+  const gold = useAppSelector(selectInventoryGold)
   const [pageIndex, setPageIndex] = useState(0)
 
   const pageCount = Math.max(1, Math.ceil(slots.length / inventoryPageSize))
@@ -29,6 +31,8 @@ export function InventoryPage() {
           return <InventorySlotCell key={slotIndex} index={slotIndex} slot={slot} />
         })}
       </div>
+
+      <InventoryGoldDisplay gold={gold} />
 
       <InventoryPagination
         pageIndex={safePageIndex}

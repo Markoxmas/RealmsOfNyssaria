@@ -1,5 +1,6 @@
 import type { BattleEvent } from '@/types/battle/battleEvent'
 import type { BattleOutcome } from '@/types/battle/battleOutcome'
+import type { BattleTaskDrops } from '@/types/tasks/battleTaskDrops'
 
 export type BattleTask = {
   kind: 'battle'
@@ -15,4 +16,6 @@ export type BattleTask = {
   endsAt: number
   events: BattleEvent[]
   outcome: BattleOutcome
+  /** Pre-rolled loot claimed when the completed task is dismissed. */
+  drops: BattleTaskDrops
 }

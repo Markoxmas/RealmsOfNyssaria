@@ -1,4 +1,5 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
+import { battleLootCollected } from '@/features/tasks/battleLootCollected'
 import { gatherUnitsCompleted } from '@/features/tasks/gatherUnitsCompleted'
 import { simulateBattleTask } from '@/lib/battle/simulateBattleTask'
 import { buildGatherTasks, type GatherQueueItem } from '@/lib/tasks/buildGatherTasks'
@@ -22,6 +23,8 @@ export type BattleQueueMonster = {
   monsterName: string
   amount: number
   monster: BattleCombatant
+  lowGold: number
+  highGold: number
 }
 
 type BattleQueuedPayload = {
@@ -75,6 +78,8 @@ const tasksSlice = createSlice({
             hp: characterHp,
           },
           monster: entry.monster,
+          lowGold: entry.lowGold,
+          highGold: entry.highGold,
           startedAt: cursor,
           nextRandom: () => Math.random(),
         })
@@ -93,6 +98,7 @@ const tasksSlice = createSlice({
           endsAt: simulation.endedAt,
           events: simulation.events,
           outcome: simulation.outcome,
+          drops: simulation.drops,
         }
 
         state.items.push(battleTask)
@@ -112,6 +118,9 @@ const tasksSlice = createSlice({
       }
 
       task.grantedAmount = Math.min(task.amount, task.grantedAmount + action.payload.amount)
+    })
+    builder.addCase(battleLootCollected, (state, action) => {
+      state.items = state.items.filter((task) => task.id !== action.payload.taskId)
     })
   },
 })

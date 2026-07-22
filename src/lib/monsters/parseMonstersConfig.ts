@@ -35,7 +35,14 @@ function isMonster(value: unknown): value is Monster {
     monster.highAtk > 0 &&
     typeof monster.speed === 'number' &&
     Number.isFinite(monster.speed) &&
-    monster.speed > 0
+    monster.speed > 0 &&
+    typeof monster.lowGold === 'number' &&
+    Number.isInteger(monster.lowGold) &&
+    monster.lowGold >= 0 &&
+    typeof monster.highGold === 'number' &&
+    Number.isInteger(monster.highGold) &&
+    monster.highGold >= 0 &&
+    monster.highGold >= monster.lowGold
   )
 }
 

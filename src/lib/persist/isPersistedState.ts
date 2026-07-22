@@ -87,7 +87,12 @@ function isBattleTask(value: unknown): value is BattleTask {
     task.events.every(isBattleEvent) &&
     (task.outcome === 'characterWon' ||
       task.outcome === 'monsterWon' ||
-      task.outcome === 'maxEventsReached')
+      task.outcome === 'maxEventsReached') &&
+    typeof task.drops === 'object' &&
+    task.drops !== null &&
+    typeof (task.drops as Record<string, unknown>).gold === 'number' &&
+    Number.isInteger((task.drops as Record<string, unknown>).gold) &&
+    ((task.drops as Record<string, unknown>).gold as number) >= 0
   )
 }
 

@@ -10,4 +10,8 @@ export type Monster = {
   highAtk: number
   /** Milliseconds between attacks. */
   speed: number
+  /** Inclusive low end of gold dropped per kill. */
+  lowGold: number
+  /** Inclusive high end of gold dropped per kill. */
+  highGold: number
 }

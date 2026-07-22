@@ -48,6 +48,8 @@ export function MonsterBattleTaskForm({ monsters }: MonsterBattleTaskFormProps) 
               monsterId: monster.id,
               monsterName: monster.name,
               amount,
+              lowGold: monster.lowGold,
+              highGold: monster.highGold,
               monster: {
                 atk: monster.atk,
                 lowAtk: monster.lowAtk,

@@ -1,6 +1,7 @@
 # Monster definitions for combat.
 # speed is milliseconds between attacks.
 # lowAtk / highAtk multiply atk for damage variance.
+# lowGold / highGold: inclusive gold drop range per kill.
 monsters:
   - id: monkey
     name: Monkey
@@ -10,6 +11,8 @@ monsters:
     speed: 2000
     lowAtk: 0.8
     highAtk: 1.2
+    lowGold: 1
+    highGold: 3
   - id: pirate
     name: Pirate
     level: 7
@@ -18,3 +21,5 @@ monsters:
     speed: 2000
     lowAtk: 0.8
     highAtk: 1.2
+    lowGold: 2
+    highGold: 5

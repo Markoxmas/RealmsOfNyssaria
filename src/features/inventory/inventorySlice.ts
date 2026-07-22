@@ -1,5 +1,6 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
 import { defaultItemsById } from '@/config/default/items'
+import { battleLootCollected } from '@/features/tasks/battleLootCollected'
 import { gatherUnitsCompleted } from '@/features/tasks/gatherUnitsCompleted'
 import { addItemsToSlots } from '@/lib/inventory/addItemsToSlots'
 import { getItemStackRules } from '@/lib/inventory/getItemStackRules'
@@ -8,6 +9,7 @@ import type { InventorySlot } from '@/types/inventory/inventorySlot'
 
 type InventoryState = {
   slots: InventorySlot[]
+  gold: number
 }
 
 type InventoryItemsAddedPayload = {
@@ -17,6 +19,7 @@ type InventoryItemsAddedPayload = {
 
 const initialState: InventoryState = {
   slots: Array.from({ length: inventorySlotCount }, () => null),
+  gold: 0,
 }
 
 function placeItems(state: InventoryState, itemId: string, amount: number) {
@@ -47,6 +50,11 @@ const inventorySlice = createSlice({
     builder.addCase(gatherUnitsCompleted, (state, action) => {
       placeItems(state, action.payload.itemId, action.payload.amount)
     })
+    builder.addCase(battleLootCollected, (state, action) => {
+      if (action.payload.gold > 0) {
+        state.gold += action.payload.gold
+      }
+    })
   },
 })
 
@@ -55,5 +63,6 @@ export const { inventoryItemsAdded } = inventorySlice.actions
 export const selectInventorySlots = (state: { inventory: InventoryState }) => state.inventory.slots
 export const selectInventorySlot = (state: { inventory: InventoryState }, index: number) =>
   state.inventory.slots[index]
+export const selectInventoryGold = (state: { inventory: InventoryState }) => state.inventory.gold
 
 export default inventorySlice.reducer

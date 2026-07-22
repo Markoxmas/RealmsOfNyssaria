@@ -1,0 +1,62 @@
+import { useEffect } from 'react'
+import { LootStackCell } from '@/components/loot/LootStackCell'
+import { goldCurrency } from '@/config/default/currency'
+import type { BattleTaskDrops } from '@/types/tasks/battleTaskDrops'
+
+type BattleLootModalProps = {
+  monsterName: string
+  drops: BattleTaskDrops
+  onCollect: () => void
+}
+
+export function BattleLootModal({ monsterName, drops, onCollect }: BattleLootModalProps) {
+  useEffect(() => {
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape' || event.key === 'Enter') {
+        onCollect()
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [onCollect])
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/70 px-4"
+      role="presentation"
+      onClick={onCollect}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="battle-loot-title"
+        className="w-full max-w-sm rounded-sm border border-stone-700/70 bg-stone-900 px-5 py-5 shadow-lg"
+        onClick={(event) => event.stopPropagation()}
+      >
+        <h2 id="battle-loot-title" className="font-serif text-xl text-amber-50">
+          Loot
+        </h2>
+        <p className="mt-1 text-sm text-stone-400">From {monsterName}</p>
+
+        <div className="mt-5 flex flex-wrap gap-3">
+          {drops.gold > 0 ? (
+            <LootStackCell name={goldCurrency.name} icon={goldCurrency.icon} amount={drops.gold} />
+          ) : (
+            <p className="text-sm text-stone-400">No loot dropped.</p>
+          )}
+        </div>
+
+        <button
+          type="button"
+          onClick={onCollect}
+          className="mt-6 rounded-sm border border-amber-700/60 bg-amber-900/40 px-4 py-2 text-sm text-amber-50 transition-colors hover:bg-amber-800/50"
+        >
+          Collect
+        </button>
+      </div>
+    </div>
+  )
+}

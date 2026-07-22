@@ -1,3 +1,4 @@
+import { rollGoldDrop } from '@/lib/battle/rollGoldDrop'
 import { simulateBattle } from '@/lib/battle/simulateBattle'
 import type { BattleCombatant } from '@/types/battle/battleCombatant'
 import type { BattleEvent } from '@/types/battle/battleEvent'
@@ -11,6 +12,8 @@ export function simulateBattleTask(args: {
   amount: number
   character: BattleCombatant
   monster: BattleCombatant
+  lowGold: number
+  highGold: number
   startedAt: number
   nextRandom: () => number
 }): BattleTaskSimulation {
@@ -18,6 +21,7 @@ export function simulateBattleTask(args: {
   let cursor = args.startedAt
   let characterHp = args.character.hp
   let battlesCompleted = 0
+  let gold = 0
   let outcome: BattleOutcome = 'characterWon'
 
   for (let battleIndex = 0; battleIndex < args.amount; battleIndex += 1) {
@@ -47,6 +51,11 @@ export function simulateBattleTask(args: {
     }
 
     battlesCompleted += 1
+    gold += rollGoldDrop({
+      lowGold: args.lowGold,
+      highGold: args.highGold,
+      random: args.nextRandom(),
+    })
   }
 
   return {
@@ -60,5 +69,8 @@ export function simulateBattleTask(args: {
     characterHpAtEnd: characterHp,
     battlesCompleted,
     outcome,
+    drops: {
+      gold,
+    },
   }
 }
