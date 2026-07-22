@@ -1,6 +1,7 @@
 import { configureStore, createSlice } from '@reduxjs/toolkit'
 import { persistEnabled } from '@/app/persistEnabled'
 import characterReducer from '@/features/character/characterSlice'
+import inventoryReducer from '@/features/inventory/inventorySlice'
 import mapReducer from '@/features/map/mapSlice'
 import tasksReducer from '@/features/tasks/tasksSlice'
 import { createPersistMiddleware } from '@/lib/persist/createPersistMiddleware'
@@ -26,6 +27,7 @@ export const store = configureStore({
   reducer: {
     app: appSlice.reducer,
     character: characterReducer,
+    inventory: inventoryReducer,
     map: mapReducer,
     tasks: tasksReducer,
   },
