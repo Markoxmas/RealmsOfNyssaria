@@ -1,20 +1,41 @@
 # All game items.
 # id and name are required.
-# stackable / maxStack are optional inventory stacking rules (default true / 9999).
+# maxStack is optional (default 9999). maxStack of 1 means the item does not stack.
 # icon is optional: asset name under public/assets/items/ (always .png).
 items:
   - id: palm-log
     name: Palm Log
     icon: palmLog
-    stackable: true
     maxStack: 9999
   - id: super-palm-log
     name: Super Palm Log
     icon: superPalmLog
-    stackable: true
     maxStack: 9999
   - id: sand-ore
     name: Sand Ore
     icon: sandOre
-    stackable: true
     maxStack: 9999
+  - id: helmet
+    name: Helmet
+    icon: helmet
+    maxStack: 1
+  - id: chest
+    name: Chest
+    icon: chest
+    maxStack: 1
+  - id: gauntlet
+    name: Gauntlet
+    icon: gauntlet
+    maxStack: 1
+  - id: boots
+    name: Boots
+    icon: boots
+    maxStack: 1
+  - id: bow
+    name: Bow
+    icon: bow
+    maxStack: 1
+  - id: sword
+    name: Sword
+    icon: sword
+    maxStack: 1

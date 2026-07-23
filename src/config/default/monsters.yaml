@@ -2,6 +2,7 @@
 # speed is milliseconds between attacks.
 # lowAtk / highAtk multiply atk for damage variance.
 # lowGold / highGold: inclusive gold drop range per kill.
+# drops: item ids from items.yaml with dropRate in [0, 1] rolled independently per kill.
 monsters:
   - id: monkey
     name: Monkey
@@ -13,6 +14,15 @@ monsters:
     highAtk: 1.2
     lowGold: 1
     highGold: 3
+    drops:
+      - id: helmet
+        dropRate: 0.5
+      - id: chest
+        dropRate: 0.5
+      - id: gauntlet
+        dropRate: 0.5
+      - id: boots
+        dropRate: 0.5
   - id: pirate
     name: Pirate
     level: 7
@@ -23,3 +33,8 @@ monsters:
     highAtk: 1.2
     lowGold: 2
     highGold: 5
+    drops:
+      - id: bow
+        dropRate: 0.5
+      - id: sword
+        dropRate: 0.5

@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { LootStackCell } from '@/components/loot/LootStackCell'
 import { goldCurrency } from '@/config/default/currency'
+import { expandLootItemsForDisplay } from '@/lib/loot/expandLootItemsForDisplay'
 import type { BattleTaskDrops } from '@/types/tasks/battleTaskDrops'
 
 type BattleLootModalProps = {
@@ -10,6 +11,10 @@ type BattleLootModalProps = {
 }
 
 export function BattleLootModal({ monsterName, drops, onCollect }: BattleLootModalProps) {
+  const hasGold = drops.gold > 0
+  const itemEntries = expandLootItemsForDisplay(drops.items)
+  const hasLoot = hasGold || itemEntries.length > 0
+
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape' || event.key === 'Enter') {
@@ -42,8 +47,24 @@ export function BattleLootModal({ monsterName, drops, onCollect }: BattleLootMod
         <p className="mt-1 text-sm text-stone-400">From {monsterName}</p>
 
         <div className="mt-5 flex flex-wrap gap-3">
-          {drops.gold > 0 ? (
-            <LootStackCell name={goldCurrency.name} icon={goldCurrency.icon} amount={drops.gold} />
+          {hasLoot ? (
+            <>
+              {hasGold ? (
+                <LootStackCell
+                  name={goldCurrency.name}
+                  icon={goldCurrency.icon}
+                  amount={drops.gold}
+                />
+              ) : null}
+              {itemEntries.map((entry) => (
+                <LootStackCell
+                  key={entry.key}
+                  name={entry.name}
+                  icon={entry.icon}
+                  amount={entry.amount}
+                />
+              ))}
+            </>
           ) : (
             <p className="text-sm text-stone-400">No loot dropped.</p>
           )}

@@ -1,9 +1,27 @@
 import { parse } from 'yaml'
 import type { Monster } from '@/types/monsters/monster'
+import type { MonsterItemDrop } from '@/types/monsters/monsterItemDrop'
 import type { MonstersConfig } from '@/types/monsters/monstersConfig'
 
 type RawMonstersConfig = {
   monsters?: unknown
+}
+
+function isMonsterItemDrop(value: unknown): value is MonsterItemDrop {
+  if (typeof value !== 'object' || value === null) {
+    return false
+  }
+
+  const drop = value as Record<string, unknown>
+
+  return (
+    typeof drop.id === 'string' &&
+    drop.id.length > 0 &&
+    typeof drop.dropRate === 'number' &&
+    Number.isFinite(drop.dropRate) &&
+    drop.dropRate >= 0 &&
+    drop.dropRate <= 1
+  )
 }
 
 function isMonster(value: unknown): value is Monster {
@@ -12,6 +30,9 @@ function isMonster(value: unknown): value is Monster {
   }
 
   const monster = value as Record<string, unknown>
+  const hasValidDrops =
+    monster.drops === undefined ||
+    (Array.isArray(monster.drops) && monster.drops.every(isMonsterItemDrop))
 
   return (
     typeof monster.id === 'string' &&
@@ -42,11 +63,15 @@ function isMonster(value: unknown): value is Monster {
     typeof monster.highGold === 'number' &&
     Number.isInteger(monster.highGold) &&
     monster.highGold >= 0 &&
-    monster.highGold >= monster.lowGold
+    monster.highGold >= monster.lowGold &&
+    hasValidDrops
   )
 }
 
-export function parseMonstersConfig(yamlText: string): MonstersConfig {
+export function parseMonstersConfig(
+  yamlText: string,
+  options?: { knownItemIds?: ReadonlySet<string> },
+): MonstersConfig {
   const raw = parse(yamlText) as RawMonstersConfig
 
   if (!Array.isArray(raw.monsters) || !raw.monsters.every(isMonster)) {
@@ -56,6 +81,18 @@ export function parseMonstersConfig(yamlText: string): MonstersConfig {
   const ids = raw.monsters.map((monster) => monster.id)
   if (new Set(ids).size !== ids.length) {
     throw new Error('Monsters config monster ids must be unique.')
+  }
+
+  if (options?.knownItemIds) {
+    for (const monster of raw.monsters) {
+      for (const drop of monster.drops ?? []) {
+        if (!options.knownItemIds.has(drop.id)) {
+          throw new Error(
+            `Monsters config monster "${monster.id}" references unknown item id "${drop.id}".`,
+          )
+        }
+      }
+    }
   }
 
   return {

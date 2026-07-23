@@ -1,9 +1,12 @@
 import { rollGoldDrop } from '@/lib/battle/rollGoldDrop'
+import { rollMonsterItemDrops } from '@/lib/battle/rollMonsterItemDrops'
 import { simulateBattle } from '@/lib/battle/simulateBattle'
 import type { BattleCombatant } from '@/types/battle/battleCombatant'
 import type { BattleEvent } from '@/types/battle/battleEvent'
 import type { BattleOutcome } from '@/types/battle/battleOutcome'
 import type { BattleTaskSimulation } from '@/types/battle/battleTaskSimulation'
+import type { MonsterItemDrop } from '@/types/monsters/monsterItemDrop'
+import type { BattleItemDrop } from '@/types/tasks/battleItemDrop'
 
 export function simulateBattleTask(args: {
   id: string
@@ -14,6 +17,7 @@ export function simulateBattleTask(args: {
   monster: BattleCombatant
   lowGold: number
   highGold: number
+  itemDrops: MonsterItemDrop[]
   startedAt: number
   nextRandom: () => number
 }): BattleTaskSimulation {
@@ -22,6 +26,7 @@ export function simulateBattleTask(args: {
   let characterHp = args.character.hp
   let battlesCompleted = 0
   let gold = 0
+  const itemAmounts: Record<string, number> = {}
   let outcome: BattleOutcome = 'characterWon'
 
   for (let battleIndex = 0; battleIndex < args.amount; battleIndex += 1) {
@@ -56,7 +61,21 @@ export function simulateBattleTask(args: {
       highGold: args.highGold,
       random: args.nextRandom(),
     })
+
+    const rolledItems = rollMonsterItemDrops({
+      drops: args.itemDrops,
+      nextRandom: args.nextRandom,
+    })
+
+    for (const [itemId, amount] of Object.entries(rolledItems)) {
+      itemAmounts[itemId] = (itemAmounts[itemId] ?? 0) + amount
+    }
   }
+
+  const items: BattleItemDrop[] = Object.entries(itemAmounts).map(([itemId, amount]) => ({
+    itemId,
+    amount,
+  }))
 
   return {
     id: args.id,
@@ -71,6 +90,7 @@ export function simulateBattleTask(args: {
     outcome,
     drops: {
       gold,
+      items,
     },
   }
 }

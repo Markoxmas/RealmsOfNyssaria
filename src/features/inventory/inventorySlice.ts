@@ -3,7 +3,7 @@ import { defaultItemsById } from '@/config/default/items'
 import { battleLootCollected } from '@/features/tasks/battleLootCollected'
 import { gatherUnitsCompleted } from '@/features/tasks/gatherUnitsCompleted'
 import { addItemsToSlots } from '@/lib/inventory/addItemsToSlots'
-import { getItemStackRules } from '@/lib/inventory/getItemStackRules'
+import { getItemMaxStack } from '@/lib/inventory/getItemMaxStack'
 import { inventorySlotCount } from '@/lib/inventory/inventorySlotCount'
 import type { InventorySlot } from '@/types/inventory/inventorySlot'
 
@@ -32,7 +32,7 @@ function placeItems(state: InventoryState, itemId: string, amount: number) {
     slots: state.slots,
     itemId,
     amount,
-    stackRules: getItemStackRules(item),
+    maxStack: getItemMaxStack(item),
   })
 
   state.slots = result.slots
@@ -53,6 +53,10 @@ const inventorySlice = createSlice({
     builder.addCase(battleLootCollected, (state, action) => {
       if (action.payload.gold > 0) {
         state.gold += action.payload.gold
+      }
+
+      for (const drop of action.payload.items) {
+        placeItems(state, drop.itemId, drop.amount)
       }
     })
   },

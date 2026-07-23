@@ -6,12 +6,12 @@ type LootStackCellProps = {
   amount: number
 }
 
-/** Inventory-style stack cell used for loot previews (always shows amount). */
+/** Inventory-style stack cell used for loot previews. */
 export function LootStackCell({ name, icon, amount }: LootStackCellProps) {
   return (
     <div
       className="relative aspect-square w-16 rounded-sm border border-stone-700/70 bg-stone-950/40 p-1"
-      aria-label={`${name} x${amount}`}
+      aria-label={amount > 1 ? `${name} x${amount}` : name}
     >
       <img
         src={itemIconUrl(icon)}
@@ -19,9 +19,11 @@ export function LootStackCell({ name, icon, amount }: LootStackCellProps) {
         className="size-full object-contain"
         draggable={false}
       />
-      <span className="absolute right-0.5 bottom-0.5 rounded-sm bg-stone-950/85 px-1 text-[10px] leading-4 font-medium text-amber-50 tabular-nums">
-        {amount}
-      </span>
+      {amount > 1 ? (
+        <span className="absolute right-0.5 bottom-0.5 rounded-sm bg-stone-950/85 px-1 text-[10px] leading-4 font-medium text-amber-50 tabular-nums">
+          {amount}
+        </span>
+      ) : null}
     </div>
   )
 }

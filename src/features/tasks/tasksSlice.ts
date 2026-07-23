@@ -6,6 +6,7 @@ import { buildGatherTasks, type GatherQueueItem } from '@/lib/tasks/buildGatherT
 import { getTaskQueueEndsAt } from '@/lib/tasks/getTaskQueueEndsAt'
 import type { BattleCombatant } from '@/types/battle/battleCombatant'
 import type { BattleTask } from '@/types/tasks/battleTask'
+import type { MonsterItemDrop } from '@/types/monsters/monsterItemDrop'
 import type { TaskItem } from '@/types/tasks/taskItem'
 
 type TasksState = {
@@ -25,6 +26,7 @@ export type BattleQueueMonster = {
   monster: BattleCombatant
   lowGold: number
   highGold: number
+  itemDrops: MonsterItemDrop[]
 }
 
 type BattleQueuedPayload = {
@@ -80,6 +82,7 @@ const tasksSlice = createSlice({
           monster: entry.monster,
           lowGold: entry.lowGold,
           highGold: entry.highGold,
+          itemDrops: entry.itemDrops,
           startedAt: cursor,
           nextRandom: () => Math.random(),
         })

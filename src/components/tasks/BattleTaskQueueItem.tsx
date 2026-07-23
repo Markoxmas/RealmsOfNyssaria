@@ -35,6 +35,7 @@ export function BattleTaskQueueItem({ task, nowMs }: BattleTaskQueueItemProps) {
       battleLootCollected({
         taskId: task.id,
         gold: task.drops.gold,
+        items: task.drops.items,
       }),
     )
   }

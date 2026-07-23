@@ -56,12 +56,35 @@ function isBattleEvent(value: unknown): value is BattleEvent {
   )
 }
 
+function isBattleItemDrop(value: unknown): boolean {
+  if (typeof value !== 'object' || value === null) {
+    return false
+  }
+
+  const drop = value as Record<string, unknown>
+
+  return (
+    typeof drop.itemId === 'string' &&
+    drop.itemId.length > 0 &&
+    typeof drop.amount === 'number' &&
+    Number.isInteger(drop.amount) &&
+    drop.amount > 0
+  )
+}
+
 function isBattleTask(value: unknown): value is BattleTask {
   if (typeof value !== 'object' || value === null) {
     return false
   }
 
   const task = value as Record<string, unknown>
+  const drops = task.drops
+
+  if (typeof drops !== 'object' || drops === null) {
+    return false
+  }
+
+  const dropsRecord = drops as Record<string, unknown>
 
   return (
     task.kind === 'battle' &&
@@ -88,11 +111,11 @@ function isBattleTask(value: unknown): value is BattleTask {
     (task.outcome === 'characterWon' ||
       task.outcome === 'monsterWon' ||
       task.outcome === 'maxEventsReached') &&
-    typeof task.drops === 'object' &&
-    task.drops !== null &&
-    typeof (task.drops as Record<string, unknown>).gold === 'number' &&
-    Number.isInteger((task.drops as Record<string, unknown>).gold) &&
-    ((task.drops as Record<string, unknown>).gold as number) >= 0
+    typeof dropsRecord.gold === 'number' &&
+    Number.isInteger(dropsRecord.gold) &&
+    dropsRecord.gold >= 0 &&
+    Array.isArray(dropsRecord.items) &&
+    dropsRecord.items.every(isBattleItemDrop)
   )
 }
 

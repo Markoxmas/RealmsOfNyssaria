@@ -1,3 +1,5 @@
+import type { MonsterItemDrop } from '@/types/monsters/monsterItemDrop'
+
 export type Monster = {
   id: string
   name: string
@@ -14,4 +16,6 @@ export type Monster = {
   lowGold: number
   /** Inclusive high end of gold dropped per kill. */
   highGold: number
+  /** Optional item drop table rolled independently per kill. */
+  drops?: MonsterItemDrop[]
 }
