@@ -1,3 +1,5 @@
+import type { CharacterEquipment } from '@/types/character/characterEquipment'
+
 export type Character = {
   name: string
   level: number
@@ -12,4 +14,5 @@ export type Character = {
   highAtk: number
   /** Milliseconds between attacks. */
   speed: number
+  equipment: CharacterEquipment
 }

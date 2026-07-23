@@ -1,4 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit'
+import { createEmptyEquipment } from '@/lib/character/createEmptyEquipment'
 import type { Character } from '@/types/character/character'
 
 type CharacterState = {
@@ -15,6 +16,7 @@ const initialState: CharacterState = {
     lowAtk: 0.8,
     highAtk: 1.2,
     speed: 800,
+    equipment: createEmptyEquipment(),
   },
 }
 
@@ -25,5 +27,7 @@ const characterSlice = createSlice({
 })
 
 export const selectCharacter = (state: { character: CharacterState }) => state.character.character
+export const selectCharacterEquipment = (state: { character: CharacterState }) =>
+  state.character.character.equipment
 
 export default characterSlice.reducer
