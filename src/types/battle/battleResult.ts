@@ -6,6 +6,7 @@ export type BattleResult = {
   startedAt: number
   endedAt: number
   characterHp: number
+  characterShield: number
   monsterHp: number
   outcome: BattleOutcome
 }

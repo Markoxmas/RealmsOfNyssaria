@@ -12,6 +12,7 @@ export type BattleTaskSimulation = {
   endedAt: number
   events: BattleEvent[]
   characterHpAtEnd: number
+  characterShieldAtEnd: number
   battlesCompleted: number
   outcome: BattleOutcome
   drops: BattleTaskDrops

@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit'
 import { equipmentEquipped } from '@/features/character/equipmentEquipped'
-import { createEmptyEquipment } from '@/lib/character/createEmptyEquipment'
+import { createInitialCharacter } from '@/lib/character/createInitialCharacter'
 import type { Character } from '@/types/character/character'
 
 type CharacterState = {
@@ -8,17 +8,7 @@ type CharacterState = {
 }
 
 const initialState: CharacterState = {
-  character: {
-    name: 'Nyssario',
-    level: 1,
-    hp: 100,
-    totalHp: 100,
-    atk: 10,
-    lowAtk: 0.8,
-    highAtk: 1.2,
-    speed: 800,
-    equipment: createEmptyEquipment(),
-  },
+  character: createInitialCharacter(),
 }
 
 const characterSlice = createSlice({

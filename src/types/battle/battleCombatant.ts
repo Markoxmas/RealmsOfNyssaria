@@ -3,7 +3,23 @@ export type BattleCombatant = {
   atk: number
   lowAtk: number
   highAtk: number
-  /** Milliseconds between attacks. */
-  speed: number
+  /** Effective milliseconds between attacks. */
+  atkIntervalMs: number
   hp: number
+  /** Maximum HP (caps bloodsuck healing). */
+  maxHp: number
+  /** Flat damage reduction on incoming hits. */
+  def: number
+  /** Chance to critically strike (0-1). */
+  critRate: number
+  /** Bonus damage fraction on crit (0.3 = +30%). */
+  critDamage: number
+  /** Chance to fully block an incoming attack (0-1). */
+  blockRate: number
+  /** Fraction of incoming damage absorbed after defense (0-1). */
+  absorb: number
+  /** Temporary hit points depleted before HP. */
+  shield: number
+  /** Fraction of dealt damage healed (0-1). */
+  bloodsuck: number
 }

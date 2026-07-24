@@ -51,8 +51,14 @@ function isBattleEvent(value: unknown): value is BattleEvent {
     Number.isFinite(event.damage) &&
     typeof event.characterHp === 'number' &&
     Number.isFinite(event.characterHp) &&
+    typeof event.characterShield === 'number' &&
+    Number.isFinite(event.characterShield) &&
     typeof event.monsterHp === 'number' &&
-    Number.isFinite(event.monsterHp)
+    Number.isFinite(event.monsterHp) &&
+    typeof event.isCrit === 'boolean' &&
+    typeof event.isBlocked === 'boolean' &&
+    typeof event.heal === 'number' &&
+    Number.isFinite(event.heal)
   )
 }
 

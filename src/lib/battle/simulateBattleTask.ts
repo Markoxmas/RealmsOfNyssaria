@@ -24,6 +24,7 @@ export function simulateBattleTask(args: {
   const events: BattleEvent[] = []
   let cursor = args.startedAt
   let characterHp = args.character.hp
+  let characterShield = args.character.shield
   let battlesCompleted = 0
   let gold = 0
   const itemAmounts: Record<string, number> = {}
@@ -39,6 +40,7 @@ export function simulateBattleTask(args: {
       character: {
         ...args.character,
         hp: characterHp,
+        shield: characterShield,
       },
       monster: args.monster,
       startedAt: cursor,
@@ -48,6 +50,7 @@ export function simulateBattleTask(args: {
 
     events.push(...battle.events)
     characterHp = battle.characterHp
+    characterShield = battle.characterShield
     cursor = battle.endedAt
     outcome = battle.outcome
 
@@ -86,6 +89,7 @@ export function simulateBattleTask(args: {
     endedAt: cursor,
     events,
     characterHpAtEnd: characterHp,
+    characterShieldAtEnd: characterShield,
     battlesCompleted,
     outcome,
     drops: {

@@ -6,8 +6,13 @@ export type BattleEvent = {
   /** 0-based index of the fight within a multi-kill task. */
   battleIndex: number
   attacker: BattleAttacker
-  /** Hit points removed from the defender. */
+  /** Damage applied to the defender after defenses (0 when blocked). */
   damage: number
   characterHp: number
+  characterShield: number
   monsterHp: number
+  isCrit: boolean
+  isBlocked: boolean
+  /** HP restored to the character from bloodsuck on this event. */
+  heal: number
 }

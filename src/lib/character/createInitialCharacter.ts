@@ -1,0 +1,37 @@
+import { createEmptyEquipment } from '@/lib/character/createEmptyEquipment'
+import { recalculateCharacterCombatStats } from '@/lib/character/recalculateCharacterCombatStats'
+import type { Character } from '@/types/character/character'
+
+/** Hardcoded starter character used until character config exists. */
+export function createInitialCharacter(): Character {
+  const character = recalculateCharacterCombatStats({
+    name: 'Nyssario',
+    level: 1,
+    baseHp: 100,
+    hpConst: 1.05,
+    hp: 100,
+    totalHp: 100,
+    baseAtk: 10,
+    atkConst: 1.05,
+    atk: 10,
+    lowAtk: 0.8,
+    highAtk: 1.2,
+    baseDef: 0,
+    defConst: 1.05,
+    def: 0,
+    baseSpeed: 800,
+    atkSpeed: 0,
+    critRate: 0,
+    critDamage: 0.3,
+    blockRate: 0,
+    absorb: 0,
+    shield: 0,
+    bloodsuck: 0,
+    equipment: createEmptyEquipment(),
+  })
+
+  return {
+    ...character,
+    hp: character.totalHp,
+  }
+}

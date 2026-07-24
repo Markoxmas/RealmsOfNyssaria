@@ -1,4 +1,7 @@
+import { applyBloodsuckHeal } from '@/lib/battle/applyBloodsuckHeal'
+import { applyIncomingDamage } from '@/lib/battle/applyIncomingDamage'
 import { calculateAttackDamage } from '@/lib/battle/calculateAttackDamage'
+import { calculateOutgoingAttackDamage } from '@/lib/battle/calculateOutgoingAttackDamage'
 import { maxBattleEvents } from '@/lib/battle/maxBattleEvents'
 import { nextBattleEvent } from '@/lib/battle/nextBattleEvent'
 import type { BattleCombatant } from '@/types/battle/battleCombatant'
@@ -13,9 +16,10 @@ export function simulateBattle(args: {
   nextRandom: () => number
 }): BattleResult {
   let characterHp = args.character.hp
+  let characterShield = args.character.shield
   let monsterHp = args.monster.hp
-  let characterNextAttackAt = args.startedAt + args.character.speed
-  let monsterNextAttackAt = args.startedAt + args.monster.speed
+  let characterNextAttackAt = args.startedAt + args.character.atkIntervalMs
+  let monsterNextAttackAt = args.startedAt + args.monster.atkIntervalMs
   let endedAt = args.startedAt
 
   const events: BattleEvent[] = []
@@ -27,40 +31,82 @@ export function simulateBattle(args: {
     })
 
     if (upcoming.attacker === 'character') {
-      const damage = calculateAttackDamage({
+      const outgoing = calculateOutgoingAttackDamage({
         atk: args.character.atk,
         lowAtk: args.character.lowAtk,
         highAtk: args.character.highAtk,
-        random: args.nextRandom(),
+        critRate: args.character.critRate,
+        critDamage: args.character.critDamage,
+        damageRandom: args.nextRandom(),
+        critRandom: args.nextRandom(),
       })
-      monsterHp = Math.max(0, monsterHp - damage)
-      characterNextAttackAt += args.character.speed
+
+      const incoming = applyIncomingDamage({
+        rawDamage: outgoing.damage,
+        hp: monsterHp,
+        shield: args.monster.shield,
+        def: args.monster.def,
+        absorb: args.monster.absorb,
+        blockRate: args.monster.blockRate,
+        blockRandom: args.nextRandom(),
+      })
+
+      monsterHp = incoming.hp
+      characterNextAttackAt += args.character.atkIntervalMs
+
+      const bloodsuck = applyBloodsuckHeal({
+        hp: characterHp,
+        maxHp: args.character.maxHp,
+        damageDealt: incoming.damage,
+        bloodsuck: args.character.bloodsuck,
+      })
+      characterHp = bloodsuck.hp
 
       events.push({
         at: upcoming.at,
         battleIndex: args.battleIndex,
         attacker: 'character',
-        damage,
+        damage: incoming.damage,
         characterHp,
+        characterShield,
         monsterHp,
+        isCrit: outgoing.isCrit,
+        isBlocked: incoming.isBlocked,
+        heal: bloodsuck.heal,
       })
     } else {
-      const damage = calculateAttackDamage({
+      const rawDamage = calculateAttackDamage({
         atk: args.monster.atk,
         lowAtk: args.monster.lowAtk,
         highAtk: args.monster.highAtk,
         random: args.nextRandom(),
       })
-      characterHp = Math.max(0, characterHp - damage)
-      monsterNextAttackAt += args.monster.speed
+
+      const incoming = applyIncomingDamage({
+        rawDamage,
+        hp: characterHp,
+        shield: characterShield,
+        def: args.character.def,
+        absorb: args.character.absorb,
+        blockRate: args.character.blockRate,
+        blockRandom: args.nextRandom(),
+      })
+
+      characterHp = incoming.hp
+      characterShield = incoming.shield
+      monsterNextAttackAt += args.monster.atkIntervalMs
 
       events.push({
         at: upcoming.at,
         battleIndex: args.battleIndex,
         attacker: 'monster',
-        damage,
+        damage: incoming.damage,
         characterHp,
+        characterShield,
         monsterHp,
+        isCrit: false,
+        isBlocked: incoming.isBlocked,
+        heal: 0,
       })
     }
 
@@ -81,6 +127,7 @@ export function simulateBattle(args: {
     startedAt: args.startedAt,
     endedAt,
     characterHp,
+    characterShield,
     monsterHp,
     outcome,
   }

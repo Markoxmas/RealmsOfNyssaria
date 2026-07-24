@@ -64,6 +64,7 @@ const tasksSlice = createSlice({
       let cursor =
         lastEndsAt === undefined ? action.payload.queuedAt : Math.max(lastEndsAt, action.payload.queuedAt)
       let characterHp = action.payload.character.hp
+      let characterShield = action.payload.character.shield
 
       for (const entry of action.payload.monsters) {
         if (entry.amount <= 0 || characterHp <= 0) {
@@ -78,6 +79,7 @@ const tasksSlice = createSlice({
           character: {
             ...action.payload.character,
             hp: characterHp,
+            shield: characterShield,
           },
           monster: entry.monster,
           lowGold: entry.lowGold,
@@ -106,6 +108,7 @@ const tasksSlice = createSlice({
 
         state.items.push(battleTask)
         characterHp = simulation.characterHpAtEnd
+        characterShield = simulation.characterShieldAtEnd
         cursor = simulation.endedAt
       }
     },
