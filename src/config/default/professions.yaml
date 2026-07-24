@@ -1,5 +1,6 @@
 # Profession definitions.
-# items: gatherable item ids from items.yaml, with duration in milliseconds per unit.
+# items: gatherable item ids from items.yaml (type profession, subtype = this profession id),
+# with duration in milliseconds per unit.
 # Later: level gates, tool requirements, and gathering rules per profession.
 professions:
   - id: woodcutting

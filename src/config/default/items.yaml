@@ -1,41 +1,99 @@
 # All game items.
-# id and name are required.
+# id, name, type, and icon are required.
+# type: profession | equipment
+# subtype is optional:
+#   - profession items: profession id (woodcutting, mining, ...)
+#   - equipment items: slot family (head, ring, mainHand, ...). ring equips in ring1 or ring2.
 # maxStack is optional (default 9999). maxStack of 1 means the item does not stack.
-# icon is optional: asset name under public/assets/items/ (always .png).
+# icon: asset name under public/assets/items/ (always .png).
 items:
   - id: palm-log
     name: Palm Log
+    type: profession
+    subtype: woodcutting
     icon: palmLog
     maxStack: 9999
   - id: super-palm-log
     name: Super Palm Log
+    type: profession
+    subtype: woodcutting
     icon: superPalmLog
     maxStack: 9999
   - id: sand-ore
     name: Sand Ore
+    type: profession
+    subtype: mining
     icon: sandOre
     maxStack: 9999
+  - id: necklace
+    name: Necklace
+    type: equipment
+    subtype: necklace
+    icon: necklace
+    maxStack: 1
+  - id: ring
+    name: Ring
+    type: equipment
+    subtype: ring
+    icon: ring
+    maxStack: 1
   - id: helmet
     name: Helmet
+    type: equipment
+    subtype: head
     icon: helmet
+    maxStack: 1
+  - id: shoulder-pads
+    name: Shoulder Pads
+    type: equipment
+    subtype: shoulder
+    icon: shoulder
     maxStack: 1
   - id: chest
     name: Chest
+    type: equipment
+    subtype: chest
     icon: chest
     maxStack: 1
   - id: gauntlet
     name: Gauntlet
+    type: equipment
+    subtype: hands
     icon: gauntlet
     maxStack: 1
-  - id: boots
-    name: Boots
-    icon: boots
-    maxStack: 1
-  - id: bow
-    name: Bow
-    icon: bow
+  - id: greaves
+    name: Greaves
+    type: equipment
+    subtype: legs
+    icon: legs
     maxStack: 1
   - id: sword
     name: Sword
+    type: equipment
+    subtype: mainHand
     icon: sword
+    maxStack: 1
+  - id: bow
+    name: Bow
+    type: equipment
+    subtype: offHand
+    icon: bow
+    maxStack: 1
+  - id: cloak
+    name: Cloak
+    type: equipment
+    subtype: cloak
+    icon: cloak
+    maxStack: 1
+  - id: boots
+    name: Boots
+    type: equipment
+    subtype: shoes
+    icon: boots
+    maxStack: 1
+  - id: trinket
+    name: Trinket
+    type: equipment
+    subtype: trinket
+    icon: trinket
     maxStack: 1

@@ -1,4 +1,6 @@
 import { parse } from 'yaml'
+import { isEquipmentItemSubtype } from '@/lib/items/isEquipmentItemSubtype'
+import { isItemType } from '@/lib/items/isItemType'
 import type { Item } from '@/types/items/item'
 import type { ItemsConfig } from '@/types/items/itemsConfig'
 
@@ -12,19 +14,31 @@ function isItem(value: unknown): value is Item {
   }
 
   const item = value as Record<string, unknown>
-  const hasValidIcon = item.icon === undefined || (typeof item.icon === 'string' && item.icon.length > 0)
   const hasValidMaxStack =
     item.maxStack === undefined ||
     (typeof item.maxStack === 'number' && Number.isInteger(item.maxStack) && item.maxStack > 0)
+  const hasValidSubtype =
+    item.subtype === undefined || (typeof item.subtype === 'string' && item.subtype.length > 0)
 
-  return (
-    typeof item.id === 'string' &&
-    item.id.length > 0 &&
-    typeof item.name === 'string' &&
-    item.name.length > 0 &&
-    hasValidIcon &&
-    hasValidMaxStack
-  )
+  if (
+    typeof item.id !== 'string' ||
+    item.id.length === 0 ||
+    typeof item.name !== 'string' ||
+    item.name.length === 0 ||
+    !isItemType(item.type) ||
+    !hasValidSubtype ||
+    typeof item.icon !== 'string' ||
+    item.icon.length === 0 ||
+    !hasValidMaxStack
+  ) {
+    return false
+  }
+
+  if (item.type === 'equipment' && item.subtype !== undefined && !isEquipmentItemSubtype(item.subtype)) {
+    return false
+  }
+
+  return true
 }
 
 export function parseItemsConfig(yamlText: string): ItemsConfig {

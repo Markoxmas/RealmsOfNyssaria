@@ -2,22 +2,28 @@ import type { Item } from '@/types/items/item'
 import type { Profession } from '@/types/professions/profession'
 import type { ProfessionGatherGroup } from '@/types/professions/professionGatherGroup'
 
-/** Groups place item ids under professions that list them as gatherables. */
+/**
+ * Groups place item ids under professions.
+ * Uses item type/subtype (profession + profession id) and durations from the profession config.
+ */
 export function resolveProfessionGatherGroups(
   placeItemIds: string[],
   professionsInOrder: Profession[],
   itemsById: Record<string, Item>,
 ): ProfessionGatherGroup[] {
-  const placeItemIdSet = new Set(placeItemIds)
-
   return professionsInOrder.flatMap((profession) => {
-    const items = profession.items.flatMap((gatherItem) => {
-      if (!placeItemIdSet.has(gatherItem.id)) {
+    const durationByItemId = new Map(
+      profession.items.map((gatherItem) => [gatherItem.id, gatherItem.duration]),
+    )
+
+    const items = placeItemIds.flatMap((itemId) => {
+      const item = itemsById[itemId]
+      if (!item || item.type !== 'profession' || item.subtype !== profession.id) {
         return []
       }
 
-      const item = itemsById[gatherItem.id]
-      if (!item) {
+      const duration = durationByItemId.get(itemId)
+      if (duration === undefined) {
         return []
       }
 
@@ -25,7 +31,7 @@ export function resolveProfessionGatherGroups(
         {
           id: item.id,
           name: item.name,
-          duration: gatherItem.duration,
+          duration,
         },
       ]
     })

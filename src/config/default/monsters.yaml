@@ -15,14 +15,18 @@ monsters:
     lowGold: 1
     highGold: 3
     drops:
+      - id: necklace
+        dropRate: 0.55
+      - id: ring
+        dropRate: 0.55
       - id: helmet
-        dropRate: 0.5
+        dropRate: 0.55
+      - id: shoulder-pads
+        dropRate: 0.55
       - id: chest
-        dropRate: 0.5
+        dropRate: 0.55
       - id: gauntlet
-        dropRate: 0.5
-      - id: boots
-        dropRate: 0.5
+        dropRate: 0.55
   - id: pirate
     name: Pirate
     level: 7
@@ -34,7 +38,15 @@ monsters:
     lowGold: 2
     highGold: 5
     drops:
-      - id: bow
-        dropRate: 0.5
+      - id: greaves
+        dropRate: 0.55
       - id: sword
-        dropRate: 0.5
+        dropRate: 0.55
+      - id: bow
+        dropRate: 0.55
+      - id: cloak
+        dropRate: 0.55
+      - id: boots
+        dropRate: 0.55
+      - id: trinket
+        dropRate: 0.55

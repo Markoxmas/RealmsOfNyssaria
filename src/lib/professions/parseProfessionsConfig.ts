@@ -1,4 +1,5 @@
 import { parse } from 'yaml'
+import type { Item } from '@/types/items/item'
 import type { Profession } from '@/types/professions/profession'
 import type { ProfessionGatherItemRef } from '@/types/professions/professionGatherItemRef'
 import type { ProfessionsConfig } from '@/types/professions/professionsConfig'
@@ -42,7 +43,7 @@ function isProfession(value: unknown): value is Profession {
 
 export function parseProfessionsConfig(
   yamlText: string,
-  knownItemIds?: ReadonlySet<string>,
+  itemsById?: Readonly<Record<string, Item>>,
 ): ProfessionsConfig {
   const raw = parse(yamlText) as RawProfessionsConfig
 
@@ -55,17 +56,30 @@ export function parseProfessionsConfig(
     throw new Error('Professions config profession ids must be unique.')
   }
 
-  if (knownItemIds) {
+  if (itemsById) {
     for (const profession of raw.professions) {
       const itemIds = profession.items.map((item) => item.id)
       if (new Set(itemIds).size !== itemIds.length) {
         throw new Error(`Profession "${profession.id}" has duplicate gather item ids.`)
       }
 
-      for (const item of profession.items) {
-        if (!knownItemIds.has(item.id)) {
+      for (const gatherItem of profession.items) {
+        const item = itemsById[gatherItem.id]
+        if (!item) {
           throw new Error(
-            `Profession "${profession.id}" references unknown item "${item.id}".`,
+            `Profession "${profession.id}" references unknown item "${gatherItem.id}".`,
+          )
+        }
+
+        if (item.type !== 'profession') {
+          throw new Error(
+            `Profession "${profession.id}" references item "${gatherItem.id}" which is not type profession.`,
+          )
+        }
+
+        if (item.subtype !== undefined && item.subtype !== profession.id) {
+          throw new Error(
+            `Profession "${profession.id}" references item "${gatherItem.id}" with subtype "${item.subtype}".`,
           )
         }
       }
