@@ -1,10 +1,12 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
 import { defaultItemsById } from '@/config/default/items'
+import { equipmentEquipped } from '@/features/character/equipmentEquipped'
 import { battleLootCollected } from '@/features/tasks/battleLootCollected'
 import { gatherUnitsCompleted } from '@/features/tasks/gatherUnitsCompleted'
 import { addItemsToSlots } from '@/lib/inventory/addItemsToSlots'
 import { getItemMaxStack } from '@/lib/inventory/getItemMaxStack'
 import { inventorySlotCount } from '@/lib/inventory/inventorySlotCount'
+import { removeAmountFromSlot } from '@/lib/inventory/removeAmountFromSlot'
 import type { InventorySlot } from '@/types/inventory/inventorySlot'
 
 type InventoryState = {
@@ -57,6 +59,25 @@ const inventorySlice = createSlice({
 
       for (const drop of action.payload.items) {
         placeItems(state, drop.itemId, drop.amount)
+      }
+    })
+    builder.addCase(equipmentEquipped, (state, action) => {
+      const { inventorySlotIndex, itemId, replacedItemId } = action.payload
+      const removal = removeAmountFromSlot({
+        slots: state.slots,
+        slotIndex: inventorySlotIndex,
+        itemId,
+        amount: 1,
+      })
+
+      if (removal.removedAmount !== 1) {
+        return
+      }
+
+      state.slots = removal.slots
+
+      if (replacedItemId) {
+        placeItems(state, replacedItemId, 1)
       }
     })
   },

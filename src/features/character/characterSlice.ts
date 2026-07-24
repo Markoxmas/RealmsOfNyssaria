@@ -1,4 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit'
+import { equipmentEquipped } from '@/features/character/equipmentEquipped'
 import { createEmptyEquipment } from '@/lib/character/createEmptyEquipment'
 import type { Character } from '@/types/character/character'
 
@@ -24,6 +25,13 @@ const characterSlice = createSlice({
   name: 'character',
   initialState,
   reducers: {},
+  extraReducers: (builder) => {
+    builder.addCase(equipmentEquipped, (state, action) => {
+      state.character.equipment[action.payload.slotId] = {
+        itemId: action.payload.itemId,
+      }
+    })
+  },
 })
 
 export const selectCharacter = (state: { character: CharacterState }) => state.character.character

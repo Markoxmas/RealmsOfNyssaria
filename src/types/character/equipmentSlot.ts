@@ -1,5 +1,7 @@
+import type { EquipmentFilledSlot } from '@/types/character/equipmentFilledSlot'
+
 /**
  * Contents of a character equipment slot.
- * `null` means empty. Equipped gear will be attached later.
+ * `null` means empty.
  */
-export type EquipmentSlot = null
+export type EquipmentSlot = EquipmentFilledSlot | null

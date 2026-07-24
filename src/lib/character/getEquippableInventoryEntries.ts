@@ -1,0 +1,34 @@
+import { equipmentSlotItemSubtype } from '@/lib/character/equipmentSlotItemSubtype'
+import type { EquippableInventoryEntry } from '@/types/character/equippableInventoryEntry'
+import type { EquipmentSlotId } from '@/types/character/equipmentSlotId'
+import type { InventorySlot } from '@/types/inventory/inventorySlot'
+import type { Item } from '@/types/items/item'
+
+/** Returns inventory slots whose items can equip into the given character slot. */
+export function getEquippableInventoryEntries(
+  slots: InventorySlot[],
+  slotId: EquipmentSlotId,
+  itemsById: Record<string, Item>,
+): EquippableInventoryEntry[] {
+  const subtype = equipmentSlotItemSubtype(slotId)
+
+  return slots.flatMap((slot, inventorySlotIndex) => {
+    if (slot === null) {
+      return []
+    }
+
+    const item = itemsById[slot.itemId]
+    if (!item || item.type !== 'equipment' || item.subtype !== subtype) {
+      return []
+    }
+
+    return [
+      {
+        inventorySlotIndex,
+        itemId: slot.itemId,
+        amount: slot.amount,
+        item,
+      },
+    ]
+  })
+}
