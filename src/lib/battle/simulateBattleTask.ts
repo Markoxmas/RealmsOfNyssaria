@@ -1,6 +1,8 @@
 import { rollGoldDrop } from '@/lib/battle/rollGoldDrop'
 import { rollMonsterItemDrops } from '@/lib/battle/rollMonsterItemDrops'
 import { simulateBattle } from '@/lib/battle/simulateBattle'
+import { applyExpGain } from '@/lib/character/applyExpGain'
+import type { BattleCharacter } from '@/types/battle/battleCharacter'
 import type { BattleCombatant } from '@/types/battle/battleCombatant'
 import type { BattleEvent } from '@/types/battle/battleEvent'
 import type { BattleOutcome } from '@/types/battle/battleOutcome'
@@ -13,8 +15,9 @@ export function simulateBattleTask(args: {
   monsterId: string
   monsterName: string
   amount: number
-  character: BattleCombatant
+  character: BattleCharacter
   monster: BattleCombatant
+  monsterExp: number
   lowGold: number
   highGold: number
   itemDrops: MonsterItemDrop[]
@@ -23,25 +26,20 @@ export function simulateBattleTask(args: {
 }): BattleTaskSimulation {
   const events: BattleEvent[] = []
   let cursor = args.startedAt
-  let characterHp = args.character.hp
-  let characterShield = args.character.shield
+  let character: BattleCharacter = { ...args.character }
   let battlesCompleted = 0
   let gold = 0
   const itemAmounts: Record<string, number> = {}
   let outcome: BattleOutcome = 'characterWon'
 
   for (let battleIndex = 0; battleIndex < args.amount; battleIndex += 1) {
-    if (characterHp <= 0) {
+    if (character.hp <= 0) {
       outcome = 'monsterWon'
       break
     }
 
     const battle = simulateBattle({
-      character: {
-        ...args.character,
-        hp: characterHp,
-        shield: characterShield,
-      },
+      character,
       monster: args.monster,
       startedAt: cursor,
       battleIndex,
@@ -49,8 +47,11 @@ export function simulateBattleTask(args: {
     })
 
     events.push(...battle.events)
-    characterHp = battle.characterHp
-    characterShield = battle.characterShield
+    character = {
+      ...character,
+      hp: battle.characterHp,
+      shield: battle.characterShield,
+    }
     cursor = battle.endedAt
     outcome = battle.outcome
 
@@ -59,6 +60,23 @@ export function simulateBattleTask(args: {
     }
 
     battlesCompleted += 1
+    character = applyExpGain(character, args.monsterExp)
+
+    // Record post-kill stats so level-ups (max HP / HP gain) are visible before the next fight.
+    events.push({
+      at: cursor,
+      battleIndex,
+      attacker: 'character',
+      damage: 0,
+      characterHp: character.hp,
+      characterMaxHp: character.maxHp,
+      characterShield: character.shield,
+      monsterHp: 0,
+      isCrit: false,
+      isBlocked: false,
+      heal: 0,
+    })
+
     gold += rollGoldDrop({
       lowGold: args.lowGold,
       highGold: args.highGold,
@@ -88,8 +106,9 @@ export function simulateBattleTask(args: {
     startedAt: args.startedAt,
     endedAt: cursor,
     events,
-    characterHpAtEnd: characterHp,
-    characterShieldAtEnd: characterShield,
+    characterHpAtEnd: character.hp,
+    characterShieldAtEnd: character.shield,
+    characterAtEnd: character,
     battlesCompleted,
     outcome,
     drops: {

@@ -1,9 +1,11 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
+import { battleKillsCompleted } from '@/features/tasks/battleKillsCompleted'
 import { battleLootCollected } from '@/features/tasks/battleLootCollected'
 import { gatherUnitsCompleted } from '@/features/tasks/gatherUnitsCompleted'
 import { simulateBattleTask } from '@/lib/battle/simulateBattleTask'
 import { buildGatherTasks, type GatherQueueItem } from '@/lib/tasks/buildGatherTasks'
 import { getTaskQueueEndsAt } from '@/lib/tasks/getTaskQueueEndsAt'
+import type { BattleCharacter } from '@/types/battle/battleCharacter'
 import type { BattleCombatant } from '@/types/battle/battleCombatant'
 import type { BattleTask } from '@/types/tasks/battleTask'
 import type { MonsterItemDrop } from '@/types/monsters/monsterItemDrop'
@@ -24,6 +26,7 @@ export type BattleQueueMonster = {
   monsterName: string
   amount: number
   monster: BattleCombatant
+  monsterExp: number
   lowGold: number
   highGold: number
   itemDrops: MonsterItemDrop[]
@@ -32,7 +35,7 @@ export type BattleQueueMonster = {
 type BattleQueuedPayload = {
   characterName: string
   characterTotalHp: number
-  character: BattleCombatant
+  character: BattleCharacter
   monsters: BattleQueueMonster[]
   queuedAt: number
 }
@@ -63,11 +66,10 @@ const tasksSlice = createSlice({
       const lastEndsAt = getTaskQueueEndsAt(state.items)
       let cursor =
         lastEndsAt === undefined ? action.payload.queuedAt : Math.max(lastEndsAt, action.payload.queuedAt)
-      let characterHp = action.payload.character.hp
-      let characterShield = action.payload.character.shield
+      let character: BattleCharacter = { ...action.payload.character }
 
       for (const entry of action.payload.monsters) {
-        if (entry.amount <= 0 || characterHp <= 0) {
+        if (entry.amount <= 0 || character.hp <= 0) {
           continue
         }
 
@@ -76,12 +78,9 @@ const tasksSlice = createSlice({
           monsterId: entry.monsterId,
           monsterName: entry.monsterName,
           amount: entry.amount,
-          character: {
-            ...action.payload.character,
-            hp: characterHp,
-            shield: characterShield,
-          },
+          character,
           monster: entry.monster,
+          monsterExp: entry.monsterExp,
           lowGold: entry.lowGold,
           highGold: entry.highGold,
           itemDrops: entry.itemDrops,
@@ -96,9 +95,11 @@ const tasksSlice = createSlice({
           monsterName: simulation.monsterName,
           amount: simulation.amount,
           monsterMaxHp: entry.monster.hp,
+          expPerKill: entry.monsterExp,
+          grantedKills: 0,
           characterName: action.payload.characterName,
           characterTotalHp: action.payload.characterTotalHp,
-          characterHpAtStart: characterHp,
+          characterHpAtStart: character.hp,
           startedAt: simulation.startedAt,
           endsAt: simulation.endedAt,
           events: simulation.events,
@@ -107,8 +108,7 @@ const tasksSlice = createSlice({
         }
 
         state.items.push(battleTask)
-        characterHp = simulation.characterHpAtEnd
-        characterShield = simulation.characterShieldAtEnd
+        character = simulation.characterAtEnd
         cursor = simulation.endedAt
       }
     },
@@ -124,6 +124,14 @@ const tasksSlice = createSlice({
       }
 
       task.grantedAmount = Math.min(task.amount, task.grantedAmount + action.payload.amount)
+    })
+    builder.addCase(battleKillsCompleted, (state, action) => {
+      const task = state.items.find((item) => item.id === action.payload.taskId)
+      if (!task || task.kind !== 'battle' || action.payload.killCount <= 0) {
+        return
+      }
+
+      task.grantedKills = Math.min(task.amount, task.grantedKills + action.payload.killCount)
     })
     builder.addCase(battleLootCollected, (state, action) => {
       state.items = state.items.filter((task) => task.id !== action.payload.taskId)

@@ -51,6 +51,8 @@ function isBattleEvent(value: unknown): value is BattleEvent {
     Number.isFinite(event.damage) &&
     typeof event.characterHp === 'number' &&
     Number.isFinite(event.characterHp) &&
+    typeof event.characterMaxHp === 'number' &&
+    Number.isFinite(event.characterMaxHp) &&
     typeof event.characterShield === 'number' &&
     Number.isFinite(event.characterShield) &&
     typeof event.monsterHp === 'number' &&
@@ -103,6 +105,12 @@ function isBattleTask(value: unknown): value is BattleTask {
     task.amount > 0 &&
     typeof task.monsterMaxHp === 'number' &&
     Number.isFinite(task.monsterMaxHp) &&
+    typeof task.expPerKill === 'number' &&
+    Number.isInteger(task.expPerKill) &&
+    task.expPerKill >= 0 &&
+    typeof task.grantedKills === 'number' &&
+    Number.isInteger(task.grantedKills) &&
+    task.grantedKills >= 0 &&
     typeof task.characterName === 'string' &&
     typeof task.characterTotalHp === 'number' &&
     Number.isFinite(task.characterTotalHp) &&

@@ -9,6 +9,7 @@ export type BattleEvent = {
   /** Damage applied to the defender after defenses (0 when blocked). */
   damage: number
   characterHp: number
+  characterMaxHp: number
   characterShield: number
   monsterHp: number
   isCrit: boolean

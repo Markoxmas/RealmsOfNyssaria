@@ -2,13 +2,16 @@ import { useEffect, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { useAppSelector } from '@/app/hooks'
 import { CombatantStatus } from '@/components/battle/CombatantStatus'
+import { selectCharacter } from '@/features/character/characterSlice'
 import { getBattleViewState } from '@/lib/battle/getBattleViewState'
+import { expRequiredForLevel } from '@/lib/character/expRequiredForLevel'
 
 export function BattlePage() {
   const { taskId } = useParams()
   const task = useAppSelector((state) =>
     taskId ? state.tasks.items.find((item) => item.id === taskId) : undefined,
   )
+  const character = useAppSelector(selectCharacter)
   const [nowMs, setNowMs] = useState(() => Date.now())
 
   useEffect(() => {
@@ -31,6 +34,7 @@ export function BattlePage() {
   }
 
   const view = getBattleViewState(task, nowMs)
+  const expToLevel = expRequiredForLevel(character.baseExp, character.expConst, character.level)
 
   return (
     <section className="mx-auto flex w-full max-w-lg flex-col gap-5">
@@ -58,7 +62,12 @@ export function BattlePage() {
       <CombatantStatus
         name={task.characterName}
         hp={view.characterHp}
-        totalHp={task.characterTotalHp}
+        totalHp={view.characterMaxHp}
+        exp={{
+          level: character.level,
+          exp: character.exp,
+          expToLevel,
+        }}
       />
     </section>
   )

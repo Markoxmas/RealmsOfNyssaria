@@ -64,6 +64,9 @@ function isMonster(value: unknown): value is Monster {
     Number.isInteger(monster.highGold) &&
     monster.highGold >= 0 &&
     monster.highGold >= monster.lowGold &&
+    typeof monster.exp === 'number' &&
+    Number.isInteger(monster.exp) &&
+    monster.exp >= 0 &&
     hasValidDrops
   )
 }

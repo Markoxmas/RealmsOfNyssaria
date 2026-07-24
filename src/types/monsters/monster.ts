@@ -16,6 +16,8 @@ export type Monster = {
   lowGold: number
   /** Inclusive high end of gold dropped per kill. */
   highGold: number
+  /** Experience granted to the character per kill. */
+  exp: number
   /** Optional item drop table rolled independently per kill. */
   drops?: MonsterItemDrop[]
 }

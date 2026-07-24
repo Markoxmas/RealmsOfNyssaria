@@ -9,6 +9,10 @@ export type BattleTask = {
   monsterName: string
   amount: number
   monsterMaxHp: number
+  /** Experience granted per defeated monster. */
+  expPerKill: number
+  /** How many kills have already granted experience to the character. */
+  grantedKills: number
   characterName: string
   characterTotalHp: number
   characterHpAtStart: number

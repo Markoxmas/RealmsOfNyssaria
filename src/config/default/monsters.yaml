@@ -2,6 +2,7 @@
 # speed is milliseconds between attacks.
 # lowAtk / highAtk multiply atk for damage variance.
 # lowGold / highGold: inclusive gold drop range per kill.
+# exp: experience granted to the character per kill.
 # drops: item ids from items.yaml with dropRate in [0, 1] rolled independently per kill.
 monsters:
   - id: monkey
@@ -14,6 +15,7 @@ monsters:
     highAtk: 1.2
     lowGold: 1
     highGold: 3
+    exp: 30
     drops:
       - id: necklace
         dropRate: 0.55
@@ -37,6 +39,7 @@ monsters:
     highAtk: 1.2
     lowGold: 2
     highGold: 5
+    exp: 70
     drops:
       - id: greaves
         dropRate: 0.55

@@ -8,6 +8,7 @@ export function getBattleViewState(task: BattleTask, nowMs: number): BattleViewS
       battleIndex: 0,
       monsterHp: task.monsterMaxHp,
       characterHp: task.characterHpAtStart,
+      characterMaxHp: task.characterTotalHp,
       isComplete: false,
       isBetweenBattles: false,
     }
@@ -26,6 +27,7 @@ export function getBattleViewState(task: BattleTask, nowMs: number): BattleViewS
       battleIndex: 0,
       monsterHp: task.monsterMaxHp,
       characterHp: task.characterHpAtStart,
+      characterMaxHp: task.characterTotalHp,
       isComplete: false,
       isBetweenBattles: false,
     }
@@ -39,6 +41,7 @@ export function getBattleViewState(task: BattleTask, nowMs: number): BattleViewS
       battleIndex: lastEvent.battleIndex + 1,
       monsterHp: task.monsterMaxHp,
       characterHp: lastEvent.characterHp,
+      characterMaxHp: lastEvent.characterMaxHp,
       isComplete: false,
       isBetweenBattles: true,
     }
@@ -48,6 +51,7 @@ export function getBattleViewState(task: BattleTask, nowMs: number): BattleViewS
     battleIndex: lastEvent.battleIndex,
     monsterHp: lastEvent.monsterHp,
     characterHp: lastEvent.characterHp,
+    characterMaxHp: lastEvent.characterMaxHp,
     isComplete,
     isBetweenBattles: false,
   }

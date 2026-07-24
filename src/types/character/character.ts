@@ -4,6 +4,13 @@ export type Character = {
   name: string
   level: number
 
+  /** Current experience toward the next level. */
+  exp: number
+  /** Experience required at level 1. */
+  baseExp: number
+  /** Geometric growth constant for exp required per level (e.g. 1.1 = +10%). */
+  expConst: number
+
   /** HP at level 1. */
   baseHp: number
   /** Geometric growth constant for HP (e.g. 1.05 = +5% per level). */

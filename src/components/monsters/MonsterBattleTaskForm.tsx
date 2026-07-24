@@ -4,7 +4,7 @@ import { useAppDispatch, useAppSelector } from '@/app/hooks'
 import { MonsterAmountRow } from '@/components/monsters/MonsterAmountRow'
 import { selectCharacter } from '@/features/character/characterSlice'
 import { battleQueued } from '@/features/tasks/tasksSlice'
-import { characterToBattleCombatant } from '@/lib/battle/characterToBattleCombatant'
+import { characterToBattleCharacter } from '@/lib/battle/characterToBattleCharacter'
 import { monsterToBattleCombatant } from '@/lib/battle/monsterToBattleCombatant'
 import type { Monster } from '@/types/monsters/monster'
 
@@ -32,7 +32,7 @@ export function MonsterBattleTaskForm({ monsters }: MonsterBattleTaskFormProps) 
         queuedAt: Date.now(),
         characterName: character.name,
         characterTotalHp: character.totalHp,
-        character: characterToBattleCombatant(character),
+        character: characterToBattleCharacter(character),
         monsters: monsters.flatMap((monster) => {
           const amount = amounts[monster.id] ?? 0
           if (amount <= 0) {
@@ -46,6 +46,7 @@ export function MonsterBattleTaskForm({ monsters }: MonsterBattleTaskFormProps) 
               amount,
               lowGold: monster.lowGold,
               highGold: monster.highGold,
+              monsterExp: monster.exp,
               itemDrops: monster.drops ?? [],
               monster: monsterToBattleCombatant(monster),
             },
