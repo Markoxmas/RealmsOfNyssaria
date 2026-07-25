@@ -1,7 +1,9 @@
+import type { CharacterClassId } from '@/types/character/characterClassId'
 import type { CharacterEquipment } from '@/types/character/characterEquipment'
 
 export type Character = {
   name: string
+  classId: CharacterClassId
   level: number
 
   /** Current experience toward the next level. */
@@ -11,31 +13,40 @@ export type Character = {
   /** Geometric growth constant for exp required per level (e.g. 1.1 = +10%). */
   expConst: number
 
-  /** HP at level 1. */
+  /** Strength: warrior primary; increases physical attack. */
+  str: number
+  /** Stamina: increases HP and defense. */
+  sta: number
+  /** Intellect: mage primary; increases magical attack. */
+  int: number
+  /** Dexterity: ranger primary; increases ranged attack. */
+  dex: number
+
+  /** HP at level 1 (before STA bonus). */
   baseHp: number
   /** Geometric growth constant for HP (e.g. 1.05 = +5% per level). */
   hpConst: number
   /** Current hit points; reduced by damage. */
   hp: number
-  /** Maximum hit points (scaled from baseHp). */
+  /** Maximum hit points (scaled base + STA). */
   totalHp: number
 
-  /** Attack at level 1. */
+  /** Attack at level 1 (before primary-attribute bonus). */
   baseAtk: number
-  /** Geometric growth constant for attack. */
+  /** Geometric growth constant for base attack. */
   atkConst: number
-  /** Current attack (scaled from baseAtk). */
+  /** Current attack (scaled base + primary attribute). */
   atk: number
   /** Multiplier for the low end of attack damage variance. */
   lowAtk: number
   /** Multiplier for the high end of attack damage variance. */
   highAtk: number
 
-  /** Defense at level 1. */
+  /** Defense at level 1 (before STA bonus). */
   baseDef: number
-  /** Geometric growth constant for defense. */
+  /** Geometric growth constant for base defense. */
   defConst: number
-  /** Current defense (scaled from baseDef); flat damage reduction. */
+  /** Current defense (scaled base + STA). */
   def: number
 
   /** Base milliseconds between attacks. */

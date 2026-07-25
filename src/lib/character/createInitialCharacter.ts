@@ -1,15 +1,23 @@
 import { createEmptyEquipment } from '@/lib/character/createEmptyEquipment'
+import { createStartingAttributes } from '@/lib/character/createStartingAttributes'
 import { recalculateCharacterCombatStats } from '@/lib/character/recalculateCharacterCombatStats'
 import type { Character } from '@/types/character/character'
 
 /** Hardcoded starter character used until character config exists. */
 export function createInitialCharacter(): Character {
+  const attributes = createStartingAttributes()
+
   const character = recalculateCharacterCombatStats({
     name: 'Nyssario',
+    classId: 'warrior',
     level: 1,
     exp: 0,
     baseExp: 100,
     expConst: 1.1,
+    str: attributes.str,
+    sta: attributes.sta,
+    int: attributes.int,
+    dex: attributes.dex,
     baseHp: 100,
     hpConst: 1.05,
     hp: 100,

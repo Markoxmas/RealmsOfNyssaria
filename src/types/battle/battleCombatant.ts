@@ -8,7 +8,7 @@ export type BattleCombatant = {
   hp: number
   /** Maximum HP (caps bloodsuck healing). */
   maxHp: number
-  /** Flat damage reduction on incoming hits. */
+  /** Defense used as damageTaken = damage × (100 / (100 + DEF)). */
   def: number
   /** Chance to critically strike (0-1). */
   critRate: number

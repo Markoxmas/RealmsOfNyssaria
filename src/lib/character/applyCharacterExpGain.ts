@@ -5,10 +5,15 @@ import type { Character } from '@/types/character/character'
 export function applyCharacterExpGain(character: Character, gainedExp: number): Character {
   const leveled = applyExpGain(
     {
+      classId: character.classId,
       level: character.level,
       exp: character.exp,
       baseExp: character.baseExp,
       expConst: character.expConst,
+      str: character.str,
+      sta: character.sta,
+      int: character.int,
+      dex: character.dex,
       baseHp: character.baseHp,
       hpConst: character.hpConst,
       baseAtk: character.baseAtk,
@@ -30,6 +35,10 @@ export function applyCharacterExpGain(character: Character, gainedExp: number): 
     ...character,
     level: leveled.level,
     exp: leveled.exp,
+    str: leveled.str,
+    sta: leveled.sta,
+    int: leveled.int,
+    dex: leveled.dex,
     hp: leveled.hp,
     totalHp: leveled.maxHp,
     atk: leveled.atk,

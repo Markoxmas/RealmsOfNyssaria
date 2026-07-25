@@ -3,6 +3,7 @@ import { useAppSelector } from '@/app/hooks'
 import { CharacterEquipmentCircle } from '@/components/character/CharacterEquipmentCircle'
 import { CharacterExpBar } from '@/components/character/CharacterExpBar'
 import { CharacterHpBar } from '@/components/character/CharacterHpBar'
+import { CharacterStatsTable } from '@/components/character/CharacterStatsTable'
 import { EquipItemModal } from '@/components/character/EquipItemModal'
 import { selectCharacter, selectCharacterEquipment } from '@/features/character/characterSlice'
 import { expRequiredForLevel } from '@/lib/character/expRequiredForLevel'
@@ -20,6 +21,7 @@ export function CharacterPage() {
       <CharacterHpBar hp={character.hp} totalHp={character.totalHp} />
       <CharacterExpBar level={character.level} exp={character.exp} expToLevel={expToLevel} />
       <CharacterEquipmentCircle equipment={equipment} onSelectSlot={setSelectedSlotId} />
+      <CharacterStatsTable character={character} />
 
       {selectedSlotId ? (
         <EquipItemModal slotId={selectedSlotId} onClose={() => setSelectedSlotId(null)} />

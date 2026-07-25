@@ -1,8 +1,9 @@
+import { applyDefenseMitigation } from '@/lib/battle/applyDefenseMitigation'
 import { rollBlock } from '@/lib/battle/rollBlock'
 import type { IncomingDamageResult } from '@/types/battle/incomingDamageResult'
 
 /**
- * Resolves incoming damage against block, flat defense, absorb, then shield, then HP.
+ * Resolves incoming damage against block, defense %, absorb, then shield, then HP.
  * Order: block → def → absorb → shield → hp.
  */
 export function applyIncomingDamage(args: {
@@ -28,7 +29,7 @@ export function applyIncomingDamage(args: {
     }
   }
 
-  const afterDef = Math.max(0, Math.floor(args.rawDamage - args.def))
+  const afterDef = applyDefenseMitigation(args.rawDamage, args.def)
   const absorb = Math.min(1, Math.max(0, args.absorb))
   const damage = Math.floor(afterDef * (1 - absorb))
 
