@@ -1,3 +1,4 @@
+import { ItemHoverTooltip } from '@/components/items/ItemHoverTooltip'
 import { itemIconUrl } from '@/lib/inventory/itemIconUrl'
 import type { EquippableInventoryEntry } from '@/types/character/equippableInventoryEntry'
 
@@ -9,30 +10,32 @@ type EquipItemCandidateCellProps = {
 
 export function EquipItemCandidateCell({ entry, selected, onToggle }: EquipItemCandidateCellProps) {
   return (
-    <button
-      type="button"
-      onClick={onToggle}
-      className={`relative aspect-square w-16 rounded-sm border bg-stone-950/40 p-1 transition-colors ${
-        selected
-          ? 'border-amber-400'
-          : 'border-stone-700/70 hover:border-stone-500'
-      }`}
-      aria-pressed={selected}
-      aria-label={
-        entry.amount > 1 ? `${entry.item.name} x${entry.amount}` : entry.item.name
-      }
-    >
-      <img
-        src={itemIconUrl(entry.item.icon)}
-        alt=""
-        className="size-full object-contain"
-        draggable={false}
-      />
-      {entry.amount > 1 ? (
-        <span className="absolute right-0.5 bottom-0.5 rounded-sm bg-stone-950/85 px-1 text-[10px] leading-4 font-medium text-amber-50 tabular-nums">
-          {entry.amount}
-        </span>
-      ) : null}
-    </button>
+    <ItemHoverTooltip item={entry.item}>
+      <button
+        type="button"
+        onClick={onToggle}
+        className={`relative aspect-square w-16 rounded-sm border bg-stone-950/40 p-1 transition-colors ${
+          selected
+            ? 'border-amber-400'
+            : 'border-stone-700/70 hover:border-stone-500'
+        }`}
+        aria-pressed={selected}
+        aria-label={
+          entry.amount > 1 ? `${entry.item.name} x${entry.amount}` : entry.item.name
+        }
+      >
+        <img
+          src={itemIconUrl(entry.item.icon)}
+          alt=""
+          className="size-full object-contain"
+          draggable={false}
+        />
+        {entry.amount > 1 ? (
+          <span className="absolute right-0.5 bottom-0.5 rounded-sm bg-stone-950/85 px-1 text-[10px] leading-4 font-medium text-amber-50 tabular-nums">
+            {entry.amount}
+          </span>
+        ) : null}
+      </button>
+    </ItemHoverTooltip>
   )
 }

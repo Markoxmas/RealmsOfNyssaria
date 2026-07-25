@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { LootStackCell } from '@/components/loot/LootStackCell'
 import { goldCurrency } from '@/config/default/currency'
+import { defaultItemsById } from '@/config/default/items'
 import { expandLootItemsForDisplay } from '@/lib/loot/expandLootItemsForDisplay'
 import type { BattleTaskDrops } from '@/types/tasks/battleTaskDrops'
 
@@ -62,6 +63,7 @@ export function BattleLootModal({ monsterName, drops, onCollect }: BattleLootMod
                   name={entry.name}
                   icon={entry.icon}
                   amount={entry.amount}
+                  item={defaultItemsById[entry.itemId]}
                 />
               ))}
             </>

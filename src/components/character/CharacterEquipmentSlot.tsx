@@ -1,3 +1,4 @@
+import { ItemHoverTooltip } from '@/components/items/ItemHoverTooltip'
 import { defaultItemsById } from '@/config/default/items'
 import { equipmentSlotLabel } from '@/lib/character/equipmentSlotLabel'
 import { itemIconUrl } from '@/lib/inventory/itemIconUrl'
@@ -17,21 +18,23 @@ export function CharacterEquipmentSlot({ slotId, slot, onSelect }: CharacterEqui
 
   return (
     <div className="flex w-16 flex-col items-center gap-1">
-      <button
-        type="button"
-        onClick={() => onSelect(slotId)}
-        className="flex aspect-square w-full items-center justify-center rounded-sm border border-stone-700/70 bg-stone-950/40 p-1 transition-colors hover:border-stone-500"
-        aria-label={isEmpty ? `${label}, empty` : `${label}, ${item?.name ?? slot.itemId}`}
-      >
-        {item ? (
-          <img
-            src={itemIconUrl(item.icon)}
-            alt=""
-            className="size-full object-contain"
-            draggable={false}
-          />
-        ) : null}
-      </button>
+      <ItemHoverTooltip item={item} className="w-full">
+        <button
+          type="button"
+          onClick={() => onSelect(slotId)}
+          className="flex aspect-square w-full items-center justify-center rounded-sm border border-stone-700/70 bg-stone-950/40 p-1 transition-colors hover:border-stone-500"
+          aria-label={isEmpty ? `${label}, empty` : `${label}, ${item?.name ?? slot.itemId}`}
+        >
+          {item ? (
+            <img
+              src={itemIconUrl(item.icon)}
+              alt=""
+              className="size-full object-contain"
+              draggable={false}
+            />
+          ) : null}
+        </button>
+      </ItemHoverTooltip>
       <span className="text-center text-[10px] leading-tight text-stone-400">{label}</span>
     </div>
   )
