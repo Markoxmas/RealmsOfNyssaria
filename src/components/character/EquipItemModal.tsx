@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
 import { EquipItemCandidateCell } from '@/components/character/EquipItemCandidateCell'
 import { defaultItemsById } from '@/config/default/items'
+import { selectCharacter } from '@/features/character/characterSlice'
 import { equipItemFromInventory } from '@/features/character/equipItemFromInventory'
 import { selectInventorySlots } from '@/features/inventory/inventorySlice'
 import { equipmentSlotLabel } from '@/lib/character/equipmentSlotLabel'
@@ -16,10 +17,16 @@ type EquipItemModalProps = {
 export function EquipItemModal({ slotId, onClose }: EquipItemModalProps) {
   const dispatch = useAppDispatch()
   const slots = useAppSelector(selectInventorySlots)
+  const character = useAppSelector(selectCharacter)
   const [selectedInventorySlotIndex, setSelectedInventorySlotIndex] = useState<number | null>(null)
 
   const label = equipmentSlotLabel(slotId)
-  const candidates = getEquippableInventoryEntries(slots, slotId, defaultItemsById)
+  const candidates = getEquippableInventoryEntries(
+    slots,
+    slotId,
+    character.classId,
+    defaultItemsById,
+  )
   const canEquip = selectedInventorySlotIndex !== null
 
   useEffect(() => {

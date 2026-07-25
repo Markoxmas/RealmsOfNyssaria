@@ -7,6 +7,7 @@
 # maxStack is optional (default 9999). maxStack of 1 means the item does not stack.
 # icon: asset name under public/assets/items/ (always .png).
 # Optional equipment attributes: str, sta, int, dex (non-negative integers).
+# Optional classId: warrior | mage | ranger. When set, only that class can equip the item.
 items:
   - id: palm-log
     name: Palm Log
@@ -30,6 +31,7 @@ items:
     name: Necklace
     type: equipment
     subtype: necklace
+    classId: warrior
     icon: necklace
     maxStack: 1
     str: 5
@@ -38,6 +40,7 @@ items:
     name: Ring
     type: equipment
     subtype: ring
+    classId: warrior
     icon: ring
     maxStack: 1
     str: 5
@@ -46,6 +49,7 @@ items:
     name: Helmet
     type: equipment
     subtype: head
+    classId: warrior
     icon: helmet
     maxStack: 1
     str: 5
@@ -54,6 +58,7 @@ items:
     name: Shoulder Pads
     type: equipment
     subtype: shoulder
+    classId: warrior
     icon: shoulder
     maxStack: 1
     str: 5
@@ -62,6 +67,7 @@ items:
     name: Chest
     type: equipment
     subtype: chest
+    classId: warrior
     icon: chest
     maxStack: 1
     str: 5
@@ -70,6 +76,7 @@ items:
     name: Gauntlet
     type: equipment
     subtype: hands
+    classId: warrior
     icon: gauntlet
     maxStack: 1
     str: 5
@@ -78,6 +85,7 @@ items:
     name: Greaves
     type: equipment
     subtype: legs
+    classId: warrior
     icon: legs
     maxStack: 1
     str: 5
@@ -86,6 +94,7 @@ items:
     name: Sword
     type: equipment
     subtype: mainHand
+    classId: warrior
     icon: sword
     maxStack: 1
     str: 5
@@ -94,6 +103,7 @@ items:
     name: Bow
     type: equipment
     subtype: offHand
+    classId: ranger
     icon: bow
     maxStack: 1
     str: 5
@@ -102,6 +112,7 @@ items:
     name: Cloak
     type: equipment
     subtype: cloak
+    classId: warrior
     icon: cloak
     maxStack: 1
     str: 5
@@ -110,6 +121,7 @@ items:
     name: Boots
     type: equipment
     subtype: shoes
+    classId: warrior
     icon: boots
     maxStack: 1
     str: 5
@@ -118,6 +130,7 @@ items:
     name: Trinket
     type: equipment
     subtype: trinket
+    classId: warrior
     icon: trinket
     maxStack: 1
     str: 5

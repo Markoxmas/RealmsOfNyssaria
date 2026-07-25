@@ -1,4 +1,5 @@
 import { parse } from 'yaml'
+import { isCharacterClassId } from '@/lib/character/isCharacterClassId'
 import { isEquipmentItemSubtype } from '@/lib/items/isEquipmentItemSubtype'
 import { isItemType } from '@/lib/items/isItemType'
 import { isOptionalAttributeStat } from '@/lib/items/isOptionalAttributeStat'
@@ -20,6 +21,7 @@ function isItem(value: unknown): value is Item {
     (typeof item.maxStack === 'number' && Number.isInteger(item.maxStack) && item.maxStack > 0)
   const hasValidSubtype =
     item.subtype === undefined || (typeof item.subtype === 'string' && item.subtype.length > 0)
+  const hasValidClassId = item.classId === undefined || isCharacterClassId(item.classId)
 
   if (
     typeof item.id !== 'string' ||
@@ -31,6 +33,7 @@ function isItem(value: unknown): value is Item {
     typeof item.icon !== 'string' ||
     item.icon.length === 0 ||
     !hasValidMaxStack ||
+    !hasValidClassId ||
     !isOptionalAttributeStat(item.str) ||
     !isOptionalAttributeStat(item.sta) ||
     !isOptionalAttributeStat(item.int) ||

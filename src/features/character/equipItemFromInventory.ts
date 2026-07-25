@@ -1,6 +1,7 @@
 import type { AppThunk } from '@/app/store'
 import { defaultItemsById } from '@/config/default/items'
 import { equipmentEquipped } from '@/features/character/equipmentEquipped'
+import { canEquipItemForClass } from '@/lib/character/canEquipItemForClass'
 import { equipmentSlotItemSubtype } from '@/lib/character/equipmentSlotItemSubtype'
 import type { EquipmentSlotId } from '@/types/character/equipmentSlotId'
 
@@ -18,7 +19,13 @@ export function equipItemFromInventory(args: {
     }
 
     const item = defaultItemsById[args.itemId]
-    if (!item || item.type !== 'equipment' || item.subtype !== equipmentSlotItemSubtype(args.slotId)) {
+    const characterClassId = state.character.character.classId
+    if (
+      !item ||
+      item.type !== 'equipment' ||
+      item.subtype !== equipmentSlotItemSubtype(args.slotId) ||
+      !canEquipItemForClass(item, characterClassId)
+    ) {
       return
     }
 

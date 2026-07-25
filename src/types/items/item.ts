@@ -1,3 +1,4 @@
+import type { CharacterClassId } from '@/types/character/characterClassId'
 import type { ItemType } from '@/types/items/itemType'
 
 export type Item = {
@@ -15,6 +16,8 @@ export type Item = {
   icon: string
   /** Maximum units per inventory slot. Defaults to 9999. Use 1 for unstackable items. */
   maxStack?: number
+  /** Optional class restriction; when set, only that class can equip the item. */
+  classId?: CharacterClassId
   /** Optional strength bonus (typically on equipment). */
   str?: number
   /** Optional stamina bonus (typically on equipment). */
