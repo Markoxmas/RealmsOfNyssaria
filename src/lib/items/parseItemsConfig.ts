@@ -2,6 +2,7 @@ import { parse } from 'yaml'
 import { isCharacterClassId } from '@/lib/character/isCharacterClassId'
 import { isEquipmentItemSubtype } from '@/lib/items/isEquipmentItemSubtype'
 import { isItemRarity } from '@/lib/items/isItemRarity'
+import { isItemTier } from '@/lib/items/isItemTier'
 import { isItemType } from '@/lib/items/isItemType'
 import { isOptionalAttributeStat } from '@/lib/items/isOptionalAttributeStat'
 import type { Item } from '@/types/items/item'
@@ -39,6 +40,7 @@ function isItem(value: unknown): value is Item {
     !hasValidSubtype ||
     typeof item.icon !== 'string' ||
     item.icon.length === 0 ||
+    !isItemTier(item.tier) ||
     !hasValidMaxStack ||
     !hasValidClassId ||
     !hasValidRequiredLevel ||

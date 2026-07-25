@@ -9,6 +9,8 @@ export type EquipmentTooltipRestriction = {
 export type EquipmentTooltipContent = {
   name: string
   rarity: ItemRarity
+  /** Present when tier is 1 or higher (e.g. "Tier 2"). */
+  tierLabel?: string
   stats: string[]
   classRestriction?: EquipmentTooltipRestriction
   levelRestriction?: EquipmentTooltipRestriction

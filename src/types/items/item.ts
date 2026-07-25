@@ -15,10 +15,15 @@ export type Item = {
   subtype?: string
   /** Icon asset name under public/assets/items/ without extension, e.g. palmLog. */
   icon: string
+  /**
+   * Item power tier (0+). Tier 0 is baseline and not shown in UI.
+   * Higher tiers are typically raid/boss drops.
+   */
+  tier: number
   /** Maximum units per inventory slot. Defaults to 9999. Use 1 for unstackable items. */
   maxStack?: number
   /**
-   * Equipment rarity tier (common, uncommon, rare, epic, unique).
+   * Equipment rarity (common, uncommon, rare, epic, unique).
    * Required for equipment items; drives border and tooltip name color.
    */
   rarity?: ItemRarity

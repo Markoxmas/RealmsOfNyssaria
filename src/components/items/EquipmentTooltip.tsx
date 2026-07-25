@@ -26,6 +26,10 @@ export function EquipmentTooltip({ content, left, top, tooltipRef }: EquipmentTo
         {content.name}
       </p>
 
+      {content.tierLabel ? (
+        <p className="mt-0.5 text-sm text-stone-300">{content.tierLabel}</p>
+      ) : null}
+
       {content.stats.length > 0 ? (
         <ul className="mt-2 flex flex-col gap-0.5 text-sm text-emerald-300/90">
           {content.stats.map((stat) => (

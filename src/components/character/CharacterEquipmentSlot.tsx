@@ -1,4 +1,5 @@
 import { ItemHoverTooltip } from '@/components/items/ItemHoverTooltip'
+import { ItemTierBadge } from '@/components/items/ItemTierBadge'
 import { defaultItemsById } from '@/config/default/items'
 import { equipmentSlotLabel } from '@/lib/character/equipmentSlotLabel'
 import { itemIconUrl } from '@/lib/inventory/itemIconUrl'
@@ -26,16 +27,19 @@ export function CharacterEquipmentSlot({ slotId, slot, onSelect }: CharacterEqui
         <button
           type="button"
           onClick={() => onSelect(slotId)}
-          className={`flex aspect-square w-full items-center justify-center rounded-sm border bg-stone-950/40 p-1 transition-colors ${borderClassName}`}
+          className={`relative flex aspect-square w-full items-center justify-center rounded-sm border bg-stone-950/40 p-1 transition-colors ${borderClassName}`}
           aria-label={isEmpty ? `${label}, empty` : `${label}, ${item?.name ?? slot.itemId}`}
         >
           {item ? (
-            <img
-              src={itemIconUrl(item.icon)}
-              alt=""
-              className="size-full object-contain"
-              draggable={false}
-            />
+            <>
+              <img
+                src={itemIconUrl(item.icon)}
+                alt=""
+                className="size-full object-contain"
+                draggable={false}
+              />
+              <ItemTierBadge tier={item.tier} />
+            </>
           ) : null}
         </button>
       </ItemHoverTooltip>

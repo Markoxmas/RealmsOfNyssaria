@@ -1,4 +1,5 @@
 import { ItemHoverTooltip } from '@/components/items/ItemHoverTooltip'
+import { ItemTierBadge } from '@/components/items/ItemTierBadge'
 import { defaultItemsById } from '@/config/default/items'
 import { itemIconUrl } from '@/lib/inventory/itemIconUrl'
 import { itemRarityBorderClassName } from '@/lib/items/itemRarityBorderClassName'
@@ -31,6 +32,8 @@ export function InventorySlotCell({ index, slot }: InventorySlotCellProps) {
         aria-label={`Inventory slot ${index + 1}, ${name} x${slot.amount}`}
       >
         <img src={itemIconUrl(icon)} alt="" className="size-full object-contain" draggable={false} />
+
+        {item ? <ItemTierBadge tier={item.tier} /> : null}
 
         {slot.amount > 1 ? (
           <span className="absolute right-0.5 bottom-0.5 rounded-sm bg-stone-950/85 px-1 text-[10px] leading-4 font-medium text-amber-50 tabular-nums">

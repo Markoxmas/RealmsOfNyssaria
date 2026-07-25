@@ -1,6 +1,7 @@
 import { canEquipItemForClass } from '@/lib/character/canEquipItemForClass'
 import { canEquipItemForLevel } from '@/lib/character/canEquipItemForLevel'
 import { characterClassLabel } from '@/lib/character/characterClassLabel'
+import { formatItemTierLabel } from '@/lib/items/formatItemTierLabel'
 import type { EquipmentTooltipContent } from '@/types/items/equipmentTooltipContent'
 import type { EquipmentTooltipContext } from '@/types/items/equipmentTooltipContext'
 import type { Item } from '@/types/items/item'
@@ -32,9 +33,12 @@ export function getEquipmentTooltipContent(
     return null
   }
 
+  const tierLabel = formatItemTierLabel(item.tier) ?? undefined
+
   return {
     name: item.name,
     rarity: item.rarity,
+    tierLabel,
     stats,
     classRestriction: item.classId
       ? {

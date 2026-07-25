@@ -1,9 +1,10 @@
 # All game items.
-# id, name, type, and icon are required.
+# id, name, type, icon, and tier are required.
 # type: profession | equipment
 # subtype is optional:
 #   - profession items: profession id (woodcutting, mining, ...)
 #   - equipment items: slot family (head, ring, mainHand, ...). ring equips in ring1 or ring2.
+# tier: non-negative integer (0+). Tier 0 is not shown in UI; T1+ show as badges / tooltip.
 # maxStack is optional (default 9999). maxStack of 1 means the item does not stack.
 # icon: asset name under public/assets/items/ (always .png).
 # Optional equipment attributes: str, sta, int, dex (non-negative integers).
@@ -16,18 +17,21 @@ items:
     name: Palm Log
     type: profession
     subtype: woodcutting
+    tier: 0
     icon: palmLog
     maxStack: 9999
   - id: super-palm-log
     name: Super Palm Log
     type: profession
     subtype: woodcutting
+    tier: 0
     icon: superPalmLog
     maxStack: 9999
   - id: sand-ore
     name: Sand Ore
     type: profession
     subtype: mining
+    tier: 0
     icon: sandOre
     maxStack: 9999
   - id: necklace
@@ -35,6 +39,7 @@ items:
     type: equipment
     subtype: necklace
     rarity: common
+    tier: 0
     classId: warrior
     requiredLevel: 1
     icon: necklace
@@ -46,6 +51,7 @@ items:
     type: equipment
     subtype: ring
     rarity: uncommon
+    tier: 0
     classId: warrior
     requiredLevel: 1
     icon: ring
@@ -57,6 +63,7 @@ items:
     type: equipment
     subtype: ring
     rarity: unique
+    tier: 3
     classId: warrior
     requiredLevel: 20
     icon: ring
@@ -68,6 +75,7 @@ items:
     type: equipment
     subtype: head
     rarity: rare
+    tier: 1
     classId: warrior
     requiredLevel: 1
     icon: helmet
@@ -79,6 +87,7 @@ items:
     type: equipment
     subtype: shoulder
     rarity: epic
+    tier: 2
     classId: warrior
     requiredLevel: 1
     icon: shoulder
@@ -90,6 +99,7 @@ items:
     type: equipment
     subtype: chest
     rarity: rare
+    tier: 1
     classId: warrior
     requiredLevel: 1
     icon: chest
@@ -101,6 +111,7 @@ items:
     type: equipment
     subtype: hands
     rarity: uncommon
+    tier: 0
     classId: warrior
     requiredLevel: 1
     icon: gauntlet
@@ -112,6 +123,7 @@ items:
     type: equipment
     subtype: legs
     rarity: common
+    tier: 0
     classId: warrior
     requiredLevel: 1
     icon: legs
@@ -123,6 +135,7 @@ items:
     type: equipment
     subtype: mainHand
     rarity: epic
+    tier: 2
     classId: warrior
     requiredLevel: 1
     icon: sword
@@ -134,6 +147,7 @@ items:
     type: equipment
     subtype: offHand
     rarity: rare
+    tier: 1
     classId: ranger
     requiredLevel: 1
     icon: bow
@@ -145,6 +159,7 @@ items:
     type: equipment
     subtype: cloak
     rarity: uncommon
+    tier: 0
     classId: warrior
     requiredLevel: 1
     icon: cloak
@@ -156,6 +171,7 @@ items:
     type: equipment
     subtype: shoes
     rarity: common
+    tier: 0
     classId: warrior
     requiredLevel: 1
     icon: boots
@@ -167,6 +183,7 @@ items:
     type: equipment
     subtype: trinket
     rarity: unique
+    tier: 3
     classId: warrior
     requiredLevel: 1
     icon: trinket
