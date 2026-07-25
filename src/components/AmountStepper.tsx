@@ -4,9 +4,10 @@ type AmountStepperProps = {
   value: number
   onChange: (amount: number) => void
   min?: number
+  max?: number
 }
 
-function parseAmount(raw: string, min: number): number {
+function parseAmount(raw: string, min: number, max: number | undefined): number {
   if (raw.trim() === '') {
     return min
   }
@@ -16,15 +17,21 @@ function parseAmount(raw: string, min: number): number {
     return min
   }
 
-  return Math.floor(next)
+  const floored = Math.floor(next)
+  if (max !== undefined) {
+    return Math.min(max, floored)
+  }
+
+  return floored
 }
 
-export function AmountStepper({ value, onChange, min = 0 }: AmountStepperProps) {
+export function AmountStepper({ value, onChange, min = 0, max }: AmountStepperProps) {
   const [draft, setDraft] = useState<string | null>(null)
   const displayValue = draft !== null ? draft : String(value)
+  const atMax = max !== undefined && value >= max
 
   function commitDraft(raw: string) {
-    onChange(parseAmount(raw, min))
+    onChange(parseAmount(raw, min, max))
     setDraft(null)
   }
 
@@ -57,7 +64,7 @@ export function AmountStepper({ value, onChange, min = 0 }: AmountStepperProps) 
 
           setDraft(raw)
           if (raw !== '') {
-            onChange(parseAmount(raw, min))
+            onChange(parseAmount(raw, min, max))
           }
         }}
         onBlur={() => {
@@ -69,11 +76,13 @@ export function AmountStepper({ value, onChange, min = 0 }: AmountStepperProps) 
       <button
         type="button"
         aria-label="Increase amount"
+        disabled={atMax}
         onClick={() => {
           setDraft(null)
-          onChange(value + 1)
+          const next = value + 1
+          onChange(max !== undefined ? Math.min(max, next) : next)
         }}
-        className="flex size-8 items-center justify-center rounded-sm border border-stone-600 bg-stone-900 text-stone-200 transition-colors hover:border-amber-600/70 hover:text-amber-50"
+        className="flex size-8 items-center justify-center rounded-sm border border-stone-600 bg-stone-900 text-stone-200 transition-colors hover:border-amber-600/70 hover:text-amber-50 disabled:cursor-not-allowed disabled:opacity-40"
       >
         +
       </button>

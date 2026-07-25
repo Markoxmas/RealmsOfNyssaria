@@ -1,8 +1,26 @@
 import type { PersistedState } from '@/types/persist/persistedState'
 import type { BattleEvent } from '@/types/battle/battleEvent'
+import type { CraftStack } from '@/types/crafting/craftStack'
 import type { BattleTask } from '@/types/tasks/battleTask'
+import type { CraftTask } from '@/types/tasks/craftTask'
 import type { GatherTask } from '@/types/tasks/gatherTask'
 import type { TaskItem } from '@/types/tasks/taskItem'
+
+function isCraftStack(value: unknown): value is CraftStack {
+  if (typeof value !== 'object' || value === null) {
+    return false
+  }
+
+  const stack = value as Record<string, unknown>
+
+  return (
+    typeof stack.id === 'string' &&
+    stack.id.length > 0 &&
+    typeof stack.amount === 'number' &&
+    Number.isInteger(stack.amount) &&
+    stack.amount > 0
+  )
+}
 
 function isGatherTask(value: unknown): value is GatherTask {
   if (typeof value !== 'object' || value === null) {
@@ -24,6 +42,46 @@ function isGatherTask(value: unknown): value is GatherTask {
     typeof task.durationMs === 'number' &&
     Number.isFinite(task.durationMs) &&
     task.durationMs > 0 &&
+    typeof task.startedAt === 'number' &&
+    Number.isFinite(task.startedAt) &&
+    typeof task.endsAt === 'number' &&
+    Number.isFinite(task.endsAt) &&
+    typeof task.grantedAmount === 'number' &&
+    Number.isInteger(task.grantedAmount) &&
+    task.grantedAmount >= 0
+  )
+}
+
+function isCraftTask(value: unknown): value is CraftTask {
+  if (typeof value !== 'object' || value === null) {
+    return false
+  }
+
+  const task = value as Record<string, unknown>
+
+  return (
+    task.kind === 'craft' &&
+    typeof task.id === 'string' &&
+    task.id.length > 0 &&
+    typeof task.professionId === 'string' &&
+    typeof task.professionName === 'string' &&
+    typeof task.craftId === 'string' &&
+    typeof task.craftName === 'string' &&
+    typeof task.amount === 'number' &&
+    Number.isInteger(task.amount) &&
+    task.amount > 0 &&
+    typeof task.durationMs === 'number' &&
+    Number.isFinite(task.durationMs) &&
+    task.durationMs > 0 &&
+    typeof task.expPerCraft === 'number' &&
+    Number.isInteger(task.expPerCraft) &&
+    task.expPerCraft >= 0 &&
+    Array.isArray(task.materials) &&
+    task.materials.length > 0 &&
+    task.materials.every(isCraftStack) &&
+    Array.isArray(task.outputs) &&
+    task.outputs.length > 0 &&
+    task.outputs.every(isCraftStack) &&
     typeof task.startedAt === 'number' &&
     Number.isFinite(task.startedAt) &&
     typeof task.endsAt === 'number' &&
@@ -134,7 +192,7 @@ function isBattleTask(value: unknown): value is BattleTask {
 }
 
 function isTaskItem(value: unknown): value is TaskItem {
-  return isGatherTask(value) || isBattleTask(value)
+  return isGatherTask(value) || isCraftTask(value) || isBattleTask(value)
 }
 
 export function isPersistedState(value: unknown): value is PersistedState {

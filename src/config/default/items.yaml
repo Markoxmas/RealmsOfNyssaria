@@ -5,10 +5,11 @@
 #   - profession items: profession id (woodcutting, mining, ...)
 #   - equipment items: slot family (head, ring, mainHand, ...). ring equips in ring1 or ring2.
 # tier: non-negative integer (0+). Tier 0 is not shown in UI; T1+ show as badges / tooltip.
-# Profession items also require:
+# Gatherable profession items also use:
 #   duration: milliseconds to gather one unit
 #   exp: profession experience granted per gathered unit
 #   level: minimum profession level required to gather (1+)
+# Crafted profession items (e.g. bars) only need type/subtype/icon; recipes live in crafting.yaml.
 # maxStack is optional (default 9999). maxStack of 1 means the item does not stack.
 # icon: asset name under public/assets/items/ (always .png).
 # Optional equipment attributes: str, sta, int, dex (non-negative integers).
@@ -46,6 +47,20 @@ items:
     exp: 25
     level: 1
     icon: sandOre
+    maxStack: 9999
+  - id: sand-bar
+    name: Sand Bar
+    type: profession
+    subtype: smithing
+    tier: 0
+    icon: sandBar
+    maxStack: 9999
+  - id: super-sand-bar
+    name: Super Sand Bar
+    type: profession
+    subtype: smithing
+    tier: 0
+    icon: superSandBar
     maxStack: 9999
   - id: necklace
     name: Necklace

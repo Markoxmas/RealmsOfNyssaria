@@ -1,5 +1,6 @@
-import { GatherTaskQueueItem } from '@/components/tasks/GatherTaskQueueItem'
 import { BattleTaskQueueItem } from '@/components/tasks/BattleTaskQueueItem'
+import { CraftTaskQueueItem } from '@/components/tasks/CraftTaskQueueItem'
+import { GatherTaskQueueItem } from '@/components/tasks/GatherTaskQueueItem'
 import type { TaskItem } from '@/types/tasks/taskItem'
 
 type TaskQueueItemProps = {
@@ -10,6 +11,10 @@ type TaskQueueItemProps = {
 export function TaskQueueItem({ task, nowMs }: TaskQueueItemProps) {
   if (task.kind === 'battle') {
     return <BattleTaskQueueItem task={task} nowMs={nowMs} />
+  }
+
+  if (task.kind === 'craft') {
+    return <CraftTaskQueueItem task={task} nowMs={nowMs} />
   }
 
   return <GatherTaskQueueItem task={task} nowMs={nowMs} />

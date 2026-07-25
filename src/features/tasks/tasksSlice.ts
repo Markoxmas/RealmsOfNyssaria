@@ -1,8 +1,10 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
 import { battleKillsCompleted } from '@/features/tasks/battleKillsCompleted'
 import { battleLootCollected } from '@/features/tasks/battleLootCollected'
+import { craftUnitsCompleted } from '@/features/tasks/craftUnitsCompleted'
 import { gatherUnitsCompleted } from '@/features/tasks/gatherUnitsCompleted'
 import { simulateBattleTask } from '@/lib/battle/simulateBattleTask'
+import { buildCraftTasks, type CraftQueueItem } from '@/lib/tasks/buildCraftTasks'
 import { buildGatherTasks, type GatherQueueItem } from '@/lib/tasks/buildGatherTasks'
 import { getTaskQueueEndsAt } from '@/lib/tasks/getTaskQueueEndsAt'
 import type { BattleCharacter } from '@/types/battle/battleCharacter'
@@ -18,6 +20,13 @@ type TasksState = {
 type GatherQueuedPayload = {
   professionName: string
   items: GatherQueueItem[]
+  queuedAt: number
+}
+
+type CraftQueuedPayload = {
+  professionId: string
+  professionName: string
+  items: CraftQueueItem[]
   queuedAt: number
 }
 
@@ -54,6 +63,21 @@ const tasksSlice = createSlice({
         lastEndsAt === undefined ? action.payload.queuedAt : Math.max(lastEndsAt, action.payload.queuedAt)
 
       const nextTasks = buildGatherTasks({
+        professionName: action.payload.professionName,
+        items: action.payload.items,
+        queueStartsAt,
+        createId: () => crypto.randomUUID(),
+      })
+
+      state.items.push(...nextTasks)
+    },
+    craftQueued(state, action: PayloadAction<CraftQueuedPayload>) {
+      const lastEndsAt = getTaskQueueEndsAt(state.items)
+      const queueStartsAt =
+        lastEndsAt === undefined ? action.payload.queuedAt : Math.max(lastEndsAt, action.payload.queuedAt)
+
+      const nextTasks = buildCraftTasks({
+        professionId: action.payload.professionId,
         professionName: action.payload.professionName,
         items: action.payload.items,
         queueStartsAt,
@@ -125,6 +149,14 @@ const tasksSlice = createSlice({
 
       task.grantedAmount = Math.min(task.amount, task.grantedAmount + action.payload.amount)
     })
+    builder.addCase(craftUnitsCompleted, (state, action) => {
+      const task = state.items.find((item) => item.id === action.payload.taskId)
+      if (!task || task.kind !== 'craft' || action.payload.amount <= 0) {
+        return
+      }
+
+      task.grantedAmount = Math.min(task.amount, task.grantedAmount + action.payload.amount)
+    })
     builder.addCase(battleKillsCompleted, (state, action) => {
       const task = state.items.find((item) => item.id === action.payload.taskId)
       if (!task || task.kind !== 'battle' || action.payload.killCount <= 0) {
@@ -139,7 +171,8 @@ const tasksSlice = createSlice({
   },
 })
 
-export const { gatherQueued, battleQueued, completedTaskDismissed } = tasksSlice.actions
+export const { gatherQueued, craftQueued, battleQueued, completedTaskDismissed } =
+  tasksSlice.actions
 
 export const selectTasks = (state: { tasks: TasksState }) => state.tasks.items
 export const selectTaskById = (state: { tasks: TasksState }, taskId: string) =>

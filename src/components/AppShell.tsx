@@ -1,12 +1,14 @@
 import { Outlet } from 'react-router-dom'
 import { MainNav } from './MainNav'
 import { BattleCharacterSync } from '@/components/tasks/BattleCharacterSync'
+import { CraftLootSync } from '@/components/tasks/CraftLootSync'
 import { GatherLootSync } from '@/components/tasks/GatherLootSync'
 
 export function AppShell() {
   return (
     <div className="flex h-dvh flex-col overflow-hidden bg-[radial-gradient(ellipse_at_top,_#2a3328_0%,_#141816_45%,_#0c0e0d_100%)] text-stone-100">
       <GatherLootSync />
+      <CraftLootSync />
       <BattleCharacterSync />
       <div className="mx-auto flex min-h-0 w-full max-w-7xl flex-1">
         <aside className="hidden w-56 shrink-0 flex-col border-r border-stone-700/60 bg-stone-950/35 md:flex">

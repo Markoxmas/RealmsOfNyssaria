@@ -1,4 +1,6 @@
 import { parse } from 'yaml'
+import { isProfessionKind } from '@/lib/professions/isProfessionKind'
+import type { Craft } from '@/types/crafting/craft'
 import type { Item } from '@/types/items/item'
 import type { Profession } from '@/types/professions/profession'
 import type { ProfessionsConfig } from '@/types/professions/professionsConfig'
@@ -27,6 +29,7 @@ function isProfession(value: unknown): value is Profession {
     profession.id.length > 0 &&
     typeof profession.name === 'string' &&
     profession.name.length > 0 &&
+    isProfessionKind(profession.kind) &&
     isPositiveInteger(profession.maxLevel) &&
     isPositiveInteger(profession.baseExp) &&
     isPositiveNumber(profession.expConst) &&
@@ -37,7 +40,10 @@ function isProfession(value: unknown): value is Profession {
 
 export function parseProfessionsConfig(
   yamlText: string,
-  itemsById?: Readonly<Record<string, Item>>,
+  options?: {
+    itemsById?: Readonly<Record<string, Item>>
+    craftsById?: Readonly<Record<string, Craft>>
+  },
 ): ProfessionsConfig {
   const raw = parse(yamlText) as RawProfessionsConfig
 
@@ -50,12 +56,15 @@ export function parseProfessionsConfig(
     throw new Error('Professions config profession ids must be unique.')
   }
 
-  if (itemsById) {
-    for (const profession of raw.professions) {
-      if (new Set(profession.items).size !== profession.items.length) {
-        throw new Error(`Profession "${profession.id}" has duplicate gather item ids.`)
-      }
+  const itemsById = options?.itemsById
+  const craftsById = options?.craftsById
 
+  for (const profession of raw.professions) {
+    if (new Set(profession.items).size !== profession.items.length) {
+      throw new Error(`Profession "${profession.id}" has duplicate item ids.`)
+    }
+
+    if (profession.kind === 'gather' && itemsById) {
       for (const itemId of profession.items) {
         const item = itemsById[itemId]
         if (!item) {
@@ -82,7 +91,17 @@ export function parseProfessionsConfig(
           item.level === undefined
         ) {
           throw new Error(
-            `Profession item "${itemId}" must define duration, exp, and level.`,
+            `Gather profession item "${itemId}" must define duration, exp, and level.`,
+          )
+        }
+      }
+    }
+
+    if (profession.kind === 'craft' && craftsById) {
+      for (const craftId of profession.items) {
+        if (!craftsById[craftId]) {
+          throw new Error(
+            `Profession "${profession.id}" references unknown craft "${craftId}".`,
           )
         }
       }

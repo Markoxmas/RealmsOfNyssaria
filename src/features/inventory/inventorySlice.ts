@@ -2,11 +2,13 @@ import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
 import { defaultItemsById } from '@/config/default/items'
 import { equipmentEquipped } from '@/features/character/equipmentEquipped'
 import { battleLootCollected } from '@/features/tasks/battleLootCollected'
+import { craftUnitsCompleted } from '@/features/tasks/craftUnitsCompleted'
 import { gatherUnitsCompleted } from '@/features/tasks/gatherUnitsCompleted'
 import { addItemsToSlots } from '@/lib/inventory/addItemsToSlots'
 import { getItemMaxStack } from '@/lib/inventory/getItemMaxStack'
 import { inventorySlotCount } from '@/lib/inventory/inventorySlotCount'
 import { removeAmountFromSlot } from '@/lib/inventory/removeAmountFromSlot'
+import { removeItemsFromSlots } from '@/lib/inventory/removeItemsFromSlots'
 import type { InventorySlot } from '@/types/inventory/inventorySlot'
 
 type InventoryState = {
@@ -51,6 +53,25 @@ const inventorySlice = createSlice({
   extraReducers: (builder) => {
     builder.addCase(gatherUnitsCompleted, (state, action) => {
       placeItems(state, action.payload.itemId, action.payload.amount)
+    })
+    builder.addCase(craftUnitsCompleted, (state, action) => {
+      let slots = state.slots
+      for (const material of action.payload.materials) {
+        const nextSlots = removeItemsFromSlots({
+          slots,
+          itemId: material.id,
+          amount: material.amount,
+        })
+        if (nextSlots === null) {
+          return
+        }
+        slots = nextSlots
+      }
+      state.slots = slots
+
+      for (const output of action.payload.outputs) {
+        placeItems(state, output.id, output.amount)
+      }
     })
     builder.addCase(battleLootCollected, (state, action) => {
       if (action.payload.gold > 0) {

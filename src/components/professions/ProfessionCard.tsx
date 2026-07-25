@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useAppSelector } from '@/app/hooks'
+import { CraftRecipeList } from '@/components/crafting/CraftRecipeList'
 import { ProfessionCatalogList } from '@/components/professions/ProfessionCatalogList'
 import { ProfessionExpBar } from '@/components/professions/ProfessionExpBar'
 import { defaultItemsById } from '@/config/default/items'
@@ -23,7 +24,10 @@ export function ProfessionCard({ profession }: ProfessionCardProps) {
     profession.expConst,
     level,
   )
-  const items = resolveProfessionCatalogItems(profession, defaultItemsById)
+  const gatherItems =
+    profession.kind === 'gather'
+      ? resolveProfessionCatalogItems(profession, defaultItemsById)
+      : []
 
   return (
     <div className="overflow-hidden rounded-sm border border-stone-700/70 bg-stone-950/40">
@@ -54,8 +58,14 @@ export function ProfessionCard({ profession }: ProfessionCardProps) {
 
       {open ? (
         <div className="border-t border-stone-700/60 px-4 py-4">
-          <h3 className="mb-2 text-xs tracking-wide text-stone-500 uppercase">Items</h3>
-          <ProfessionCatalogList items={items} professionLevel={level} />
+          <h3 className="mb-2 text-xs tracking-wide text-stone-500 uppercase">
+            {profession.kind === 'craft' ? 'Recipes' : 'Items'}
+          </h3>
+          {profession.kind === 'craft' ? (
+            <CraftRecipeList profession={profession} professionLevel={level} />
+          ) : (
+            <ProfessionCatalogList items={gatherItems} professionLevel={level} />
+          )}
         </div>
       ) : null}
     </div>

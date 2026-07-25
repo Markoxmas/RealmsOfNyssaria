@@ -77,12 +77,6 @@ function isItem(value: unknown): value is Item {
     }
   }
 
-  if (item.type === 'profession') {
-    if (!isPositiveDuration(item.duration) || !isNonNegativeInteger(item.exp) || !isPositiveInteger(item.level)) {
-      return false
-    }
-  }
-
   return true
 }
 

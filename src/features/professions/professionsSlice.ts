@@ -1,6 +1,7 @@
 import { createSlice } from '@reduxjs/toolkit'
 import { defaultItemsById } from '@/config/default/items'
 import { defaultProfessionsById, defaultProfessionsConfig } from '@/config/default/professions'
+import { craftUnitsCompleted } from '@/features/tasks/craftUnitsCompleted'
 import { gatherUnitsCompleted } from '@/features/tasks/gatherUnitsCompleted'
 import { applyProfessionExpGain } from '@/lib/professions/applyProfessionExpGain'
 import { createInitialProfessionProgress } from '@/lib/professions/createInitialProfessionProgress'
@@ -45,6 +46,25 @@ const professionsSlice = createSlice({
       state.progressById[item.subtype] = applyProfessionExpGain({
         progress,
         gainedExp: item.exp * action.payload.amount,
+        baseExp: profession.baseExp,
+        expConst: profession.expConst,
+        maxLevel: profession.maxLevel,
+      })
+    })
+    builder.addCase(craftUnitsCompleted, (state, action) => {
+      if (action.payload.amount <= 0 || action.payload.exp <= 0) {
+        return
+      }
+
+      const profession = defaultProfessionsById[action.payload.professionId]
+      const progress = state.progressById[action.payload.professionId]
+      if (!profession || !progress) {
+        return
+      }
+
+      state.progressById[action.payload.professionId] = applyProfessionExpGain({
+        progress,
+        gainedExp: action.payload.exp,
         baseExp: profession.baseExp,
         expConst: profession.expConst,
         maxLevel: profession.maxLevel,

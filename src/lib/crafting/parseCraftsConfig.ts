@@ -1,0 +1,86 @@
+import { parse } from 'yaml'
+import type { Craft } from '@/types/crafting/craft'
+import type { CraftStack } from '@/types/crafting/craftStack'
+import type { CraftsConfig } from '@/types/crafting/craftsConfig'
+import type { Item } from '@/types/items/item'
+
+type RawCraftsConfig = {
+  crafts?: unknown
+}
+
+function isPositiveInteger(value: unknown): value is number {
+  return typeof value === 'number' && Number.isInteger(value) && value > 0
+}
+
+function isNonNegativeInteger(value: unknown): value is number {
+  return typeof value === 'number' && Number.isInteger(value) && value >= 0
+}
+
+function isPositiveDuration(value: unknown): value is number {
+  return typeof value === 'number' && Number.isFinite(value) && value > 0
+}
+
+function isCraftStack(value: unknown): value is CraftStack {
+  if (typeof value !== 'object' || value === null) {
+    return false
+  }
+
+  const stack = value as Record<string, unknown>
+  return (
+    typeof stack.id === 'string' &&
+    stack.id.length > 0 &&
+    isPositiveInteger(stack.amount)
+  )
+}
+
+function isCraft(value: unknown): value is Craft {
+  if (typeof value !== 'object' || value === null) {
+    return false
+  }
+
+  const craft = value as Record<string, unknown>
+
+  return (
+    typeof craft.id === 'string' &&
+    craft.id.length > 0 &&
+    isPositiveInteger(craft.level) &&
+    isPositiveDuration(craft.duration) &&
+    isNonNegativeInteger(craft.exp) &&
+    Array.isArray(craft.materials) &&
+    craft.materials.length > 0 &&
+    craft.materials.every(isCraftStack) &&
+    Array.isArray(craft.output) &&
+    craft.output.length > 0 &&
+    craft.output.every(isCraftStack)
+  )
+}
+
+export function parseCraftsConfig(
+  yamlText: string,
+  itemsById?: Readonly<Record<string, Item>>,
+): CraftsConfig {
+  const raw = parse(yamlText) as RawCraftsConfig
+
+  if (!Array.isArray(raw.crafts) || !raw.crafts.every(isCraft)) {
+    throw new Error('Crafts config "crafts" must be an array of crafts.')
+  }
+
+  const ids = raw.crafts.map((craft) => craft.id)
+  if (new Set(ids).size !== ids.length) {
+    throw new Error('Crafts config craft ids must be unique.')
+  }
+
+  if (itemsById) {
+    for (const craft of raw.crafts) {
+      for (const stack of [...craft.materials, ...craft.output]) {
+        if (!itemsById[stack.id]) {
+          throw new Error(`Craft "${craft.id}" references unknown item "${stack.id}".`)
+        }
+      }
+    }
+  }
+
+  return {
+    crafts: raw.crafts,
+  }
+}
