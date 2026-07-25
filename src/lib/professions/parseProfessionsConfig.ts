@@ -1,27 +1,18 @@
 import { parse } from 'yaml'
 import type { Item } from '@/types/items/item'
 import type { Profession } from '@/types/professions/profession'
-import type { ProfessionGatherItemRef } from '@/types/professions/professionGatherItemRef'
 import type { ProfessionsConfig } from '@/types/professions/professionsConfig'
 
 type RawProfessionsConfig = {
   professions?: unknown
 }
 
-function isProfessionGatherItemRef(value: unknown): value is ProfessionGatherItemRef {
-  if (typeof value !== 'object' || value === null) {
-    return false
-  }
+function isPositiveInteger(value: unknown): value is number {
+  return typeof value === 'number' && Number.isInteger(value) && value > 0
+}
 
-  const item = value as Record<string, unknown>
-
-  return (
-    typeof item.id === 'string' &&
-    item.id.length > 0 &&
-    typeof item.duration === 'number' &&
-    Number.isFinite(item.duration) &&
-    item.duration > 0
-  )
+function isPositiveNumber(value: unknown): value is number {
+  return typeof value === 'number' && Number.isFinite(value) && value > 0
 }
 
 function isProfession(value: unknown): value is Profession {
@@ -36,8 +27,11 @@ function isProfession(value: unknown): value is Profession {
     profession.id.length > 0 &&
     typeof profession.name === 'string' &&
     profession.name.length > 0 &&
+    isPositiveInteger(profession.maxLevel) &&
+    isPositiveInteger(profession.baseExp) &&
+    isPositiveNumber(profession.expConst) &&
     Array.isArray(profession.items) &&
-    profession.items.every(isProfessionGatherItemRef)
+    profession.items.every((itemId) => typeof itemId === 'string' && itemId.length > 0)
   )
 }
 
@@ -58,28 +52,37 @@ export function parseProfessionsConfig(
 
   if (itemsById) {
     for (const profession of raw.professions) {
-      const itemIds = profession.items.map((item) => item.id)
-      if (new Set(itemIds).size !== itemIds.length) {
+      if (new Set(profession.items).size !== profession.items.length) {
         throw new Error(`Profession "${profession.id}" has duplicate gather item ids.`)
       }
 
-      for (const gatherItem of profession.items) {
-        const item = itemsById[gatherItem.id]
+      for (const itemId of profession.items) {
+        const item = itemsById[itemId]
         if (!item) {
           throw new Error(
-            `Profession "${profession.id}" references unknown item "${gatherItem.id}".`,
+            `Profession "${profession.id}" references unknown item "${itemId}".`,
           )
         }
 
         if (item.type !== 'profession') {
           throw new Error(
-            `Profession "${profession.id}" references item "${gatherItem.id}" which is not type profession.`,
+            `Profession "${profession.id}" references item "${itemId}" which is not type profession.`,
           )
         }
 
         if (item.subtype !== undefined && item.subtype !== profession.id) {
           throw new Error(
-            `Profession "${profession.id}" references item "${gatherItem.id}" with subtype "${item.subtype}".`,
+            `Profession "${profession.id}" references item "${itemId}" with subtype "${item.subtype}".`,
+          )
+        }
+
+        if (
+          item.duration === undefined ||
+          item.exp === undefined ||
+          item.level === undefined
+        ) {
+          throw new Error(
+            `Profession item "${itemId}" must define duration, exp, and level.`,
           )
         }
       }

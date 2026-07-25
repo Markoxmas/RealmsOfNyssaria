@@ -57,7 +57,11 @@ export function PlaceTasksPage() {
 
         {professionGroups.map(({ profession, items }) => (
           <ActivityAccordion key={profession.id} title={profession.name}>
-            <ProfessionTaskForm professionName={profession.name} items={items} />
+            <ProfessionTaskForm
+              professionId={profession.id}
+              professionName={profession.name}
+              items={items}
+            />
           </ActivityAccordion>
         ))}
 

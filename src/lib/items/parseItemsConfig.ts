@@ -12,6 +12,18 @@ type RawItemsConfig = {
   items?: unknown
 }
 
+function isPositiveInteger(value: unknown): value is number {
+  return typeof value === 'number' && Number.isInteger(value) && value > 0
+}
+
+function isPositiveDuration(value: unknown): value is number {
+  return typeof value === 'number' && Number.isFinite(value) && value > 0
+}
+
+function isNonNegativeInteger(value: unknown): value is number {
+  return typeof value === 'number' && Number.isInteger(value) && value >= 0
+}
+
 function isItem(value: unknown): value is Item {
   if (typeof value !== 'object' || value === null) {
     return false
@@ -25,11 +37,11 @@ function isItem(value: unknown): value is Item {
     item.subtype === undefined || (typeof item.subtype === 'string' && item.subtype.length > 0)
   const hasValidClassId = item.classId === undefined || isCharacterClassId(item.classId)
   const hasValidRequiredLevel =
-    item.requiredLevel === undefined ||
-    (typeof item.requiredLevel === 'number' &&
-      Number.isInteger(item.requiredLevel) &&
-      item.requiredLevel > 0)
+    item.requiredLevel === undefined || isPositiveInteger(item.requiredLevel)
   const hasValidRarity = item.rarity === undefined || isItemRarity(item.rarity)
+  const hasValidDuration = item.duration === undefined || isPositiveDuration(item.duration)
+  const hasValidExp = item.exp === undefined || isNonNegativeInteger(item.exp)
+  const hasValidLevel = item.level === undefined || isPositiveInteger(item.level)
 
   if (
     typeof item.id !== 'string' ||
@@ -45,6 +57,9 @@ function isItem(value: unknown): value is Item {
     !hasValidClassId ||
     !hasValidRequiredLevel ||
     !hasValidRarity ||
+    !hasValidDuration ||
+    !hasValidExp ||
+    !hasValidLevel ||
     !isOptionalAttributeStat(item.str) ||
     !isOptionalAttributeStat(item.sta) ||
     !isOptionalAttributeStat(item.int) ||
@@ -58,6 +73,12 @@ function isItem(value: unknown): value is Item {
       return false
     }
     if (item.subtype !== undefined && !isEquipmentItemSubtype(item.subtype)) {
+      return false
+    }
+  }
+
+  if (item.type === 'profession') {
+    if (!isPositiveDuration(item.duration) || !isNonNegativeInteger(item.exp) || !isPositiveInteger(item.level)) {
       return false
     }
   }

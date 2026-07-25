@@ -1,23 +1,31 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { useAppDispatch } from '@/app/hooks'
+import { useAppDispatch, useAppSelector } from '@/app/hooks'
 import { GatherItemAmountRow } from '@/components/professions/GatherItemAmountRow'
+import { selectProfessionLevel } from '@/features/professions/professionsSlice'
 import { gatherQueued } from '@/features/tasks/tasksSlice'
 import type { ProfessionGatherItem } from '@/types/professions/professionGatherItem'
 
 type ProfessionTaskFormProps = {
+  professionId: string
   professionName: string
   items: ProfessionGatherItem[]
 }
 
-export function ProfessionTaskForm({ professionName, items }: ProfessionTaskFormProps) {
+export function ProfessionTaskForm({
+  professionId,
+  professionName,
+  items,
+}: ProfessionTaskFormProps) {
   const dispatch = useAppDispatch()
   const navigate = useNavigate()
+  const professionLevel = useAppSelector((state) => selectProfessionLevel(state, professionId))
   const [amounts, setAmounts] = useState<Record<string, number>>(() =>
     Object.fromEntries(items.map((item) => [item.id, 0])),
   )
 
-  const hasSelectedAmount = items.some((item) => (amounts[item.id] ?? 0) > 0)
+  const unlockedItems = items.filter((item) => professionLevel >= item.level)
+  const hasSelectedAmount = unlockedItems.some((item) => (amounts[item.id] ?? 0) > 0)
 
   function handleStart() {
     if (!hasSelectedAmount) {
@@ -28,7 +36,7 @@ export function ProfessionTaskForm({ professionName, items }: ProfessionTaskForm
       gatherQueued({
         professionName,
         queuedAt: Date.now(),
-        items: items.map((item) => ({
+        items: unlockedItems.map((item) => ({
           itemId: item.id,
           itemName: item.name,
           amount: amounts[item.id] ?? 0,
@@ -49,6 +57,7 @@ export function ProfessionTaskForm({ professionName, items }: ProfessionTaskForm
             <GatherItemAmountRow
               item={item}
               amount={amounts[item.id] ?? 0}
+              unlocked={professionLevel >= item.level}
               onAmountChange={(amount) =>
                 setAmounts((current) => ({
                   ...current,

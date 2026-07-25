@@ -3,6 +3,7 @@ import { persistEnabled } from '@/app/persistEnabled'
 import characterReducer from '@/features/character/characterSlice'
 import inventoryReducer from '@/features/inventory/inventorySlice'
 import mapReducer from '@/features/map/mapSlice'
+import professionsReducer from '@/features/professions/professionsSlice'
 import tasksReducer from '@/features/tasks/tasksSlice'
 import { createPersistMiddleware } from '@/lib/persist/createPersistMiddleware'
 import { loadPersistedState } from '@/lib/persist/loadPersistedState'
@@ -29,6 +30,7 @@ export const store = configureStore({
     character: characterReducer,
     inventory: inventoryReducer,
     map: mapReducer,
+    professions: professionsReducer,
     tasks: tasksReducer,
   },
   preloadedState,

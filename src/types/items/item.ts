@@ -31,6 +31,21 @@ export type Item = {
   classId?: CharacterClassId
   /** Optional minimum character level required to equip. */
   requiredLevel?: number
+  /**
+   * Profession gather duration in milliseconds per unit.
+   * Required for profession items.
+   */
+  duration?: number
+  /**
+   * Profession experience granted when gathering one unit.
+   * Required for profession items.
+   */
+  exp?: number
+  /**
+   * Minimum profession level required to gather this item.
+   * Required for profession items.
+   */
+  level?: number
   /** Optional strength bonus (typically on equipment). */
   str?: number
   /** Optional stamina bonus (typically on equipment). */

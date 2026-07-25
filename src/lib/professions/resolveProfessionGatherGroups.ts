@@ -4,7 +4,7 @@ import type { ProfessionGatherGroup } from '@/types/professions/professionGather
 
 /**
  * Groups place item ids under professions.
- * Uses item type/subtype (profession + profession id) and durations from the profession config.
+ * Uses item type/subtype and gather fields (duration, exp, level) from items.yaml.
  */
 export function resolveProfessionGatherGroups(
   placeItemIds: string[],
@@ -12,18 +12,22 @@ export function resolveProfessionGatherGroups(
   itemsById: Record<string, Item>,
 ): ProfessionGatherGroup[] {
   return professionsInOrder.flatMap((profession) => {
-    const durationByItemId = new Map(
-      profession.items.map((gatherItem) => [gatherItem.id, gatherItem.duration]),
-    )
+    const professionItemIds = new Set(profession.items)
 
     const items = placeItemIds.flatMap((itemId) => {
-      const item = itemsById[itemId]
-      if (!item || item.type !== 'profession' || item.subtype !== profession.id) {
+      if (!professionItemIds.has(itemId)) {
         return []
       }
 
-      const duration = durationByItemId.get(itemId)
-      if (duration === undefined) {
+      const item = itemsById[itemId]
+      if (
+        !item ||
+        item.type !== 'profession' ||
+        item.subtype !== profession.id ||
+        item.duration === undefined ||
+        item.exp === undefined ||
+        item.level === undefined
+      ) {
         return []
       }
 
@@ -31,7 +35,9 @@ export function resolveProfessionGatherGroups(
         {
           id: item.id,
           name: item.name,
-          duration,
+          duration: item.duration,
+          exp: item.exp,
+          level: item.level,
         },
       ]
     })
