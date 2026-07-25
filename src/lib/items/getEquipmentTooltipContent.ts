@@ -1,9 +1,15 @@
+import { canEquipItemForClass } from '@/lib/character/canEquipItemForClass'
+import { canEquipItemForLevel } from '@/lib/character/canEquipItemForLevel'
 import { characterClassLabel } from '@/lib/character/characterClassLabel'
 import type { EquipmentTooltipContent } from '@/types/items/equipmentTooltipContent'
+import type { EquipmentTooltipContext } from '@/types/items/equipmentTooltipContext'
 import type { Item } from '@/types/items/item'
 
 /** Builds tooltip lines for an equipment item. */
-export function getEquipmentTooltipContent(item: Item): EquipmentTooltipContent | null {
+export function getEquipmentTooltipContent(
+  item: Item,
+  context: EquipmentTooltipContext,
+): EquipmentTooltipContent | null {
   if (item.type !== 'equipment') {
     return null
   }
@@ -25,6 +31,17 @@ export function getEquipmentTooltipContent(item: Item): EquipmentTooltipContent 
   return {
     name: item.name,
     stats,
-    classRestriction: item.classId ? characterClassLabel(item.classId) : undefined,
+    classRestriction: item.classId
+      ? {
+          label: `Requires ${characterClassLabel(item.classId)}`,
+          met: canEquipItemForClass(item, context.classId),
+        }
+      : undefined,
+    levelRestriction: item.requiredLevel !== undefined
+      ? {
+          label: `Requires Level ${item.requiredLevel}`,
+          met: canEquipItemForLevel(item, context.level),
+        }
+      : undefined,
   }
 }

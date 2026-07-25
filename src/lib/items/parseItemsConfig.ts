@@ -22,6 +22,11 @@ function isItem(value: unknown): value is Item {
   const hasValidSubtype =
     item.subtype === undefined || (typeof item.subtype === 'string' && item.subtype.length > 0)
   const hasValidClassId = item.classId === undefined || isCharacterClassId(item.classId)
+  const hasValidRequiredLevel =
+    item.requiredLevel === undefined ||
+    (typeof item.requiredLevel === 'number' &&
+      Number.isInteger(item.requiredLevel) &&
+      item.requiredLevel > 0)
 
   if (
     typeof item.id !== 'string' ||
@@ -34,6 +39,7 @@ function isItem(value: unknown): value is Item {
     item.icon.length === 0 ||
     !hasValidMaxStack ||
     !hasValidClassId ||
+    !hasValidRequiredLevel ||
     !isOptionalAttributeStat(item.str) ||
     !isOptionalAttributeStat(item.sta) ||
     !isOptionalAttributeStat(item.int) ||

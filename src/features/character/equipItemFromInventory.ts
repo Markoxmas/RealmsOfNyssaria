@@ -2,6 +2,7 @@ import type { AppThunk } from '@/app/store'
 import { defaultItemsById } from '@/config/default/items'
 import { equipmentEquipped } from '@/features/character/equipmentEquipped'
 import { canEquipItemForClass } from '@/lib/character/canEquipItemForClass'
+import { canEquipItemForLevel } from '@/lib/character/canEquipItemForLevel'
 import { equipmentSlotItemSubtype } from '@/lib/character/equipmentSlotItemSubtype'
 import type { EquipmentSlotId } from '@/types/character/equipmentSlotId'
 
@@ -19,12 +20,13 @@ export function equipItemFromInventory(args: {
     }
 
     const item = defaultItemsById[args.itemId]
-    const characterClassId = state.character.character.classId
+    const character = state.character.character
     if (
       !item ||
       item.type !== 'equipment' ||
       item.subtype !== equipmentSlotItemSubtype(args.slotId) ||
-      !canEquipItemForClass(item, characterClassId)
+      !canEquipItemForClass(item, character.classId) ||
+      !canEquipItemForLevel(item, character.level)
     ) {
       return
     }
@@ -34,7 +36,7 @@ export function equipItemFromInventory(args: {
         slotId: args.slotId,
         inventorySlotIndex: args.inventorySlotIndex,
         itemId: args.itemId,
-        replacedItemId: state.character.character.equipment[args.slotId]?.itemId ?? null,
+        replacedItemId: character.equipment[args.slotId]?.itemId ?? null,
       }),
     )
   }

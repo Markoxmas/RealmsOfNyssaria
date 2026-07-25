@@ -25,6 +25,7 @@ export function EquipItemModal({ slotId, onClose }: EquipItemModalProps) {
     slots,
     slotId,
     character.classId,
+    character.level,
     defaultItemsById,
   )
   const canEquip = selectedInventorySlotIndex !== null

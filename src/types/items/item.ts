@@ -18,6 +18,8 @@ export type Item = {
   maxStack?: number
   /** Optional class restriction; when set, only that class can equip the item. */
   classId?: CharacterClassId
+  /** Optional minimum character level required to equip. */
+  requiredLevel?: number
   /** Optional strength bonus (typically on equipment). */
   str?: number
   /** Optional stamina bonus (typically on equipment). */

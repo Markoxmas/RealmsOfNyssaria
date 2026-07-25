@@ -8,6 +8,10 @@ type EquipmentTooltipProps = {
   tooltipRef: RefObject<HTMLDivElement | null>
 }
 
+function restrictionClassName(met: boolean): string {
+  return met ? 'text-stone-100' : 'text-red-400'
+}
+
 export function EquipmentTooltip({ content, left, top, tooltipRef }: EquipmentTooltipProps) {
   return (
     <div
@@ -26,8 +30,16 @@ export function EquipmentTooltip({ content, left, top, tooltipRef }: EquipmentTo
         </ul>
       ) : null}
 
+      {content.levelRestriction ? (
+        <p className={`mt-2 text-sm ${restrictionClassName(content.levelRestriction.met)}`}>
+          {content.levelRestriction.label}
+        </p>
+      ) : null}
+
       {content.classRestriction ? (
-        <p className="mt-2 text-sm text-stone-300">Requires {content.classRestriction}</p>
+        <p className={`mt-2 text-sm ${restrictionClassName(content.classRestriction.met)}`}>
+          {content.classRestriction.label}
+        </p>
       ) : null}
     </div>
   )

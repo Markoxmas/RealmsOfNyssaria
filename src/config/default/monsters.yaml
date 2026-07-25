@@ -53,3 +53,5 @@ monsters:
         dropRate: 0.1
       - id: trinket
         dropRate: 0.1
+      - id: veteran-ring
+        dropRate: 0.1

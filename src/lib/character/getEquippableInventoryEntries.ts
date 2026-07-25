@@ -1,4 +1,5 @@
 import { canEquipItemForClass } from '@/lib/character/canEquipItemForClass'
+import { canEquipItemForLevel } from '@/lib/character/canEquipItemForLevel'
 import { equipmentSlotItemSubtype } from '@/lib/character/equipmentSlotItemSubtype'
 import type { CharacterClassId } from '@/types/character/characterClassId'
 import type { EquippableInventoryEntry } from '@/types/character/equippableInventoryEntry'
@@ -11,6 +12,7 @@ export function getEquippableInventoryEntries(
   slots: InventorySlot[],
   slotId: EquipmentSlotId,
   classId: CharacterClassId,
+  characterLevel: number,
   itemsById: Record<string, Item>,
 ): EquippableInventoryEntry[] {
   const subtype = equipmentSlotItemSubtype(slotId)
@@ -25,7 +27,8 @@ export function getEquippableInventoryEntries(
       !item ||
       item.type !== 'equipment' ||
       item.subtype !== subtype ||
-      !canEquipItemForClass(item, classId)
+      !canEquipItemForClass(item, classId) ||
+      !canEquipItemForLevel(item, characterLevel)
     ) {
       return []
     }

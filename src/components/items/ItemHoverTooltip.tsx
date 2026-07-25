@@ -6,9 +6,12 @@ import {
   type ReactNode,
 } from 'react'
 import { createPortal } from 'react-dom'
+import { useAppSelector } from '@/app/hooks'
 import { EquipmentTooltip } from '@/components/items/EquipmentTooltip'
+import { selectCharacter } from '@/features/character/characterSlice'
 import { getEquipmentTooltipContent } from '@/lib/items/getEquipmentTooltipContent'
 import { resolveTooltipPosition } from '@/lib/ui/resolveTooltipPosition'
+import type { EquipmentTooltipContent } from '@/types/items/equipmentTooltipContent'
 import type { Item } from '@/types/items/item'
 
 type ItemHoverTooltipProps = {
@@ -18,12 +21,13 @@ type ItemHoverTooltipProps = {
 }
 
 type TooltipState = {
-  content: NonNullable<ReturnType<typeof getEquipmentTooltipContent>>
+  content: EquipmentTooltipContent
   cursorX: number
   cursorY: number
 }
 
 export function ItemHoverTooltip({ item, children, className }: ItemHoverTooltipProps) {
+  const character = useAppSelector(selectCharacter)
   const [tooltip, setTooltip] = useState<TooltipState | null>(null)
   const [position, setPosition] = useState({ left: 0, top: 0 })
   const tooltipRef = useRef<HTMLDivElement>(null)
@@ -51,7 +55,10 @@ export function ItemHoverTooltip({ item, children, className }: ItemHoverTooltip
       return
     }
 
-    const content = getEquipmentTooltipContent(item)
+    const content = getEquipmentTooltipContent(item, {
+      classId: character.classId,
+      level: character.level,
+    })
     if (!content) {
       return
     }
