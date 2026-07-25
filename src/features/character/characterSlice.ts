@@ -4,6 +4,7 @@ import { equipmentEquipped } from '@/features/character/equipmentEquipped'
 import { battleKillsCompleted } from '@/features/tasks/battleKillsCompleted'
 import { applyCharacterExpGain } from '@/lib/character/applyCharacterExpGain'
 import { createInitialCharacter } from '@/lib/character/createInitialCharacter'
+import { recalculateCharacterCombatStats } from '@/lib/character/recalculateCharacterCombatStats'
 import type { Character } from '@/types/character/character'
 
 type CharacterState = {
@@ -20,8 +21,20 @@ const characterSlice = createSlice({
   reducers: {},
   extraReducers: (builder) => {
     builder.addCase(equipmentEquipped, (state, action) => {
+      const previousTotalHp = state.character.totalHp
+
       state.character.equipment[action.payload.slotId] = {
         itemId: action.payload.itemId,
+      }
+
+      state.character = recalculateCharacterCombatStats(state.character)
+
+      const hpGain = state.character.totalHp - previousTotalHp
+      if (hpGain > 0) {
+        state.character.hp = Math.min(
+          state.character.totalHp,
+          state.character.hp + hpGain,
+        )
       }
     })
     builder.addCase(battleKillsCompleted, (state, action) => {

@@ -1,22 +1,33 @@
+import { defaultItemsById } from '@/config/default/items'
 import { calculateAttackIntervalMs } from '@/lib/character/calculateAttackIntervalMs'
 import { characterClassLabel } from '@/lib/character/characterClassLabel'
 import { damageTypeLabel } from '@/lib/character/damageTypeLabel'
 import { formatPercentStat } from '@/lib/character/formatPercentStat'
 import { getClassDamageType } from '@/lib/character/getClassDamageType'
+import { getEquipmentAttributeBonuses } from '@/lib/character/getEquipmentAttributeBonuses'
 import type { Character } from '@/types/character/character'
 import type { CharacterStatRow } from '@/types/character/characterStatRow'
+
+function formatAttributeWithBonus(base: number, bonus: number): string {
+  if (bonus === 0) {
+    return String(base)
+  }
+
+  return `${base + bonus} (${base} + ${bonus})`
+}
 
 /** Builds display rows for the character stats table. */
 export function getCharacterStatRows(character: Character): CharacterStatRow[] {
   const attackIntervalMs = calculateAttackIntervalMs(character.baseSpeed, character.atkSpeed)
+  const bonuses = getEquipmentAttributeBonuses(character.equipment, defaultItemsById)
 
   return [
     { label: 'Class', value: characterClassLabel(character.classId) },
     { label: 'Damage type', value: damageTypeLabel(getClassDamageType(character.classId)) },
-    { label: 'STR', value: String(character.str) },
-    { label: 'STA', value: String(character.sta) },
-    { label: 'INT', value: String(character.int) },
-    { label: 'DEX', value: String(character.dex) },
+    { label: 'STR', value: formatAttributeWithBonus(character.str, bonuses.str) },
+    { label: 'STA', value: formatAttributeWithBonus(character.sta, bonuses.sta) },
+    { label: 'INT', value: formatAttributeWithBonus(character.int, bonuses.int) },
+    { label: 'DEX', value: formatAttributeWithBonus(character.dex, bonuses.dex) },
     { label: 'ATK', value: String(character.atk) },
     { label: 'DEF', value: String(character.def) },
     { label: 'Max HP', value: String(character.totalHp) },

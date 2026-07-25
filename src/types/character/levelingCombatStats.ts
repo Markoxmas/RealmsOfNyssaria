@@ -7,10 +7,15 @@ export type LevelingCombatStats = {
   exp: number
   baseExp: number
   expConst: number
+  /** Base attributes from leveling (equipment bonuses are separate). */
   str: number
   sta: number
   int: number
   dex: number
+  equipmentStr: number
+  equipmentSta: number
+  equipmentInt: number
+  equipmentDex: number
   baseHp: number
   hpConst: number
   baseAtk: number

@@ -18,17 +18,17 @@ monsters:
     exp: 30
     drops:
       - id: necklace
-        dropRate: 0.55
+        dropRate: 0.1
       - id: ring
-        dropRate: 0.55
+        dropRate: 0.1
       - id: helmet
-        dropRate: 0.55
+        dropRate: 0.1
       - id: shoulder-pads
-        dropRate: 0.55
+        dropRate: 0.1
       - id: chest
-        dropRate: 0.55
+        dropRate: 0.1
       - id: gauntlet
-        dropRate: 0.55
+        dropRate: 0.1
   - id: pirate
     name: Pirate
     level: 7
@@ -42,14 +42,14 @@ monsters:
     exp: 70
     drops:
       - id: greaves
-        dropRate: 0.55
+        dropRate: 0.1
       - id: sword
-        dropRate: 0.55
+        dropRate: 0.1
       - id: bow
-        dropRate: 0.55
+        dropRate: 0.1
       - id: cloak
-        dropRate: 0.55
+        dropRate: 0.1
       - id: boots
-        dropRate: 0.55
+        dropRate: 0.1
       - id: trinket
-        dropRate: 0.55
+        dropRate: 0.1

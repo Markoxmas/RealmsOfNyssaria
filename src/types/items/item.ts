@@ -15,4 +15,12 @@ export type Item = {
   icon: string
   /** Maximum units per inventory slot. Defaults to 9999. Use 1 for unstackable items. */
   maxStack?: number
+  /** Optional strength bonus (typically on equipment). */
+  str?: number
+  /** Optional stamina bonus (typically on equipment). */
+  sta?: number
+  /** Optional intellect bonus (typically on equipment). */
+  int?: number
+  /** Optional dexterity bonus (typically on equipment). */
+  dex?: number
 }

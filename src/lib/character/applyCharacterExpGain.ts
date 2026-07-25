@@ -1,8 +1,12 @@
+import { defaultItemsById } from '@/config/default/items'
 import { applyExpGain } from '@/lib/character/applyExpGain'
+import { getEquipmentAttributeBonuses } from '@/lib/character/getEquipmentAttributeBonuses'
 import type { Character } from '@/types/character/character'
 
 /** Applies experience to a character and resolves level-ups. */
 export function applyCharacterExpGain(character: Character, gainedExp: number): Character {
+  const equipmentBonuses = getEquipmentAttributeBonuses(character.equipment, defaultItemsById)
+
   const leveled = applyExpGain(
     {
       classId: character.classId,
@@ -14,6 +18,10 @@ export function applyCharacterExpGain(character: Character, gainedExp: number): 
       sta: character.sta,
       int: character.int,
       dex: character.dex,
+      equipmentStr: equipmentBonuses.str,
+      equipmentSta: equipmentBonuses.sta,
+      equipmentInt: equipmentBonuses.int,
+      equipmentDex: equipmentBonuses.dex,
       baseHp: character.baseHp,
       hpConst: character.hpConst,
       baseAtk: character.baseAtk,

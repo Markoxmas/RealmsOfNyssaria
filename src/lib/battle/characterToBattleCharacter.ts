@@ -1,10 +1,14 @@
+import { defaultItemsById } from '@/config/default/items'
 import { calculateAttackIntervalMs } from '@/lib/character/calculateAttackIntervalMs'
 import { getClassDamageType } from '@/lib/character/getClassDamageType'
+import { getEquipmentAttributeBonuses } from '@/lib/character/getEquipmentAttributeBonuses'
 import type { BattleCharacter } from '@/types/battle/battleCharacter'
 import type { Character } from '@/types/character/character'
 
 /** Snapshots character combat and leveling stats for battle simulation. */
 export function characterToBattleCharacter(character: Character): BattleCharacter {
+  const equipmentBonuses = getEquipmentAttributeBonuses(character.equipment, defaultItemsById)
+
   return {
     classId: character.classId,
     damageType: getClassDamageType(character.classId),
@@ -16,6 +20,10 @@ export function characterToBattleCharacter(character: Character): BattleCharacte
     sta: character.sta,
     int: character.int,
     dex: character.dex,
+    equipmentStr: equipmentBonuses.str,
+    equipmentSta: equipmentBonuses.sta,
+    equipmentInt: equipmentBonuses.int,
+    equipmentDex: equipmentBonuses.dex,
     baseHp: character.baseHp,
     hpConst: character.hpConst,
     baseAtk: character.baseAtk,

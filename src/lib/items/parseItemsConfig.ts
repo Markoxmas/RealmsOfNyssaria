@@ -1,6 +1,7 @@
 import { parse } from 'yaml'
 import { isEquipmentItemSubtype } from '@/lib/items/isEquipmentItemSubtype'
 import { isItemType } from '@/lib/items/isItemType'
+import { isOptionalAttributeStat } from '@/lib/items/isOptionalAttributeStat'
 import type { Item } from '@/types/items/item'
 import type { ItemsConfig } from '@/types/items/itemsConfig'
 
@@ -29,7 +30,11 @@ function isItem(value: unknown): value is Item {
     !hasValidSubtype ||
     typeof item.icon !== 'string' ||
     item.icon.length === 0 ||
-    !hasValidMaxStack
+    !hasValidMaxStack ||
+    !isOptionalAttributeStat(item.str) ||
+    !isOptionalAttributeStat(item.sta) ||
+    !isOptionalAttributeStat(item.int) ||
+    !isOptionalAttributeStat(item.dex)
   ) {
     return false
   }

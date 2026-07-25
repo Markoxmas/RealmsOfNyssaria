@@ -3,12 +3,13 @@ import { calculateCharacterAtk } from '@/lib/character/calculateCharacterAtk'
 import { calculateCharacterDef } from '@/lib/character/calculateCharacterDef'
 import { calculateCharacterTotalHp } from '@/lib/character/calculateCharacterTotalHp'
 import { expRequiredForLevel } from '@/lib/character/expRequiredForLevel'
+import { getEffectiveAttributes } from '@/lib/character/getEffectiveAttributes'
 import { growAttributesForLevelUp } from '@/lib/character/growAttributesForLevelUp'
 import type { LevelingCombatStats } from '@/types/character/levelingCombatStats'
 
 /**
  * Applies experience and resolves any level-ups.
- * On level-up: attributes grow, combat stats recalculate, HP fully restores.
+ * On level-up: base attributes grow, combat stats recalculate with equipment, HP fully restores.
  */
 export function applyExpGain<T extends LevelingCombatStats>(stats: T, gainedExp: number): T {
   if (gainedExp <= 0) {
@@ -33,18 +34,30 @@ export function applyExpGain<T extends LevelingCombatStats>(stats: T, gainedExp:
       },
       next.classId,
     )
-    const maxHp = calculateCharacterTotalHp({
-      baseHp: next.baseHp,
-      hpConst: next.hpConst,
-      level,
-      sta: attributes.sta,
-    })
-    const atk = calculateCharacterAtk({
-      classId: next.classId,
+    const effective = getEffectiveAttributes({
       str: attributes.str,
       sta: attributes.sta,
       int: attributes.int,
       dex: attributes.dex,
+      bonuses: {
+        str: next.equipmentStr,
+        sta: next.equipmentSta,
+        int: next.equipmentInt,
+        dex: next.equipmentDex,
+      },
+    })
+    const maxHp = calculateCharacterTotalHp({
+      baseHp: next.baseHp,
+      hpConst: next.hpConst,
+      level,
+      sta: effective.sta,
+    })
+    const atk = calculateCharacterAtk({
+      classId: next.classId,
+      str: effective.str,
+      sta: effective.sta,
+      int: effective.int,
+      dex: effective.dex,
       baseAtk: next.baseAtk,
       atkConst: next.atkConst,
       level,
@@ -53,7 +66,7 @@ export function applyExpGain<T extends LevelingCombatStats>(stats: T, gainedExp:
       baseDef: next.baseDef,
       defConst: next.defConst,
       level,
-      sta: attributes.sta,
+      sta: effective.sta,
     })
 
     next = {
