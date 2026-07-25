@@ -2,6 +2,7 @@ import { ItemHoverTooltip } from '@/components/items/ItemHoverTooltip'
 import { defaultItemsById } from '@/config/default/items'
 import { equipmentSlotLabel } from '@/lib/character/equipmentSlotLabel'
 import { itemIconUrl } from '@/lib/inventory/itemIconUrl'
+import { itemRarityBorderClassName } from '@/lib/items/itemRarityBorderClassName'
 import type { EquipmentSlot } from '@/types/character/equipmentSlot'
 import type { EquipmentSlotId } from '@/types/character/equipmentSlotId'
 
@@ -15,6 +16,9 @@ export function CharacterEquipmentSlot({ slotId, slot, onSelect }: CharacterEqui
   const label = equipmentSlotLabel(slotId)
   const item = slot ? defaultItemsById[slot.itemId] : undefined
   const isEmpty = slot === null
+  const borderClassName = isEmpty
+    ? 'border-stone-700/70 hover:border-stone-500'
+    : itemRarityBorderClassName(item?.rarity)
 
   return (
     <div className="flex w-16 flex-col items-center gap-1">
@@ -22,7 +26,7 @@ export function CharacterEquipmentSlot({ slotId, slot, onSelect }: CharacterEqui
         <button
           type="button"
           onClick={() => onSelect(slotId)}
-          className="flex aspect-square w-full items-center justify-center rounded-sm border border-stone-700/70 bg-stone-950/40 p-1 transition-colors hover:border-stone-500"
+          className={`flex aspect-square w-full items-center justify-center rounded-sm border bg-stone-950/40 p-1 transition-colors ${borderClassName}`}
           aria-label={isEmpty ? `${label}, empty` : `${label}, ${item?.name ?? slot.itemId}`}
         >
           {item ? (

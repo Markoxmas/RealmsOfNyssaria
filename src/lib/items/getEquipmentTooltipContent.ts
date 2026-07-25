@@ -28,8 +28,13 @@ export function getEquipmentTooltipContent(
     stats.push(`+${item.dex} DEX`)
   }
 
+  if (item.rarity === undefined) {
+    return null
+  }
+
   return {
     name: item.name,
+    rarity: item.rarity,
     stats,
     classRestriction: item.classId
       ? {

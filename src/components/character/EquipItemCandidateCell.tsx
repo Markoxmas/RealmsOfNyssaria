@@ -1,5 +1,6 @@
 import { ItemHoverTooltip } from '@/components/items/ItemHoverTooltip'
 import { itemIconUrl } from '@/lib/inventory/itemIconUrl'
+import { itemRarityBorderClassName } from '@/lib/items/itemRarityBorderClassName'
 import type { EquippableInventoryEntry } from '@/types/character/equippableInventoryEntry'
 
 type EquipItemCandidateCellProps = {
@@ -9,16 +10,16 @@ type EquipItemCandidateCellProps = {
 }
 
 export function EquipItemCandidateCell({ entry, selected, onToggle }: EquipItemCandidateCellProps) {
+  const borderClassName = selected
+    ? 'border-amber-400'
+    : itemRarityBorderClassName(entry.item.rarity)
+
   return (
     <ItemHoverTooltip item={entry.item}>
       <button
         type="button"
         onClick={onToggle}
-        className={`relative aspect-square w-16 rounded-sm border bg-stone-950/40 p-1 transition-colors ${
-          selected
-            ? 'border-amber-400'
-            : 'border-stone-700/70 hover:border-stone-500'
-        }`}
+        className={`relative aspect-square w-16 rounded-sm border bg-stone-950/40 p-1 transition-colors ${borderClassName}`}
         aria-pressed={selected}
         aria-label={
           entry.amount > 1 ? `${entry.item.name} x${entry.amount}` : entry.item.name

@@ -1,4 +1,5 @@
 import type { RefObject } from 'react'
+import { itemRarityTextClassName } from '@/lib/items/itemRarityTextClassName'
 import type { EquipmentTooltipContent } from '@/types/items/equipmentTooltipContent'
 
 type EquipmentTooltipProps = {
@@ -9,7 +10,8 @@ type EquipmentTooltipProps = {
 }
 
 function restrictionClassName(met: boolean): string {
-  return met ? 'text-stone-100' : 'text-red-400'
+  // Darker red for unmet restrictions so unique (bright red) rarity stays distinct.
+  return met ? 'text-stone-100' : 'text-red-800'
 }
 
 export function EquipmentTooltip({ content, left, top, tooltipRef }: EquipmentTooltipProps) {
@@ -20,7 +22,9 @@ export function EquipmentTooltip({ content, left, top, tooltipRef }: EquipmentTo
       className="pointer-events-none fixed z-[100] w-56 rounded-sm border border-amber-800/50 bg-stone-950/95 px-3 py-2 shadow-lg"
       style={{ left, top }}
     >
-      <p className="font-serif text-base text-amber-100">{content.name}</p>
+      <p className={`font-serif text-base ${itemRarityTextClassName(content.rarity)}`}>
+        {content.name}
+      </p>
 
       {content.stats.length > 0 ? (
         <ul className="mt-2 flex flex-col gap-0.5 text-sm text-emerald-300/90">

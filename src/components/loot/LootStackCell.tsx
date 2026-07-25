@@ -1,5 +1,6 @@
 import { ItemHoverTooltip } from '@/components/items/ItemHoverTooltip'
 import { itemIconUrl } from '@/lib/inventory/itemIconUrl'
+import { itemRarityBorderClassName } from '@/lib/items/itemRarityBorderClassName'
 import type { Item } from '@/types/items/item'
 
 type LootStackCellProps = {
@@ -11,10 +12,12 @@ type LootStackCellProps = {
 
 /** Inventory-style stack cell used for loot previews. */
 export function LootStackCell({ name, icon, amount, item }: LootStackCellProps) {
+  const borderClassName = itemRarityBorderClassName(item?.rarity)
+
   return (
     <ItemHoverTooltip item={item}>
       <div
-        className="relative aspect-square w-16 rounded-sm border border-stone-700/70 bg-stone-950/40 p-1"
+        className={`relative aspect-square w-16 rounded-sm border bg-stone-950/40 p-1 ${borderClassName}`}
         aria-label={amount > 1 ? `${name} x${amount}` : name}
       >
         <img

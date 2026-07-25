@@ -1,6 +1,7 @@
 import { ItemHoverTooltip } from '@/components/items/ItemHoverTooltip'
 import { defaultItemsById } from '@/config/default/items'
 import { itemIconUrl } from '@/lib/inventory/itemIconUrl'
+import { itemRarityBorderClassName } from '@/lib/items/itemRarityBorderClassName'
 import type { InventorySlot } from '@/types/inventory/inventorySlot'
 
 type InventorySlotCellProps = {
@@ -21,11 +22,12 @@ export function InventorySlotCell({ index, slot }: InventorySlotCellProps) {
   const item = defaultItemsById[slot.itemId]
   const name = item?.name ?? slot.itemId
   const icon = item?.icon ?? slot.itemId
+  const borderClassName = itemRarityBorderClassName(item?.rarity)
 
   return (
     <ItemHoverTooltip item={item} className="aspect-square">
       <div
-        className="relative size-full rounded-sm border border-stone-700/70 bg-stone-950/40 p-1"
+        className={`relative size-full rounded-sm border bg-stone-950/40 p-1 ${borderClassName}`}
         aria-label={`Inventory slot ${index + 1}, ${name} x${slot.amount}`}
       >
         <img src={itemIconUrl(icon)} alt="" className="size-full object-contain" draggable={false} />

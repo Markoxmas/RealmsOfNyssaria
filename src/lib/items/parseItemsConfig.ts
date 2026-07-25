@@ -1,6 +1,7 @@
 import { parse } from 'yaml'
 import { isCharacterClassId } from '@/lib/character/isCharacterClassId'
 import { isEquipmentItemSubtype } from '@/lib/items/isEquipmentItemSubtype'
+import { isItemRarity } from '@/lib/items/isItemRarity'
 import { isItemType } from '@/lib/items/isItemType'
 import { isOptionalAttributeStat } from '@/lib/items/isOptionalAttributeStat'
 import type { Item } from '@/types/items/item'
@@ -27,6 +28,7 @@ function isItem(value: unknown): value is Item {
     (typeof item.requiredLevel === 'number' &&
       Number.isInteger(item.requiredLevel) &&
       item.requiredLevel > 0)
+  const hasValidRarity = item.rarity === undefined || isItemRarity(item.rarity)
 
   if (
     typeof item.id !== 'string' ||
@@ -40,6 +42,7 @@ function isItem(value: unknown): value is Item {
     !hasValidMaxStack ||
     !hasValidClassId ||
     !hasValidRequiredLevel ||
+    !hasValidRarity ||
     !isOptionalAttributeStat(item.str) ||
     !isOptionalAttributeStat(item.sta) ||
     !isOptionalAttributeStat(item.int) ||
@@ -48,8 +51,13 @@ function isItem(value: unknown): value is Item {
     return false
   }
 
-  if (item.type === 'equipment' && item.subtype !== undefined && !isEquipmentItemSubtype(item.subtype)) {
-    return false
+  if (item.type === 'equipment') {
+    if (!isItemRarity(item.rarity)) {
+      return false
+    }
+    if (item.subtype !== undefined && !isEquipmentItemSubtype(item.subtype)) {
+      return false
+    }
   }
 
   return true

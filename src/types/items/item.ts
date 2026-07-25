@@ -1,4 +1,5 @@
 import type { CharacterClassId } from '@/types/character/characterClassId'
+import type { ItemRarity } from '@/types/items/itemRarity'
 import type { ItemType } from '@/types/items/itemType'
 
 export type Item = {
@@ -16,6 +17,11 @@ export type Item = {
   icon: string
   /** Maximum units per inventory slot. Defaults to 9999. Use 1 for unstackable items. */
   maxStack?: number
+  /**
+   * Equipment rarity tier (common, uncommon, rare, epic, unique).
+   * Required for equipment items; drives border and tooltip name color.
+   */
+  rarity?: ItemRarity
   /** Optional class restriction; when set, only that class can equip the item. */
   classId?: CharacterClassId
   /** Optional minimum character level required to equip. */
