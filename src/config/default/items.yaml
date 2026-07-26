@@ -1,9 +1,10 @@
 # All game items.
 # id, name, type, icon, and tier are required.
-# type: profession | equipment
+# type: profession | equipment | quest
 # subtype is optional:
 #   - profession items: profession id (woodcutting, mining, ...)
 #   - equipment items: slot family (head, ring, mainHand, ...). ring equips in ring1 or ring2.
+#   - quest items: optional flavor tag; typically obtained from monster kills for quests.
 # tier: non-negative integer (0+). Tier 0 is not shown in UI; T1+ show as badges / tooltip.
 # Gatherable profession items also use:
 #   duration: milliseconds to gather one unit
@@ -61,6 +62,12 @@ items:
     subtype: smithing
     tier: 0
     icon: superSandBar
+    maxStack: 9999
+  - id: monkey-token
+    name: Monkey Token
+    type: quest
+    tier: 0
+    icon: gold
     maxStack: 9999
   - id: necklace
     name: Necklace

@@ -1,2 +1,2 @@
 /** High-level item category. */
-export type ItemType = 'profession' | 'equipment'
+export type ItemType = 'profession' | 'equipment' | 'quest'

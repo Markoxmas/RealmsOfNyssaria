@@ -1,0 +1,72 @@
+# Quest definitions.
+# description: array of paragraphs shown on the quest detail page.
+# assignments:
+#   type: kill | gather | craft | collect
+#     kill    → defeat monsters (targetId = monster id)
+#     gather  → gather profession materials (targetId = item id)
+#     craft   → craft recipes (targetId = craft id from crafting.yaml)
+#     collect → obtain quest items, typically from kills (targetId = item id)
+#   description: objective label without progress, e.g. "Kill 10 pirates"
+#   amount: required count (UI shows description + current/amount)
+# rewards: item stacks from items.yaml
+# exp: character experience granted on completion
+quests:
+  - id: pirate-trouble
+    title: Pirate Trouble
+    description:
+      - Pirates have been raiding the palm-lined shores, and the locals are afraid to gather wood.
+      - Clear out a few of them so travelers can move safely along Palm Beach again.
+    assignments:
+      - type: kill
+        description: Kill 10 pirates
+        targetId: pirate
+        amount: 10
+    rewards:
+      - id: ring
+        amount: 1
+    exp: 150
+
+  - id: timber-for-the-jetty
+    title: Timber for the Jetty
+    description:
+      - The fishing jetty is rotting through after the last storm.
+      - Bring back sturdy palm logs so the carpenters can shore it up before the next tide.
+    assignments:
+      - type: gather
+        description: Gather 20 Palm Logs
+        targetId: palm-log
+        amount: 20
+    rewards:
+      - id: palm-log
+        amount: 5
+    exp: 100
+
+  - id: forge-the-bars
+    title: Forge the Bars
+    description:
+      - The smith needs practice stock before taking on larger commissions.
+      - Smelt sand ore into bars and deliver them to the forge.
+    assignments:
+      - type: craft
+        description: Craft 5 Sand Bars
+        targetId: sand-bar
+        amount: 5
+    rewards:
+      - id: sand-bar
+        amount: 2
+    exp: 120
+
+  - id: monkey-tokens
+    title: Monkey Tokens
+    description:
+      - A curious merchant will trade favors for tokens carried by the beach monkeys.
+      - Collect a handful of monkey tokens from defeated monkeys and bring them back.
+    assignments:
+      - type: collect
+        description: Collect 8 Monkey Tokens
+        targetId: monkey-token
+        amount: 8
+    rewards:
+      - id: sand-ore
+        amount: 10
+    exp: 80

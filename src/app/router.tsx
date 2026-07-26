@@ -7,7 +7,8 @@ import { MapPage } from '@/pages/map/MapPage'
 import { BattlePage } from '@/pages/tasks/BattlePage'
 import { PlaceTasksPage } from '@/pages/tasks/PlaceTasksPage'
 import { ProfessionsPage } from '@/pages/professions/ProfessionsPage'
-import { QuestsPage } from '@/pages/QuestsPage'
+import { QuestPage } from '@/pages/quests/QuestPage'
+import { QuestsPage } from '@/pages/quests/QuestsPage'
 import { TasksPage } from '@/pages/tasks/TasksPage'
 
 export function AppRouter() {
@@ -24,6 +25,7 @@ export function AppRouter() {
           <Route path="inventory" element={<InventoryPage />} />
           <Route path="professions" element={<ProfessionsPage />} />
           <Route path="quests" element={<QuestsPage />} />
+          <Route path="quests/:questId" element={<QuestPage />} />
           <Route path="book-of-knowledge" element={<BookOfKnowledgePage />} />
           <Route path="*" element={<Navigate to="/character" replace />} />
         </Route>
