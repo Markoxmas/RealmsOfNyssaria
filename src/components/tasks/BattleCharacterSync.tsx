@@ -5,10 +5,11 @@ import type { RootState } from '@/app/store'
 import { characterCombatSynced } from '@/features/character/characterCombatSynced'
 import { battleKillsCompleted } from '@/features/tasks/battleKillsCompleted'
 import { getLiveCharacterCombatState } from '@/lib/battle/getLiveCharacterCombatState'
+import { getRealtimeBattleItemDrops } from '@/lib/battle/getRealtimeBattleItemDrops'
 import { getBattleTaskProgress } from '@/lib/tasks/getBattleTaskProgress'
 
 /**
- * Syncs battle kill experience and live HP onto the character
+ * Syncs battle kill experience, quest item drops, and live HP onto the character
  * (including offline catch-up). Mount once near the app root.
  */
 export function BattleCharacterSync() {
@@ -30,15 +31,25 @@ export function BattleCharacterSync() {
 
         const { defeated } = getBattleTaskProgress(task, nowMs)
         const killCount = defeated - task.grantedKills
-        if (killCount > 0) {
-          dispatch(
-            battleKillsCompleted({
-              taskId: task.id,
-              killCount,
-              expAmount: killCount * task.expPerKill,
-            }),
-          )
+        if (killCount <= 0) {
+          continue
         }
+
+        const questItems = getRealtimeBattleItemDrops({
+          task,
+          fromKillIndex: task.grantedKills,
+          toKillIndex: defeated,
+        })
+
+        dispatch(
+          battleKillsCompleted({
+            taskId: task.id,
+            monsterId: task.monsterId,
+            killCount,
+            expAmount: killCount * task.expPerKill,
+            questItems,
+          }),
+        )
       }
 
       const liveCombat = getLiveCharacterCombatState(tasks, nowMs)

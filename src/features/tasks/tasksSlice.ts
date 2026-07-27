@@ -39,6 +39,12 @@ export type BattleQueueMonster = {
   lowGold: number
   highGold: number
   itemDrops: MonsterItemDrop[]
+  collectUntil?: {
+    itemId: string
+    itemName: string
+    amount: number
+    inventoryBaseline: number
+  }
 }
 
 type BattleQueuedPayload = {
@@ -110,7 +116,19 @@ const tasksSlice = createSlice({
           itemDrops: entry.itemDrops,
           startedAt: cursor,
           nextRandom: () => Math.random(),
+          collectUntil: entry.collectUntil
+            ? {
+                itemId: entry.collectUntil.itemId,
+                amount: entry.collectUntil.amount,
+              }
+            : undefined,
         })
+
+        if (simulation.battlesCompleted <= 0) {
+          character = simulation.characterAtEnd
+          cursor = simulation.endedAt
+          continue
+        }
 
         const battleTask: BattleTask = {
           kind: 'battle',
@@ -129,6 +147,15 @@ const tasksSlice = createSlice({
           events: simulation.events,
           outcome: simulation.outcome,
           drops: simulation.drops,
+          dropsByKill: simulation.dropsByKill,
+          collectGoal: entry.collectUntil
+            ? {
+                itemId: entry.collectUntil.itemId,
+                itemName: entry.collectUntil.itemName,
+                amount: entry.collectUntil.amount,
+                inventoryBaseline: entry.collectUntil.inventoryBaseline,
+              }
+            : undefined,
         }
 
         state.items.push(battleTask)

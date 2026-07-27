@@ -1,18 +1,76 @@
-import { Link, Navigate, useParams } from 'react-router-dom'
+import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
+import { useAppDispatch, useAppSelector } from '@/app/hooks'
 import { QuestAssignmentRow } from '@/components/quests/QuestAssignmentRow'
 import { QuestRewardList } from '@/components/quests/QuestRewardList'
+import { defaultProfessionsConfig } from '@/config/default/professions'
 import { defaultQuestsById } from '@/config/default/quests'
+import { selectCharacter } from '@/features/character/characterSlice'
+import { completeQuest } from '@/features/quests/completeQuest'
+import { createTaskFromQuestAssignment } from '@/features/quests/createTaskFromQuestAssignment'
+import { questAccepted } from '@/features/quests/questAccepted'
+import { selectQuestEntry } from '@/features/quests/questsSlice'
+import { selectInventorySlots } from '@/features/inventory/inventorySlice'
+import { selectProfessionLevel } from '@/features/professions/professionsSlice'
+import { areQuestAssignmentsComplete } from '@/lib/quests/areQuestAssignmentsComplete'
+import { canCreateQuestAssignmentTask } from '@/lib/quests/canCreateQuestAssignmentTask'
+import { getQuestAssignmentProgress } from '@/lib/quests/getQuestAssignmentProgress'
 
 export function QuestPage() {
   const { questId } = useParams()
+  const dispatch = useAppDispatch()
+  const navigate = useNavigate()
+  const slots = useAppSelector(selectInventorySlots)
+  const character = useAppSelector(selectCharacter)
+  const professionLevels = useAppSelector((state) =>
+    Object.fromEntries(
+      defaultProfessionsConfig.professions.map((profession) => [
+        profession.id,
+        selectProfessionLevel(state, profession.id),
+      ]),
+    ),
+  )
+  const entry = useAppSelector((state) =>
+    questId ? selectQuestEntry(state, questId) : undefined,
+  )
 
   if (!questId) {
     return <Navigate to="/quests" replace />
   }
 
-  const quest = defaultQuestsById[questId]
+  const resolvedQuestId = questId
+  const quest = defaultQuestsById[resolvedQuestId]
   if (!quest) {
     return <Navigate to="/quests" replace />
+  }
+
+  const status = entry?.status
+  const canComplete =
+    status === 'ongoing' &&
+    areQuestAssignmentsComplete({
+      quest,
+      entry,
+      slots,
+    })
+
+  function handleAccept() {
+    dispatch(questAccepted({ questId: resolvedQuestId }))
+  }
+
+  function handleComplete() {
+    dispatch(completeQuest(resolvedQuestId))
+  }
+
+  function handleCreateTask(assignmentIndex: number) {
+    const queued = dispatch(
+      createTaskFromQuestAssignment({
+        questId: resolvedQuestId,
+        assignmentIndex,
+      }),
+    )
+
+    if (queued) {
+      navigate('/tasks')
+    }
   }
 
   return (
@@ -25,6 +83,9 @@ export function QuestPage() {
           ← Quests
         </Link>
         <h1 className="mt-2 font-serif text-2xl text-amber-50 md:text-3xl">{quest.title}</h1>
+        {status === 'completed' ? (
+          <p className="mt-1 text-sm text-emerald-400/90">Completed</p>
+        ) : null}
       </div>
 
       <div className="flex flex-col gap-3">
@@ -38,12 +99,31 @@ export function QuestPage() {
       <div>
         <h2 className="mb-2 text-xs tracking-wide text-stone-500 uppercase">Assignments</h2>
         <ul className="flex flex-col gap-2">
-          {quest.assignments.map((assignment) => (
-            <QuestAssignmentRow
-              key={`${assignment.type}-${assignment.targetId}-${assignment.description}`}
-              assignment={assignment}
-            />
-          ))}
+          {quest.assignments.map((assignment, assignmentIndex) => {
+            const current = getQuestAssignmentProgress({
+              assignment,
+              entry,
+              slots,
+            })
+            const canCreate = canCreateQuestAssignmentTask({
+              assignment,
+              entry,
+              slots,
+              professionLevels,
+              characterHp: character.hp,
+            })
+
+            return (
+              <QuestAssignmentRow
+                key={`${assignment.type}-${assignment.targetId}-${assignment.description}`}
+                assignment={assignment}
+                current={current}
+                showCreateTask={status === 'ongoing'}
+                createTaskDisabled={!canCreate}
+                onCreateTask={() => handleCreateTask(assignmentIndex)}
+              />
+            )
+          })}
         </ul>
       </div>
 
@@ -53,12 +133,26 @@ export function QuestPage() {
       </div>
 
       <div>
-        <button
-          type="button"
-          className="rounded-sm border border-amber-700/60 bg-amber-900/40 px-4 py-2 text-sm text-amber-50 transition-colors hover:bg-amber-800/50"
-        >
-          Accept
-        </button>
+        {status === undefined ? (
+          <button
+            type="button"
+            onClick={handleAccept}
+            className="rounded-sm border border-amber-700/60 bg-amber-900/40 px-4 py-2 text-sm text-amber-50 transition-colors hover:bg-amber-800/50"
+          >
+            Accept
+          </button>
+        ) : null}
+
+        {status === 'ongoing' ? (
+          <button
+            type="button"
+            disabled={!canComplete}
+            onClick={handleComplete}
+            className="rounded-sm border border-amber-700/60 bg-amber-900/40 px-4 py-2 text-sm text-amber-50 transition-colors hover:bg-amber-800/50 disabled:cursor-not-allowed disabled:border-stone-700 disabled:bg-stone-900/40 disabled:text-stone-500"
+          >
+            Complete
+          </button>
+        ) : null}
       </div>
     </section>
   )

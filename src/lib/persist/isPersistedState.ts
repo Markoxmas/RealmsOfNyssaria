@@ -1,6 +1,7 @@
 import type { PersistedState } from '@/types/persist/persistedState'
 import type { BattleEvent } from '@/types/battle/battleEvent'
 import type { CraftStack } from '@/types/crafting/craftStack'
+import type { QuestEntry } from '@/types/quests/questEntry'
 import type { BattleTask } from '@/types/tasks/battleTask'
 import type { CraftTask } from '@/types/tasks/craftTask'
 import type { GatherTask } from '@/types/tasks/gatherTask'
@@ -138,6 +139,40 @@ function isBattleItemDrop(value: unknown): boolean {
   )
 }
 
+function isBattleKillDrops(value: unknown): boolean {
+  if (typeof value !== 'object' || value === null) {
+    return false
+  }
+
+  const kill = value as Record<string, unknown>
+  return (
+    typeof kill.gold === 'number' &&
+    Number.isInteger(kill.gold) &&
+    kill.gold >= 0 &&
+    Array.isArray(kill.items) &&
+    kill.items.every(isBattleItemDrop)
+  )
+}
+
+function isBattleTaskCollectGoal(value: unknown): boolean {
+  if (typeof value !== 'object' || value === null) {
+    return false
+  }
+
+  const goal = value as Record<string, unknown>
+  return (
+    typeof goal.itemId === 'string' &&
+    goal.itemId.length > 0 &&
+    typeof goal.itemName === 'string' &&
+    typeof goal.amount === 'number' &&
+    Number.isInteger(goal.amount) &&
+    goal.amount > 0 &&
+    typeof goal.inventoryBaseline === 'number' &&
+    Number.isInteger(goal.inventoryBaseline) &&
+    goal.inventoryBaseline >= 0
+  )
+}
+
 function isBattleTask(value: unknown): value is BattleTask {
   if (typeof value !== 'object' || value === null) {
     return false
@@ -151,6 +186,8 @@ function isBattleTask(value: unknown): value is BattleTask {
   }
 
   const dropsRecord = drops as Record<string, unknown>
+  const hasValidCollectGoal =
+    task.collectGoal === undefined || isBattleTaskCollectGoal(task.collectGoal)
 
   return (
     task.kind === 'battle' &&
@@ -187,7 +224,32 @@ function isBattleTask(value: unknown): value is BattleTask {
     Number.isInteger(dropsRecord.gold) &&
     dropsRecord.gold >= 0 &&
     Array.isArray(dropsRecord.items) &&
-    dropsRecord.items.every(isBattleItemDrop)
+    dropsRecord.items.every(isBattleItemDrop) &&
+    Array.isArray(task.dropsByKill) &&
+    task.dropsByKill.every(isBattleKillDrops) &&
+    hasValidCollectGoal
+  )
+}
+
+function isQuestEntry(value: unknown): value is QuestEntry {
+  if (typeof value !== 'object' || value === null) {
+    return false
+  }
+
+  const entry = value as Record<string, unknown>
+  const kills = entry.killsByTargetId
+
+  if (typeof kills !== 'object' || kills === null) {
+    return false
+  }
+
+  const killsRecord = kills as Record<string, unknown>
+  const killValuesValid = Object.values(killsRecord).every(
+    (count) => typeof count === 'number' && Number.isInteger(count) && count >= 0,
+  )
+
+  return (
+    (entry.status === 'ongoing' || entry.status === 'completed') && killValuesValid
   )
 }
 
@@ -203,6 +265,7 @@ export function isPersistedState(value: unknown): value is PersistedState {
   const state = value as Record<string, unknown>
   const map = state.map
   const tasks = state.tasks
+  const quests = state.quests
 
   if (typeof map !== 'object' || map === null) {
     return false
@@ -212,8 +275,20 @@ export function isPersistedState(value: unknown): value is PersistedState {
     return false
   }
 
+  if (typeof quests !== 'object' || quests === null) {
+    return false
+  }
+
   const mapRecord = map as Record<string, unknown>
   const tasksRecord = tasks as Record<string, unknown>
+  const questsRecord = quests as Record<string, unknown>
+  const byId = questsRecord.byId
+
+  if (typeof byId !== 'object' || byId === null) {
+    return false
+  }
+
+  const entriesValid = Object.values(byId as Record<string, unknown>).every(isQuestEntry)
 
   return (
     typeof mapRecord.row === 'number' &&
@@ -221,6 +296,7 @@ export function isPersistedState(value: unknown): value is PersistedState {
     typeof mapRecord.col === 'number' &&
     Number.isInteger(mapRecord.col) &&
     Array.isArray(tasksRecord.items) &&
-    tasksRecord.items.every(isTaskItem)
+    tasksRecord.items.every(isTaskItem) &&
+    entriesValid
   )
 }

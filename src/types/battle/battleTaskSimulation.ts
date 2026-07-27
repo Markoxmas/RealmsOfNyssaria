@@ -1,9 +1,10 @@
 import type { BattleCharacter } from '@/types/battle/battleCharacter'
 import type { BattleEvent } from '@/types/battle/battleEvent'
 import type { BattleOutcome } from '@/types/battle/battleOutcome'
+import type { BattleKillDrops } from '@/types/tasks/battleKillDrops'
 import type { BattleTaskDrops } from '@/types/tasks/battleTaskDrops'
 
-/** Full simulation for killing `amount` copies of one monster type. */
+/** Full simulation for killing copies of one monster type. */
 export type BattleTaskSimulation = {
   id: string
   monsterId: string
@@ -17,5 +18,8 @@ export type BattleTaskSimulation = {
   characterAtEnd: BattleCharacter
   battlesCompleted: number
   outcome: BattleOutcome
+  /** Deferred loot (gold + non-quest items) claimed via the loot modal. */
   drops: BattleTaskDrops
+  /** Per-kill loot used for real-time quest item grants. */
+  dropsByKill: BattleKillDrops[]
 }

@@ -67,7 +67,7 @@ items:
     name: Monkey Token
     type: quest
     tier: 0
-    icon: gold
+    icon: token
     maxStack: 9999
   - id: necklace
     name: Necklace

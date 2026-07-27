@@ -1,9 +1,11 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { useAppDispatch } from '@/app/hooks'
+import { useAppDispatch, useAppSelector } from '@/app/hooks'
 import { BattleLootModal } from '@/components/battle/BattleLootModal'
 import { TaskProgressBar } from '@/components/tasks/TaskProgressBar'
+import { selectInventorySlots } from '@/features/inventory/inventorySlice'
 import { battleLootCollected } from '@/features/tasks/battleLootCollected'
+import { countItemInSlots } from '@/lib/inventory/countItemInSlots'
 import { formatTaskCompletionTime } from '@/lib/tasks/formatTaskCompletionTime'
 import { formatTaskCountdown } from '@/lib/tasks/formatTaskCountdown'
 import { getBattleTaskProgress } from '@/lib/tasks/getBattleTaskProgress'
@@ -17,8 +19,18 @@ type BattleTaskQueueItemProps = {
 export function BattleTaskQueueItem({ task, nowMs }: BattleTaskQueueItemProps) {
   const dispatch = useAppDispatch()
   const navigate = useNavigate()
+  const slots = useAppSelector(selectInventorySlots)
   const progress = getBattleTaskProgress(task, nowMs)
   const [isLootModalOpen, setIsLootModalOpen] = useState(false)
+  const collectGoal = task.collectGoal
+  const collectedAmount = collectGoal
+    ? Math.min(
+        collectGoal.amount,
+        Math.max(0, countItemInSlots(slots, collectGoal.itemId) - collectGoal.inventoryBaseline),
+      )
+    : 0
+  const collectFraction =
+    collectGoal && collectGoal.amount > 0 ? collectedAmount / collectGoal.amount : 0
 
   function handleClick() {
     if (progress.isComplete) {
@@ -49,11 +61,25 @@ export function BattleTaskQueueItem({ task, nowMs }: BattleTaskQueueItemProps) {
       >
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div>
-            <h2 className="font-serif text-lg text-amber-50">Battle: {task.monsterName}</h2>
-            <p className="mt-1 text-sm text-stone-300">
-              {progress.defeated}/{progress.amount} defeated
-              {progress.isComplete ? ' · Complete' : ''}
-            </p>
+            {collectGoal ? (
+              <>
+                <h2 className="font-serif text-lg text-amber-50">
+                  Collect: {collectGoal.itemName}
+                </h2>
+                <p className="mt-1 text-sm text-stone-300">
+                  {collectedAmount}/{collectGoal.amount} collected
+                  {progress.isComplete ? ' · Complete' : ''}
+                </p>
+              </>
+            ) : (
+              <>
+                <h2 className="font-serif text-lg text-amber-50">Battle: {task.monsterName}</h2>
+                <p className="mt-1 text-sm text-stone-300">
+                  {progress.defeated}/{progress.amount} defeated
+                  {progress.isComplete ? ' · Complete' : ''}
+                </p>
+              </>
+            )}
           </div>
           <div className="text-right text-sm text-stone-400">
             <p>{progress.isComplete ? 'Done' : formatTaskCountdown(progress.remainingMs)}</p>
@@ -62,7 +88,11 @@ export function BattleTaskQueueItem({ task, nowMs }: BattleTaskQueueItemProps) {
         </div>
 
         <div className="mt-3">
-          <TaskProgressBar fraction={progress.fraction} label="Monsters defeated" />
+          {collectGoal ? (
+            <TaskProgressBar fraction={collectFraction} label="Quest items collected" />
+          ) : (
+            <TaskProgressBar fraction={progress.fraction} label="Monsters defeated" />
+          )}
         </div>
       </button>
 

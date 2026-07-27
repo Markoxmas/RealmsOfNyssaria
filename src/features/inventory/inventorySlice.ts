@@ -1,6 +1,8 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
 import { defaultItemsById } from '@/config/default/items'
 import { equipmentEquipped } from '@/features/character/equipmentEquipped'
+import { questCompleted } from '@/features/quests/questCompleted'
+import { battleKillsCompleted } from '@/features/tasks/battleKillsCompleted'
 import { battleLootCollected } from '@/features/tasks/battleLootCollected'
 import { craftUnitsCompleted } from '@/features/tasks/craftUnitsCompleted'
 import { gatherUnitsCompleted } from '@/features/tasks/gatherUnitsCompleted'
@@ -73,6 +75,11 @@ const inventorySlice = createSlice({
         placeItems(state, output.id, output.amount)
       }
     })
+    builder.addCase(battleKillsCompleted, (state, action) => {
+      for (const drop of action.payload.questItems) {
+        placeItems(state, drop.itemId, drop.amount)
+      }
+    })
     builder.addCase(battleLootCollected, (state, action) => {
       if (action.payload.gold > 0) {
         state.gold += action.payload.gold
@@ -80,6 +87,25 @@ const inventorySlice = createSlice({
 
       for (const drop of action.payload.items) {
         placeItems(state, drop.itemId, drop.amount)
+      }
+    })
+    builder.addCase(questCompleted, (state, action) => {
+      let slots = state.slots
+      for (const stack of action.payload.consumedItems) {
+        const nextSlots = removeItemsFromSlots({
+          slots,
+          itemId: stack.id,
+          amount: stack.amount,
+        })
+        if (nextSlots === null) {
+          return
+        }
+        slots = nextSlots
+      }
+      state.slots = slots
+
+      for (const reward of action.payload.rewards) {
+        placeItems(state, reward.id, reward.amount)
       }
     })
     builder.addCase(equipmentEquipped, (state, action) => {

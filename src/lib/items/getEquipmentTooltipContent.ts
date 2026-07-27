@@ -6,12 +6,23 @@ import type { EquipmentTooltipContent } from '@/types/items/equipmentTooltipCont
 import type { EquipmentTooltipContext } from '@/types/items/equipmentTooltipContext'
 import type { Item } from '@/types/items/item'
 
-/** Builds tooltip lines for an equipment item. */
+/** Builds tooltip lines for an item (equipment gets stats/restrictions; others get name). */
 export function getEquipmentTooltipContent(
   item: Item,
   context: EquipmentTooltipContext,
 ): EquipmentTooltipContent | null {
+  const tierLabel = formatItemTierLabel(item.tier) ?? undefined
+
   if (item.type !== 'equipment') {
+    return {
+      name: item.name,
+      rarity: 'common',
+      tierLabel,
+      stats: [],
+    }
+  }
+
+  if (item.rarity === undefined) {
     return null
   }
 
@@ -28,12 +39,6 @@ export function getEquipmentTooltipContent(
   if (item.dex !== undefined && item.dex > 0) {
     stats.push(`+${item.dex} DEX`)
   }
-
-  if (item.rarity === undefined) {
-    return null
-  }
-
-  const tierLabel = formatItemTierLabel(item.tier) ?? undefined
 
   return {
     name: item.name,

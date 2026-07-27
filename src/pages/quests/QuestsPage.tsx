@@ -1,12 +1,18 @@
+import { useAppSelector } from '@/app/hooks'
 import { QuestList } from '@/components/quests/QuestList'
 import { QuestSectionAccordion } from '@/components/quests/QuestSectionAccordion'
 import { defaultQuestsConfig } from '@/config/default/quests'
+import { selectQuestEntries } from '@/features/quests/questsSlice'
 
 export function QuestsPage() {
-  // Accept / complete state comes later; all configured quests are available for now.
-  const availableQuests = defaultQuestsConfig.quests
-  const ongoingQuests: typeof availableQuests = []
-  const completedQuests: typeof availableQuests = []
+  const entries = useAppSelector(selectQuestEntries)
+  const availableQuests = defaultQuestsConfig.quests.filter((quest) => !entries[quest.id])
+  const ongoingQuests = defaultQuestsConfig.quests.filter(
+    (quest) => entries[quest.id]?.status === 'ongoing',
+  )
+  const completedQuests = defaultQuestsConfig.quests.filter(
+    (quest) => entries[quest.id]?.status === 'completed',
+  )
 
   return (
     <section className="mx-auto flex w-full max-w-3xl flex-col gap-5">

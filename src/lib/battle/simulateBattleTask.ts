@@ -1,6 +1,8 @@
+import { estimateCollectBattleLimit } from '@/lib/battle/estimateCollectBattleLimit'
 import { rollGoldDrop } from '@/lib/battle/rollGoldDrop'
 import { rollMonsterItemDrops } from '@/lib/battle/rollMonsterItemDrops'
 import { simulateBattle } from '@/lib/battle/simulateBattle'
+import { splitBattleItemDrops } from '@/lib/battle/splitBattleItemDrops'
 import { applyExpGain } from '@/lib/character/applyExpGain'
 import type { BattleCharacter } from '@/types/battle/battleCharacter'
 import type { BattleCombatant } from '@/types/battle/battleCombatant'
@@ -9,6 +11,7 @@ import type { BattleOutcome } from '@/types/battle/battleOutcome'
 import type { BattleTaskSimulation } from '@/types/battle/battleTaskSimulation'
 import type { MonsterItemDrop } from '@/types/monsters/monsterItemDrop'
 import type { BattleItemDrop } from '@/types/tasks/battleItemDrop'
+import type { BattleKillDrops } from '@/types/tasks/battleKillDrops'
 
 export function simulateBattleTask(args: {
   id: string
@@ -23,18 +26,42 @@ export function simulateBattleTask(args: {
   itemDrops: MonsterItemDrop[]
   startedAt: number
   nextRandom: () => number
+  /** When set, fight until this many of the item have dropped (amount becomes a max). */
+  collectUntil?: {
+    itemId: string
+    amount: number
+  }
 }): BattleTaskSimulation {
   const events: BattleEvent[] = []
   let cursor = args.startedAt
   let character: BattleCharacter = { ...args.character }
   let battlesCompleted = 0
   let gold = 0
-  const itemAmounts: Record<string, number> = {}
+  const deferredAmounts: Record<string, number> = {}
+  const dropsByKill: BattleKillDrops[] = []
   let outcome: BattleOutcome = 'characterWon'
+  let collectedTarget = 0
 
-  for (let battleIndex = 0; battleIndex < args.amount; battleIndex += 1) {
+  const collectDropRate =
+    args.collectUntil === undefined
+      ? 0
+      : (args.itemDrops.find((drop) => drop.id === args.collectUntil?.itemId)?.dropRate ?? 0)
+
+  const maxBattles =
+    args.collectUntil === undefined
+      ? args.amount
+      : estimateCollectBattleLimit(args.collectUntil.amount, collectDropRate)
+
+  for (let battleIndex = 0; battleIndex < maxBattles; battleIndex += 1) {
     if (character.hp <= 0) {
       outcome = 'monsterWon'
+      break
+    }
+
+    if (
+      args.collectUntil !== undefined &&
+      collectedTarget >= args.collectUntil.amount
+    ) {
       break
     }
 
@@ -77,32 +104,51 @@ export function simulateBattleTask(args: {
       heal: 0,
     })
 
-    gold += rollGoldDrop({
+    const killGold = rollGoldDrop({
       lowGold: args.lowGold,
       highGold: args.highGold,
       random: args.nextRandom(),
     })
+    gold += killGold
 
     const rolledItems = rollMonsterItemDrops({
       drops: args.itemDrops,
       nextRandom: args.nextRandom,
     })
 
-    for (const [itemId, amount] of Object.entries(rolledItems)) {
-      itemAmounts[itemId] = (itemAmounts[itemId] ?? 0) + amount
+    const killItems: BattleItemDrop[] = Object.entries(rolledItems).map(([itemId, amount]) => ({
+      itemId,
+      amount,
+    }))
+
+    dropsByKill.push({
+      gold: killGold,
+      items: killItems,
+    })
+
+    const { deferredItems } = splitBattleItemDrops(killItems)
+    for (const drop of deferredItems) {
+      deferredAmounts[drop.itemId] = (deferredAmounts[drop.itemId] ?? 0) + drop.amount
+    }
+
+    if (args.collectUntil !== undefined) {
+      collectedTarget += rolledItems[args.collectUntil.itemId] ?? 0
     }
   }
 
-  const items: BattleItemDrop[] = Object.entries(itemAmounts).map(([itemId, amount]) => ({
-    itemId,
-    amount,
-  }))
+  const deferredItems: BattleItemDrop[] = Object.entries(deferredAmounts).map(
+    ([itemId, amount]) => ({
+      itemId,
+      amount,
+    }),
+  )
 
   return {
     id: args.id,
     monsterId: args.monsterId,
     monsterName: args.monsterName,
-    amount: args.amount,
+    amount:
+      args.collectUntil !== undefined ? Math.max(battlesCompleted, 1) : args.amount,
     startedAt: args.startedAt,
     endedAt: cursor,
     events,
@@ -113,7 +159,8 @@ export function simulateBattleTask(args: {
     outcome,
     drops: {
       gold,
-      items,
+      items: deferredItems,
     },
+    dropsByKill,
   }
 }

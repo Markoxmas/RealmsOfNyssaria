@@ -1,5 +1,7 @@
 import type { BattleEvent } from '@/types/battle/battleEvent'
 import type { BattleOutcome } from '@/types/battle/battleOutcome'
+import type { BattleKillDrops } from '@/types/tasks/battleKillDrops'
+import type { BattleTaskCollectGoal } from '@/types/tasks/battleTaskCollectGoal'
 import type { BattleTaskDrops } from '@/types/tasks/battleTaskDrops'
 
 export type BattleTask = {
@@ -11,7 +13,7 @@ export type BattleTask = {
   monsterMaxHp: number
   /** Experience granted per defeated monster. */
   expPerKill: number
-  /** How many kills have already granted experience to the character. */
+  /** How many kills have already granted experience / quest drops. */
   grantedKills: number
   characterName: string
   characterTotalHp: number
@@ -20,6 +22,10 @@ export type BattleTask = {
   endsAt: number
   events: BattleEvent[]
   outcome: BattleOutcome
-  /** Pre-rolled loot claimed when the completed task is dismissed. */
+  /** Deferred loot (gold + gear) claimed when the completed task is dismissed. */
   drops: BattleTaskDrops
+  /** Per-kill loot timeline for real-time quest item grants. */
+  dropsByKill: BattleKillDrops[]
+  /** When set, the task farms this quest item until the goal is met. */
+  collectGoal?: BattleTaskCollectGoal
 }
