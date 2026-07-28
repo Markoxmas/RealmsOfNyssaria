@@ -1,0 +1,11 @@
+# Quest items (type: quest) — typically obtained from monster kills for quests.
+# Required: id, name, icon
+# subtype is optional flavor tag.
+# icon: asset name under public/assets/items/ (always .png).
+# maxStack is optional (default 9999).
+# Tier is equipment-only and must not appear here.
+items:
+  - id: monkey-token
+    name: Monkey Token
+    icon: token
+    maxStack: 9999

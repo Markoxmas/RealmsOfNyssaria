@@ -18,7 +18,7 @@ export function getEquipmentAttributeBonuses(
     }
 
     const item = itemsById[slot.itemId]
-    if (!item) {
+    if (!item || item.type !== 'equipment') {
       continue
     }
 

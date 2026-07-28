@@ -8,7 +8,7 @@
 #     collect → obtain quest items, typically from kills (targetId = item id)
 #   description: objective label without progress, e.g. "Kill 10 pirates"
 #   amount: required count (UI shows description + current/amount)
-# rewards: item stacks from items.yaml
+# rewards: item stacks from the items pack (equipment / profession-items / quest-items)
 # exp: character experience granted on completion
 quests:
   - id: pirate-trouble

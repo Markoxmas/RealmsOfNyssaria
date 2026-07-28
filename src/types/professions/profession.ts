@@ -12,7 +12,7 @@ export type Profession = {
   expConst: number
   /**
    * Associated ids:
-   * - gather: item ids from items.yaml
+   * - gather: item ids from profession-items.yaml
    * - craft: craft ids from crafting.yaml
    */
   items: string[]

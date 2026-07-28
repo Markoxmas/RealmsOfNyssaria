@@ -3,7 +3,7 @@
 # lowAtk / highAtk multiply atk for damage variance.
 # lowGold / highGold: inclusive gold drop range per kill.
 # exp: experience granted to the character per kill.
-# drops: item ids from items.yaml with dropRate in [0, 1] rolled independently per kill.
+# drops: item ids from the items pack with dropRate in [0, 1] rolled independently per kill.
 monsters:
   - id: monkey
     name: Monkey

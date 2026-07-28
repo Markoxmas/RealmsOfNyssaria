@@ -1,57 +1,62 @@
 import type { CharacterClassId } from '@/types/character/characterClassId'
+import type { EquipmentItemSubtype } from '@/types/items/equipmentItemSubtype'
 import type { ItemRarity } from '@/types/items/itemRarity'
-import type { ItemType } from '@/types/items/itemType'
 
-export type Item = {
+/** Shared fields present on every item. */
+export type ItemBase = {
   id: string
   name: string
-  /** High-level category such as profession or equipment. */
-  type: ItemType
-  /**
-   * Optional refinement of type.
-   * For profession items: profession id (e.g. woodcutting).
-   * For equipment items: equipment item subtype (e.g. head, ring, mainHand).
-   */
-  subtype?: string
   /** Icon asset name under public/assets/items/ without extension, e.g. palmLog. */
   icon: string
+  /** Maximum units per inventory slot. Defaults to 9999. Not used for equipment (always 1). */
+  maxStack?: number
+}
+
+/** Gathered materials and craft inputs/outputs. */
+export type ProfessionItem = ItemBase & {
+  type: 'profession'
+  /** Profession id this item belongs to (e.g. woodcutting, smithing). */
+  subtype: string
+  /** Gather duration in milliseconds per unit. Set with exp and level for gatherables. */
+  duration?: number
+  /** Profession experience granted when gathering one unit. */
+  exp?: number
+  /** Minimum profession level required to gather this item. */
+  level?: number
+}
+
+/** Profession item that can be gathered (all gather fields present). */
+export type GatherProfessionItem = ProfessionItem & {
+  duration: number
+  exp: number
+  level: number
+}
+
+/** Equippable gear (always unstackable; tier is equipment-only). */
+export type EquipmentItem = ItemBase & {
+  type: 'equipment'
+  subtype: EquipmentItemSubtype
+  rarity: ItemRarity
   /**
    * Item power tier (0+). Tier 0 is baseline and not shown in UI.
    * Higher tiers are typically raid/boss drops.
    */
   tier: number
-  /** Maximum units per inventory slot. Defaults to 9999. Use 1 for unstackable items. */
-  maxStack?: number
-  /**
-   * Equipment rarity (common, uncommon, rare, epic, unique).
-   * Required for equipment items; drives border and tooltip name color.
-   */
-  rarity?: ItemRarity
-  /** Optional class restriction; when set, only that class can equip the item. */
+  /** When set, only that class can equip the item. */
   classId?: CharacterClassId
-  /** Optional minimum character level required to equip. */
+  /** Minimum character level required to equip. */
   requiredLevel?: number
-  /**
-   * Profession gather duration in milliseconds per unit.
-   * Required for profession items.
-   */
-  duration?: number
-  /**
-   * Profession experience granted when gathering one unit.
-   * Required for profession items.
-   */
-  exp?: number
-  /**
-   * Minimum profession level required to gather this item.
-   * Required for profession items.
-   */
-  level?: number
-  /** Optional strength bonus (typically on equipment). */
   str?: number
-  /** Optional stamina bonus (typically on equipment). */
   sta?: number
-  /** Optional intellect bonus (typically on equipment). */
   int?: number
-  /** Optional dexterity bonus (typically on equipment). */
   dex?: number
 }
+
+/** Quest objective items (e.g. tokens collected from kills). */
+export type QuestItem = ItemBase & {
+  type: 'quest'
+  subtype?: string
+}
+
+/** Discriminated union of all item kinds. */
+export type Item = ProfessionItem | EquipmentItem | QuestItem

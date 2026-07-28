@@ -3,6 +3,7 @@ import { defaultItemsById } from '@/config/default/items'
 import { defaultMonstersById, defaultMonstersConfig } from '@/config/default/monsters'
 import { defaultProfessionsById, defaultProfessionsConfig } from '@/config/default/professions'
 import { getMaxCraftAmount } from '@/lib/crafting/getMaxCraftAmount'
+import { isGatherProfessionItem } from '@/lib/items/isGatherProfessionItem'
 import { findMonsterDroppingItem } from '@/lib/monsters/findMonsterDroppingItem'
 import { findProfessionForCraft } from '@/lib/quests/findProfessionForCraft'
 import { getQuestAssignmentProgress } from '@/lib/quests/getQuestAssignmentProgress'
@@ -34,13 +35,7 @@ export function canCreateQuestAssignmentTask(args: {
       )
     case 'gather': {
       const item = defaultItemsById[args.assignment.targetId]
-      if (
-        !item ||
-        item.type !== 'profession' ||
-        item.subtype === undefined ||
-        item.duration === undefined ||
-        item.level === undefined
-      ) {
+      if (!item || !isGatherProfessionItem(item)) {
         return false
       }
       const profession = defaultProfessionsById[item.subtype]

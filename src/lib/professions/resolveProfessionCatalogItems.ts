@@ -1,3 +1,4 @@
+import { isGatherProfessionItem } from '@/lib/items/isGatherProfessionItem'
 import type { Item } from '@/types/items/item'
 import type { Profession } from '@/types/professions/profession'
 import type { ProfessionGatherItem } from '@/types/professions/professionGatherItem'
@@ -9,13 +10,7 @@ export function resolveProfessionCatalogItems(
 ): ProfessionGatherItem[] {
   return profession.items.flatMap((itemId) => {
     const item = itemsById[itemId]
-    if (
-      !item ||
-      item.type !== 'profession' ||
-      item.duration === undefined ||
-      item.exp === undefined ||
-      item.level === undefined
-    ) {
+    if (!item || !isGatherProfessionItem(item)) {
       return []
     }
 

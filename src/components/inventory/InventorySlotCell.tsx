@@ -3,6 +3,7 @@ import { ItemTierBadge } from '@/components/items/ItemTierBadge'
 import { defaultItemsById } from '@/config/default/items'
 import { getItemMaxStack } from '@/lib/inventory/getItemMaxStack'
 import { itemIconUrl } from '@/lib/inventory/itemIconUrl'
+import { getItemRarity } from '@/lib/items/getItemRarity'
 import { itemRarityBorderClassName } from '@/lib/items/itemRarityBorderClassName'
 import type { InventorySlot } from '@/types/inventory/inventorySlot'
 
@@ -24,7 +25,7 @@ export function InventorySlotCell({ index, slot }: InventorySlotCellProps) {
   const item = defaultItemsById[slot.itemId]
   const name = item?.name ?? slot.itemId
   const icon = item?.icon ?? slot.itemId
-  const borderClassName = itemRarityBorderClassName(item?.rarity)
+  const borderClassName = itemRarityBorderClassName(getItemRarity(item))
   const maxStack = item ? getItemMaxStack(item) : 1
   // Stackable items always show a count so single quest/profession stacks stay visible.
   const showAmount = maxStack > 1 || slot.amount > 1
@@ -37,7 +38,7 @@ export function InventorySlotCell({ index, slot }: InventorySlotCellProps) {
       >
         <img src={itemIconUrl(icon)} alt="" className="size-full object-contain" draggable={false} />
 
-        {item ? <ItemTierBadge tier={item.tier} /> : null}
+        {item?.type === 'equipment' ? <ItemTierBadge tier={item.tier} /> : null}
 
         {showAmount ? (
           <span className="absolute right-0.5 bottom-0.5 rounded-sm bg-stone-950/85 px-1 text-[10px] leading-4 font-medium text-amber-50 tabular-nums">

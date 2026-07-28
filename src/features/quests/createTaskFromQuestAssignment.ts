@@ -13,6 +13,7 @@ import { characterToBattleCharacter } from '@/lib/battle/characterToBattleCharac
 import { monsterToBattleCombatant } from '@/lib/battle/monsterToBattleCombatant'
 import { getMaxCraftAmount } from '@/lib/crafting/getMaxCraftAmount'
 import { countItemInSlots } from '@/lib/inventory/countItemInSlots'
+import { isGatherProfessionItem } from '@/lib/items/isGatherProfessionItem'
 import { findMonsterDroppingItem } from '@/lib/monsters/findMonsterDroppingItem'
 import { findProfessionForCraft } from '@/lib/quests/findProfessionForCraft'
 import { getQuestAssignmentProgress } from '@/lib/quests/getQuestAssignmentProgress'
@@ -81,13 +82,7 @@ export function createTaskFromQuestAssignment(
 
       case 'gather': {
         const item = defaultItemsById[assignment.targetId]
-        if (
-          !item ||
-          item.type !== 'profession' ||
-          item.subtype === undefined ||
-          item.duration === undefined ||
-          item.level === undefined
-        ) {
+        if (!item || !isGatherProfessionItem(item)) {
           return false
         }
 

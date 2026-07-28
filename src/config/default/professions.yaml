@@ -2,7 +2,7 @@
 # kind: gather | craft
 # maxLevel / baseExp / expConst: profession leveling curve.
 # items:
-#   - gather: item ids from items.yaml
+#   - gather: item ids from profession-items.yaml
 #   - craft: craft ids from crafting.yaml
 professions:
   - id: woodcutting

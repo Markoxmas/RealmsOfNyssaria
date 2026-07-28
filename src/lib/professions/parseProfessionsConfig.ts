@@ -79,7 +79,7 @@ export function parseProfessionsConfig(
           )
         }
 
-        if (item.subtype !== undefined && item.subtype !== profession.id) {
+        if (item.subtype !== profession.id) {
           throw new Error(
             `Profession "${profession.id}" references item "${itemId}" with subtype "${item.subtype}".`,
           )

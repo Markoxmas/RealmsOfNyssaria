@@ -3,6 +3,7 @@ import { ItemTierBadge } from '@/components/items/ItemTierBadge'
 import { defaultItemsById } from '@/config/default/items'
 import { equipmentSlotLabel } from '@/lib/character/equipmentSlotLabel'
 import { itemIconUrl } from '@/lib/inventory/itemIconUrl'
+import { getItemRarity } from '@/lib/items/getItemRarity'
 import { itemRarityBorderClassName } from '@/lib/items/itemRarityBorderClassName'
 import type { EquipmentSlot } from '@/types/character/equipmentSlot'
 import type { EquipmentSlotId } from '@/types/character/equipmentSlotId'
@@ -19,7 +20,7 @@ export function CharacterEquipmentSlot({ slotId, slot, onSelect }: CharacterEqui
   const isEmpty = slot === null
   const borderClassName = isEmpty
     ? 'border-stone-700/70 hover:border-stone-500'
-    : itemRarityBorderClassName(item?.rarity)
+    : itemRarityBorderClassName(getItemRarity(item))
 
   return (
     <div className="flex w-16 flex-col items-center gap-1">
@@ -38,7 +39,7 @@ export function CharacterEquipmentSlot({ slotId, slot, onSelect }: CharacterEqui
                 className="size-full object-contain"
                 draggable={false}
               />
-              <ItemTierBadge tier={item.tier} />
+              {item.type === 'equipment' ? <ItemTierBadge tier={item.tier} /> : null}
             </>
           ) : null}
         </button>

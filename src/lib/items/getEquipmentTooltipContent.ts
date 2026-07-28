@@ -11,21 +11,15 @@ export function getEquipmentTooltipContent(
   item: Item,
   context: EquipmentTooltipContext,
 ): EquipmentTooltipContent | null {
-  const tierLabel = formatItemTierLabel(item.tier) ?? undefined
-
   if (item.type !== 'equipment') {
     return {
       name: item.name,
       rarity: 'common',
-      tierLabel,
       stats: [],
     }
   }
 
-  if (item.rarity === undefined) {
-    return null
-  }
-
+  const tierLabel = formatItemTierLabel(item.tier) ?? undefined
   const stats: string[] = []
   if (item.str !== undefined && item.str > 0) {
     stats.push(`+${item.str} STR`)

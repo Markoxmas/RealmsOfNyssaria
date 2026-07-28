@@ -1,6 +1,7 @@
 import { ItemHoverTooltip } from '@/components/items/ItemHoverTooltip'
 import { ItemTierBadge } from '@/components/items/ItemTierBadge'
 import { itemIconUrl } from '@/lib/inventory/itemIconUrl'
+import { getItemRarity } from '@/lib/items/getItemRarity'
 import { itemRarityBorderClassName } from '@/lib/items/itemRarityBorderClassName'
 import type { Item } from '@/types/items/item'
 
@@ -13,7 +14,7 @@ type LootStackCellProps = {
 
 /** Inventory-style stack cell used for loot previews. */
 export function LootStackCell({ name, icon, amount, item }: LootStackCellProps) {
-  const borderClassName = itemRarityBorderClassName(item?.rarity)
+  const borderClassName = itemRarityBorderClassName(getItemRarity(item))
 
   return (
     <ItemHoverTooltip item={item}>
@@ -27,7 +28,7 @@ export function LootStackCell({ name, icon, amount, item }: LootStackCellProps) 
           className="size-full object-contain"
           draggable={false}
         />
-        {item ? <ItemTierBadge tier={item.tier} /> : null}
+        {item?.type === 'equipment' ? <ItemTierBadge tier={item.tier} /> : null}
         {amount > 1 ? (
           <span className="absolute right-0.5 bottom-0.5 rounded-sm bg-stone-950/85 px-1 text-[10px] leading-4 font-medium text-amber-50 tabular-nums">
             {amount}

@@ -3,7 +3,7 @@
 # row/col are 0-based indices on the part's tileGridSize grid (10x10).
 # Optional place: marks a travel location (red clickable dot) on that tile.
 # Optional rotate: 1=90deg, 2=180deg, 3=270deg clockwise.
-# Optional items: item ids from items.yaml available at this place.
+# Optional items: item ids from the items pack available at this place.
 # Optional monsterBattle: monster ids from monsters.yaml that can be fought here.
 tiles:
   - asset: palm

@@ -1,10 +1,11 @@
+import { isGatherProfessionItem } from '@/lib/items/isGatherProfessionItem'
 import type { Item } from '@/types/items/item'
 import type { Profession } from '@/types/professions/profession'
 import type { ProfessionGatherGroup } from '@/types/professions/professionGatherGroup'
 
 /**
  * Groups place item ids under professions.
- * Uses item type/subtype and gather fields (duration, exp, level) from items.yaml.
+ * Uses profession-items config gather fields (duration, exp, level).
  */
 export function resolveProfessionGatherGroups(
   placeItemIds: string[],
@@ -20,14 +21,7 @@ export function resolveProfessionGatherGroups(
       }
 
       const item = itemsById[itemId]
-      if (
-        !item ||
-        item.type !== 'profession' ||
-        item.subtype !== profession.id ||
-        item.duration === undefined ||
-        item.exp === undefined ||
-        item.level === undefined
-      ) {
+      if (!item || !isGatherProfessionItem(item) || item.subtype !== profession.id) {
         return []
       }
 

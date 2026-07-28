@@ -3,6 +3,7 @@ import { defaultItemsById } from '@/config/default/items'
 import { defaultProfessionsById, defaultProfessionsConfig } from '@/config/default/professions'
 import { craftUnitsCompleted } from '@/features/tasks/craftUnitsCompleted'
 import { gatherUnitsCompleted } from '@/features/tasks/gatherUnitsCompleted'
+import { isGatherProfessionItem } from '@/lib/items/isGatherProfessionItem'
 import { applyProfessionExpGain } from '@/lib/professions/applyProfessionExpGain'
 import { createInitialProfessionProgress } from '@/lib/professions/createInitialProfessionProgress'
 import type { ProfessionProgress } from '@/types/professions/professionProgress'
@@ -27,13 +28,7 @@ const professionsSlice = createSlice({
   extraReducers: (builder) => {
     builder.addCase(gatherUnitsCompleted, (state, action) => {
       const item = defaultItemsById[action.payload.itemId]
-      if (
-        !item ||
-        item.type !== 'profession' ||
-        item.subtype === undefined ||
-        item.exp === undefined ||
-        action.payload.amount <= 0
-      ) {
+      if (!item || !isGatherProfessionItem(item) || action.payload.amount <= 0) {
         return
       }
 
