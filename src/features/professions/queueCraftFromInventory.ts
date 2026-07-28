@@ -2,7 +2,7 @@ import type { AppThunk } from '@/app/store'
 import { defaultCraftsById } from '@/config/default/loaders/crafting'
 import { defaultItemsById } from '@/config/default/loaders/items'
 import { craftQueued } from '@/features/tasks/tasksSlice'
-import { getMaxCraftAmount } from '@/lib/crafting/getMaxCraftAmount'
+import { getMaxCraftAmount } from '@/lib/professions/getMaxCraftAmount'
 
 type QueueCraftFromInventoryArgs = {
   professionId: string

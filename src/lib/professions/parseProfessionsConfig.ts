@@ -1,6 +1,6 @@
 import { parse } from 'yaml'
 import { isProfessionKind } from '@/lib/professions/isProfessionKind'
-import type { Craft } from '@/types/crafting/craft'
+import type { Craft } from '@/types/professions/craft'
 import type { Item } from '@/types/items/item'
 import type { Profession } from '@/types/professions/profession'
 import type { ProfessionsConfig } from '@/types/professions/professionsConfig'

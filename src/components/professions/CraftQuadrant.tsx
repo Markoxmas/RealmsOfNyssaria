@@ -1,5 +1,5 @@
 import { CraftStackCell } from '@/components/professions/CraftStackCell'
-import type { CraftStack } from '@/types/crafting/craftStack'
+import type { CraftStack } from '@/types/professions/craftStack'
 
 type CraftQuadrantProps = {
   title: string

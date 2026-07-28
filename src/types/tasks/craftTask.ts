@@ -1,4 +1,4 @@
-import type { CraftStack } from '@/types/crafting/craftStack'
+import type { CraftStack } from '@/types/professions/craftStack'
 
 export type CraftTask = {
   kind: 'craft'

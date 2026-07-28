@@ -6,10 +6,10 @@ import { CraftQuadrant } from '@/components/professions/CraftQuadrant'
 import { ProfessionLockedItemRow } from '@/components/professions/ProfessionLockedItemRow'
 import { selectInventorySlots } from '@/features/inventory/inventorySlice'
 import { queueCraftFromInventory } from '@/features/professions/queueCraftFromInventory'
-import { getMaxCraftAmount } from '@/lib/crafting/getMaxCraftAmount'
+import { getMaxCraftAmount } from '@/lib/professions/getMaxCraftAmount'
 import { countItemInSlots } from '@/lib/inventory/countItemInSlots'
 import { formatDurationMs } from '@/lib/professions/formatDurationMs'
-import type { Craft } from '@/types/crafting/craft'
+import type { Craft } from '@/types/professions/craft'
 
 type CraftRecipeCardProps = {
   professionId: string

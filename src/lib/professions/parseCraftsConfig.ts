@@ -1,7 +1,7 @@
 import { parse } from 'yaml'
-import type { Craft } from '@/types/crafting/craft'
-import type { CraftStack } from '@/types/crafting/craftStack'
-import type { CraftsConfig } from '@/types/crafting/craftsConfig'
+import type { Craft } from '@/types/professions/craft'
+import type { CraftStack } from '@/types/professions/craftStack'
+import type { CraftsConfig } from '@/types/professions/craftsConfig'
 import type { Item } from '@/types/items/item'
 
 type RawCraftsConfig = {

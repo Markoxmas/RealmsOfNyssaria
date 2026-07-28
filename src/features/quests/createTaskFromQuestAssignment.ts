@@ -11,7 +11,7 @@ import { queueCraftFromInventory } from '@/features/professions/queueCraftFromIn
 import { battleQueued, gatherQueued } from '@/features/tasks/tasksSlice'
 import { characterToBattleCharacter } from '@/lib/battle/characterToBattleCharacter'
 import { monsterToBattleCombatant } from '@/lib/battle/monsterToBattleCombatant'
-import { getMaxCraftAmount } from '@/lib/crafting/getMaxCraftAmount'
+import { getMaxCraftAmount } from '@/lib/professions/getMaxCraftAmount'
 import { countItemInSlots } from '@/lib/inventory/countItemInSlots'
 import { isGatherProfessionItem } from '@/lib/items/isGatherProfessionItem'
 import { findMonsterDroppingItem } from '@/lib/monsters/findMonsterDroppingItem'

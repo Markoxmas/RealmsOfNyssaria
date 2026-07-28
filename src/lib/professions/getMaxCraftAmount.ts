@@ -1,5 +1,5 @@
 import { countItemInSlots } from '@/lib/inventory/countItemInSlots'
-import type { CraftStack } from '@/types/crafting/craftStack'
+import type { CraftStack } from '@/types/professions/craftStack'
 import type { InventorySlot } from '@/types/inventory/inventorySlot'
 
 /** How many full crafts the inventory can currently support. */

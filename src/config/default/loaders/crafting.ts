@@ -1,7 +1,7 @@
 import craftingYaml from '../yaml/crafting.yaml?raw'
 import { defaultItemsById } from '@/config/default/loaders/items'
-import { parseCraftsConfig } from '@/lib/crafting/parseCraftsConfig'
-import type { Craft } from '@/types/crafting/craft'
+import { parseCraftsConfig } from '@/lib/professions/parseCraftsConfig'
+import type { Craft } from '@/types/professions/craft'
 
 export const defaultCraftsConfig = parseCraftsConfig(craftingYaml, defaultItemsById)
 

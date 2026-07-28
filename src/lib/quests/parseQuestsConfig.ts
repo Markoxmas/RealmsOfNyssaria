@@ -1,6 +1,6 @@
 import { parse } from 'yaml'
 import { isQuestAssignmentType } from '@/lib/quests/isQuestAssignmentType'
-import type { Craft } from '@/types/crafting/craft'
+import type { Craft } from '@/types/professions/craft'
 import type { Item } from '@/types/items/item'
 import type { Monster } from '@/types/monsters/monster'
 import type { Quest } from '@/types/quests/quest'

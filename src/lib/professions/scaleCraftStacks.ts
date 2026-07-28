@@ -1,4 +1,4 @@
-import type { CraftStack } from '@/types/crafting/craftStack'
+import type { CraftStack } from '@/types/professions/craftStack'
 
 export function scaleCraftStacks(stacks: CraftStack[], amount: number): CraftStack[] {
   return stacks.map((stack) => ({

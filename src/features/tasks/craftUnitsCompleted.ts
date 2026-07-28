@@ -1,5 +1,5 @@
 import { createAction } from '@reduxjs/toolkit'
-import type { CraftStack } from '@/types/crafting/craftStack'
+import type { CraftStack } from '@/types/professions/craftStack'
 
 /** Fired when craft units finish: consume materials, grant outputs + profession exp. */
 export const craftUnitsCompleted = createAction<{

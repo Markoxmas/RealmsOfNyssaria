@@ -1,6 +1,6 @@
 import type { PersistedState } from '@/types/persist/persistedState'
 import type { BattleEvent } from '@/types/battle/battleEvent'
-import type { CraftStack } from '@/types/crafting/craftStack'
+import type { CraftStack } from '@/types/professions/craftStack'
 import type { QuestEntry } from '@/types/quests/questEntry'
 import type { BattleTask } from '@/types/tasks/battleTask'
 import type { CraftTask } from '@/types/tasks/craftTask'

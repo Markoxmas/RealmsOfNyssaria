@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { LootStackCell } from '@/components/items/LootStackCell'
 import { goldCurrency } from '@/config/default/loaders/currency'
 import { defaultItemsById } from '@/config/default/loaders/items'
-import { expandLootItemsForDisplay } from '@/lib/loot/expandLootItemsForDisplay'
+import { expandLootItemsForDisplay } from '@/lib/items/expandLootItemsForDisplay'
 import type { BattleTaskDrops } from '@/types/tasks/battleTaskDrops'
 
 type BattleLootModalProps = {

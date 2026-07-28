@@ -1,4 +1,4 @@
-import type { CraftStack } from '@/types/crafting/craftStack'
+import type { CraftStack } from '@/types/professions/craftStack'
 import type { CraftTask } from '@/types/tasks/craftTask'
 
 export type CraftQueueItem = {

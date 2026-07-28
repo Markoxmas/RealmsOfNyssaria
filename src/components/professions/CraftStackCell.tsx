@@ -1,6 +1,6 @@
 import { defaultItemsById } from '@/config/default/loaders/items'
 import { itemIconUrl } from '@/lib/inventory/itemIconUrl'
-import type { CraftStack } from '@/types/crafting/craftStack'
+import type { CraftStack } from '@/types/professions/craftStack'
 
 type CraftStackCellProps = {
   stack: CraftStack

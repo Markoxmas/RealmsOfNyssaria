@@ -3,7 +3,7 @@ import { useStore } from 'react-redux'
 import { useAppDispatch } from '@/app/hooks'
 import type { RootState } from '@/app/store'
 import { craftUnitsCompleted } from '@/features/tasks/craftUnitsCompleted'
-import { scaleCraftStacks } from '@/lib/crafting/scaleCraftStacks'
+import { scaleCraftStacks } from '@/lib/professions/scaleCraftStacks'
 import { getCraftTaskProgress } from '@/lib/tasks/getCraftTaskProgress'
 
 /**
