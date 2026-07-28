@@ -1,5 +1,6 @@
 import { configureStore, createSlice } from '@reduxjs/toolkit'
 import { persistEnabled } from '@/app/persistEnabled'
+import mapBuilderReducer from '@/dev/features/mapBuilder/mapBuilderSlice'
 import characterReducer from '@/features/character/characterSlice'
 import inventoryReducer from '@/features/inventory/inventorySlice'
 import mapReducer from '@/features/map/mapSlice'
@@ -32,6 +33,7 @@ export const store = configureStore({
     character: characterReducer,
     inventory: inventoryReducer,
     map: mapReducer,
+    mapBuilder: mapBuilderReducer,
     professions: professionsReducer,
     quests: questsReducer,
     tasks: tasksReducer,

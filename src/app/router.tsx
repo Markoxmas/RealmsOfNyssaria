@@ -1,5 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { AppShell } from '@/components/AppShell'
+import { devFeaturesEnabled } from '@/app/devFeaturesEnabled'
+import { MapBuilderPage } from '@/dev/pages/MapBuilderPage'
 import { BookOfKnowledgePage } from '@/pages/BookOfKnowledgePage'
 import { CharacterPage } from '@/pages/CharacterPage'
 import { InventoryPage } from '@/pages/InventoryPage'
@@ -27,6 +29,9 @@ export function AppRouter() {
           <Route path="quests" element={<QuestsPage />} />
           <Route path="quests/:questId" element={<QuestPage />} />
           <Route path="book-of-knowledge" element={<BookOfKnowledgePage />} />
+          {devFeaturesEnabled ? (
+            <Route path="dev/map-builder" element={<MapBuilderPage />} />
+          ) : null}
           <Route path="*" element={<Navigate to="/character" replace />} />
         </Route>
       </Routes>

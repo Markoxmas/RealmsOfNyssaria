@@ -1,4 +1,6 @@
-export const mainNavItems = [
+import { devFeaturesEnabled } from '@/app/devFeaturesEnabled'
+
+const coreNavItems = [
   { to: '/character', label: 'Character', shortLabel: 'Char' },
   { to: '/tasks', label: 'Tasks', shortLabel: 'Tasks' },
   { to: '/map', label: 'Map', shortLabel: 'Map' },
@@ -7,3 +9,12 @@ export const mainNavItems = [
   { to: '/quests', label: 'Quests', shortLabel: 'Quests' },
   { to: '/book-of-knowledge', label: 'Book of Knowledge', shortLabel: 'Book' },
 ] as const
+
+const devNavItems = [
+  { to: '/dev/map-builder', label: 'Map Builder', shortLabel: 'Build' },
+] as const
+
+export const mainNavItems = [
+  ...coreNavItems,
+  ...(devFeaturesEnabled ? devNavItems : []),
+]

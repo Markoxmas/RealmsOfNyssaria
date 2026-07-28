@@ -50,18 +50,23 @@ Equivalent workflows for pnpm/yarn are fine as long as the **≥7 day** rule is 
 
 ```text
 src/
-  app/                 # store, providers, router shell
+  app/                 # store, providers, router shell; flags like persistEnabled / devFeaturesEnabled
   features/            # Redux feature slices (character, map, tasks, inventory, professions, quests)
   config/              # default world pack: yaml/ content + loaders/ TypeScript loaders
   components/          # presentational UI grouped by domain (see below)
   pages/               # route-level screens
   lib/                 # pure helpers (battle sim, inventory math, persist, parsing helpers)
   types/               # shared TS types for config + runtime state
+  dev/                 # developer-only tools (gated by app/devFeaturesEnabled.ts)
 public/assets/         # images for map tiles, items, icons
 markdown/
   system.md            # this file — project system prompt / stack context
   version_plans/       # version feature overviews (e.g. v1-0.md)
 ```
+
+### Dev tools (`src/dev/`)
+
+Developer-only UI and Redux live under `src/dev/` with the same layout as the main app (`features/`, `components/`, `pages/`, `lib/`, `types/`). Routes and nav entries are shown only when `devFeaturesEnabled` in `src/app/devFeaturesEnabled.ts` is `true`. Current tool: **Map Builder** (`/dev/map-builder`) — drag map assets onto a `tileGridSize` grid and export map-part YAML.
 
 Game rules and content live in **YAML configs** and **pure helpers in `lib/`**. The UI should not hardcode world balance. Battle resolution, crafting limits, and similar logic live under `src/lib/`.
 
@@ -117,6 +122,8 @@ These match the in-app main menu:
 5. **Professions** — gathering and crafting skills, levels, recipes
 6. **Quests** — accept / progress / complete; kill, gather, craft, collect assignments
 7. **Book of Knowledge** — route and page shell under `pages/BookOfKnowledgePage.tsx`
+
+When `devFeaturesEnabled` is on, the nav also includes **Map Builder**.
 
 ## Config-driven content
 
