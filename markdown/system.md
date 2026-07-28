@@ -66,7 +66,7 @@ markdown/
 
 ### Dev tools (`src/dev/`)
 
-Developer-only UI and Redux live under `src/dev/` with the same layout as the main app (`features/`, `components/`, `pages/`, `lib/`, `types/`). Routes and nav entries are shown only when `devFeaturesEnabled` in `src/app/devFeaturesEnabled.ts` is `true`. Current tool: **Map Builder** (`/dev/map-builder`) — drag map assets onto a `tileGridSize` grid and export map-part YAML.
+Developer-only UI and Redux live under `src/dev/` with the same layout as the main app (`features/`, `components/`, `pages/`, `lib/`, `types/`). Routes and nav entries are shown only when `devFeaturesEnabled` in `src/app/devFeaturesEnabled.ts` is `true`.
 
 Game rules and content live in **YAML configs** and **pure helpers in `lib/`**. The UI should not hardcode world balance. Battle resolution, crafting limits, and similar logic live under `src/lib/`.
 
