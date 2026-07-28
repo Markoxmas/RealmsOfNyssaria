@@ -1,5 +1,5 @@
 import type { AppThunk } from '@/app/store'
-import { defaultItemsById } from '@/config/default/items'
+import { defaultItemsById } from '@/config/default/loaders/items'
 import { equipmentEquipped } from '@/features/character/equipmentEquipped'
 import { canEquipItemForClass } from '@/lib/character/canEquipItemForClass'
 import { canEquipItemForLevel } from '@/lib/character/canEquipItemForLevel'

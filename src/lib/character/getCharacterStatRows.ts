@@ -1,4 +1,4 @@
-import { defaultItemsById } from '@/config/default/items'
+import { defaultItemsById } from '@/config/default/loaders/items'
 import { calculateAttackIntervalMs } from '@/lib/character/calculateAttackIntervalMs'
 import { characterClassLabel } from '@/lib/character/characterClassLabel'
 import { damageTypeLabel } from '@/lib/character/damageTypeLabel'

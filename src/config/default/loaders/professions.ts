@@ -1,6 +1,6 @@
-import professionsYaml from './professions.yaml?raw'
-import { defaultCraftsById } from './crafting'
-import { defaultItemsById } from './items'
+import professionsYaml from '../yaml/professions.yaml?raw'
+import { defaultCraftsById } from '@/config/default/loaders/crafting'
+import { defaultItemsById } from '@/config/default/loaders/items'
 import { parseProfessionsConfig } from '@/lib/professions/parseProfessionsConfig'
 import type { Profession } from '@/types/professions/profession'
 

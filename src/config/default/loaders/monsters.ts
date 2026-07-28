@@ -1,5 +1,5 @@
-import monstersYaml from './monsters.yaml?raw'
-import { defaultItemsConfig } from '@/config/default/items'
+import monstersYaml from '../yaml/monsters.yaml?raw'
+import { defaultItemsConfig } from '@/config/default/loaders/items'
 import { parseMonstersConfig } from '@/lib/monsters/parseMonstersConfig'
 import type { Monster } from '@/types/monsters/monster'
 

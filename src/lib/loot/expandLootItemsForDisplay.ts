@@ -1,4 +1,4 @@
-import { defaultItemsById } from '@/config/default/items'
+import { defaultItemsById } from '@/config/default/loaders/items'
 import { getItemMaxStack } from '@/lib/inventory/getItemMaxStack'
 import type { BattleItemDrop } from '@/types/tasks/battleItemDrop'
 

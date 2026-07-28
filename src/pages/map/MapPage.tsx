@@ -4,7 +4,7 @@ import {
   defaultMapConfig,
   defaultMapGrid,
   defaultMapPartTilesById,
-} from '@/config/default/map'
+} from '@/config/default/loaders/map'
 import { MapNavArrow } from '@/components/map/MapNavArrow'
 import { MapPartView } from '@/components/map/MapPartView'
 import { partEntered, selectMapCol, selectMapRow } from '@/features/map/mapSlice'

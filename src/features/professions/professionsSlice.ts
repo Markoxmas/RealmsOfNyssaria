@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit'
-import { defaultItemsById } from '@/config/default/items'
-import { defaultProfessionsById, defaultProfessionsConfig } from '@/config/default/professions'
+import { defaultItemsById } from '@/config/default/loaders/items'
+import { defaultProfessionsById, defaultProfessionsConfig } from '@/config/default/loaders/professions'
 import { craftUnitsCompleted } from '@/features/tasks/craftUnitsCompleted'
 import { gatherUnitsCompleted } from '@/features/tasks/gatherUnitsCompleted'
 import { isGatherProfessionItem } from '@/lib/items/isGatherProfessionItem'

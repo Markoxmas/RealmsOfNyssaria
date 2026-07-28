@@ -1,4 +1,4 @@
-import { defaultItemsById } from '@/config/default/items'
+import { defaultItemsById } from '@/config/default/loaders/items'
 import { applyExpGain } from '@/lib/character/applyExpGain'
 import { getEquipmentAttributeBonuses } from '@/lib/character/getEquipmentAttributeBonuses'
 import type { Character } from '@/types/character/character'

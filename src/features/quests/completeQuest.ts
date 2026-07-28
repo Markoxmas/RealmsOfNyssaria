@@ -1,5 +1,5 @@
 import type { AppThunk } from '@/app/store'
-import { defaultQuestsById } from '@/config/default/quests'
+import { defaultQuestsById } from '@/config/default/loaders/quests'
 import { questCompleted } from '@/features/quests/questCompleted'
 import { selectQuestEntry } from '@/features/quests/questsSlice'
 import { areQuestAssignmentsComplete } from '@/lib/quests/areQuestAssignmentsComplete'

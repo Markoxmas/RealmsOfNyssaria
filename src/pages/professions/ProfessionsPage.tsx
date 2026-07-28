@@ -1,5 +1,5 @@
 import { ProfessionCard } from '@/components/professions/ProfessionCard'
-import { defaultProfessionsConfig } from '@/config/default/professions'
+import { defaultProfessionsConfig } from '@/config/default/loaders/professions'
 
 export function ProfessionsPage() {
   return (

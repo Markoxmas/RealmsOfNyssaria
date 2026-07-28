@@ -1,5 +1,5 @@
-import mapYaml from './map.yaml?raw'
-import { loadMapPartTilesById } from './loadMapPartTilesById'
+import mapYaml from '../yaml/map.yaml?raw'
+import { loadMapPartTilesById } from '@/config/default/loaders/mapParts'
 import { buildMapGrid } from '@/lib/map/buildMapGrid'
 import { parseMapConfig } from '@/lib/map/parseMapConfig'
 

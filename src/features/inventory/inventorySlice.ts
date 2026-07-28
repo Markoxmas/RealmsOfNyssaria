@@ -1,5 +1,5 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
-import { defaultItemsById } from '@/config/default/items'
+import { defaultItemsById } from '@/config/default/loaders/items'
 import { equipmentEquipped } from '@/features/character/equipmentEquipped'
 import { questCompleted } from '@/features/quests/questCompleted'
 import { battleKillsCompleted } from '@/features/tasks/battleKillsCompleted'

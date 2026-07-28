@@ -1,7 +1,7 @@
 import { useAppSelector } from '@/app/hooks'
 import { QuestList } from '@/components/quests/QuestList'
 import { QuestSectionAccordion } from '@/components/quests/QuestSectionAccordion'
-import { defaultQuestsConfig } from '@/config/default/quests'
+import { defaultQuestsConfig } from '@/config/default/loaders/quests'
 import { selectQuestEntries } from '@/features/quests/questsSlice'
 
 export function QuestsPage() {

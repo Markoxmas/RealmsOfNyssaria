@@ -1,7 +1,7 @@
-import questsYaml from './quests.yaml?raw'
-import { defaultCraftsById } from '@/config/default/crafting'
-import { defaultItemsById } from '@/config/default/items'
-import { defaultMonstersById } from '@/config/default/monsters'
+import questsYaml from '../yaml/quests.yaml?raw'
+import { defaultCraftsById } from '@/config/default/loaders/crafting'
+import { defaultItemsById } from '@/config/default/loaders/items'
+import { defaultMonstersById } from '@/config/default/loaders/monsters'
 import { parseQuestsConfig } from '@/lib/quests/parseQuestsConfig'
 import type { Quest } from '@/types/quests/quest'
 

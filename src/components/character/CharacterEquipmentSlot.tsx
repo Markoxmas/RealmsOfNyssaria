@@ -1,6 +1,6 @@
 import { ItemHoverTooltip } from '@/components/items/ItemHoverTooltip'
 import { ItemTierBadge } from '@/components/items/ItemTierBadge'
-import { defaultItemsById } from '@/config/default/items'
+import { defaultItemsById } from '@/config/default/loaders/items'
 import { equipmentSlotLabel } from '@/lib/character/equipmentSlotLabel'
 import { itemIconUrl } from '@/lib/inventory/itemIconUrl'
 import { getItemRarity } from '@/lib/items/getItemRarity'

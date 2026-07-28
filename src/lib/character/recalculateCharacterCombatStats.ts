@@ -1,4 +1,4 @@
-import { defaultItemsById } from '@/config/default/items'
+import { defaultItemsById } from '@/config/default/loaders/items'
 import { calculateCharacterAtk } from '@/lib/character/calculateCharacterAtk'
 import { calculateCharacterDef } from '@/lib/character/calculateCharacterDef'
 import { calculateCharacterTotalHp } from '@/lib/character/calculateCharacterTotalHp'

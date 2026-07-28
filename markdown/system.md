@@ -52,7 +52,7 @@ Equivalent workflows for pnpm/yarn are fine as long as the **≥7 day** rule is 
 src/
   app/                 # store, providers, router shell
   features/            # Redux feature slices (character, map, tasks, inventory, professions, quests)
-  config/              # default world YAML pack(s) + loaders (map, monsters, items, professions, crafting, quests, currency)
+  config/              # default world pack: yaml/ content + loaders/ TypeScript loaders
   components/          # presentational UI grouped by domain (see below)
   pages/               # route-level screens
   lib/                 # pure helpers (battle sim, inventory math, persist, parsing helpers)
@@ -64,6 +64,32 @@ markdown/
 ```
 
 Game rules and content live in **YAML configs** and **pure helpers in `lib/`**. The UI should not hardcode world balance. Battle resolution, crafting limits, and similar logic live under `src/lib/`.
+
+### Config pack layout (`src/config/default/`)
+
+```text
+default/
+  yaml/                # world content
+    currency.yaml
+    crafting.yaml
+    monsters.yaml
+    professions.yaml
+    quests.yaml
+    map.yaml
+    items/             # multiple item packs loaded by loaders/items.ts
+    mapParts/          # one YAML per map part id, loaded by loaders/mapParts.ts
+  loaders/             # TypeScript loaders (name matches yaml file or folder)
+    currency.ts
+    crafting.ts
+    items.ts
+    monsters.ts
+    professions.ts
+    quests.ts
+    map.ts
+    mapParts.ts
+```
+
+Loader naming: a single YAML file gets a matching `.ts` loader (`currency.yaml` → `currency.ts`). A folder of related YAML files gets a loader named after the folder (`items/`, `mapParts/`).
 
 ### `components/` domains
 
@@ -94,7 +120,7 @@ These match the in-app main menu:
 
 ## Config-driven content
 
-World packs live as YAML under `src/config/default/` (e.g. `map.yaml`, `items.yaml`, `monsters.yaml`, `professions.yaml`, `crafting.yaml`, `quests.yaml`, `currency.yaml`). Loaders parse and validate into typed objects.
+World packs live as YAML under `src/config/default/yaml/`. Loaders under `src/config/default/loaders/` parse and validate into typed objects (import via `@/config/default/loaders/<name>`).
 
 ## Keeping this file current
 

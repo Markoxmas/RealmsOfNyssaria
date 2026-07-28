@@ -1,5 +1,5 @@
 import { CraftRecipeCard } from '@/components/professions/CraftRecipeCard'
-import { defaultCraftsById } from '@/config/default/crafting'
+import { defaultCraftsById } from '@/config/default/loaders/crafting'
 import type { Profession } from '@/types/professions/profession'
 
 type CraftRecipeListProps = {

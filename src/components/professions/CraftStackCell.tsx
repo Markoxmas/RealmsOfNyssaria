@@ -1,4 +1,4 @@
-import { defaultItemsById } from '@/config/default/items'
+import { defaultItemsById } from '@/config/default/loaders/items'
 import { itemIconUrl } from '@/lib/inventory/itemIconUrl'
 import type { CraftStack } from '@/types/crafting/craftStack'
 

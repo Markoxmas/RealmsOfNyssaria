@@ -1,4 +1,4 @@
-import { defaultCraftsById } from '@/config/default/crafting'
+import { defaultCraftsById } from '@/config/default/loaders/crafting'
 import { countItemInSlots } from '@/lib/inventory/countItemInSlots'
 import type { InventorySlot } from '@/types/inventory/inventorySlot'
 import type { QuestAssignment } from '@/types/quests/questAssignment'

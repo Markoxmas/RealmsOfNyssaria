@@ -1,6 +1,6 @@
 import type { AppThunk } from '@/app/store'
-import { defaultCraftsById } from '@/config/default/crafting'
-import { defaultItemsById } from '@/config/default/items'
+import { defaultCraftsById } from '@/config/default/loaders/crafting'
+import { defaultItemsById } from '@/config/default/loaders/items'
 import { craftQueued } from '@/features/tasks/tasksSlice'
 import { getMaxCraftAmount } from '@/lib/crafting/getMaxCraftAmount'
 

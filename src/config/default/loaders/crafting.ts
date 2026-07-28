@@ -1,5 +1,5 @@
-import craftingYaml from './crafting.yaml?raw'
-import { defaultItemsById } from './items'
+import craftingYaml from '../yaml/crafting.yaml?raw'
+import { defaultItemsById } from '@/config/default/loaders/items'
 import { parseCraftsConfig } from '@/lib/crafting/parseCraftsConfig'
 import type { Craft } from '@/types/crafting/craft'
 

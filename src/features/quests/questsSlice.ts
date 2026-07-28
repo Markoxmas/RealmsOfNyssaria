@@ -2,7 +2,7 @@ import { createSlice } from '@reduxjs/toolkit'
 import { questAccepted } from '@/features/quests/questAccepted'
 import { questCompleted } from '@/features/quests/questCompleted'
 import { battleKillsCompleted } from '@/features/tasks/battleKillsCompleted'
-import { defaultQuestsConfig } from '@/config/default/quests'
+import { defaultQuestsConfig } from '@/config/default/loaders/quests'
 import type { QuestEntry } from '@/types/quests/questEntry'
 
 type QuestsState = {

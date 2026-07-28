@@ -1,4 +1,4 @@
-import currencyYaml from './currency.yaml?raw'
+import currencyYaml from '../yaml/currency.yaml?raw'
 import { parseCurrenciesConfig } from '@/lib/currency/parseCurrenciesConfig'
 import type { Currency } from '@/types/currency/currency'
 

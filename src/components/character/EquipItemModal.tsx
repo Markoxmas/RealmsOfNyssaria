@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
 import { EquipItemCandidateCell } from '@/components/character/EquipItemCandidateCell'
-import { defaultItemsById } from '@/config/default/items'
+import { defaultItemsById } from '@/config/default/loaders/items'
 import { selectCharacter } from '@/features/character/characterSlice'
 import { equipItemFromInventory } from '@/features/character/equipItemFromInventory'
 import { selectInventorySlots } from '@/features/inventory/inventorySlice'
