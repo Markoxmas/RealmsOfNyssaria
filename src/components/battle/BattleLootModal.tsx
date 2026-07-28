@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { LootStackCell } from '@/components/loot/LootStackCell'
+import { LootStackCell } from '@/components/items/LootStackCell'
 import { goldCurrency } from '@/config/default/currency'
 import { defaultItemsById } from '@/config/default/items'
 import { expandLootItemsForDisplay } from '@/lib/loot/expandLootItemsForDisplay'

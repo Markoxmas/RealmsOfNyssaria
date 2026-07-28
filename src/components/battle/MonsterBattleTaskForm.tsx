@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
-import { MonsterAmountRow } from '@/components/monsters/MonsterAmountRow'
+import { MonsterAmountRow } from '@/components/battle/MonsterAmountRow'
 import { selectCharacter } from '@/features/character/characterSlice'
 import { battleQueued } from '@/features/tasks/tasksSlice'
 import { characterToBattleCharacter } from '@/lib/battle/characterToBattleCharacter'

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useAppSelector } from '@/app/hooks'
-import { CraftRecipeList } from '@/components/crafting/CraftRecipeList'
+import { CraftRecipeList } from '@/components/professions/CraftRecipeList'
 import { ProfessionCatalogList } from '@/components/professions/ProfessionCatalogList'
 import { ProfessionExpBar } from '@/components/professions/ProfessionExpBar'
 import { defaultItemsById } from '@/config/default/items'

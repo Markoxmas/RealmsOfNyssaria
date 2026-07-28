@@ -1,4 +1,4 @@
-import { CraftRecipeCard } from '@/components/crafting/CraftRecipeCard'
+import { CraftRecipeCard } from '@/components/professions/CraftRecipeCard'
 import { defaultCraftsById } from '@/config/default/crafting'
 import type { Profession } from '@/types/professions/profession'
 

@@ -1,4 +1,4 @@
-import { CraftStackCell } from '@/components/crafting/CraftStackCell'
+import { CraftStackCell } from '@/components/professions/CraftStackCell'
 import type { CraftStack } from '@/types/crafting/craftStack'
 
 type CraftQuadrantProps = {

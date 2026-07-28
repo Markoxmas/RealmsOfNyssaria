@@ -1,5 +1,5 @@
 import { Link, Navigate, useParams } from 'react-router-dom'
-import { MonsterBattleTaskForm } from '@/components/monsters/MonsterBattleTaskForm'
+import { MonsterBattleTaskForm } from '@/components/battle/MonsterBattleTaskForm'
 import { ProfessionTaskForm } from '@/components/professions/ProfessionTaskForm'
 import { ActivityAccordion } from '@/components/tasks/ActivityAccordion'
 import { defaultItemsById } from '@/config/default/items'
