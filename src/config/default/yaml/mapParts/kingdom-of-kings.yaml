@@ -1,0 +1,84 @@
+tiles:
+  - asset: pathStraight
+    row: 0
+    col: 4
+  - asset: pathStraight
+    row: 1
+    col: 4
+  - asset: pathStraight
+    row: 2
+    col: 4
+  - asset: pathSplit
+    row: 3
+    col: 4
+  - asset: pathEnd
+    row: 3
+    col: 5
+    rotate: 3
+  - asset: arrowEnd
+    row: 4
+    col: 3
+    rotate: 3
+  - asset: pathCrossing
+    row: 4
+    col: 4
+  - asset: pathCorner
+    row: 4
+    col: 5
+    rotate: 2
+  - asset: arrowStraight
+    row: 5
+    col: 4
+  - asset: arrowStraight
+    row: 5
+    col: 5
+  - asset: castle
+    row: 6
+    col: 1
+    place: Castle of Dungeons
+  - asset: arrowEnd
+    row: 6
+    col: 3
+    rotate: 3
+  - asset: arrowCornerSquare
+    row: 6
+    col: 4
+    rotate: 3
+  - asset: arrowSplit
+    row: 6
+    col: 5
+  - asset: arrowStraight
+    row: 6
+    col: 6
+    rotate: 1
+  - asset: arrowStraight
+    row: 6
+    col: 7
+    rotate: 1
+  - asset: arrowStraight
+    row: 6
+    col: 8
+    rotate: 1
+  - asset: arrowStraight
+    row: 6
+    col: 9
+    rotate: 1
+  - asset: graveyard
+    row: 7
+    col: 1
+  - asset: rocksMountain
+    row: 7
+    col: 2
+  - asset: rocksMountain
+    row: 7
+    col: 3
+  - asset: rocksMountain
+    row: 7
+    col: 4
+  - asset: pathEnd
+    row: 7
+    col: 5
+  - asset: elementCross
+    row: 8
+    col: 2
+    place: Dragonia

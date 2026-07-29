@@ -1,0 +1,35 @@
+tiles:
+  - asset: elementCross
+    row: 4
+    col: 2
+  - asset: vulcano
+    row: 4
+    col: 5
+  - asset: arrowStraight
+    row: 4
+    col: 0
+    rotate: 1
+  - asset: treePineLarge
+    row: 6
+    col: 5
+  - asset: treePines
+    row: 6
+    col: 6
+  - asset: treePines
+    row: 7
+    col: 4
+  - asset: treePine
+    row: 7
+    col: 5
+  - asset: treePines
+    row: 7
+    col: 6
+  - asset: treePines
+    row: 8
+    col: 5
+  - asset: treePines
+    row: 8
+    col: 6
+  - asset: pathStraight
+    row: 9
+    col: 4

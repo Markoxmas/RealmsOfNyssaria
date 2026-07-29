@@ -1,0 +1,127 @@
+tiles:
+  - asset: arrowStraight
+    row: 0
+    col: 4
+  - asset: pathCorner
+    row: 1
+    col: 4
+  - asset: pathStraight
+    row: 1
+    col: 5
+    rotate: 1
+  - asset: pathCorner
+    row: 1
+    col: 6
+    rotate: 2
+  - asset: pathStraight
+    row: 2
+    col: 6
+  - asset: rocks
+    row: 3
+    col: 0
+  - asset: pyramid
+    row: 3
+    col: 1
+  - asset: rocksA
+    row: 3
+    col: 2
+  - asset: pathStraight
+    row: 3
+    col: 6
+  - asset: mine
+    row: 4
+    col: 0
+    place: Mines of sand
+    items:
+      - sand-ore
+  - asset: pathEnd
+    row: 4
+    col: 1
+    rotate: 1
+  - asset: pathStraight
+    row: 4
+    col: 2
+    rotate: 1
+  - asset: pathCorner
+    row: 4
+    col: 3
+    rotate: 2
+  - asset: pathStraight
+    row: 4
+    col: 6
+  - asset: fence
+    row: 5
+    col: 0
+  - asset: graveyard
+    row: 5
+    col: 1
+  - asset: graveyard
+    row: 5
+    col: 2
+  - asset: arrowStraight
+    row: 5
+    col: 3
+  - asset: pathStraight
+    row: 5
+    col: 6
+  - asset: arrowStraight
+    row: 6
+    col: 0
+    rotate: 1
+  - asset: arrowStraight
+    row: 6
+    col: 1
+    rotate: 1
+  - asset: arrowStraight
+    row: 6
+    col: 2
+    rotate: 1
+  - asset: arrowSplit
+    row: 6
+    col: 3
+    rotate: 3
+  - asset: pathStraight
+    row: 6
+    col: 4
+    rotate: 1
+  - asset: pathStraight
+    row: 6
+    col: 5
+    rotate: 1
+  - asset: pathCorner
+    row: 6
+    col: 6
+    rotate: 3
+  - asset: textureWater
+    row: 7
+    col: 1
+  - asset: textureWater
+    row: 7
+    col: 2
+  - asset: ship
+    row: 7
+    col: 3
+  - asset: textureWater
+    row: 7
+    col: 4
+  - asset: textureWater
+    row: 7
+    col: 5
+  - asset: textureWater
+    row: 8
+    col: 1
+  - asset: textureWater
+    row: 8
+    col: 2
+  - asset: textureWater
+    row: 8
+    col: 3
+  - asset: textureWater
+    row: 8
+    col: 4
+  - asset: textureWater
+    row: 9
+    col: 2
+  - asset: textureWater
+    row: 9
+    col: 3

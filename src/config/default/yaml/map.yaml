@@ -1,4 +1,4 @@
-size: 3
+size: 2
 tileGridSize: 10
 backgroundAsset: parchmentAncient
 parts:
@@ -6,35 +6,16 @@ parts:
     row: 0
     col: 0
     name: Verdant Marches
-  - id: ashfen-crossing
-    row: 0
-    col: 1
-    name: Ashfen Crossing
-  - id: windmere-cliffs
-    row: 0
-    col: 2
-    name: Windmere Cliffs
-  - id: hollow-woods
+  - id: kingdom-of-kings
     row: 1
     col: 0
-    name: Hollow Woods
-  - id: crossroads-vale
+    name: Kingdom of Kings
+  - id: mines-of-the-deep
     row: 1
     col: 1
-    name: Crossroads Vale
-  - id: saltmarsh-bend
-    row: 1
-    col: 2
-    name: Saltmarsh Bend
-  - id: emberridge
-    row: 2
-    col: 0
-    name: Emberridge
-  - id: sunken-quarry
-    row: 2
+    name: Mines of the Deep
+  - id: empty-land
+    row: 0
     col: 1
-    name: Sunken Quarry
-  - id: duskfall-pass
-    row: 2
-    col: 2
-    name: Duskfall Pass
+    name: Empty Land
+  

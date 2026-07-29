@@ -7,13 +7,94 @@
 # Optional monsterBattle: monster ids from monsters.yaml that can be fought here.
 tiles:
   - asset: palm
-    row: 3
+    row: 2
+    col: 2
+  - asset: palm
+    row: 2
     col: 3
-    place: Palm Beach
+    place: Palm Forest
     items:
       - palm-log
       - super-palm-log
-      - sand-ore
+  - asset: palm
+    row: 2
+    col: 4
+  - asset: houseTall
+    place: Monkey's Hut
+    row: 4
+    col: 3
     monsterBattle:
       - monkey
-      - pirate
+  - asset: arrowEnd
+    row: 4
+    col: 4
+    rotate: 3
+  - asset: arrowSplit
+    row: 4
+    col: 5
+    rotate: 1
+  - asset: arrowStraight
+    row: 4
+    col: 6
+    rotate: 1
+  - asset: arrowStraight
+    row: 4
+    col: 7
+    rotate: 1
+  - asset: arrowStraight
+    row: 4
+    col: 8
+    rotate: 1
+  - asset: arrowStraight
+    row: 4
+    col: 9
+    rotate: 1
+  - asset: cactus
+    row: 5
+    col: 0
+  - asset: campfire
+    row: 5
+    col: 3
+  - asset: arrowStraight
+    row: 5
+    col: 5
+  - asset: cactus
+    row: 6
+    col: 1
+  - asset: arrowCorner
+    row: 6
+    col: 2
+    rotate: 1
+  - asset: arrowStraight
+    row: 6
+    col: 3
+    rotate: 1
+  - asset: arrowStraight
+    row: 6
+    col: 4
+    rotate: 1
+  - asset: arrowCornerSquare
+    row: 6
+    col: 5
+    rotate: 3
+  - asset: arrowCorner
+    row: 7
+    col: 2
+  - asset: arrowStraight
+    row: 7
+    col: 3
+    rotate: 1
+  - asset: arrowCorner
+    row: 7
+    col: 4
+    rotate: 2
+  - asset: cactusLarge
+    row: 8
+    col: 0
+  - asset: arrowStraight
+    row: 8
+    col: 4
+  - asset: arrowStraight
+    row: 9
+    col: 4
+
