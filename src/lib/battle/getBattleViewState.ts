@@ -1,8 +1,12 @@
 import type { BattleViewState } from '@/types/battle/battleViewState'
 import type { BattleTask } from '@/types/tasks/battleTask'
+import type { BossTask } from '@/types/tasks/bossTask'
 
 /** Resolves live/offline HP and which fight is active from timed events. */
-export function getBattleViewState(task: BattleTask, nowMs: number): BattleViewState {
+export function getBattleViewState(
+  task: BattleTask | BossTask,
+  nowMs: number,
+): BattleViewState {
   if (nowMs <= task.startedAt) {
     return {
       battleIndex: 0,

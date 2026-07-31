@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { useStore } from 'react-redux'
 import { useAppDispatch } from '@/app/hooks'
 import type { RootState } from '@/app/store'
+import { bossDefeated } from '@/features/bosses/bossDefeated'
 import { characterCombatSynced } from '@/features/character/characterCombatSynced'
 import { battleKillsCompleted } from '@/features/tasks/battleKillsCompleted'
 import { getLiveCharacterCombatState } from '@/lib/battle/getLiveCharacterCombatState'
@@ -9,9 +10,10 @@ import { getRealtimeBattleItemDrops } from '@/lib/battle/getRealtimeBattleItemDr
 import { getDungeonFightAtIndex } from '@/lib/dungeons/getDungeonFightAtIndex'
 import { getBattleTaskProgress } from '@/lib/tasks/getBattleTaskProgress'
 import { getDungeonTaskProgress } from '@/lib/tasks/getDungeonTaskProgress'
+import type { BossTask } from '@/types/tasks/bossTask'
 
 /**
- * Syncs battle/dungeon kill experience, quest item drops, and live HP onto the character
+ * Syncs battle/dungeon/boss kill experience, quest item drops, and live HP onto the character
  * (including offline catch-up). Mount once near the app root.
  */
 export function BattleCharacterSync() {
@@ -27,7 +29,7 @@ export function BattleCharacterSync() {
       const tasks = state.tasks.items
 
       for (const task of tasks) {
-        if (task.kind === 'battle') {
+        if (task.kind === 'battle' || task.kind === 'boss') {
           const { defeated } = getBattleTaskProgress(task, nowMs)
           const killCount = defeated - task.grantedKills
           if (killCount <= 0) {
@@ -38,7 +40,7 @@ export function BattleCharacterSync() {
             dropsByKill: task.dropsByKill,
             fromKillIndex: task.grantedKills,
             toKillIndex: defeated,
-            collectItemId: task.collectGoal?.itemId,
+            collectItemId: task.kind === 'battle' ? task.collectGoal?.itemId : undefined,
           })
 
           dispatch(
@@ -50,6 +52,16 @@ export function BattleCharacterSync() {
               questItems,
             }),
           )
+
+          if (task.kind === 'boss') {
+            dispatch(
+              bossDefeated({
+                bossId: task.monsterId,
+                defeatedAt: getBossDefeatedAt(task),
+                respawnSeconds: task.respawnSeconds,
+              }),
+            )
+          }
           continue
         }
 
@@ -110,4 +122,14 @@ export function BattleCharacterSync() {
   }, [dispatch, store])
 
   return null
+}
+
+function getBossDefeatedAt(task: BossTask): number {
+  for (const event of task.events) {
+    if (event.monsterHp <= 0) {
+      return event.at
+    }
+  }
+
+  return task.endsAt
 }

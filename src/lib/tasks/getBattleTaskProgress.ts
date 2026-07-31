@@ -1,7 +1,11 @@
 import type { BattleTaskProgress } from '@/types/tasks/battleTaskProgress'
 import type { BattleTask } from '@/types/tasks/battleTask'
+import type { BossTask } from '@/types/tasks/bossTask'
 
-export function getBattleTaskProgress(task: BattleTask, nowMs: number): BattleTaskProgress {
+export function getBattleTaskProgress(
+  task: BattleTask | BossTask,
+  nowMs: number,
+): BattleTaskProgress {
   if (nowMs <= task.startedAt) {
     return {
       defeated: 0,
@@ -38,7 +42,10 @@ export function getBattleTaskProgress(task: BattleTask, nowMs: number): BattleTa
   }
 }
 
-function countDefeatedMonsters(events: BattleTask['events'], nowMs: number): number {
+function countDefeatedMonsters(
+  events: BattleTask['events'] | BossTask['events'],
+  nowMs: number,
+): number {
   const defeated = new Set<number>()
 
   for (const event of events) {

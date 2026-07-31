@@ -32,7 +32,11 @@ export function BattlePage() {
     }
   }, [])
 
-  if (!taskId || !task || (task.kind !== 'battle' && task.kind !== 'dungeon')) {
+  if (
+    !taskId ||
+    !task ||
+    (task.kind !== 'battle' && task.kind !== 'dungeon' && task.kind !== 'boss')
+  ) {
     return <Navigate to="/tasks" replace />
   }
 
@@ -85,6 +89,11 @@ export function BattlePage() {
   }
 
   const view = getBattleViewState(task, nowMs)
+  const title = task.kind === 'boss' ? 'Boss' : 'Battle'
+  const fightDetail =
+    task.kind === 'boss'
+      ? 'Boss fight'
+      : `Enemy ${view.battleIndex + 1}/${task.amount}`
 
   return (
     <section className="mx-auto flex w-full max-w-lg flex-col gap-5">
@@ -95,9 +104,10 @@ export function BattlePage() {
         >
           ← Back to tasks
         </Link>
-        <h1 className="mt-3 font-serif text-2xl text-amber-50 md:text-3xl">Battle</h1>
+        <h1 className="mt-3 font-serif text-2xl text-amber-50 md:text-3xl">{title}</h1>
         <p className="mt-1 text-sm text-stone-400">
-          Fighting {task.monsterName} ({view.battleIndex + 1}/{task.amount})
+          Fighting {task.monsterName}
+          {task.kind === 'boss' ? '' : ` (${view.battleIndex + 1}/${task.amount})`}
           {view.isComplete ? ' · Finished' : ''}
         </p>
       </div>
@@ -106,7 +116,7 @@ export function BattlePage() {
         name={task.monsterName}
         hp={view.monsterHp}
         totalHp={task.monsterMaxHp}
-        detail={`Enemy ${view.battleIndex + 1}/${task.amount}`}
+        detail={fightDetail}
       />
 
       <CombatantStatus

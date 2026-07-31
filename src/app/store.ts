@@ -1,6 +1,7 @@
 import { configureStore, createSlice } from '@reduxjs/toolkit'
 import { persistEnabled } from '@/app/persistEnabled'
 import mapBuilderReducer from '@/dev/features/mapBuilder/mapBuilderSlice'
+import bossesReducer from '@/features/bosses/bossesSlice'
 import characterReducer from '@/features/character/characterSlice'
 import inventoryReducer from '@/features/inventory/inventorySlice'
 import mapReducer from '@/features/map/mapSlice'
@@ -24,12 +25,14 @@ const preloadedState = loadedState
         items: loadedState.tasks.items,
       },
       quests: loadedState.quests,
+      bosses: loadedState.bosses,
     }
   : undefined
 
 export const store = configureStore({
   reducer: {
     app: appSlice.reducer,
+    bosses: bossesReducer,
     character: characterReducer,
     inventory: inventoryReducer,
     map: mapReducer,

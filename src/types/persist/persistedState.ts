@@ -1,3 +1,4 @@
+import type { BossesState } from '@/types/bosses/bossesState'
 import type { QuestEntry } from '@/types/quests/questEntry'
 import type { TaskItem } from '@/types/tasks/taskItem'
 
@@ -13,4 +14,5 @@ export type PersistedState = {
   quests: {
     byId: Record<string, QuestEntry>
   }
+  bosses: BossesState
 }

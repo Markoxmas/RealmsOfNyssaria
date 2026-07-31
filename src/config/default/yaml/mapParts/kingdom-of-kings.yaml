@@ -84,3 +84,4 @@ tiles:
     row: 8
     col: 2
     place: Dragonia
+    boss: dragon

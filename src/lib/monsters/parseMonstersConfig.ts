@@ -33,6 +33,11 @@ function isMonster(value: unknown): value is Monster {
   const hasValidDrops =
     monster.drops === undefined ||
     (Array.isArray(monster.drops) && monster.drops.every(isMonsterItemDrop))
+  const hasValidRespawn =
+    monster.respawn === undefined ||
+    (typeof monster.respawn === 'number' &&
+      Number.isInteger(monster.respawn) &&
+      monster.respawn > 0)
 
   return (
     typeof monster.id === 'string' &&
@@ -67,7 +72,8 @@ function isMonster(value: unknown): value is Monster {
     typeof monster.exp === 'number' &&
     Number.isInteger(monster.exp) &&
     monster.exp >= 0 &&
-    hasValidDrops
+    hasValidDrops &&
+    hasValidRespawn
   )
 }
 

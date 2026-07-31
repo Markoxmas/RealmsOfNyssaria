@@ -16,7 +16,9 @@ export function getLiveCharacterCombatState(
   nowMs: number,
 ): LiveCharacterCombatState | null {
   const combatTasks = tasks
-    .filter((task) => task.kind === 'battle' || task.kind === 'dungeon')
+    .filter(
+      (task) => task.kind === 'battle' || task.kind === 'dungeon' || task.kind === 'boss',
+    )
     .sort((left, right) => left.startedAt - right.startedAt)
 
   if (combatTasks.length === 0) {
@@ -29,9 +31,9 @@ export function getLiveCharacterCombatState(
     }
 
     const view =
-      task.kind === 'battle'
-        ? getBattleViewState(task, nowMs)
-        : getDungeonBattleViewState(task, nowMs)
+      task.kind === 'dungeon'
+        ? getDungeonBattleViewState(task, nowMs)
+        : getBattleViewState(task, nowMs)
 
     if (!view.isComplete) {
       return {
@@ -48,9 +50,9 @@ export function getLiveCharacterCombatState(
 
   const latest = started[started.length - 1]
   const view =
-    latest.kind === 'battle'
-      ? getBattleViewState(latest, nowMs)
-      : getDungeonBattleViewState(latest, nowMs)
+    latest.kind === 'dungeon'
+      ? getDungeonBattleViewState(latest, nowMs)
+      : getBattleViewState(latest, nowMs)
 
   return {
     hp: view.characterHp,

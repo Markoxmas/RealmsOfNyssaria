@@ -12,6 +12,7 @@ import { getTaskQueueEndsAt } from '@/lib/tasks/getTaskQueueEndsAt'
 import type { BattleCharacter } from '@/types/battle/battleCharacter'
 import type { BattleCombatant } from '@/types/battle/battleCombatant'
 import type { BattleTask } from '@/types/tasks/battleTask'
+import type { BossTask } from '@/types/tasks/bossTask'
 import type { DungeonTask } from '@/types/tasks/dungeonTask'
 import type { Monster } from '@/types/monsters/monster'
 import type { MonsterItemDrop } from '@/types/monsters/monsterItemDrop'
@@ -71,6 +72,21 @@ type DungeonQueuedPayload = {
   characterTotalHp: number
   character: BattleCharacter
   dungeons: DungeonQueueEntry[]
+  queuedAt: number
+}
+
+type BossQueuedPayload = {
+  characterName: string
+  characterTotalHp: number
+  character: BattleCharacter
+  monsterId: string
+  monsterName: string
+  monster: BattleCombatant
+  monsterExp: number
+  lowGold: number
+  highGold: number
+  itemDrops: MonsterItemDrop[]
+  respawnSeconds: number
   queuedAt: number
 }
 
@@ -236,6 +252,66 @@ const tasksSlice = createSlice({
         cursor = simulation.endedAt
       }
     },
+    bossQueued(state, action: PayloadAction<BossQueuedPayload>) {
+      if (action.payload.respawnSeconds <= 0 || action.payload.character.hp <= 0) {
+        return
+      }
+
+      const alreadyQueued = state.items.some(
+        (task) => task.kind === 'boss' && task.monsterId === action.payload.monsterId,
+      )
+      if (alreadyQueued) {
+        return
+      }
+
+      const lastEndsAt = getTaskQueueEndsAt(state.items)
+      const startedAt =
+        lastEndsAt === undefined
+          ? action.payload.queuedAt
+          : Math.max(lastEndsAt, action.payload.queuedAt)
+
+      const simulation = simulateBattleTask({
+        id: crypto.randomUUID(),
+        monsterId: action.payload.monsterId,
+        monsterName: action.payload.monsterName,
+        amount: 1,
+        character: action.payload.character,
+        monster: action.payload.monster,
+        monsterExp: action.payload.monsterExp,
+        lowGold: action.payload.lowGold,
+        highGold: action.payload.highGold,
+        itemDrops: action.payload.itemDrops,
+        startedAt,
+        nextRandom: () => Math.random(),
+      })
+
+      if (simulation.events.length === 0) {
+        return
+      }
+
+      const bossTask: BossTask = {
+        kind: 'boss',
+        id: simulation.id,
+        monsterId: simulation.monsterId,
+        monsterName: simulation.monsterName,
+        amount: 1,
+        monsterMaxHp: action.payload.monster.hp,
+        expPerKill: action.payload.monsterExp,
+        respawnSeconds: action.payload.respawnSeconds,
+        grantedKills: 0,
+        characterName: action.payload.characterName,
+        characterTotalHp: action.payload.characterTotalHp,
+        characterHpAtStart: action.payload.character.hp,
+        startedAt: simulation.startedAt,
+        endsAt: simulation.endedAt,
+        events: simulation.events,
+        outcome: simulation.outcome,
+        drops: simulation.drops,
+        dropsByKill: simulation.dropsByKill,
+      }
+
+      state.items.push(bossTask)
+    },
     completedTaskDismissed(state, action: PayloadAction<{ taskId: string }>) {
       state.items = state.items.filter((task) => task.id !== action.payload.taskId)
     },
@@ -263,7 +339,7 @@ const tasksSlice = createSlice({
         return
       }
 
-      if (task.kind === 'battle') {
+      if (task.kind === 'battle' || task.kind === 'boss') {
         task.grantedKills = Math.min(task.amount, task.grantedKills + action.payload.killCount)
         return
       }
@@ -287,6 +363,7 @@ export const {
   craftQueued,
   battleQueued,
   dungeonQueued,
+  bossQueued,
   completedTaskDismissed,
 } = tasksSlice.actions
 

@@ -18,6 +18,11 @@ export type Monster = {
   highGold: number
   /** Experience granted to the character per kill. */
   exp: number
+  /**
+   * Optional respawn time in seconds after a kill.
+   * When set, this monster is a boss and can only be fought once per respawn window.
+   */
+  respawn?: number
   /** Optional item drop table rolled independently per kill. */
   drops?: MonsterItemDrop[]
 }

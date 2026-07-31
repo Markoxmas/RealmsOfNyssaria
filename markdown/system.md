@@ -109,6 +109,7 @@ Loader naming: a single YAML file gets a matching `.ts` loader (`currency.yaml` 
 | Professions | `components/professions/` | Gathering and crafting UI (including recipes) |
 | Quests | `components/quests/` | Quest lists, assignments, rewards |
 | Battle | `components/battle/` | Combat UI, monster battle forms, battle loot modal |
+| Bosses | `components/bosses/` | Boss attack forms (respawn-gated) |
 | Dungeons | `components/dungeons/` | Dungeon run queue forms |
 | Items | `components/items/` | Shared item cells, tooltips, tier badges, loot stack cells |
 
@@ -119,7 +120,7 @@ Shared chrome (`AppShell`, `MainNav`, `AmountStepper`, etc.) stays at `component
 These match the in-app main menu:
 
 1. **Character** — class, attributes, combat stats, HP/EXP, equipment slots
-2. **Tasks** — timed action queue (gather, craft, battle); offline catch-up via timestamps
+2. **Tasks** — timed action queue (gather, craft, battle, dungeon, boss); offline catch-up via timestamps
 3. **Map** — grid of map parts; places open location task selection
 4. **Inventory** — item slots, stacking, gold
 5. **Professions** — gathering and crafting skills, levels, recipes

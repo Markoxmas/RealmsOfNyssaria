@@ -3,6 +3,7 @@ import type { BattleEvent } from '@/types/battle/battleEvent'
 import type { CraftStack } from '@/types/professions/craftStack'
 import type { QuestEntry } from '@/types/quests/questEntry'
 import type { BattleTask } from '@/types/tasks/battleTask'
+import type { BossTask } from '@/types/tasks/bossTask'
 import type { CraftTask } from '@/types/tasks/craftTask'
 import type { DungeonTask } from '@/types/tasks/dungeonTask'
 import type { GatherTask } from '@/types/tasks/gatherTask'
@@ -303,6 +304,62 @@ function isDungeonTask(value: unknown): value is DungeonTask {
   )
 }
 
+function isBossTask(value: unknown): value is BossTask {
+  if (typeof value !== 'object' || value === null) {
+    return false
+  }
+
+  const task = value as Record<string, unknown>
+  const drops = task.drops
+
+  if (typeof drops !== 'object' || drops === null) {
+    return false
+  }
+
+  const dropsRecord = drops as Record<string, unknown>
+
+  return (
+    task.kind === 'boss' &&
+    typeof task.id === 'string' &&
+    task.id.length > 0 &&
+    typeof task.monsterId === 'string' &&
+    typeof task.monsterName === 'string' &&
+    task.amount === 1 &&
+    typeof task.monsterMaxHp === 'number' &&
+    Number.isFinite(task.monsterMaxHp) &&
+    typeof task.expPerKill === 'number' &&
+    Number.isInteger(task.expPerKill) &&
+    task.expPerKill >= 0 &&
+    typeof task.respawnSeconds === 'number' &&
+    Number.isInteger(task.respawnSeconds) &&
+    task.respawnSeconds > 0 &&
+    typeof task.grantedKills === 'number' &&
+    Number.isInteger(task.grantedKills) &&
+    task.grantedKills >= 0 &&
+    typeof task.characterName === 'string' &&
+    typeof task.characterTotalHp === 'number' &&
+    Number.isFinite(task.characterTotalHp) &&
+    typeof task.characterHpAtStart === 'number' &&
+    Number.isFinite(task.characterHpAtStart) &&
+    typeof task.startedAt === 'number' &&
+    Number.isFinite(task.startedAt) &&
+    typeof task.endsAt === 'number' &&
+    Number.isFinite(task.endsAt) &&
+    Array.isArray(task.events) &&
+    task.events.every(isBattleEvent) &&
+    (task.outcome === 'characterWon' ||
+      task.outcome === 'monsterWon' ||
+      task.outcome === 'maxEventsReached') &&
+    typeof dropsRecord.gold === 'number' &&
+    Number.isInteger(dropsRecord.gold) &&
+    dropsRecord.gold >= 0 &&
+    Array.isArray(dropsRecord.items) &&
+    dropsRecord.items.every(isBattleItemDrop) &&
+    Array.isArray(task.dropsByKill) &&
+    task.dropsByKill.every(isBattleKillDrops)
+  )
+}
+
 function isQuestEntry(value: unknown): value is QuestEntry {
   if (typeof value !== 'object' || value === null) {
     return false
@@ -330,7 +387,25 @@ function isTaskItem(value: unknown): value is TaskItem {
     isGatherTask(value) ||
     isCraftTask(value) ||
     isBattleTask(value) ||
-    isDungeonTask(value)
+    isDungeonTask(value) ||
+    isBossTask(value)
+  )
+}
+
+function isBossesState(value: unknown): value is PersistedState['bosses'] {
+  if (typeof value !== 'object' || value === null) {
+    return false
+  }
+
+  const bosses = value as Record<string, unknown>
+  const availableAtById = bosses.availableAtById
+
+  if (typeof availableAtById !== 'object' || availableAtById === null) {
+    return false
+  }
+
+  return Object.values(availableAtById as Record<string, unknown>).every(
+    (availableAt) => typeof availableAt === 'number' && Number.isFinite(availableAt),
   )
 }
 
@@ -343,6 +418,7 @@ export function isPersistedState(value: unknown): value is PersistedState {
   const map = state.map
   const tasks = state.tasks
   const quests = state.quests
+  const bosses = state.bosses
 
   if (typeof map !== 'object' || map === null) {
     return false
@@ -353,6 +429,11 @@ export function isPersistedState(value: unknown): value is PersistedState {
   }
 
   if (typeof quests !== 'object' || quests === null) {
+    return false
+  }
+
+  // Older saves may omit bosses; treat missing as empty in loadPersistedState.
+  if (bosses !== undefined && !isBossesState(bosses)) {
     return false
   }
 

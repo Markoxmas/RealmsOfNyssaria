@@ -8,6 +8,7 @@ type StoreStateWithPersistedSlices = {
     items: PersistedState['tasks']['items']
   }
   quests: PersistedState['quests']
+  bosses: PersistedState['bosses']
 }
 
 export function createPersistMiddleware(): Middleware {
@@ -21,6 +22,7 @@ export function createPersistMiddleware(): Middleware {
         items: state.tasks.items,
       },
       quests: state.quests,
+      bosses: state.bosses,
     })
 
     return result

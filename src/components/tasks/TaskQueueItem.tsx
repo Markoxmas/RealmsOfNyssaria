@@ -1,4 +1,5 @@
 import { BattleTaskQueueItem } from '@/components/tasks/BattleTaskQueueItem'
+import { BossTaskQueueItem } from '@/components/tasks/BossTaskQueueItem'
 import { CraftTaskQueueItem } from '@/components/tasks/CraftTaskQueueItem'
 import { DungeonTaskQueueItem } from '@/components/tasks/DungeonTaskQueueItem'
 import { GatherTaskQueueItem } from '@/components/tasks/GatherTaskQueueItem'
@@ -12,6 +13,10 @@ type TaskQueueItemProps = {
 export function TaskQueueItem({ task, nowMs }: TaskQueueItemProps) {
   if (task.kind === 'battle') {
     return <BattleTaskQueueItem task={task} nowMs={nowMs} />
+  }
+
+  if (task.kind === 'boss') {
+    return <BossTaskQueueItem task={task} nowMs={nowMs} />
   }
 
   if (task.kind === 'dungeon') {
