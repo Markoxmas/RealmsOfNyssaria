@@ -1,11 +1,14 @@
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { MonsterBattleTaskForm } from '@/components/battle/MonsterBattleTaskForm'
+import { DungeonTaskForm } from '@/components/dungeons/DungeonTaskForm'
 import { ProfessionTaskForm } from '@/components/professions/ProfessionTaskForm'
 import { ActivityAccordion } from '@/components/tasks/ActivityAccordion'
+import { defaultDungeonsById } from '@/config/default/loaders/dungeons'
 import { defaultItemsById } from '@/config/default/loaders/items'
 import { defaultMapPartTilesById } from '@/config/default/loaders/map'
 import { defaultMonstersById } from '@/config/default/loaders/monsters'
 import { defaultProfessionsConfig } from '@/config/default/loaders/professions'
+import { resolveDungeons } from '@/lib/dungeons/resolveDungeons'
 import { resolveMonsters } from '@/lib/monsters/resolveMonsters'
 import { resolveProfessionGatherGroups } from '@/lib/professions/resolveProfessionGatherGroups'
 
@@ -28,12 +31,14 @@ export function PlaceTasksPage() {
   }
 
   const monsters = resolveMonsters(tile.monsterBattle ?? [], defaultMonstersById)
+  const dungeons = resolveDungeons(tile.dungeons ?? [], defaultDungeonsById)
   const professionGroups = resolveProfessionGatherGroups(
     tile.items ?? [],
     defaultProfessionsConfig.professions,
     defaultItemsById,
   )
-  const hasActivities = monsters.length > 0 || professionGroups.length > 0
+  const hasActivities =
+    monsters.length > 0 || dungeons.length > 0 || professionGroups.length > 0
 
   return (
     <section className="mx-auto flex w-full max-w-xl flex-col gap-5">
@@ -52,6 +57,12 @@ export function PlaceTasksPage() {
         {monsters.length > 0 ? (
           <ActivityAccordion title="Monsters">
             <MonsterBattleTaskForm monsters={monsters} />
+          </ActivityAccordion>
+        ) : null}
+
+        {dungeons.length > 0 ? (
+          <ActivityAccordion title="Dungeons">
+            <DungeonTaskForm dungeons={dungeons} />
           </ActivityAccordion>
         ) : null}
 

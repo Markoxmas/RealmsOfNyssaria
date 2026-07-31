@@ -4,12 +4,16 @@ import { battleLootCollected } from '@/features/tasks/battleLootCollected'
 import { craftUnitsCompleted } from '@/features/tasks/craftUnitsCompleted'
 import { gatherUnitsCompleted } from '@/features/tasks/gatherUnitsCompleted'
 import { simulateBattleTask } from '@/lib/battle/simulateBattleTask'
+import { simulateDungeonTask } from '@/lib/battle/simulateDungeonTask'
+import { getDungeonTotalFights } from '@/lib/dungeons/getDungeonTotalFights'
 import { buildCraftTasks, type CraftQueueItem } from '@/lib/tasks/buildCraftTasks'
 import { buildGatherTasks, type GatherQueueItem } from '@/lib/tasks/buildGatherTasks'
 import { getTaskQueueEndsAt } from '@/lib/tasks/getTaskQueueEndsAt'
 import type { BattleCharacter } from '@/types/battle/battleCharacter'
 import type { BattleCombatant } from '@/types/battle/battleCombatant'
 import type { BattleTask } from '@/types/tasks/battleTask'
+import type { DungeonTask } from '@/types/tasks/dungeonTask'
+import type { Monster } from '@/types/monsters/monster'
 import type { MonsterItemDrop } from '@/types/monsters/monsterItemDrop'
 import type { TaskItem } from '@/types/tasks/taskItem'
 
@@ -52,6 +56,21 @@ type BattleQueuedPayload = {
   characterTotalHp: number
   character: BattleCharacter
   monsters: BattleQueueMonster[]
+  queuedAt: number
+}
+
+type DungeonQueueEntry = {
+  dungeonId: string
+  dungeonName: string
+  amount: number
+  sequence: Monster[]
+}
+
+type DungeonQueuedPayload = {
+  characterName: string
+  characterTotalHp: number
+  character: BattleCharacter
+  dungeons: DungeonQueueEntry[]
   queuedAt: number
 }
 
@@ -163,6 +182,60 @@ const tasksSlice = createSlice({
         cursor = simulation.endedAt
       }
     },
+    dungeonQueued(state, action: PayloadAction<DungeonQueuedPayload>) {
+      const lastEndsAt = getTaskQueueEndsAt(state.items)
+      let cursor =
+        lastEndsAt === undefined
+          ? action.payload.queuedAt
+          : Math.max(lastEndsAt, action.payload.queuedAt)
+      let character: BattleCharacter = { ...action.payload.character }
+
+      for (const entry of action.payload.dungeons) {
+        if (entry.amount <= 0 || entry.sequence.length === 0 || character.hp <= 0) {
+          continue
+        }
+
+        const simulation = simulateDungeonTask({
+          id: crypto.randomUUID(),
+          dungeonId: entry.dungeonId,
+          dungeonName: entry.dungeonName,
+          amount: entry.amount,
+          sequence: entry.sequence,
+          character,
+          startedAt: cursor,
+          nextRandom: () => Math.random(),
+        })
+
+        if (simulation.battlesCompleted <= 0) {
+          character = simulation.characterAtEnd
+          cursor = simulation.endedAt
+          continue
+        }
+
+        const dungeonTask: DungeonTask = {
+          kind: 'dungeon',
+          id: simulation.id,
+          dungeonId: simulation.dungeonId,
+          dungeonName: simulation.dungeonName,
+          amount: simulation.amount,
+          sequence: simulation.sequence,
+          grantedKills: 0,
+          characterName: action.payload.characterName,
+          characterTotalHp: action.payload.characterTotalHp,
+          characterHpAtStart: character.hp,
+          startedAt: simulation.startedAt,
+          endsAt: simulation.endedAt,
+          events: simulation.events,
+          outcome: simulation.outcome,
+          drops: simulation.drops,
+          dropsByKill: simulation.dropsByKill,
+        }
+
+        state.items.push(dungeonTask)
+        character = simulation.characterAtEnd
+        cursor = simulation.endedAt
+      }
+    },
     completedTaskDismissed(state, action: PayloadAction<{ taskId: string }>) {
       state.items = state.items.filter((task) => task.id !== action.payload.taskId)
     },
@@ -186,11 +259,22 @@ const tasksSlice = createSlice({
     })
     builder.addCase(battleKillsCompleted, (state, action) => {
       const task = state.items.find((item) => item.id === action.payload.taskId)
-      if (!task || task.kind !== 'battle' || action.payload.killCount <= 0) {
+      if (!task || action.payload.killCount <= 0) {
         return
       }
 
-      task.grantedKills = Math.min(task.amount, task.grantedKills + action.payload.killCount)
+      if (task.kind === 'battle') {
+        task.grantedKills = Math.min(task.amount, task.grantedKills + action.payload.killCount)
+        return
+      }
+
+      if (task.kind === 'dungeon') {
+        const totalFights = getDungeonTotalFights(task)
+        task.grantedKills = Math.min(
+          totalFights,
+          task.grantedKills + action.payload.killCount,
+        )
+      }
     })
     builder.addCase(battleLootCollected, (state, action) => {
       state.items = state.items.filter((task) => task.id !== action.payload.taskId)
@@ -198,8 +282,13 @@ const tasksSlice = createSlice({
   },
 })
 
-export const { gatherQueued, craftQueued, battleQueued, completedTaskDismissed } =
-  tasksSlice.actions
+export const {
+  gatherQueued,
+  craftQueued,
+  battleQueued,
+  dungeonQueued,
+  completedTaskDismissed,
+} = tasksSlice.actions
 
 export const selectTasks = (state: { tasks: TasksState }) => state.tasks.items
 export const selectTaskById = (state: { tasks: TasksState }, taskId: string) =>

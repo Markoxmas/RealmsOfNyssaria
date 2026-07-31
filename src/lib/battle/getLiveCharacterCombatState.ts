@@ -1,4 +1,5 @@
 import { getBattleViewState } from '@/lib/battle/getBattleViewState'
+import { getDungeonBattleViewState } from '@/lib/battle/getDungeonBattleViewState'
 import type { TaskItem } from '@/types/tasks/taskItem'
 
 export type LiveCharacterCombatState = {
@@ -7,27 +8,31 @@ export type LiveCharacterCombatState = {
 }
 
 /**
- * Resolves the character's live HP from the active battle timeline.
- * Uses the earliest unfinished battle, or the latest finished one if all are done.
+ * Resolves the character's live HP from the active battle/dungeon timeline.
+ * Uses the earliest unfinished combat task, or the latest finished one if all are done.
  */
 export function getLiveCharacterCombatState(
   tasks: TaskItem[],
   nowMs: number,
 ): LiveCharacterCombatState | null {
-  const battles = tasks
-    .filter((task) => task.kind === 'battle')
+  const combatTasks = tasks
+    .filter((task) => task.kind === 'battle' || task.kind === 'dungeon')
     .sort((left, right) => left.startedAt - right.startedAt)
 
-  if (battles.length === 0) {
+  if (combatTasks.length === 0) {
     return null
   }
 
-  for (const task of battles) {
+  for (const task of combatTasks) {
     if (nowMs < task.startedAt) {
       break
     }
 
-    const view = getBattleViewState(task, nowMs)
+    const view =
+      task.kind === 'battle'
+        ? getBattleViewState(task, nowMs)
+        : getDungeonBattleViewState(task, nowMs)
+
     if (!view.isComplete) {
       return {
         hp: view.characterHp,
@@ -36,13 +41,16 @@ export function getLiveCharacterCombatState(
     }
   }
 
-  const startedBattles = battles.filter((task) => nowMs >= task.startedAt)
-  if (startedBattles.length === 0) {
+  const started = combatTasks.filter((task) => nowMs >= task.startedAt)
+  if (started.length === 0) {
     return null
   }
 
-  const latest = startedBattles[startedBattles.length - 1]
-  const view = getBattleViewState(latest, nowMs)
+  const latest = started[started.length - 1]
+  const view =
+    latest.kind === 'battle'
+      ? getBattleViewState(latest, nowMs)
+      : getDungeonBattleViewState(latest, nowMs)
 
   return {
     hp: view.characterHp,

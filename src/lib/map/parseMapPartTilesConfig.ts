@@ -31,6 +31,9 @@ function isMapTilePlacement(value: unknown): value is MapTilePlacement {
   const hasValidMonsterBattle =
     tile.monsterBattle === undefined ||
     (Array.isArray(tile.monsterBattle) && tile.monsterBattle.every(isNonEmptyString))
+  const hasValidDungeons =
+    tile.dungeons === undefined ||
+    (Array.isArray(tile.dungeons) && tile.dungeons.every(isNonEmptyString))
 
   return (
     typeof tile.asset === 'string' &&
@@ -42,7 +45,8 @@ function isMapTilePlacement(value: unknown): value is MapTilePlacement {
     hasValidPlace &&
     hasValidRotate &&
     hasValidItems &&
-    hasValidMonsterBattle
+    hasValidMonsterBattle &&
+    hasValidDungeons
   )
 }
 

@@ -36,6 +36,8 @@ tiles:
     row: 6
     col: 1
     place: Castle of Dungeons
+    dungeons:
+      - castle-of-dungeons
   - asset: arrowEnd
     row: 6
     col: 3

@@ -12,4 +12,6 @@ export type MapTilePlacement = {
   items?: string[]
   /** Optional monster ids that can be fought at this place. */
   monsterBattle?: string[]
+  /** Optional dungeon ids available at this place. */
+  dungeons?: string[]
 }

@@ -78,6 +78,7 @@ default/
     currency.yaml
     crafting.yaml
     monsters.yaml
+    dungeons.yaml
     professions.yaml
     quests.yaml
     map.yaml
@@ -88,6 +89,7 @@ default/
     crafting.ts
     items.ts
     monsters.ts
+    dungeons.ts
     professions.ts
     quests.ts
     map.ts
@@ -107,6 +109,7 @@ Loader naming: a single YAML file gets a matching `.ts` loader (`currency.yaml` 
 | Professions | `components/professions/` | Gathering and crafting UI (including recipes) |
 | Quests | `components/quests/` | Quest lists, assignments, rewards |
 | Battle | `components/battle/` | Combat UI, monster battle forms, battle loot modal |
+| Dungeons | `components/dungeons/` | Dungeon run queue forms |
 | Items | `components/items/` | Shared item cells, tooltips, tier badges, loot stack cells |
 
 Shared chrome (`AppShell`, `MainNav`, `AmountStepper`, etc.) stays at `components/` root.

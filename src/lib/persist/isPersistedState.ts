@@ -4,6 +4,7 @@ import type { CraftStack } from '@/types/professions/craftStack'
 import type { QuestEntry } from '@/types/quests/questEntry'
 import type { BattleTask } from '@/types/tasks/battleTask'
 import type { CraftTask } from '@/types/tasks/craftTask'
+import type { DungeonTask } from '@/types/tasks/dungeonTask'
 import type { GatherTask } from '@/types/tasks/gatherTask'
 import type { TaskItem } from '@/types/tasks/taskItem'
 
@@ -231,6 +232,77 @@ function isBattleTask(value: unknown): value is BattleTask {
   )
 }
 
+function isDungeonFightInfo(value: unknown): boolean {
+  if (typeof value !== 'object' || value === null) {
+    return false
+  }
+
+  const fight = value as Record<string, unknown>
+  return (
+    typeof fight.monsterId === 'string' &&
+    fight.monsterId.length > 0 &&
+    typeof fight.monsterName === 'string' &&
+    typeof fight.monsterMaxHp === 'number' &&
+    Number.isFinite(fight.monsterMaxHp) &&
+    typeof fight.exp === 'number' &&
+    Number.isInteger(fight.exp) &&
+    fight.exp >= 0
+  )
+}
+
+function isDungeonTask(value: unknown): value is DungeonTask {
+  if (typeof value !== 'object' || value === null) {
+    return false
+  }
+
+  const task = value as Record<string, unknown>
+  const drops = task.drops
+
+  if (typeof drops !== 'object' || drops === null) {
+    return false
+  }
+
+  const dropsRecord = drops as Record<string, unknown>
+
+  return (
+    task.kind === 'dungeon' &&
+    typeof task.id === 'string' &&
+    task.id.length > 0 &&
+    typeof task.dungeonId === 'string' &&
+    typeof task.dungeonName === 'string' &&
+    typeof task.amount === 'number' &&
+    Number.isInteger(task.amount) &&
+    task.amount > 0 &&
+    Array.isArray(task.sequence) &&
+    task.sequence.length > 0 &&
+    task.sequence.every(isDungeonFightInfo) &&
+    typeof task.grantedKills === 'number' &&
+    Number.isInteger(task.grantedKills) &&
+    task.grantedKills >= 0 &&
+    typeof task.characterName === 'string' &&
+    typeof task.characterTotalHp === 'number' &&
+    Number.isFinite(task.characterTotalHp) &&
+    typeof task.characterHpAtStart === 'number' &&
+    Number.isFinite(task.characterHpAtStart) &&
+    typeof task.startedAt === 'number' &&
+    Number.isFinite(task.startedAt) &&
+    typeof task.endsAt === 'number' &&
+    Number.isFinite(task.endsAt) &&
+    Array.isArray(task.events) &&
+    task.events.every(isBattleEvent) &&
+    (task.outcome === 'characterWon' ||
+      task.outcome === 'monsterWon' ||
+      task.outcome === 'maxEventsReached') &&
+    typeof dropsRecord.gold === 'number' &&
+    Number.isInteger(dropsRecord.gold) &&
+    dropsRecord.gold >= 0 &&
+    Array.isArray(dropsRecord.items) &&
+    dropsRecord.items.every(isBattleItemDrop) &&
+    Array.isArray(task.dropsByKill) &&
+    task.dropsByKill.every(isBattleKillDrops)
+  )
+}
+
 function isQuestEntry(value: unknown): value is QuestEntry {
   if (typeof value !== 'object' || value === null) {
     return false
@@ -254,7 +326,12 @@ function isQuestEntry(value: unknown): value is QuestEntry {
 }
 
 function isTaskItem(value: unknown): value is TaskItem {
-  return isGatherTask(value) || isCraftTask(value) || isBattleTask(value)
+  return (
+    isGatherTask(value) ||
+    isCraftTask(value) ||
+    isBattleTask(value) ||
+    isDungeonTask(value)
+  )
 }
 
 export function isPersistedState(value: unknown): value is PersistedState {

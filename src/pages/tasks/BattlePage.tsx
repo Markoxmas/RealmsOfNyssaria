@@ -4,6 +4,9 @@ import { useAppSelector } from '@/app/hooks'
 import { CombatantStatus } from '@/components/battle/CombatantStatus'
 import { selectCharacter } from '@/features/character/characterSlice'
 import { getBattleViewState } from '@/lib/battle/getBattleViewState'
+import { getDungeonBattleViewState } from '@/lib/battle/getDungeonBattleViewState'
+import { getDungeonFightAtIndex } from '@/lib/dungeons/getDungeonFightAtIndex'
+import { getDungeonTotalFights } from '@/lib/dungeons/getDungeonTotalFights'
 import { expRequiredForLevel } from '@/lib/character/expRequiredForLevel'
 
 export function BattlePage() {
@@ -29,12 +32,59 @@ export function BattlePage() {
     }
   }, [])
 
-  if (!taskId || !task || task.kind !== 'battle') {
+  if (!taskId || !task || (task.kind !== 'battle' && task.kind !== 'dungeon')) {
     return <Navigate to="/tasks" replace />
   }
 
-  const view = getBattleViewState(task, nowMs)
   const expToLevel = expRequiredForLevel(character.baseExp, character.expConst, character.level)
+
+  if (task.kind === 'dungeon') {
+    const view = getDungeonBattleViewState(task, nowMs)
+    const fight = getDungeonFightAtIndex(task, view.battleIndex)
+    const totalFights = getDungeonTotalFights(task)
+    const monsterName = fight?.monsterName ?? task.dungeonName
+    const monsterMaxHp = fight?.monsterMaxHp ?? 0
+
+    return (
+      <section className="mx-auto flex w-full max-w-lg flex-col gap-5">
+        <div>
+          <Link
+            to="/tasks"
+            className="text-sm text-stone-400 transition-colors hover:text-amber-100"
+          >
+            ← Back to tasks
+          </Link>
+          <h1 className="mt-3 font-serif text-2xl text-amber-50 md:text-3xl">
+            {task.dungeonName}
+          </h1>
+          <p className="mt-1 text-sm text-stone-400">
+            Fighting {monsterName} ({view.battleIndex + 1}/{totalFights})
+            {view.isComplete ? ' · Finished' : ''}
+          </p>
+        </div>
+
+        <CombatantStatus
+          name={monsterName}
+          hp={view.monsterHp}
+          totalHp={monsterMaxHp}
+          detail={`Enemy ${view.battleIndex + 1}/${totalFights}`}
+        />
+
+        <CombatantStatus
+          name={task.characterName}
+          hp={view.characterHp}
+          totalHp={view.characterMaxHp}
+          exp={{
+            level: character.level,
+            exp: character.exp,
+            expToLevel,
+          }}
+        />
+      </section>
+    )
+  }
+
+  const view = getBattleViewState(task, nowMs)
 
   return (
     <section className="mx-auto flex w-full max-w-lg flex-col gap-5">

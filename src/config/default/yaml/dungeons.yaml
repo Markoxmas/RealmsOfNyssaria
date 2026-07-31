@@ -1,0 +1,11 @@
+# Dungeon definitions.
+# monsters: ordered monster ids from monsters.yaml fought in sequence per run.
+dungeons:
+  - id: castle-of-dungeons
+    name: Castle of Dungeons
+    monsters:
+      - monkey
+      - pirate
+      - monkey
+      - pirate
+      - dungeon-guardian

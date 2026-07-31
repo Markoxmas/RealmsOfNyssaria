@@ -57,3 +57,23 @@ monsters:
         dropRate: 0.1
       - id: veteran-ring
         dropRate: 0.1
+  - id: dungeon-guardian
+    name: Dungeon Guardian
+    level: 12
+    hp: 10000
+    atk: 3
+    speed: 2000
+    lowAtk: 0.8
+    highAtk: 1.2
+    lowGold: 25
+    highGold: 50
+    exp: 400
+    drops:
+      - id: sword
+        dropRate: 0.25
+      - id: chest
+        dropRate: 0.25
+      - id: helmet
+        dropRate: 0.2
+      - id: veteran-ring
+        dropRate: 0.1
