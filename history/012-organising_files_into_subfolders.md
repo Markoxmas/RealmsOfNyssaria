@@ -1,6 +1,6 @@
 # 012 — Organising files into subfolders
 
-**Commit:** `b631d42` · Mon Jul 21, 2026 · *Organising files into subfolders*
+**Commit:** Mon Jul 21, 2026 · *Organising files into subfolders*
 
 ## What was done
 

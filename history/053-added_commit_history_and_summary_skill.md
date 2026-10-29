@@ -1,6 +1,6 @@
 # 053 — Added commit history and summary skill
 
-**Commit:** `8b8ef89` · Thu Oct 29, 2026 · *Add commit history summaries and summary-writing skill*
+**Commit:** Thu Oct 29, 2026 · *Add commit history summaries and summary-writing skill*
 
 ## What was done
 

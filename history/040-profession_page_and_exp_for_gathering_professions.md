@@ -1,6 +1,6 @@
 # 040 — Profession page and exp for gathering professions
 
-**Commit:** `1752e62` · Fri Jul 25, 2026 · *Profession page and exp for gathering professions*
+**Commit:** Fri Jul 25, 2026 · *Profession page and exp for gathering professions*
 
 ## What was done
 

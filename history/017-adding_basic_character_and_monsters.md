@@ -1,6 +1,6 @@
 # 017 — Adding basic character and monsters
 
-**Commit:** `785656b` · Mon Jul 21, 2026 · *Adding basic character and monsters*
+**Commit:** Mon Jul 21, 2026 · *Adding basic character and monsters*
 
 ## What was done
 

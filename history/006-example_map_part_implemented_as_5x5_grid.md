@@ -1,6 +1,6 @@
 # 006 — Example map part (5×5 grid)
 
-**Commit:** `fadc572` · Sun Jul 20, 2026 · *Example map part implemented as 5x5 grid*
+**Commit:** Sun Jul 20, 2026 · *Example map part implemented as 5x5 grid*
 
 ## What was done
 

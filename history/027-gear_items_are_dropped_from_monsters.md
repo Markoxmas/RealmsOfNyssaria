@@ -1,6 +1,6 @@
 # 027 — Gear items are dropped from monsters
 
-**Commit:** `29156d6` · Tue Jul 22, 2026 · *Gear items are dropped from monsters*
+**Commit:** Tue Jul 22, 2026 · *Gear items are dropped from monsters*
 
 ## What was done
 

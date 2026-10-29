@@ -1,6 +1,6 @@
 # 013 — Added UI for tasks and creation of tasks
 
-**Commit:** `3407992` · Mon Jul 21, 2026 · *Added UI for tasks and creation of tasks*
+**Commit:** Mon Jul 21, 2026 · *Added UI for tasks and creation of tasks*
 
 ## What was done
 

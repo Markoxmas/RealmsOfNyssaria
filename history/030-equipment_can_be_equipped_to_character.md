@@ -1,6 +1,6 @@
 # 030 — Equipment can be equipped to character
 
-**Commit:** `d8e98ae` · Thu Jul 24, 2026 · *Equipment can be equipped to character*
+**Commit:** Thu Jul 24, 2026 · *Equipment can be equipped to character*
 
 ## What was done
 

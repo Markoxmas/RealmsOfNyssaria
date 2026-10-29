@@ -1,6 +1,6 @@
 # 036 — Equipment shows tooltip on hover
 
-**Commit:** `adeedcd` · Fri Jul 25, 2026 · *Equipment shows tooltip on hover*
+**Commit:** Fri Jul 25, 2026 · *Equipment shows tooltip on hover*
 
 ## What was done
 

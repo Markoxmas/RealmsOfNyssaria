@@ -1,6 +1,6 @@
 # 045 — Splitting items config into multiple subconfigs
 
-**Commit:** `2800c1e` · Mon Jul 28, 2026 · *Splitting items config into multiple subconfigs*
+**Commit:** Mon Jul 28, 2026 · *Splitting items config into multiple subconfigs*
 
 ## What was done
 

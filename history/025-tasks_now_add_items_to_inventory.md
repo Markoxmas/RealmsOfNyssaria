@@ -1,6 +1,6 @@
 # 025 — Tasks now add items to inventory
 
-**Commit:** `b9b3dc6` · Tue Jul 22, 2026 · *Tasks now add items to inventory*
+**Commit:** Tue Jul 22, 2026 · *Tasks now add items to inventory*
 
 ## What was done
 

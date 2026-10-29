@@ -1,6 +1,6 @@
 # 026 — Monsters drop gold now
 
-**Commit:** `e7b34a0` · Tue Jul 22, 2026 · *Monsters drop gold now*
+**Commit:** Tue Jul 22, 2026 · *Monsters drop gold now*
 
 ## What was done
 

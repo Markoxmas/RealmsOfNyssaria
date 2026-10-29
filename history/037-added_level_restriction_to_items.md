@@ -1,6 +1,6 @@
 # 037 — Added level restriction to items
 
-**Commit:** `3c4ab19` · Fri Jul 25, 2026 · *Added level restriction to items*
+**Commit:** Fri Jul 25, 2026 · *Added level restriction to items*
 
 ## What was done
 

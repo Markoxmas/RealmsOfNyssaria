@@ -31,7 +31,9 @@ Produce scannable markdown files so someone can read `history/` top-to-bottom an
 ```markdown
 # NNN — Short title (matches commit subject)
 
-**Commit:** `<short-hash>` · <Weekday Mon D, YYYY> · *Exact git subject line*
+**Commit:** <Weekday Mon D, YYYY> · *Exact git subject line*
+
+(Do **not** include the git hash — the history file is part of the same commit, so the hash is not known until after commit.)
 
 ## What was done
 

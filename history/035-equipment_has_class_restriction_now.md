@@ -1,6 +1,6 @@
 # 035 — Equipment has class restriction now
 
-**Commit:** `8a9204e` · Fri Jul 25, 2026 · *Equipment has class restriction now*
+**Commit:** Fri Jul 25, 2026 · *Equipment has class restriction now*
 
 ## What was done
 

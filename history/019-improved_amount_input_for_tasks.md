@@ -1,6 +1,6 @@
 # 019 — Improved amount input for tasks
 
-**Commit:** `5503e53` · Mon Jul 21, 2026 · *Improved amount input for tasks*
+**Commit:** Mon Jul 21, 2026 · *Improved amount input for tasks*
 
 ## What was done
 

@@ -1,6 +1,6 @@
 # 020 — Generating battle events without UI
 
-**Commit:** `01c85f4` · Mon Jul 21, 2026 · *Generating battle events without UI*
+**Commit:** Mon Jul 21, 2026 · *Generating battle events without UI*
 
 ## What was done
 

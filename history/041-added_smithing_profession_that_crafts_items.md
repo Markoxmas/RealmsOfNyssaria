@@ -1,6 +1,6 @@
 # 041 — Added smithing profession that crafts items
 
-**Commit:** `533fb2f` · Fri Jul 25, 2026 · *Added smithing profession that crafts items*
+**Commit:** Fri Jul 25, 2026 · *Added smithing profession that crafts items*
 
 ## What was done
 

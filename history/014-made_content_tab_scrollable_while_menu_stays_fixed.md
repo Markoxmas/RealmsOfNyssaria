@@ -1,6 +1,6 @@
 # 014 — Made content tab scrollable while menu stays fixed
 
-**Commit:** `8cfe2f7` · Mon Jul 21, 2026 · *Made content tab scrollable while menu stays fixed*
+**Commit:** Mon Jul 21, 2026 · *Made content tab scrollable while menu stays fixed*
 
 ## What was done
 

@@ -1,6 +1,6 @@
 # 039 — Added tiers to equipment
 
-**Commit:** `d8f8e98` · Fri Jul 25, 2026 · *Added tiers to equipment*
+**Commit:** Fri Jul 25, 2026 · *Added tiers to equipment*
 
 ## What was done
 

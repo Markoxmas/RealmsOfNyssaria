@@ -5,7 +5,7 @@
 ```markdown
 # 019 — Improved amount input for tasks
 
-**Commit:** `5503e53` · Mon Jul 21, 2026 · *Improved amount input for tasks*
+**Commit:** Mon Jul 21, 2026 · *Improved amount input for tasks*
 
 ## What was done
 
@@ -24,7 +24,7 @@ Consistent UX when setting how many gathers or kills to queue.
 ```markdown
 # 012 — Organising files into subfolders
 
-**Commit:** `b631d42` · Mon Jul 21, 2026 · *Organising files into subfolders*
+**Commit:** Mon Jul 21, 2026 · *Organising files into subfolders*
 
 ## What was done
 
@@ -43,7 +43,7 @@ Easier to find map vs profession vs task code as features grow.
 ```markdown
 # 049 — Improved system markdown
 
-**Commit:** `34254aa` · Tue Jul 29, 2026 · *Improved system markdown*
+**Commit:** Tue Jul 29, 2026 · *Improved system markdown*
 
 ## What was done
 

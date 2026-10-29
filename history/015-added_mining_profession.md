@@ -1,6 +1,6 @@
 # 015 — Added mining profession
 
-**Commit:** `fe318c7` · Mon Jul 21, 2026 · *Added mining profession*
+**Commit:** Mon Jul 21, 2026 · *Added mining profession*
 
 ## What was done
 

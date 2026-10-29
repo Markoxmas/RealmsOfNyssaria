@@ -1,6 +1,6 @@
 # 033 — Added STR, STA, DEX, INT
 
-**Commit:** `ee0b37b` · Fri Jul 25, 2026 · *Added STR, STA, DEX, INT*
+**Commit:** Fri Jul 25, 2026 · *Added STR, STA, DEX, INT*
 
 ## What was done
 

@@ -1,6 +1,6 @@
 # 021 — Basic battle simulation
 
-**Commit:** `c3f2ca7` · Mon Jul 21, 2026 · *Basic battle simulation*
+**Commit:** Mon Jul 21, 2026 · *Basic battle simulation*
 
 ## What was done
 

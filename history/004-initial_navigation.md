@@ -1,6 +1,6 @@
 # 004 — Initial navigation
 
-**Commit:** `7960740` · Sun Jul 19, 2026 · *Initial navigation*
+**Commit:** Sun Jul 19, 2026 · *Initial navigation*
 
 ## What was done
 

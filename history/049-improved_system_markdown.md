@@ -1,6 +1,6 @@
 # 049 — Improved system markdown
 
-**Commit:** `34254aa` · Tue Jul 29, 2026 · *Improved system markdown*
+**Commit:** Tue Jul 29, 2026 · *Improved system markdown*
 
 ## What was done
 

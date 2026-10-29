@@ -1,6 +1,6 @@
 # 029 — Added item types and subtypes
 
-**Commit:** `ae88681` · Wed Jul 23, 2026 · *Added item types and subtypes*
+**Commit:** Wed Jul 23, 2026 · *Added item types and subtypes*
 
 ## What was done
 

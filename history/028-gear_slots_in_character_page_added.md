@@ -1,6 +1,6 @@
 # 028 — Gear slots in character page added
 
-**Commit:** `8b7a6c3` · Wed Jul 23, 2026 · *Gear slots in character page added*
+**Commit:** Wed Jul 23, 2026 · *Gear slots in character page added*
 
 ## What was done
 

@@ -1,6 +1,6 @@
 # 034 — Equipment has stat bonuses now
 
-**Commit:** `31a7e3f` · Fri Jul 25, 2026 · *Equipment has stat bonuses now*
+**Commit:** Fri Jul 25, 2026 · *Equipment has stat bonuses now*
 
 ## What was done
 

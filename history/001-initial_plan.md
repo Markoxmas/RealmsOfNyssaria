@@ -1,6 +1,6 @@
 # 001 — Initial plan
 
-**Commit:** `0bc3b9a` · Sat Jul 18, 2026 · *Initial plan*
+**Commit:** Sat Jul 18, 2026 · *Initial plan*
 
 ## What was done
 

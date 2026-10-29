@@ -1,6 +1,6 @@
 # 016 — Persisting state in localStorage
 
-**Commit:** `297c3d4` · Mon Jul 21, 2026 · *Persisting state in localStorage*
+**Commit:** Mon Jul 21, 2026 · *Persisting state in localStorage*
 
 ## What was done
 

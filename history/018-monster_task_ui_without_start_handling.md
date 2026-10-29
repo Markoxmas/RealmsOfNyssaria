@@ -1,6 +1,6 @@
 # 018 — Monster task UI without start handling
 
-**Commit:** `fb386f3` · Mon Jul 21, 2026 · *Monster task UI without start handling*
+**Commit:** Mon Jul 21, 2026 · *Monster task UI without start handling*
 
 ## What was done
 
