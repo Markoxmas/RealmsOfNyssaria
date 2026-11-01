@@ -18,6 +18,7 @@ This file is the **entry point for Cursor agents** working in this repository. I
 | [docs/tech-stack.md](docs/tech-stack.md) | You need stack versions, npm scripts, Redux naming conventions, file-size rules, or dependency policy. |
 | [docs/v1-plans.md](docs/v1-plans.md) | You need **product intent** for v1 (map, queue, battle, gear, quests, library). Compare with shipped work via history. |
 | [docs/history/](docs/history/) | You want **what already shipped** commit-by-commit, or context for how a similar feature was built. Skim recent `NNN-*.md` files; do not load all 50+ unless backfilling history. |
+| [docs/features/](docs/features/) | **Read before** building UI flows; **update (required)** when player-visible behavior changes. Index: [features/README.md](docs/features/README.md). |
 
 Legacy (prefer `docs/`): `markdown/system.md` and related files may still exist; update `docs/` when you change structure materially.
 
@@ -27,10 +28,13 @@ Skills are **workflows and deep dives**. Cursor loads them when the description 
 
 | Skill | Path | Use when |
 | --- | --- | --- |
-| **implement-feature** | [.cursor/skills/implement-feature/SKILL.md](.cursor/skills/implement-feature/SKILL.md) | User asks to **build or extend** game functionality. Follow all phases: context → implement → test/lint/build loop → optional doc updates → `docs/history/` entry → handoff **without commit**. |
+| **implement-feature** | [.cursor/skills/implement-feature/SKILL.md](.cursor/skills/implement-feature/SKILL.md) | User asks to **build or extend** game functionality. Follow all phases: context → implement → tests → **update agent/docs helper files** → `docs/history/` → handoff **without commit**. |
 | **commit-history-summary** | [.cursor/skills/commit-history-summary/SKILL.md](.cursor/skills/commit-history-summary/SKILL.md) | Writing or backfilling **`docs/history/NNN-slug.md`**, or documenting what a commit did. Uses **rolling hash** rule (latest file has empty hash). Examples: [examples.md](.cursor/skills/commit-history-summary/examples.md). |
 | **react-code** | [.cursor/skills/react-code/SKILL.md](.cursor/skills/react-code/SKILL.md) | Authoring or reviewing **`src/pages/`**, **`src/components/`**, hooks, effects, event handlers. |
 | **redux-code** | [.cursor/skills/redux-code/SKILL.md](.cursor/skills/redux-code/SKILL.md) | Authoring or reviewing **slices**, actions, selectors, persistence, `useAppSelector` / dispatch patterns in **`src/features/`**. |
+| **write-tests** | [.cursor/skills/write-tests/SKILL.md](.cursor/skills/write-tests/SKILL.md) | Adding or updating **Vitest** tests under **`test/`** (mirror `src/`, ordered like source, clear describe/it). |
+
+When testing user flows, cross-check [docs/features/](docs/features/) for expected behavior.
 
 ## Recommended flows
 
@@ -38,10 +42,11 @@ Skills are **workflows and deep dives**. Cursor loads them when the description 
 
 1. Open **implement-feature** skill and follow it end-to-end.
 2. Phase 1 docs: **architecture**, **tech-stack**, **v1-plans** (relevant sections only).
-3. While coding: **react-code** for UI, **redux-code** for state.
+3. While coding: **react-code** for UI, **redux-code** for state; **write-tests** when adding or changing tests.
 4. Verify: `npm test` (add Vitest if missing per skill), `npm run lint`, `npm run build`.
-5. End with **commit-history-summary** (new `docs/history/NNN-….md`, fill hash on previous file from `git rev-parse --short HEAD`).
-6. Summarize for the user; leave changes **uncommitted**.
+5. **Update helper docs** — see [Documentation upkeep](#documentation-upkeep-required) (always include `docs/features/` when player-visible behavior changed).
+6. End with **commit-history-summary** (new `docs/history/NNN-….md`, fill hash on previous file from `git rev-parse --short HEAD`).
+7. Summarize for the user; leave changes **uncommitted**.
 
 ### Document commits only (no feature work)
 
@@ -54,24 +59,36 @@ Skills are **workflows and deep dives**. Cursor loads them when the description 
 1. Skim **architecture** if unsure which layer owns the change.
 2. Apply **react-code** and/or **redux-code** as appropriate.
 3. Run lint/build (and tests if behavior changed).
-4. Add a history entry only if the user expects a logged commit or you finished a feature-sized change per **implement-feature**.
+4. Update **docs/features/** and any other applicable helper files (see [Documentation upkeep](#documentation-upkeep-required)).
+5. Add a history entry when the change is feature-sized per **implement-feature**.
 
 ### “What’s left for v1?” / gap analysis
 
 1. Read **v1-plans.md**.
-2. Skim **docs/history/** (recent entries + search by topic).
+2. Skim **docs/history/** (recent entries + search by topic) and **docs/features/** for current player capabilities.
 3. Explore `src/config/default/yaml/` and main nav in **architecture** for current surfaces.
+
+## Documentation upkeep (required)
+
+After implementing code, **walk this list** and update every file that applies. Do not ship feature work with stale agent docs. Describe **only what is implemented** in feature bullets (no “not yet” lists).
+
+| If you changed… | Update |
+| --- | --- |
+| **What the player can do** (UI, flows, actions, copy that reflects capability) | Matching [docs/features/NN-….md](docs/features/) + [docs/features/README.md](docs/features/README.md) table if new nav item |
+| Routes, folders, layers, config layout, main nav | [docs/architecture.md](docs/architecture.md) |
+| Scripts, dependencies, stack rules, test runner | [docs/tech-stack.md](docs/tech-stack.md), [README.md](README.md) if setup/scripts changed |
+| v1 scope delivered or intentionally deferred | [docs/v1-plans.md](docs/v1-plans.md) |
+| Agent workflows, doc map, or when to read what | [AGENTS.md](AGENTS.md) |
+| Repeatable conventions (tests, Redux, React, history, features) | Relevant [.cursor/skills/](.cursor/skills/) skill(s) |
+| Any feature-sized delivery | [docs/history/NNN-slug.md](docs/history/) per **commit-history-summary** (Phase 5 of implement-feature) |
+
+**Feature development:** if the user can do something new or differently, **`docs/features/` is mandatory** — same PR/session as the code, before handoff.
+
+Pure refactors or bugfixes with **no** player-visible change: skip feature docs; still update architecture/skills if structure or conventions changed.
 
 ## Cross-links (maintenance)
 
-When you **materially** change structure or agent workflow, update:
-
-- **README.md** — setup steps or install/security policy  
-- **architecture.md** — new folders, nav, config types  
-- **tech-stack.md** — new tools, scripts, stack rules  
-- **v1-plans.md** — scope changes  
-- **This file (AGENTS.md)** — new docs, skills, or flows  
-- **implement-feature** Phase 4 table — if new doc types appear  
+When you add a **new doc type** or skill, extend the tables in **this file** and **implement-feature** Phase 4.
 
 Keep **AGENTS.md** as an index, not a second architecture doc.
 
@@ -81,6 +98,7 @@ Keep **AGENTS.md** as an index, not a second architecture doc.
 - [ ] Right docs/skills read for the task (not everything every time)
 - [ ] Change in correct layer (yaml / lib / features / UI)
 - [ ] npm test + lint + build pass
+- [ ] Helper docs updated (docs/features/ if player-visible; architecture, tech-stack, skills, AGENTS as applicable)
 - [ ] docs/history NNN added if feature workflow; prior hash filled
 - [ ] No git commit unless user asked
 ```

@@ -94,5 +94,6 @@ Entries fill in as you **unlock** content. Includes **search** so you can find e
 - [architecture.md](architecture.md) — where engine/config, `src/lib/`, Redux, and UI live in the repo  
 - [tech-stack.md](tech-stack.md) — stack, Redux naming, tests, npm age policy  
 - [history/](history/) — chronological log of what was already implemented (use to gap-check v1)  
+- [features/](features/) — what the player can do per main menu area (implemented behavior)  
 - [.cursor/skills/implement-feature/SKILL.md](../.cursor/skills/implement-feature/SKILL.md) — end-to-end workflow when building toward these plans  
 - [AGENTS.md](../AGENTS.md) — when to pull each doc and skill into context  

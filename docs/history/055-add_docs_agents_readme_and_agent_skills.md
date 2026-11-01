@@ -1,6 +1,6 @@
 # 055 — Add docs, AGENTS guide, README, and agent skills
 
-**Commit:** · Sun Nov 1, 2026 · *Add docs, AGENTS guide, README, and agent skills*
+**Commit:** `553ff8a` · Sun Nov 1, 2026 · *Add docs, AGENTS guide, README, and agent skills*
 
 ## What was done
 

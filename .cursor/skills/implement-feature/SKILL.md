@@ -2,8 +2,8 @@
 name: implement-feature
 description: >-
   End-to-end feature workflow for Realms of Nyssaria: read project docs and
-  v1 plans, implement, add tests and run until green, update docs/skills only
-  when structure or conventions change materially, write docs/history entry,
+  v1 plans, implement, add tests and run until green, update docs/features
+  and other agent helper files as required, write docs/history entry,
   never git commit. Use when implementing a feature, task, or user story in
   this repo.
 ---
@@ -23,6 +23,7 @@ Read enough to avoid wrong layers and duplicate work.
 | [docs/architecture.md](../../../docs/architecture.md) | Folders, config vs `lib/` vs Redux vs UI |
 | [docs/tech-stack.md](../../../docs/tech-stack.md) | Stack, Redux conventions, npm age policy |
 | [docs/v1-plans.md](../../../docs/v1-plans.md) | Big-picture product intent for v1 |
+| [docs/features/](../../../docs/features/) | Current player-facing behavior per nav item (read + update when UI/actions change) |
 
 **Then explore the codebase:**
 
@@ -55,12 +56,12 @@ If adding npm packages, follow the **≥7 day publish age** security policy in [
 
 ## Phase 3 — Tests and verification loop
 
-**Write tests** for the behavior you added or changed. Prefer testing **`src/lib/`** (battle, tasks, inventory, parsers) where logic is pure. Add component tests only when UI logic is non-trivial and hard to cover via lib.
+**Write tests** following [.cursor/skills/write-tests/SKILL.md](../write-tests/SKILL.md): files under **`test/`** mirroring **`src/`**, names `/<sameBaseName>.test.ts`, order matching source top-to-bottom.
 
 **Test runner:**
 
 - If `package.json` has a `"test"` script, use it.
-- If there is **no** test setup yet, add **Vitest** (fits Vite): `vitest` devDependency, `"test": "vitest run"` and `"test:watch": "vitest"`, config as needed. Place tests as `*.test.ts` next to the module or under a colocated `__tests__/` folder—match whichever pattern already exists in the repo once introduced.
+- If there is **no** test setup yet, add **Vitest** (fits Vite): `vitest` devDependency, `"test": "vitest run"` and `"test:watch": "vitest"`, config as needed — see **write-tests** skill for layout and conventions.
 
 **Run the full check suite every iteration until green:**
 
@@ -74,20 +75,32 @@ If **`npm test`** fails: fix code or tests, then run **all three commands again*
 
 Do not leave failing tests or a broken build for the user to discover.
 
-## Phase 4 — Update docs and skills (only when warranted)
+## Phase 4 — Update agent and project docs (required check)
 
-**Default: do not edit docs or skills** for small bugfixes, content-only YAML, or localized UI tweaks.
+Before handoff, use the upkeep table in [AGENTS.md](../../../AGENTS.md#documentation-upkeep-required). **Do not** finish feature work without updating every row that applies.
 
-**Update when something material changed**, for example:
+### Always for player-visible work
+
+If the user **can do or see something new or different**, update the matching **`docs/features/NN-<slug>.md`** with bullet points (implemented behavior only). Update [docs/features/README.md](../../../docs/features/README.md) if you add a nav item (`09-…`, etc.).
+
+### Update when the change type matches
 
 | Change | Update |
 | --- | --- |
-| New top-level folder, nav area, or config file type | [docs/architecture.md](../../../docs/architecture.md) |
-| New library, test runner, or Redux/stack rule | [docs/tech-stack.md](../../../docs/tech-stack.md) |
-| v1 scope delivered or re-scoped | [docs/v1-plans.md](../../../docs/v1-plans.md) or a short note in architecture |
-| New repeatable agent workflow | New or updated skill under `.cursor/skills/` |
+| Player-facing behavior in a nav area | **`docs/features/NN-<slug>.md`** (required) |
+| New main nav item or route | `docs/features/` + [docs/architecture.md](../../../docs/architecture.md) (+ [AGENTS.md](../../../AGENTS.md) doc map if needed) |
+| New top-level folder or config file type | [docs/architecture.md](../../../docs/architecture.md) |
+| npm scripts, dependencies, test runner, stack rules | [docs/tech-stack.md](../../../docs/tech-stack.md), [README.md](../../../README.md) if setup changed |
+| v1 scope delivered or re-scoped | [docs/v1-plans.md](../../../docs/v1-plans.md) |
+| New or changed agent convention | Relevant skill under [.cursor/skills/](../) and [AGENTS.md](../../../AGENTS.md) |
+| New tests added | [write-tests](../write-tests/SKILL.md) patterns; tech-stack if Vitest was bootstrapped |
 
-Keep edits minimal and factual—reflect **current** state, not future plans.
+### Usually skip
+
+- Internal refactors with **no** player-visible change (no `docs/features/` edit).
+- Content-only YAML tweaks that do not change what the player can do (no feature doc change unless drops/unlocks new UI-visible behavior).
+
+Keep edits minimal and factual—**current** behavior only, not roadmap text in feature files.
 
 ## Phase 5 — History log (before handoff)
 
@@ -107,7 +120,7 @@ Summarize in chat:
 
 - What was implemented and where (key paths).
 - Tests added and that `npm test`, `lint`, and `build` pass.
-- Any doc/skill updates (or explicitly “none”).
+- **Doc/skill updates** — list each file touched (`docs/features/…`, architecture, skills, etc.) or state none applied and why.
 - New **`docs/history/NNN-….md`** and reminder to fill hash on the prior entry is already done per rolling rule.
 - **Changes are uncommitted**—waiting for their review and commit instruction.
 
@@ -123,10 +136,10 @@ Summarize in chat:
 Copy and track:
 
 ```text
-- [ ] Read architecture, tech-stack, v1-plans; explored related code/config
+- [ ] Read architecture, tech-stack, v1-plans, relevant docs/features; explored related code/config
 - [ ] Implemented feature (config → lib → features → UI)
 - [ ] Tests written; npm test + lint + build all pass
-- [ ] Docs/skills updated only if material (or noted none)
+- [ ] Phase 4: docs/features/ if player-visible; other helper docs/skills per AGENTS upkeep table
 - [ ] docs/history NNN added; previous file hash filled from HEAD
 - [ ] No git commit
 ```

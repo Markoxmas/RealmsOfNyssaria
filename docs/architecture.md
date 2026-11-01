@@ -17,7 +17,7 @@ There is no separate `src/engine/` package: simulation and rules are implemented
 /
   AGENTS.md              # Agent entry point (this repo’s doc/skill index)
   README.md              # Project overview, setup, npm security policy
-  docs/                  # Project documentation (architecture, tech-stack, history/, …)
+  docs/                  # Project documentation (architecture, tech-stack, features/, history/, …)
   markdown/              # Legacy/auxiliary docs (e.g. system.md, version_plans/)
   .cursor/skills/        # Cursor agent skills
   public/assets/         # Static images (map tiles, item icons)
@@ -178,9 +178,10 @@ With dev flag: **Map Builder**.
 
 ## Related docs
 
+- [features/](features/) — per–nav-item user behavior (update when player-facing features change)  
 - [../README.md](../README.md) — setup, scripts, npm **7-day** install policy (supply-chain security)  
 - [tech-stack.md](tech-stack.md) — libraries, Redux summary, npm policy, coding file rules  
 - [v1-plans.md](v1-plans.md) — v1 product scope (compare with [history/](history/) for what shipped)  
 - [../AGENTS.md](../AGENTS.md) — agent entry point: when to read docs and skills  
-- [.cursor/skills/](../.cursor/skills/) — workflows (`implement-feature`, `commit-history-summary`) and code guides (`react-code`, `redux-code`)  
+- [.cursor/skills/](../.cursor/skills/) — workflows (`implement-feature`, `commit-history-summary`, `write-tests`) and code guides (`react-code`, `redux-code`)  
 - `markdown/system.md` — legacy combined context (prefer updating `docs/` over time)  

@@ -1,0 +1,39 @@
+# Map
+
+Routes: `/map`, `/map/:partId/place/:row/:col` (activities at a location).
+
+## World map
+
+- User sees the **current map part** name and its position in the **world grid** (e.g. part 1,1 of N×N).
+- User sees the **tile artwork** for that part and **place markers** on the grid.
+- User can move to **adjacent parts** with **up / down / left / right** controls when those neighbors exist; disabled arrows when blocked by grid edge or empty cells.
+- Moving to a new part **updates saved map position** in game state.
+
+## Selecting a location
+
+- User **clicks a place dot** on the map to open that location’s **activity** screen.
+
+## Location activities (place screen)
+
+- User sees the **location name** and can return **back to the map**.
+- Activities depend on config for that tile; sections appear only when content exists:
+
+### Monsters
+
+- User sets **how many** of each available monster to fight and **starts** a battle task (redirects to Tasks queue).
+
+### Boss
+
+- User can queue a **boss fight** task when a boss is configured at this place.
+
+### Dungeons
+
+- User can queue a **dungeon** run (sequential monster chain) when dungeons are listed here.
+
+### Gathering (professions)
+
+- For each gathering profession tied to this place, user sets amounts per **unlocked** gather item (gated by profession level).
+- Locked items show as unavailable until profession level is high enough.
+- User **starts** gather tasks and is sent to the Tasks queue.
+
+- User sees a **no activities available** message when the location has no configured content.
