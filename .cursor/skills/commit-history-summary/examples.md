@@ -1,66 +1,56 @@
 # Commit summary examples (Realms of Nyssaria)
 
-## Minimal feature commit
+Full rules: [SKILL.md](SKILL.md). Agent index: [AGENTS.md](../../../AGENTS.md).
+
+## Adding a new history entry (before `git commit`)
+
+You are on `main` at commit `6360a42`. You will commit docs that include history `054-….md` for the **new** commit.
+
+1. Set hash on **053** (still empty):
+
+```markdown
+**Commit:** `6360a42` · … · *Add commit history summaries and summary-writing skill.*
+```
+
+(`6360a42` = `git rev-parse --short HEAD`.)
+
+2. Create **054** with **empty** hash:
+
+```markdown
+# 054 — Drop commit hashes from history entries
+
+**Commit:** · Thu Oct 29, 2026 · *Drop commit hashes from history entries*
+```
+
+3. `git add` + single commit. Do **not** amend to add `b723efb` to 054 — that happens when someone writes **055** later.
+
+## Filled entry (not the latest file)
 
 ```markdown
 # 019 — Improved amount input for tasks
 
-**Commit:** Mon Jul 21, 2026 · *Improved amount input for tasks*
+**Commit:** `5503e53` · Mon Jul 21, 2026 · *Improved amount input for tasks*
 
 ## What was done
 
 Shared quantity control for gather and battle forms.
 
 - **`AmountStepper`** — Reusable +/- (and input) for task amounts.
-- **Refactor** — `CollectableAmountRow` and `MonsterAmountRow` use the stepper.
 
 ## Outcome
 
 Consistent UX when setting how many gathers or kills to queue.
 ```
 
-## Refactor-only commit
+## Latest entry (hash still empty)
 
 ```markdown
-# 012 — Organising files into subfolders
+# 054 — Drop commit hashes from history entries
 
-**Commit:** Mon Jul 21, 2026 · *Organising files into subfolders*
-
-## What was done
-
-Refactor-only: grouped code by domain (no behavior change).
-
-- **`components/`** → `map/`, `professions/`, `tasks/`.
-- **`pages/`**, **`lib/`**, **`types/`** — Same domain split; router imports updated.
-
-## Outcome
-
-Easier to find map vs profession vs task code as features grow.
+**Commit:** · Thu Oct 29, 2026 · *Drop commit hashes from history entries*
 ```
 
-## Docs-only commit
+## Anti-patterns
 
-```markdown
-# 049 — Improved system markdown
-
-**Commit:** Tue Jul 29, 2026 · *Improved system markdown*
-
-## What was done
-
-Tiny doc tweak only.
-
-- **`markdown/system.md`** — One-line clarification/update (no code changes).
-
-## Outcome
-
-System doc stays aligned with recent config/dev work.
-```
-
-## Anti-pattern (too verbose)
-
-```markdown
-- Modified src/features/tasks/tasksSlice.ts line 45...
-- Renamed foo to bar in 12 files...
-```
-
-Prefer: **`tasksSlice`** — Battle tasks queued with chained end times; persistence extended.
+- Inventing `` `abc1234` `` before commit, then amending repeatedly to “fix” the hash.
+- Putting a hash on the newest history file before the **next** history file is written.

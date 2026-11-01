@@ -1,0 +1,186 @@
+# Architecture
+
+How Realms of Nyssaria is organized: repository layout, layers inside `src/`, and how config-driven rules flow into the app.
+
+## Design principles
+
+1. **Config defines the world** — Monsters, map, items, quests, professions, and balance live in YAML under `src/config/default/yaml/`. The UI must not hardcode world rules.
+2. **Pure logic in `lib/`** — Battle simulation, task building, inventory math, parsing, and persistence helpers live in `src/lib/` with no React imports.
+3. **State in Redux** — Runtime progress (character, map position, task queue, inventory, quests, bosses, etc.) lives in `src/features/` slices.
+4. **UI reads state and config** — `pages/` and `components/` render and dispatch events; they do not embed game formulas.
+
+There is no separate `src/engine/` package: simulation and rules are implemented under `src/lib/` (especially `lib/battle/`, `lib/tasks/`, `lib/professions/`).
+
+## Repository layout
+
+```text
+/
+  AGENTS.md              # Agent entry point (this repo’s doc/skill index)
+  README.md              # Project overview, setup, npm security policy
+  docs/                  # Project documentation (architecture, tech-stack, history/, …)
+  markdown/              # Legacy/auxiliary docs (e.g. system.md, version_plans/)
+  .cursor/skills/        # Cursor agent skills
+  public/assets/         # Static images (map tiles, item icons)
+  src/                   # Application source
+  index.html             # Vite entry
+```
+
+### Static assets
+
+| Path | Purpose |
+| --- | --- |
+| `public/assets/mapAssets/` | Map tile PNGs referenced from map part YAML |
+| `public/assets/items/` | Item/equipment icons referenced from item config |
+
+## Layer diagram
+
+```text
+  yaml/ + loaders/          lib/ (pure)              features/ (Redux)
+        │                        │                         │
+        └──────── parse ─────────┼── simulate / build ─────┤
+                                 │                         │
+                                 └─────────────────────────┼──► pages/ + components/
+                                                           │
+                                              persist/ ◄───┘ (localStorage, when enabled)
+```
+
+Loaders import YAML at build/load time into typed objects. Reducers and helpers consume those types plus current state to produce the next state. React views subscribe via `useAppSelector` and dispatch domain actions.
+
+## `src/app/`
+
+Global shell, not feature gameplay.
+
+| Module | Role |
+| --- | --- |
+| `store.ts` | Redux store and reducer registration |
+| `hooks.ts` | Typed `useAppDispatch` / `useAppSelector` |
+| `router.tsx` | Route definitions |
+| `persistEnabled.ts` | Enable/disable `localStorage` persistence |
+| `devFeaturesEnabled.ts` | Enable/disable dev-only routes (Map Builder) |
+
+Entry: `src/main.tsx` → `App.tsx` (router). Main menu labels/routes: `src/lib/mainNavItems.ts`.
+
+## `src/config/default/`
+
+Default world pack.
+
+```text
+default/
+  yaml/
+    currency.yaml
+    crafting.yaml
+    monsters.yaml
+    dungeons.yaml
+    professions.yaml
+    quests.yaml
+    map.yaml
+    items/              # equipment.yaml, profession-items.yaml, quest-items.yaml, …
+    mapParts/           # one YAML per part id (e.g. verdant-marches.yaml)
+  loaders/
+    currency.ts
+    crafting.ts
+    items.ts            # merges items/*.yaml
+    monsters.ts
+    dungeons.ts
+    professions.ts
+    quests.ts
+    map.ts
+    mapParts.ts         # loads mapParts/*.yaml
+```
+
+**Loader naming:** one YAML file → `loaders/<name>.ts`. A folder of YAML files → loader named after the folder (`items/`, `mapParts/`).
+
+Import pattern: `@/config/default/loaders/<name>`.
+
+## `src/features/`
+
+Redux slices and closely related orchestration (one domain per folder).
+
+| Folder | State / behavior |
+| --- | --- |
+| `character/` | Stats, HP/EXP, equipment |
+| `map/` | Current map part coordinates |
+| `tasks/` | Timed queue: gather, craft, battle, dungeon, boss |
+| `inventory/` | Slots, stacking, gold |
+| `professions/` | Profession XP; craft queue helpers |
+| `quests/` | Accept, progress, complete |
+| `bosses/` | Boss defeat and respawn timers |
+
+## `src/lib/`
+
+Domain-grouped pure functions (mirror subfolders under `src/types/`).
+
+| Area | Examples |
+| --- | --- |
+| `battle/` | `simulateBattle`, damage, drops, battle view state |
+| `character/` | Stat formulas, leveling, equip rules |
+| `tasks/` | Build tasks, progress, queue timing |
+| `inventory/` | Add/remove items, stack rules |
+| `map/` | Parse map YAML, grid navigation |
+| `monsters/`, `dungeons/`, `quests/`, `professions/`, `items/`, `currency/` | Config parsing and domain rules |
+| `persist/` | Load/save/validate persisted snapshot |
+
+## `src/types/`
+
+Shared TypeScript types for config shapes and runtime state, aligned with `lib/` and `features/` domains.
+
+## `src/pages/`
+
+Route-level screens.
+
+```text
+pages/
+  CharacterPage.tsx
+  InventoryPage.tsx
+  BookOfKnowledgePage.tsx
+  map/MapPage.tsx
+  tasks/TasksPage.tsx
+  tasks/PlaceTasksPage.tsx      # activities at a map place
+  tasks/BattlePage.tsx
+  professions/ProfessionsPage.tsx
+  quests/QuestsPage.tsx
+  quests/QuestPage.tsx
+```
+
+## `src/components/`
+
+Presentational UI by gameplay domain. Shared chrome at `components/` root: `AppShell`, `MainNav`, `NavLinkItem`, `AmountStepper`.
+
+| Folder | Focus |
+| --- | --- |
+| `character/` | Bars, equipment, stats, equip modal |
+| `tasks/` | Queue rows, progress, loot/craft sync |
+| `map/` | Parts, tiles, place markers, nav |
+| `inventory/` | Grid, pagination, gold |
+| `professions/` | Cards, gather/craft forms, recipes |
+| `quests/` | Lists, assignments, rewards |
+| `battle/` | Combat UI, monster forms, loot modal |
+| `bosses/`, `dungeons/` | Boss/dungeon task forms |
+| `items/` | Tooltips, tier badges, loot cells |
+
+## `src/dev/`
+
+Developer-only tools (same internal layout: `components/`, `features/`, `pages/`, `lib/`, `types/`). Shipped example: **Map Builder** for authoring `mapParts` YAML. Wired only when `devFeaturesEnabled` is `true`.
+
+## In-app feature map (main nav)
+
+Matches `mainNavItems` routes:
+
+1. **Character** — attributes, combat stats, HP/EXP, equipment  
+2. **Tasks** — action queue and offline catch-up via timestamps  
+3. **Map** — multi-part world; places open task selection  
+4. **Inventory** — items and gold  
+5. **Professions** — gathering/crafting levels and recipes  
+6. **Quests** — kill, gather, craft, collect assignments  
+7. **Book of Knowledge** — page shell (library UI TBD)  
+
+With dev flag: **Map Builder**.
+
+## Related docs
+
+- [../README.md](../README.md) — setup, scripts, npm **7-day** install policy (supply-chain security)  
+- [tech-stack.md](tech-stack.md) — libraries, Redux summary, npm policy, coding file rules  
+- [v1-plans.md](v1-plans.md) — v1 product scope (compare with [history/](history/) for what shipped)  
+- [../AGENTS.md](../AGENTS.md) — agent entry point: when to read docs and skills  
+- [.cursor/skills/](../.cursor/skills/) — workflows (`implement-feature`, `commit-history-summary`) and code guides (`react-code`, `redux-code`)  
+- `markdown/system.md` — legacy combined context (prefer updating `docs/` over time)  
