@@ -1,0 +1,342 @@
+import { describe, expect, it } from 'vitest'
+import characterReducer, {
+  selectCharacter,
+  selectCharacterEquipment,
+} from '@/features/character/characterSlice'
+import { characterCombatSynced } from '@/features/character/characterCombatSynced'
+import { equipmentEquipped } from '@/features/character/equipmentEquipped'
+import { equipmentUnequipped } from '@/features/character/equipmentUnequipped'
+import { questCompleted } from '@/features/quests/questCompleted'
+import { battleKillsCompleted } from '@/features/tasks/battleKillsCompleted'
+import { equipItemFromInventory } from '@/features/character/equipItemFromInventory'
+import { createInitialCharacter } from '@/lib/character/createInitialCharacter'
+import { equipmentSlotIds } from '@/lib/character/equipmentSlotIds'
+import { expRequiredForLevel } from '@/lib/character/expRequiredForLevel'
+import { inventoryItemsAdded } from '@/features/inventory/inventorySlice'
+import type { EquipmentSlotId } from '@/types/character/equipmentSlotId'
+import { createCharacterTestStore, runAppThunk } from '../../helpers/createCharacterTestStore'
+
+function characterState() {
+  return {
+    character: createInitialCharacter(),
+  }
+}
+
+describe('characterReducer', () => {
+  describe('equipmentEquipped', () => {
+    it('equips the item, recalculates stats, and stores the item on the slot', () => {
+      const state = characterState()
+      const baseTotalHp = state.character.totalHp
+      const baseAtk = state.character.atk
+
+      const next = characterReducer(
+        state,
+        equipmentEquipped({
+          slotId: 'head',
+          inventorySlotIndex: 0,
+          itemId: 'helmet',
+          replacedItemId: null,
+        }),
+      )
+
+      expect(next.character.equipment.head).toEqual({ itemId: 'helmet' })
+      expect(next.character.totalHp).toBeGreaterThan(baseTotalHp)
+      expect(next.character.atk).toBeGreaterThan(baseAtk)
+    })
+
+    it('replaces the previous item when equipping again into the same slot', () => {
+      let state = characterState()
+      state = characterReducer(
+        state,
+        equipmentEquipped({
+          slotId: 'ring1',
+          inventorySlotIndex: 0,
+          itemId: 'ring',
+          replacedItemId: null,
+        }),
+      )
+
+      const next = characterReducer(
+        state,
+        equipmentEquipped({
+          slotId: 'ring1',
+          inventorySlotIndex: 1,
+          itemId: 'veteran-ring',
+          replacedItemId: 'ring',
+        }),
+      )
+
+      expect(next.character.equipment.ring1).toEqual({ itemId: 'veteran-ring' })
+      expect(next.character.atk).toBeGreaterThan(state.character.atk)
+    })
+
+    it('equips every equipment slot and recalculates stats for full gear', () => {
+      const itemBySlot: Record<EquipmentSlotId, string> = {
+        necklace: 'necklace',
+        ring1: 'ring',
+        ring2: 'ring',
+        head: 'helmet',
+        shoulder: 'shoulder-pads',
+        cloak: 'cloak',
+        trinket: 'trinket',
+        chest: 'chest',
+        hands: 'gauntlet',
+        legs: 'greaves',
+        shoes: 'boots',
+        mainHand: 'sword',
+        offHand: 'bow',
+      }
+
+      let state = characterState()
+      const baseTotalHp = state.character.totalHp
+      let inventorySlotIndex = 0
+
+      for (const slotId of equipmentSlotIds) {
+        state = characterReducer(
+          state,
+          equipmentEquipped({
+            slotId,
+            inventorySlotIndex,
+            itemId: itemBySlot[slotId],
+            replacedItemId: null,
+          }),
+        )
+        inventorySlotIndex += 1
+      }
+
+      for (const slotId of equipmentSlotIds) {
+        expect(state.character.equipment[slotId]).toEqual({ itemId: itemBySlot[slotId] })
+      }
+      expect(state.character.totalHp).toBeGreaterThan(baseTotalHp)
+    })
+  })
+
+  describe('equipItemFromInventory', () => {
+    it('does not equip when item subtype does not match the slot', () => {
+      const store = createCharacterTestStore()
+      store.dispatch(inventoryItemsAdded({ itemId: 'chest', amount: 1 }))
+      const before = store.getState()
+
+      runAppThunk(
+        store,
+        equipItemFromInventory({
+          slotId: 'head',
+          inventorySlotIndex: 0,
+          itemId: 'chest',
+        }),
+      )
+
+      expect(store.getState()).toEqual(before)
+    })
+
+    it('does not equip when character level is below the item requirement', () => {
+      const store = createCharacterTestStore()
+      store.dispatch(inventoryItemsAdded({ itemId: 'veteran-ring', amount: 1 }))
+      const before = store.getState()
+
+      runAppThunk(
+        store,
+        equipItemFromInventory({
+          slotId: 'ring1',
+          inventorySlotIndex: 0,
+          itemId: 'veteran-ring',
+        }),
+      )
+
+      expect(store.getState()).toEqual(before)
+    })
+
+    it('does not equip when item class does not match the character class', () => {
+      const store = createCharacterTestStore()
+      store.dispatch(inventoryItemsAdded({ itemId: 'bow', amount: 1 }))
+      const before = store.getState()
+
+      runAppThunk(
+        store,
+        equipItemFromInventory({
+          slotId: 'offHand',
+          inventorySlotIndex: 0,
+          itemId: 'bow',
+        }),
+      )
+
+      expect(store.getState()).toEqual(before)
+    })
+  })
+
+  describe('equipmentUnequipped', () => {
+    it('clears the slot and recalculates stats after unequip', () => {
+      let state = characterState()
+      state = characterReducer(
+        state,
+        equipmentEquipped({
+          slotId: 'head',
+          inventorySlotIndex: 0,
+          itemId: 'helmet',
+          replacedItemId: null,
+        }),
+      )
+      const equippedTotalHp = state.character.totalHp
+
+      const next = characterReducer(
+        state,
+        equipmentUnequipped({
+          slotId: 'head',
+          itemId: 'helmet',
+        }),
+      )
+
+      expect(next.character.equipment.head).toBeNull()
+      expect(next.character.totalHp).toBeLessThan(equippedTotalHp)
+    })
+  })
+
+  describe('battleKillsCompleted', () => {
+    it('adds experience without leveling when kill reward stays below the threshold', () => {
+      const state = characterState()
+
+      const next = characterReducer(
+        state,
+        battleKillsCompleted({
+          taskId: 'task-1',
+          monsterId: 'wolf',
+          killCount: 1,
+          expAmount: 35,
+          questItems: [],
+        }),
+      )
+
+      expect(next.character.level).toBe(1)
+      expect(next.character.exp).toBe(35)
+    })
+
+    it('adds experience from multiple kills and levels up when total crosses the threshold', () => {
+      const state = characterState()
+      const required = expRequiredForLevel(
+        state.character.baseExp,
+        state.character.expConst,
+        state.character.level,
+      )
+      const firstKill = Math.floor(required / 2)
+      const secondKill = required - firstKill
+
+      let next = characterReducer(
+        state,
+        battleKillsCompleted({
+          taskId: 'task-1',
+          monsterId: 'wolf',
+          killCount: 3,
+          expAmount: firstKill,
+          questItems: [],
+        }),
+      )
+
+      next = characterReducer(
+        next,
+        battleKillsCompleted({
+          taskId: 'task-1',
+          monsterId: 'wolf',
+          killCount: 2,
+          expAmount: secondKill,
+          questItems: [],
+        }),
+      )
+
+      expect(next.character.level).toBe(2)
+      expect(next.character.exp).toBe(0)
+      expect(next.character.hp).toBe(next.character.totalHp)
+    })
+  })
+
+  describe('questCompleted', () => {
+    it('adds quest experience without leveling when reward stays below the threshold', () => {
+      const state = characterState()
+
+      const next = characterReducer(
+        state,
+        questCompleted({
+          questId: 'quest-1',
+          rewards: [],
+          exp: 40,
+          consumedItems: [],
+        }),
+      )
+
+      expect(next.character.level).toBe(1)
+      expect(next.character.exp).toBe(40)
+    })
+
+    it('levels up when quest experience meets the next level threshold', () => {
+      const state = characterState()
+      const required = expRequiredForLevel(
+        state.character.baseExp,
+        state.character.expConst,
+        state.character.level,
+      )
+
+      const next = characterReducer(
+        state,
+        questCompleted({
+          questId: 'quest-2',
+          rewards: [],
+          exp: required,
+          consumedItems: [],
+        }),
+      )
+
+      expect(next.character.level).toBe(2)
+      expect(next.character.exp).toBe(0)
+      expect(next.character.hp).toBe(next.character.totalHp)
+    })
+  })
+
+  describe('characterCombatSynced', () => {
+    it('sets current and max HP from battle sync payload', () => {
+      const state = characterState()
+
+      const next = characterReducer(
+        state,
+        characterCombatSynced({
+          hp: 80,
+          totalHp: 200,
+        }),
+      )
+
+      expect(next.character.hp).toBe(80)
+      expect(next.character.totalHp).toBe(200)
+    })
+
+    it('caps current HP at max HP when sync payload HP is above max', () => {
+      const state = characterState()
+
+      const next = characterReducer(
+        state,
+        characterCombatSynced({
+          hp: 250,
+          totalHp: 200,
+        }),
+      )
+
+      expect(next.character.totalHp).toBe(200)
+      expect(next.character.hp).toBe(200)
+    })
+  })
+})
+
+describe('selectCharacter', () => {
+  it('returns the character from root state', () => {
+    const character = createInitialCharacter()
+    const root = { character: { character } }
+
+    expect(selectCharacter(root)).toBe(character)
+  })
+})
+
+describe('selectCharacterEquipment', () => {
+  it('returns the equipment map from root state', () => {
+    const character = createInitialCharacter()
+    const root = { character: { character } }
+
+    expect(selectCharacterEquipment(root)).toBe(character.equipment)
+  })
+})

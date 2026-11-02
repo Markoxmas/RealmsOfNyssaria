@@ -63,8 +63,8 @@ const characterSlice = createSlice({
       state.character = applyCharacterExpGain(state.character, action.payload.exp)
     })
     builder.addCase(characterCombatSynced, (state, action) => {
-      state.character.hp = action.payload.hp
       state.character.totalHp = action.payload.totalHp
+      state.character.hp = Math.min(action.payload.hp, action.payload.totalHp)
     })
   },
 })

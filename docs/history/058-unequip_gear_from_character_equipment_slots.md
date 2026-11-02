@@ -1,6 +1,6 @@
 # 058 — Unequip gear from character equipment slots
 
-**Commit:** · Mon Nov 2, 2026 · *Unequip gear from character equipment slots.*
+**Commit:** `b161c88` · Mon Nov 2, 2026 · *Unequip gear from character equipment slots.*
 
 ## What was done
 
