@@ -1,6 +1,6 @@
 # 059 — Character slice tests and combat sync HP cap
 
-**Commit:** · Mon Nov 2, 2026 · *Add character slice tests and cap combat sync HP.*
+**Commit:** `fe86c82` · Mon Nov 2, 2026 · *Add character slice tests and cap combat sync HP.*
 
 ## What was done
 
