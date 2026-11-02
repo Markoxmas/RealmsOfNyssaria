@@ -21,6 +21,7 @@ Technology choices and development conventions for Realms of Nyssaria.
 | --- | --- |
 | `tsc -b` | Typecheck (project references in `tsconfig*.json`) |
 | `oxlint` | Lint (`npm run lint`) |
+| [Vitest](https://vitest.dev/) | Unit / integration tests (`npm test`; config in `vite.config.ts`, types in `tsconfig.vitest.json`) |
 | `@/` path alias | Maps to `src/` (Vite + TypeScript) |
 
 ## npm scripts
@@ -30,6 +31,8 @@ npm run dev      # Vite dev server
 npm run build    # tsc -b && vite build
 npm run preview  # Preview production build
 npm run lint     # oxlint
+npm test         # vitest run
+npm run test:watch  # vitest watch
 ```
 
 ## Redux conventions

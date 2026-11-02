@@ -1,6 +1,6 @@
 # 056 — Add feature docs, write-tests skill, and doc upkeep rules
 
-**Commit:** · Sun Nov 1, 2026 · *Add feature docs, write-tests skill, and doc upkeep rules*
+**Commit:** `c19853f` · Sun Nov 1, 2026 · *Add feature docs, write-tests skill, and doc upkeep rules*
 
 ## What was done
 

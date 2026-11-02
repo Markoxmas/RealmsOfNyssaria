@@ -45,6 +45,8 @@ Replace `YYYY-MM-DD` with your cutoff (UTC today − 7 days). Full policy: [docs
 | `npm run build` | Typecheck + production build |
 | `npm run preview` | Preview production build |
 | `npm run lint` | Run oxlint |
+| `npm test` | Run Vitest once |
+| `npm run test:watch` | Vitest watch mode |
 
 ## Project layout (brief)
 

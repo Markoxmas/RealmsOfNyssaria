@@ -132,7 +132,7 @@ Keep **Arrange – Act – Assert** inside each `it`. One logical behavior per `
 3. Add or reorder tests so **order matches source** (refactor test file when source order changes).
 4. Run **`npm test`**, then **`npm run lint`** and **`npm run build`** ([implement-feature](../implement-feature/SKILL.md)).
 
-When adding Vitest for the first time: `vitest.config.ts` (or Vite `test` block), `"test": "vitest run"`, `"test:watch": "vitest"`, include `test/**/*.test.ts`.
+When adding Vitest for the first time: `test` block in [vite.config.ts](../../../vite.config.ts), [tsconfig.vitest.json](../../../tsconfig.vitest.json) (referenced from root `tsconfig.json`), `"test": "vitest run"`, `"test:watch": "vitest"`, include `test/**/*.test.ts`.
 
 ---
 
