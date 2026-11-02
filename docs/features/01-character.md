@@ -22,6 +22,7 @@ Route: `/character` (default home).
 
 - User picks **one equippable item** from inventory that fits the slot, class, and level rules.
 - User confirms with **Equip** or closes with **X**, backdrop click, or **Escape**.
+- When the slot already has gear, user can **Unequip** to return it to inventory; stats recalculate and the item can appear in the equippable list again without closing the modal.
 - If nothing qualifies, user sees a message that no equippable items are available.
 
 ## Stats table

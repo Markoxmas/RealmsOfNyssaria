@@ -4,6 +4,7 @@ import { EquipItemCandidateCell } from '@/components/character/EquipItemCandidat
 import { defaultItemsById } from '@/config/default/loaders/items'
 import { selectCharacter } from '@/features/character/characterSlice'
 import { equipItemFromInventory } from '@/features/character/equipItemFromInventory'
+import { unequipItemFromSlot } from '@/features/character/unequipItemFromSlot'
 import { selectInventorySlots } from '@/features/inventory/inventorySlice'
 import { equipmentSlotLabel } from '@/lib/character/equipmentSlotLabel'
 import { getEquippableInventoryEntries } from '@/lib/character/getEquippableInventoryEntries'
@@ -29,6 +30,8 @@ export function EquipItemModal({ slotId, onClose }: EquipItemModalProps) {
     defaultItemsById,
   )
   const canEquip = selectedInventorySlotIndex !== null
+  const equipped = character.equipment[slotId]
+  const canUnequip = equipped !== null
 
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
@@ -69,6 +72,15 @@ export function EquipItemModal({ slotId, onClose }: EquipItemModalProps) {
       }),
     )
     onClose()
+  }
+
+  function handleUnequip() {
+    if (!canUnequip) {
+      return
+    }
+
+    dispatch(unequipItemFromSlot(slotId))
+    setSelectedInventorySlotIndex(null)
   }
 
   return (
@@ -116,14 +128,24 @@ export function EquipItemModal({ slotId, onClose }: EquipItemModalProps) {
           )}
         </div>
 
-        <button
-          type="button"
-          onClick={handleEquip}
-          disabled={!canEquip}
-          className="mt-6 rounded-sm border border-amber-700/60 bg-amber-900/40 px-4 py-2 text-sm text-amber-50 transition-colors hover:bg-amber-800/50 disabled:cursor-not-allowed disabled:border-stone-700 disabled:bg-stone-800/40 disabled:text-stone-500"
-        >
-          Equip
-        </button>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <button
+            type="button"
+            onClick={handleUnequip}
+            disabled={!canUnequip}
+            className="rounded-sm border border-stone-600/80 bg-stone-800/60 px-4 py-2 text-sm text-stone-200 transition-colors hover:border-stone-500 hover:bg-stone-700/60 disabled:cursor-not-allowed disabled:border-stone-700 disabled:bg-stone-800/40 disabled:text-stone-500"
+          >
+            Unequip
+          </button>
+          <button
+            type="button"
+            onClick={handleEquip}
+            disabled={!canEquip}
+            className="rounded-sm border border-amber-700/60 bg-amber-900/40 px-4 py-2 text-sm text-amber-50 transition-colors hover:bg-amber-800/50 disabled:cursor-not-allowed disabled:border-stone-700 disabled:bg-stone-800/40 disabled:text-stone-500"
+          >
+            Equip
+          </button>
+        </div>
       </div>
     </div>
   )

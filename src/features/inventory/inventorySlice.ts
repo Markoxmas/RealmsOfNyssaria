@@ -1,6 +1,7 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
 import { defaultItemsById } from '@/config/default/loaders/items'
 import { equipmentEquipped } from '@/features/character/equipmentEquipped'
+import { equipmentUnequipped } from '@/features/character/equipmentUnequipped'
 import { questCompleted } from '@/features/quests/questCompleted'
 import { battleKillsCompleted } from '@/features/tasks/battleKillsCompleted'
 import { battleLootCollected } from '@/features/tasks/battleLootCollected'
@@ -126,6 +127,9 @@ const inventorySlice = createSlice({
       if (replacedItemId) {
         placeItems(state, replacedItemId, 1)
       }
+    })
+    builder.addCase(equipmentUnequipped, (state, action) => {
+      placeItems(state, action.payload.itemId, 1)
     })
   },
 })

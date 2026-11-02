@@ -1,6 +1,7 @@
 import { createSlice } from '@reduxjs/toolkit'
 import { characterCombatSynced } from '@/features/character/characterCombatSynced'
 import { equipmentEquipped } from '@/features/character/equipmentEquipped'
+import { equipmentUnequipped } from '@/features/character/equipmentUnequipped'
 import { questCompleted } from '@/features/quests/questCompleted'
 import { battleKillsCompleted } from '@/features/tasks/battleKillsCompleted'
 import { applyCharacterExpGain } from '@/lib/character/applyCharacterExpGain'
@@ -37,6 +38,15 @@ const characterSlice = createSlice({
           state.character.hp + hpGain,
         )
       }
+    })
+    builder.addCase(equipmentUnequipped, (state, action) => {
+      const equipped = state.character.equipment[action.payload.slotId]
+      if (!equipped || equipped.itemId !== action.payload.itemId) {
+        return
+      }
+
+      state.character.equipment[action.payload.slotId] = null
+      state.character = recalculateCharacterCombatStats(state.character)
     })
     builder.addCase(battleKillsCompleted, (state, action) => {
       if (action.payload.expAmount <= 0) {
