@@ -1,6 +1,6 @@
 # 062 — Vitest mock config fixtures
 
-**Commit:** · Tue Nov 10, 2026 · *Isolate Vitest from default game config.*
+**Commit:** `2639677` · Tue Nov 10, 2026 · *Isolate Vitest from default game config.*
 
 ## What was done
 

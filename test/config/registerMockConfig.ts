@@ -38,3 +38,21 @@ vi.mock('@/config/default/loaders/professions', () => ({
     return getTestConfig().defaultProfessionsById
   },
 }))
+
+vi.mock('@/config/default/loaders/monsters', () => ({
+  get defaultMonstersConfig() {
+    return getTestConfig().defaultMonstersConfig
+  },
+  get defaultMonstersById() {
+    return getTestConfig().defaultMonstersById
+  },
+}))
+
+vi.mock('@/config/default/loaders/quests', () => ({
+  get defaultQuestsConfig() {
+    return getTestConfig().defaultQuestsConfig
+  },
+  get defaultQuestsById() {
+    return getTestConfig().defaultQuestsById
+  },
+}))

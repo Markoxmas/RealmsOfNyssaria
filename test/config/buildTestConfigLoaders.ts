@@ -1,5 +1,7 @@
 import craftingYaml from './yaml/crafting.yaml?raw'
+import monstersYaml from './yaml/monsters.yaml?raw'
 import professionsYaml from './yaml/professions.yaml?raw'
+import questsYaml from './yaml/quests.yaml?raw'
 import equipmentYaml from './yaml/items/equipment.yaml?raw'
 import professionItemsYaml from './yaml/items/profession-items.yaml?raw'
 import questItemsYaml from './yaml/items/quest-items.yaml?raw'
@@ -7,11 +9,15 @@ import { mergeItemsConfig } from '@/lib/items/mergeItemsConfig'
 import { parseEquipmentItemsConfig } from '@/lib/items/parseEquipmentItemsConfig'
 import { parseProfessionItemsConfig } from '@/lib/items/parseProfessionItemsConfig'
 import { parseQuestItemsConfig } from '@/lib/items/parseQuestItemsConfig'
+import { parseMonstersConfig } from '@/lib/monsters/parseMonstersConfig'
+import { parseQuestsConfig } from '@/lib/quests/parseQuestsConfig'
 import { parseCraftsConfig } from '@/lib/professions/parseCraftsConfig'
 import { parseProfessionsConfig } from '@/lib/professions/parseProfessionsConfig'
 import type { Craft } from '@/types/professions/craft'
 import type { Profession } from '@/types/professions/profession'
 import type { Item } from '@/types/items/item'
+import type { Monster } from '@/types/monsters/monster'
+import type { Quest } from '@/types/quests/quest'
 
 /** Builds test item, craft, and profession loaders from `test/config/yaml/`. */
 export function buildTestConfigLoaders() {
@@ -38,6 +44,22 @@ export function buildTestConfigLoaders() {
     defaultProfessionsConfig.professions.map((profession) => [profession.id, profession]),
   )
 
+  const defaultMonstersConfig = parseMonstersConfig(monstersYaml, {
+    knownItemIds: new Set(defaultItemsConfig.items.map((item) => item.id)),
+  })
+  const defaultMonstersById: Record<string, Monster> = Object.fromEntries(
+    defaultMonstersConfig.monsters.map((monster) => [monster.id, monster]),
+  )
+
+  const defaultQuestsConfig = parseQuestsConfig(questsYaml, {
+    itemsById: defaultItemsById,
+    monstersById: defaultMonstersById,
+    craftsById: defaultCraftsById,
+  })
+  const defaultQuestsById: Record<string, Quest> = Object.fromEntries(
+    defaultQuestsConfig.quests.map((quest) => [quest.id, quest]),
+  )
+
   return {
     defaultItemsConfig,
     defaultItemsById,
@@ -45,5 +67,9 @@ export function buildTestConfigLoaders() {
     defaultCraftsById,
     defaultProfessionsConfig,
     defaultProfessionsById,
+    defaultMonstersConfig,
+    defaultMonstersById,
+    defaultQuestsConfig,
+    defaultQuestsById,
   }
 }

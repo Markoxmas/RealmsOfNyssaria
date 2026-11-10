@@ -1,0 +1,43 @@
+import type { BattleCharacter } from '@/types/battle/battleCharacter'
+
+/** Strong character snapshot so battle simulations finish quickly in tests. */
+export function createTestBattleCharacter(overrides?: Partial<BattleCharacter>): BattleCharacter {
+  return {
+    classId: 'warrior',
+    level: 50,
+    exp: 0,
+    baseExp: 100,
+    expConst: 1.1,
+    str: 40,
+    sta: 40,
+    int: 10,
+    dex: 10,
+    equipmentStr: 0,
+    equipmentSta: 0,
+    equipmentInt: 0,
+    equipmentDex: 0,
+    baseHp: 100,
+    hpConst: 1.1,
+    baseAtk: 100,
+    atkConst: 1.1,
+    baseDef: 10,
+    defConst: 1.1,
+    baseSpeed: 1000,
+    atkSpeed: 1,
+    hp: 5000,
+    maxHp: 5000,
+    atk: 500,
+    def: 50,
+    atkIntervalMs: 100,
+    damageType: 'physical',
+    lowAtk: 1,
+    highAtk: 1,
+    critRate: 0,
+    critDamage: 0,
+    blockRate: 0,
+    absorb: 0,
+    shield: 0,
+    bloodsuck: 0,
+    ...overrides,
+  }
+}
