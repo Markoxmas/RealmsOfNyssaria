@@ -1,6 +1,6 @@
 # 064 — Bosses slice tests
 
-**Commit:** · Tue Nov 10, 2026 · *Add bosses slice tests.*
+**Commit:** `ad37d04` · Tue Nov 10, 2026 · *Add bosses slice tests.*
 
 ## What was done
 

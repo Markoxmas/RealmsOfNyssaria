@@ -1,0 +1,16 @@
+import { describe, expect, it } from 'vitest'
+import { createInitialCharacter } from '@/lib/character/createInitialCharacter'
+import { startingAttributeValue } from '@/lib/character/startingAttributeValue'
+
+describe('createInitialCharacter', () => {
+  it('creates a level-1 warrior with full hp and computed combat stats', () => {
+    const character = createInitialCharacter()
+
+    expect(character.name).toBe('Nyssario')
+    expect(character.classId).toBe('warrior')
+    expect(character.level).toBe(1)
+    expect(character.str).toBe(startingAttributeValue)
+    expect(character.hp).toBe(character.totalHp)
+    expect(character.atk).toBeGreaterThan(0)
+  })
+})
