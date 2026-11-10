@@ -1,6 +1,6 @@
 # 066 — Remaining lib and persist tests
 
-**Commit:** · Tue Nov 10, 2026 · *Complete lib test coverage and persist helpers.*
+**Commit:** `004c56e` · Tue Nov 10, 2026 · *Complete lib test coverage and persist helpers.*
 
 ## What was done
 

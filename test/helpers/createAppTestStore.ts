@@ -1,0 +1,28 @@
+import { configureStore } from '@reduxjs/toolkit'
+import type { AppDispatch, AppThunk, RootState } from '@/app/store'
+import characterReducer from '@/features/character/characterSlice'
+import inventoryReducer from '@/features/inventory/inventorySlice'
+import professionsReducer from '@/features/professions/professionsSlice'
+import questsReducer from '@/features/quests/questsSlice'
+import tasksReducer from '@/features/tasks/tasksSlice'
+
+export function createAppTestStore() {
+  return configureStore({
+    reducer: {
+      character: characterReducer,
+      inventory: inventoryReducer,
+      professions: professionsReducer,
+      quests: questsReducer,
+      tasks: tasksReducer,
+    },
+  })
+}
+
+export type AppTestStore = ReturnType<typeof createAppTestStore>
+
+export function runAppThunkOnStore<ReturnType = void>(
+  store: AppTestStore,
+  thunk: AppThunk<ReturnType>,
+): ReturnType {
+  return thunk(store.dispatch as AppDispatch, store.getState as () => RootState)
+}
