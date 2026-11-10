@@ -10,6 +10,7 @@ import { questCompleted } from '@/features/quests/questCompleted'
 import { battleKillsCompleted } from '@/features/tasks/battleKillsCompleted'
 import { battleLootCollected } from '@/features/tasks/battleLootCollected'
 import { craftUnitsCompleted } from '@/features/tasks/craftUnitsCompleted'
+import { gatherUnitsCompleted } from '@/features/tasks/gatherUnitsCompleted'
 import { inventorySlotCount } from '@/lib/inventory/inventorySlotCount'
 import type { InventorySlot } from '@/types/inventory/inventorySlot'
 
@@ -93,6 +94,21 @@ describe('inventoryReducer', () => {
 
       expect(itemAmountInSlots(state.slots, 'palm-log')).toBe(0)
       expect(occupiedSlotCount(state.slots)).toBe(inventorySlotCount)
+    })
+  })
+
+  describe('gatherUnitsCompleted', () => {
+    it('adds gathered items to inventory', () => {
+      const state = inventoryReducer(
+        emptyInventoryState(),
+        gatherUnitsCompleted({
+          taskId: 'gather-1',
+          itemId: 'palm-log',
+          amount: 5,
+        }),
+      )
+
+      expect(itemAmountInSlots(state.slots, 'palm-log')).toBe(5)
     })
   })
 
