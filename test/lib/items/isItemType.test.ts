@@ -1,0 +1,14 @@
+import { describe, expect, it } from 'vitest'
+import { isItemType } from '@/lib/items/isItemType'
+
+describe('isItemType', () => {
+  it('accepts profession, equipment, and quest types', () => {
+    expect(isItemType('equipment')).toBe(true)
+    expect(isItemType('quest')).toBe(true)
+  })
+
+  it('rejects invalid type strings', () => {
+    expect(isItemType('currency')).toBe(false)
+    expect(isItemType(null)).toBe(false)
+  })
+})

@@ -1,0 +1,72 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { loadPersistedState } from '@/lib/persist/loadPersistedState'
+import { persistedStateStorageKey } from '@/lib/persist/persistedStateStorageKey'
+import { mockWindowLocalStorage } from '../../helpers/mockLocalStorage'
+import {
+  minimalPersistedState,
+  minimalPersistedStateWithBattleTask,
+} from '../../helpers/minimalPersistedState'
+
+describe('loadPersistedState', () => {
+  let storage: Map<string, string>
+
+  beforeEach(() => {
+    ;({ storage } = mockWindowLocalStorage())
+  })
+
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  it('returns undefined when nothing is stored', () => {
+    expect(loadPersistedState()).toBeUndefined()
+  })
+
+  it('returns parsed state when storage contains valid JSON', () => {
+    const state = minimalPersistedStateWithBattleTask()
+    storage.set(persistedStateStorageKey, JSON.stringify(state))
+
+    expect(loadPersistedState()).toEqual(state)
+  })
+
+  it('defaults bosses when older saves omit bosses', () => {
+    const { bosses: _bosses, ...legacy } = minimalPersistedStateWithBattleTask()
+    storage.set(persistedStateStorageKey, JSON.stringify(legacy))
+
+    expect(loadPersistedState()).toEqual({
+      ...legacy,
+      bosses: { availableAtById: {} },
+    })
+  })
+
+  it('returns undefined for invalid JSON', () => {
+    storage.set(persistedStateStorageKey, '{not-json')
+
+    expect(loadPersistedState()).toBeUndefined()
+  })
+
+  it('returns undefined when JSON fails isPersistedState', () => {
+    storage.set(persistedStateStorageKey, JSON.stringify({ map: { row: 'bad', col: 0 } }))
+
+    expect(loadPersistedState()).toBeUndefined()
+  })
+
+  it('returns undefined when JSON.parse throws', () => {
+    storage.set(persistedStateStorageKey, '{"map":')
+
+    expect(loadPersistedState()).toBeUndefined()
+  })
+
+  it('returns undefined for an empty object that is not persisted shape', () => {
+    storage.set(persistedStateStorageKey, JSON.stringify({}))
+
+    expect(loadPersistedState()).toBeUndefined()
+  })
+
+  it('round-trips minimal empty persisted state', () => {
+    const state = minimalPersistedState()
+    storage.set(persistedStateStorageKey, JSON.stringify(state))
+
+    expect(loadPersistedState()).toEqual(state)
+  })
+})

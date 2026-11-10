@@ -1,0 +1,28 @@
+import { describe, expect, it } from 'vitest'
+import { defaultItemsById } from '@/config/default/loaders/items'
+import { getEquipmentTooltipContent } from '@/lib/items/getEquipmentTooltipContent'
+
+describe('getEquipmentTooltipContent', () => {
+  it('builds stats and restriction lines for equipment', () => {
+    const helmet = defaultItemsById.helmet
+    expect(helmet?.type).toBe('equipment')
+
+    const content = getEquipmentTooltipContent(helmet, { classId: 'warrior', level: 1 })
+
+    expect(content?.name).toBe('Helmet')
+    expect(content?.stats.length).toBeGreaterThan(0)
+    expect(content?.classRestriction?.met).toBe(true)
+    expect(content?.levelRestriction?.met).toBe(true)
+  })
+
+  it('returns minimal content for non-equipment items', () => {
+    const palmLog = defaultItemsById['palm-log']
+    const content = getEquipmentTooltipContent(palmLog, { classId: 'warrior', level: 1 })
+
+    expect(content).toEqual({
+      name: 'Palm Log',
+      rarity: 'common',
+      stats: [],
+    })
+  })
+})

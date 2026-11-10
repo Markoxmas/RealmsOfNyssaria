@@ -1,6 +1,6 @@
 # 065 — Lib unit tests (battle, character, inventory, dungeons)
 
-**Commit:** · Tue Nov 10, 2026 · *Add Vitest coverage for lib modules.*
+**Commit:** `f5a4d48` · Tue Nov 10, 2026 · *Add Vitest coverage for lib modules.*
 
 ## What was done
 
