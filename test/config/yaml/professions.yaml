@@ -1,0 +1,33 @@
+# Profession definitions.
+# kind: gather | craft
+# maxLevel / baseExp / expConst: profession leveling curve.
+# items:
+#   - gather: item ids from profession-items.yaml
+#   - craft: craft ids from crafting.yaml
+professions:
+  - id: woodcutting
+    name: Woodcutting
+    kind: gather
+    maxLevel: 300
+    baseExp: 100
+    expConst: 1.1
+    items:
+      - palm-log
+      - super-palm-log
+  - id: mining
+    name: Mining
+    kind: gather
+    maxLevel: 250
+    baseExp: 100
+    expConst: 1.1
+    items:
+      - sand-ore
+  - id: smithing
+    name: Smithing
+    kind: craft
+    maxLevel: 200
+    baseExp: 100
+    expConst: 1.1
+    items:
+      - sand-bar
+      - super-sand-bar

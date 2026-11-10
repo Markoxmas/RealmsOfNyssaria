@@ -1,6 +1,6 @@
 # 061 — Map, gather inventory, and profession slice tests
 
-**Commit:** · Tue Nov 10, 2026 · *Add map, gather, and profession slice tests.*
+**Commit:** `f822fa3` · Tue Nov 10, 2026 · *Add map, gather, and profession slice tests.*
 
 ## What was done
 

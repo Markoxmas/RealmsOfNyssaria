@@ -1,0 +1,141 @@
+# Equipment items (type: equipment).
+# Required: id, name, subtype, rarity, icon, tier
+# subtype: necklace | ring | head | shoulder | chest | hands | legs | mainHand | offHand | cloak | shoes | trinket
+#   ring equips in ring1 or ring2.
+# rarity: common | uncommon | rare | epic | unique
+#   common=white, uncommon=green, rare=blue, epic=purple, unique=red
+# tier: non-negative integer (0+). Tier 0 is not shown in UI; T1+ show as badges / tooltip.
+# icon: asset name under public/assets/items/ (always .png).
+# Equipment is always unstackable (maxStack is not configured).
+# Optional: classId (warrior | mage | ranger), requiredLevel, str, sta, int, dex
+items:
+  - id: necklace
+    name: Necklace
+    subtype: necklace
+    rarity: common
+    tier: 0
+    classId: warrior
+    requiredLevel: 1
+    icon: necklace
+    str: 5
+    sta: 10
+  - id: ring
+    name: Ring
+    subtype: ring
+    rarity: uncommon
+    tier: 0
+    classId: warrior
+    requiredLevel: 1
+    icon: ring
+    str: 5
+    sta: 10
+  - id: veteran-ring
+    name: Veteran Ring
+    subtype: ring
+    rarity: unique
+    tier: 3
+    classId: warrior
+    requiredLevel: 20
+    icon: ring
+    str: 20
+    sta: 30
+  - id: helmet
+    name: Helmet
+    subtype: head
+    rarity: rare
+    tier: 1
+    classId: warrior
+    requiredLevel: 1
+    icon: helmet
+    str: 5
+    sta: 10
+  - id: shoulder-pads
+    name: Shoulder Pads
+    subtype: shoulder
+    rarity: epic
+    tier: 2
+    classId: warrior
+    requiredLevel: 1
+    icon: shoulder
+    str: 5
+    sta: 10
+  - id: chest
+    name: Chest
+    subtype: chest
+    rarity: rare
+    tier: 1
+    classId: warrior
+    requiredLevel: 1
+    icon: chest
+    str: 5
+    sta: 10
+  - id: gauntlet
+    name: Gauntlet
+    subtype: hands
+    rarity: uncommon
+    tier: 0
+    classId: warrior
+    requiredLevel: 1
+    icon: gauntlet
+    str: 5
+    sta: 10
+  - id: greaves
+    name: Greaves
+    subtype: legs
+    rarity: common
+    tier: 0
+    classId: warrior
+    requiredLevel: 1
+    icon: legs
+    str: 5
+    sta: 10
+  - id: sword
+    name: Sword
+    subtype: mainHand
+    rarity: epic
+    tier: 2
+    classId: warrior
+    requiredLevel: 1
+    icon: sword
+    str: 5
+    sta: 10
+  - id: bow
+    name: Bow
+    subtype: offHand
+    rarity: rare
+    tier: 1
+    classId: ranger
+    requiredLevel: 1
+    icon: bow
+    str: 5
+    sta: 10
+  - id: cloak
+    name: Cloak
+    subtype: cloak
+    rarity: uncommon
+    tier: 0
+    classId: warrior
+    requiredLevel: 1
+    icon: cloak
+    str: 5
+    sta: 10
+  - id: boots
+    name: Boots
+    subtype: shoes
+    rarity: common
+    tier: 0
+    classId: warrior
+    requiredLevel: 1
+    icon: boots
+    str: 5
+    sta: 10
+  - id: trinket
+    name: Trinket
+    subtype: trinket
+    rarity: unique
+    tier: 3
+    classId: warrior
+    requiredLevel: 1
+    icon: trinket
+    str: 5
+    sta: 10

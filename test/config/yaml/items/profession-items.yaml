@@ -1,0 +1,46 @@
+# Profession items (type: profession) — gathered materials and craft inputs/outputs.
+# Required: id, name, subtype, icon
+# subtype: profession id (woodcutting, mining, smithing, ...)
+# Gatherable items also require duration, exp, and level together:
+#   duration: milliseconds to gather one unit
+#   exp: profession experience granted per gathered unit
+#   level: minimum profession level required to gather (1+)
+# Crafted profession items omit gather fields; recipes live in crafting.yaml.
+# icon: asset name under public/assets/items/ (always .png).
+# maxStack is optional (default 9999).
+# Tier is equipment-only and must not appear here.
+items:
+  - id: palm-log
+    name: Palm Log
+    subtype: woodcutting
+    duration: 3000
+    exp: 50
+    level: 1
+    icon: palmLog
+    maxStack: 9999
+  - id: super-palm-log
+    name: Super Palm Log
+    subtype: woodcutting
+    duration: 5000
+    exp: 120
+    level: 10
+    icon: superPalmLog
+    maxStack: 9999
+  - id: sand-ore
+    name: Sand Ore
+    subtype: mining
+    duration: 1000
+    exp: 25
+    level: 1
+    icon: sandOre
+    maxStack: 9999
+  - id: sand-bar
+    name: Sand Bar
+    subtype: smithing
+    icon: sandBar
+    maxStack: 9999
+  - id: super-sand-bar
+    name: Super Sand Bar
+    subtype: smithing
+    icon: superSandBar
+    maxStack: 9999

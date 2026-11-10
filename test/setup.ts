@@ -1,5 +1,4 @@
 /**
- * Shared Vitest setup (global hooks, matchers) — extend when you add tests.
+ * Shared Vitest setup — mock config loaders before slice modules load.
  */
-
-export {}
+import './config/registerMockConfig'

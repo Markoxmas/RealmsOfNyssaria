@@ -134,6 +134,10 @@ Keep **Arrange – Act – Assert** inside each `it`. One logical behavior per `
 
 When adding Vitest for the first time: `test` block in [vite.config.ts](../../../vite.config.ts), [tsconfig.vitest.json](../../../tsconfig.vitest.json) (referenced from root `tsconfig.json`), `"test": "vitest run"`, `"test:watch": "vitest"`, include `test/**/*.test.ts`.
 
+## Test config (fixtures)
+
+Vitest loads **`test/config/yaml/`** (not `src/config/default/yaml/`) via [test/config/registerMockConfig.ts](../../../test/config/registerMockConfig.ts) and [test/setup.ts](../../../test/setup.ts). Add or adjust item, craft, and profession ids there when tests need config data. See [test/config/README.md](../../../test/config/README.md).
+
 ---
 
 ## Do not
