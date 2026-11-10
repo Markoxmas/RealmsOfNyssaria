@@ -1,6 +1,6 @@
 # 063 — Quests and tasks slice tests
 
-**Commit:** · Tue Nov 10, 2026 · *Add quests and tasks slice tests.*
+**Commit:** `f0ae8ab` · Tue Nov 10, 2026 · *Add quests and tasks slice tests.*
 
 ## What was done
 
