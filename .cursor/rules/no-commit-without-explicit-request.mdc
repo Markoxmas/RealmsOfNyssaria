@@ -1,0 +1,11 @@
+---
+description: Never git commit unless the user explicitly asks; they review diffs first.
+alwaysApply: true
+---
+
+# Review before commit
+
+- Do **not** run `git commit`, `git push`, or `git commit --amend` unless the user **explicitly** requests it in the current conversation (clear wording such as “commit”, “history + commit”, “git commit this”).
+- **Do not** treat “done”, “finish”, “hand off”, “ship”, or passing tests as permission to commit.
+- Leave implementation changes **uncommitted** at the end of feature work so the user can review in the editor and with `git status` / `git diff`.
+- If the user says not to commit yet, honor that for the rest of the session until they clearly ask to commit.

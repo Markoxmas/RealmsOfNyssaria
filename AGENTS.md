@@ -4,7 +4,9 @@ This file is the **entry point for Cursor agents** working in this repository. I
 
 ## Defaults (every session)
 
-- **Do not `git commit`, `git push`, or amend** unless the user explicitly asks after review.
+- **Never `git commit`, `git push`, or amend** unless the user **explicitly** asks in that conversation (e.g. “commit this”, “history + commit”). Phrases like “finish the feature”, “looks good”, or “hand off” are **not** commit permission.
+- **The user reviews first.** Leave all code and doc edits **unstaged / uncommitted** at handoff so they can run the app, read the diff, and decide when to commit. Do not commit “to save work” or because tests passed.
+- If the user says **do not commit yet** or **don’t commit**, treat that as active for the session until they clearly request a commit.
 - **World rules belong in YAML** under `src/config/default/yaml/`, not hardcoded in React.
 - **Pure game logic** lives in `src/lib/` (no React imports). **Runtime progress** lives in Redux `src/features/`.
 - When adding or upgrading **npm packages**, enforce the **≥7 day publish age** rule ([docs/tech-stack.md](docs/tech-stack.md)) to reduce supply-chain / compromised-release risk. Same rule for humans: [README.md](README.md).
@@ -100,5 +102,5 @@ Keep **AGENTS.md** as an index, not a second architecture doc.
 - [ ] npm test + lint + build pass
 - [ ] Helper docs updated (docs/features/ if player-visible; architecture, tech-stack, skills, AGENTS as applicable)
 - [ ] docs/history NNN added if feature workflow; prior hash filled
-- [ ] No git commit unless user asked
+- [ ] Working tree left uncommitted for user review (commit only if they explicitly asked)
 ```

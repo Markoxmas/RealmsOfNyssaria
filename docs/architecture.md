@@ -156,6 +156,7 @@ Presentational UI by gameplay domain. Shared chrome at `components/` root: `AppS
 | `quests/` | Lists, assignments, rewards |
 | `battle/` | Combat UI, monster forms, loot modal |
 | `bosses/`, `dungeons/` | Boss/dungeon task forms |
+| `bookOfKnowledge/` | Book tabs, map region guide panels |
 | `items/` | Tooltips, tier badges, loot cells |
 
 ## `src/dev/`
@@ -172,7 +173,7 @@ Matches `mainNavItems` routes:
 4. **Inventory** — items and gold  
 5. **Professions** — gathering/crafting levels and recipes  
 6. **Quests** — kill, gather, craft, collect assignments  
-7. **Book of Knowledge** — page shell (library UI TBD)  
+7. **Book of Knowledge** — tabbed config guide (`src/lib/bookOfKnowledge/`, Map tab complete)  
 
 With dev flag: **Map Builder**.
 

@@ -11,6 +11,8 @@ description: >-
 
 Produce scannable markdown files so someone can read `docs/history/` top-to-bottom and see what the project gained commit by commit. Used at the end of [.cursor/skills/implement-feature/SKILL.md](../implement-feature/SKILL.md) Phase 5 and whenever the user asks to document commits. Index: [AGENTS.md](../../../AGENTS.md).
 
+**Git:** Writing or updating history files does **not** mean the agent should `git commit`. During feature work, prepare `docs/history/NNN-….md` with an empty hash and stop; the user reviews and commits when they ask.
+
 ## Output location and naming
 
 - **Folder:** `docs/history/`

@@ -10,7 +10,7 @@ description: >-
 
 # Implement a feature
 
-Follow this workflow when the user asks you to build or extend game functionality. **Do not `git commit`** unless the user explicitly asks after review. See [AGENTS.md](../../../AGENTS.md) for how this skill fits the rest of project docs.
+Follow this workflow when the user asks you to build or extend game functionality. **Never `git commit`** unless the user **explicitly** asks in chat (e.g. “commit”, “history + commit”). The user **always reviews the diff first**—leave changes uncommitted at handoff. See [AGENTS.md](../../../AGENTS.md) for how this skill fits the rest of project docs.
 
 ## Phase 1 — Gather context (before coding)
 
@@ -122,11 +122,12 @@ Summarize in chat:
 - Tests added and that `npm test`, `lint`, and `build` pass.
 - **Doc/skill updates** — list each file touched (`docs/features/…`, architecture, skills, etc.) or state none applied and why.
 - New **`docs/history/NNN-….md`** and reminder to fill hash on the prior entry is already done per rolling rule.
-- **Changes are uncommitted**—waiting for their review and commit instruction.
+- **Changes are uncommitted** — tell the user to review in the editor / `git diff` and say when they want a commit. Do **not** commit as part of handoff.
 
 ## Do not
 
-- **`git commit`**, **`git push`**, or amend history unless explicitly requested.
+- **`git commit`**, **`git push`**, or amend unless the user **explicitly** requested it in that thread (not implied by “done” or “ship it”).
+- Commit because tests passed, history was written, or the task “felt complete”.
 - Guess commit hashes in history files (rolling fill only).
 - Expand scope beyond the requested feature without asking.
 - Rewrite unrelated code or “improve” drive-by files.
