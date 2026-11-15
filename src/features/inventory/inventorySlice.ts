@@ -1,4 +1,5 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
+import { starterInventoryEnabled } from '@/app/starterInventoryEnabled'
 import { defaultItemsById } from '@/config/default/loaders/items'
 import { equipmentEquipped } from '@/features/character/equipmentEquipped'
 import { equipmentUnequipped } from '@/features/character/equipmentUnequipped'
@@ -9,7 +10,10 @@ import { craftUnitsCompleted } from '@/features/tasks/craftUnitsCompleted'
 import { gatherUnitsCompleted } from '@/features/tasks/gatherUnitsCompleted'
 import { addItemsToSlots } from '@/lib/inventory/addItemsToSlots'
 import { getItemMaxStack } from '@/lib/inventory/getItemMaxStack'
-import { inventorySlotCount } from '@/lib/inventory/inventorySlotCount'
+import {
+  createEmptyInventoryState,
+  createStarterInventoryState,
+} from '@/lib/inventory/createStarterInventoryState'
 import { removeAmountFromSlot } from '@/lib/inventory/removeAmountFromSlot'
 import { removeItemsFromSlots } from '@/lib/inventory/removeItemsFromSlots'
 import type { InventorySlot } from '@/types/inventory/inventorySlot'
@@ -24,10 +28,9 @@ type InventoryItemsAddedPayload = {
   amount: number
 }
 
-const initialState: InventoryState = {
-  slots: Array.from({ length: inventorySlotCount }, () => null),
-  gold: 0,
-}
+const initialState: InventoryState = starterInventoryEnabled
+  ? createStarterInventoryState()
+  : createEmptyInventoryState()
 
 function placeItems(state: InventoryState, itemId: string, amount: number) {
   const item = defaultItemsById[itemId]

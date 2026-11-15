@@ -1,6 +1,6 @@
 # 070 — Hide scrollbars while scrolling
 
-**Commit:** · Sun Nov 15, 2026 · *Hide scrollbars on app scroll areas while keeping scroll behavior.*
+**Commit:** `eb5decf` · Sun Nov 15, 2026 · *Hide scrollbars on app scroll areas while keeping scroll behavior.*
 
 ## What was done
 
