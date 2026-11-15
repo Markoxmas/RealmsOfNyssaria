@@ -49,6 +49,12 @@ export function EquipmentTooltip({ content, left, top, tooltipRef }: EquipmentTo
           {content.classRestriction.label}
         </p>
       ) : null}
+
+      {content.infoLines?.map((line) => (
+        <p key={line} className="mt-2 text-sm text-stone-400">
+          {line}
+        </p>
+      ))}
     </div>
   )
 }

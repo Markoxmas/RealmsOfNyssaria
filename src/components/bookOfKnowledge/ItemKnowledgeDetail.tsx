@@ -3,6 +3,7 @@ import { BookOfKnowledgeEntryLink } from '@/components/bookOfKnowledge/BookOfKno
 import { BookOfKnowledgeSectionHeading } from '@/components/bookOfKnowledge/BookOfKnowledgeSectionHeading'
 import { formatBookOfKnowledgeDuration } from '@/lib/bookOfKnowledge/formatBookOfKnowledgeDuration'
 import { formatDropRatePercent } from '@/lib/bookOfKnowledge/formatDropRatePercent'
+import { formatCharacterStatBonus } from '@/lib/items/formatCharacterStatBonus'
 import { getMapPlaceTasksHref } from '@/lib/bookOfKnowledge/getBookOfKnowledgeHref'
 import type { ItemKnowledgeEntry } from '@/types/bookOfKnowledge/itemKnowledge'
 
@@ -13,6 +14,14 @@ type ItemKnowledgeDetailProps = {
 export function itemKnowledgeListSubtitle(entry: ItemKnowledgeEntry): string {
   if (entry.itemType === 'quest') {
     return 'Quest item'
+  }
+
+  if (entry.itemType === 'gem' && entry.gemBonus) {
+    return `Gem · ${formatCharacterStatBonus(entry.gemBonus)}`
+  }
+
+  if (entry.itemType === 'enchantment') {
+    return 'Enchantment'
   }
 
   if (entry.gatherLevel !== undefined) {
@@ -28,8 +37,40 @@ export function ItemKnowledgeDetail({ entry }: ItemKnowledgeDetailProps) {
       <dl className="grid grid-cols-1 gap-2 sm:grid-cols-2">
         <div>
           <dt className="text-stone-500">Type</dt>
-          <dd>{entry.itemType === 'quest' ? 'Quest item' : 'Profession material'}</dd>
+          <dd>
+            {entry.itemType === 'quest'
+              ? 'Quest item'
+              : entry.itemType === 'gem'
+                ? 'Gem'
+                : entry.itemType === 'enchantment'
+                  ? 'Enchantment'
+                  : 'Profession material'}
+          </dd>
         </div>
+        {entry.gemBonus ? (
+          <div>
+            <dt className="text-stone-500">Stat bonus</dt>
+            <dd>{formatCharacterStatBonus(entry.gemBonus)}</dd>
+          </div>
+        ) : null}
+        {entry.enchantmentEquipment && entry.enchantmentEquipment.length > 0 ? (
+          <div className="sm:col-span-2">
+            <dt className="text-stone-500">Valid equipment</dt>
+            <dd>{entry.enchantmentEquipment.join(', ')}</dd>
+          </div>
+        ) : null}
+        {entry.enchantmentBonuses && entry.enchantmentBonuses.length > 0 ? (
+          <div className="sm:col-span-2">
+            <dt className="text-stone-500">Stat bonuses</dt>
+            <dd>
+              <ul className="list-inside list-disc">
+                {entry.enchantmentBonuses.map((bonus) => (
+                  <li key={bonus.stat}>{formatCharacterStatBonus(bonus)}</li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        ) : null}
         {entry.maxStack !== undefined ? (
           <div>
             <dt className="text-stone-500">Max stack</dt>

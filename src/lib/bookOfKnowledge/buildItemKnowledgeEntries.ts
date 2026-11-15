@@ -80,6 +80,19 @@ export function buildItemKnowledgeEntries(args: BuildItemKnowledgeEntriesArgs): 
           gatherExp: item.exp,
           gatherLevel: item.level,
         }
+      } else if (item.type === 'gem') {
+        entry = {
+          ...base,
+          itemType: 'gem',
+          gemBonus: item.bonus,
+        }
+      } else if (item.type === 'enchantment') {
+        entry = {
+          ...base,
+          itemType: 'enchantment',
+          enchantmentBonuses: item.bonuses,
+          enchantmentEquipment: item.equipment,
+        }
       } else {
         entry = {
           ...base,

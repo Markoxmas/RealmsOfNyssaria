@@ -1,6 +1,7 @@
 import { canEquipItemForClass } from '@/lib/character/canEquipItemForClass'
 import { canEquipItemForLevel } from '@/lib/character/canEquipItemForLevel'
 import { characterClassLabel } from '@/lib/character/characterClassLabel'
+import { formatCharacterStatBonusTooltipLine } from '@/lib/items/formatCharacterStatBonus'
 import { formatItemTierLabel } from '@/lib/items/formatItemTierLabel'
 import type { EquipmentTooltipContent } from '@/types/items/equipmentTooltipContent'
 import type { EquipmentTooltipContext } from '@/types/items/equipmentTooltipContext'
@@ -11,6 +12,25 @@ export function getEquipmentTooltipContent(
   item: Item,
   context: EquipmentTooltipContext,
 ): EquipmentTooltipContent | null {
+  if (item.type === 'gem') {
+    return {
+      name: item.name,
+      rarity: 'common',
+      tierLabel: 'Gem',
+      stats: [formatCharacterStatBonusTooltipLine(item.bonus)],
+    }
+  }
+
+  if (item.type === 'enchantment') {
+    return {
+      name: item.name,
+      rarity: 'common',
+      tierLabel: 'Enchantment',
+      stats: item.bonuses.map((bonus) => formatCharacterStatBonusTooltipLine(bonus)),
+      infoLines: [`Valid on: ${item.equipment.join(', ')}`],
+    }
+  }
+
   if (item.type !== 'equipment') {
     return {
       name: item.name,

@@ -1,6 +1,6 @@
 # 071 — Starter inventory for dev testing
 
-**Commit:** · Sun Nov 15, 2026 · *Seed initial inventory with one of each config item for dev.*
+**Commit:** `d9c2d05` · Sun Nov 15, 2026 · *Seed initial inventory with one of each config item for dev.*
 
 ## What was done
 

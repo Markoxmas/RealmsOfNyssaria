@@ -11,7 +11,7 @@ Route: `/inventory`.
 
 - User sees a **grid of slots**; empty slots are visibly empty.
 - Filled slots show **item icon**, **stack count** when relevant, **rarity** border styling, and **tier badge** on equipment.
-- User can **hover** an item to see an **equipment tooltip** (stats, requirements, comparison context using current character).
+- User can **hover** an item to see a **tooltip** — equipment shows stats/requirements; **gems** and **enchantments** show stat bonuses (and valid equipment slots for enchantments).
 
 ## Gold
 

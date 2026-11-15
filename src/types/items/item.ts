@@ -1,4 +1,5 @@
 import type { CharacterClassId } from '@/types/character/characterClassId'
+import type { CharacterStatBonus } from '@/types/character/characterStatBonus'
 import type { EquipmentItemSubtype } from '@/types/items/equipmentItemSubtype'
 import type { ItemRarity } from '@/types/items/itemRarity'
 
@@ -58,5 +59,19 @@ export type QuestItem = ItemBase & {
   subtype?: string
 }
 
+/** Socketable gem with a single character stat bonus. */
+export type GemItem = ItemBase & {
+  type: 'gem'
+  bonus: CharacterStatBonus
+}
+
+/** Applies to one piece of equipment; may affect multiple stats. */
+export type EnchantmentItem = ItemBase & {
+  type: 'enchantment'
+  /** Equipment subtypes this enchantment can be applied to. */
+  equipment: EquipmentItemSubtype[]
+  bonuses: CharacterStatBonus[]
+}
+
 /** Discriminated union of all item kinds. */
-export type Item = ProfessionItem | EquipmentItem | QuestItem
+export type Item = ProfessionItem | EquipmentItem | QuestItem | GemItem | EnchantmentItem

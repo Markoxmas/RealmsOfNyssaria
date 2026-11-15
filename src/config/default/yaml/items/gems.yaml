@@ -1,0 +1,18 @@
+# Gem items (type: gem) — socketed into equipment gem slots.
+# Required: id, name, icon, and exactly one bonus stat key with a numeric value.
+# Allowed stat keys: str, sta, dex, int, atk, def, critRate, critDamage, atkSpeed, absorb, bloodsuck
+# icon: asset name under public/assets/items/ (always .png).
+# maxStack is optional (default 9999).
+items:
+  - id: garnet-of-strength
+    name: Garnet of Strength
+    icon: gem
+    str: 5
+  - id: sapphire-of-focus
+    name: Sapphire of Focus
+    icon: gem
+    critDamage: 0.11
+  - id: onyx-of-leech
+    name: Onyx of Leech
+    icon: gem
+    bloodsuck: 0.05

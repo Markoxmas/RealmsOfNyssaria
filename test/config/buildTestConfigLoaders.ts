@@ -2,11 +2,15 @@ import craftingYaml from './yaml/crafting.yaml?raw'
 import monstersYaml from './yaml/monsters.yaml?raw'
 import professionsYaml from './yaml/professions.yaml?raw'
 import questsYaml from './yaml/quests.yaml?raw'
+import enchantmentItemsYaml from '@/config/default/yaml/items/enchantments.yaml?raw'
+import gemItemsYaml from '@/config/default/yaml/items/gems.yaml?raw'
 import equipmentYaml from './yaml/items/equipment.yaml?raw'
 import professionItemsYaml from './yaml/items/profession-items.yaml?raw'
 import questItemsYaml from './yaml/items/quest-items.yaml?raw'
 import { mergeItemsConfig } from '@/lib/items/mergeItemsConfig'
+import { parseEnchantmentItemsConfig } from '@/lib/items/parseEnchantmentItemsConfig'
 import { parseEquipmentItemsConfig } from '@/lib/items/parseEquipmentItemsConfig'
+import { parseGemItemsConfig } from '@/lib/items/parseGemItemsConfig'
 import { parseProfessionItemsConfig } from '@/lib/items/parseProfessionItemsConfig'
 import { parseQuestItemsConfig } from '@/lib/items/parseQuestItemsConfig'
 import { parseMonstersConfig } from '@/lib/monsters/parseMonstersConfig'
@@ -25,6 +29,8 @@ export function buildTestConfigLoaders() {
     parseProfessionItemsConfig(professionItemsYaml),
     parseQuestItemsConfig(questItemsYaml),
     parseEquipmentItemsConfig(equipmentYaml),
+    parseGemItemsConfig(gemItemsYaml),
+    parseEnchantmentItemsConfig(enchantmentItemsYaml),
   ])
 
   const defaultItemsById: Record<string, Item> = Object.fromEntries(

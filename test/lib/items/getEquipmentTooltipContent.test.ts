@@ -15,6 +15,26 @@ describe('getEquipmentTooltipContent', () => {
     expect(content?.levelRestriction?.met).toBe(true)
   })
 
+  it('shows gem stat bonus on hover content', () => {
+    const gem = defaultItemsById['garnet-of-strength']
+    expect(gem?.type).toBe('gem')
+
+    const content = getEquipmentTooltipContent(gem, { classId: 'warrior', level: 1 })
+
+    expect(content?.tierLabel).toBe('Gem')
+    expect(content?.stats).toEqual(['+5 STR'])
+  })
+
+  it('shows enchantment stats and valid equipment', () => {
+    const enchantment = defaultItemsById['savage-edge']
+    expect(enchantment?.type).toBe('enchantment')
+
+    const content = getEquipmentTooltipContent(enchantment, { classId: 'warrior', level: 1 })
+
+    expect(content?.stats).toContain('+8 atk')
+    expect(content?.infoLines?.[0]).toContain('mainHand')
+  })
+
   it('returns minimal content for non-equipment items', () => {
     const palmLog = defaultItemsById['palm-log']
     const content = getEquipmentTooltipContent(palmLog, { classId: 'warrior', level: 1 })
