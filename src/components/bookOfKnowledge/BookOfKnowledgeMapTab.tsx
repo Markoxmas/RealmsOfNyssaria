@@ -1,13 +1,20 @@
 import { useMemo, useState } from 'react'
-import { MapKnowledgeRegionPanel } from '@/components/bookOfKnowledge/MapKnowledgeRegionPanel'
+import { BookOfKnowledgeDetailView } from '@/components/bookOfKnowledge/BookOfKnowledgeDetailView'
+import { BookOfKnowledgeListRow } from '@/components/bookOfKnowledge/BookOfKnowledgeListRow'
+import { BookOfKnowledgeSearchField } from '@/components/bookOfKnowledge/BookOfKnowledgeSearchField'
+import {
+  MapKnowledgeRegionDetail,
+  mapRegionListSubtitle,
+} from '@/components/bookOfKnowledge/MapKnowledgeRegionDetail'
 import { filterMapKnowledgeRegions } from '@/lib/bookOfKnowledge/filterMapKnowledgeRegions'
 import type { MapKnowledgeRegion } from '@/types/bookOfKnowledge/mapKnowledge'
 
 type BookOfKnowledgeMapTabProps = {
   regions: MapKnowledgeRegion[]
+  selectedEntryId: string | null
 }
 
-export function BookOfKnowledgeMapTab({ regions }: BookOfKnowledgeMapTabProps) {
+export function BookOfKnowledgeMapTab({ regions, selectedEntryId }: BookOfKnowledgeMapTabProps) {
   const [query, setQuery] = useState('')
 
   const filteredRegions = useMemo(
@@ -15,32 +22,54 @@ export function BookOfKnowledgeMapTab({ regions }: BookOfKnowledgeMapTabProps) {
     [regions, query],
   )
 
+  const selectedRegion = selectedEntryId
+    ? regions.find((region) => region.id === selectedEntryId)
+    : undefined
+
+  if (selectedEntryId) {
+    if (!selectedRegion) {
+      return (
+        <BookOfKnowledgeDetailView title="Region not found" subtitle={selectedEntryId}>
+          <p className="text-stone-500">This map region is not in the catalog.</p>
+        </BookOfKnowledgeDetailView>
+      )
+    }
+
+    return (
+      <BookOfKnowledgeDetailView
+        title={selectedRegion.name}
+        subtitle={mapRegionListSubtitle(selectedRegion)}
+      >
+        <MapKnowledgeRegionDetail region={selectedRegion} />
+      </BookOfKnowledgeDetailView>
+    )
+  }
+
   return (
     <div className="flex flex-col gap-4">
       <p className="text-sm text-stone-400">
-        Browse map regions alphabetically. Expand a region to see places, gathering, fights, dungeons,
-        bosses, and quests you can work on there.
+        Browse map regions alphabetically. Select a region to see its places and activities.
       </p>
 
-      <label className="flex flex-col gap-1.5">
-        <span className="text-xs font-medium uppercase tracking-wide text-stone-500">
-          Search regions and places
-        </span>
-        <input
-          type="search"
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder="Region, place, monster, item, profession, quest…"
-          className="w-full rounded-sm border border-stone-700/70 bg-stone-950/60 px-3 py-2 text-sm text-stone-100 placeholder:text-stone-600 focus:border-amber-800/80 focus:outline-none focus:ring-1 focus:ring-amber-800/50"
-        />
-      </label>
+      <BookOfKnowledgeSearchField
+        label="Search regions and places"
+        placeholder="Region, place, monster, item, profession, quest…"
+        value={query}
+        onChange={setQuery}
+      />
 
       {filteredRegions.length === 0 ? (
         <p className="text-sm text-stone-500">No regions match your search.</p>
       ) : (
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-2">
           {filteredRegions.map((region) => (
-            <MapKnowledgeRegionPanel key={region.id} region={region} />
+            <BookOfKnowledgeListRow
+              key={region.id}
+              tab="map"
+              entryId={region.id}
+              title={region.name}
+              subtitle={mapRegionListSubtitle(region)}
+            />
           ))}
         </div>
       )}

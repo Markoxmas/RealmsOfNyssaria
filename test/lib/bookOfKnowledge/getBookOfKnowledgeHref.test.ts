@@ -2,13 +2,29 @@ import { describe, expect, it } from 'vitest'
 import {
   getBookOfKnowledgeHref,
   getMapPlaceTasksHref,
+  parseBookOfKnowledgeEntry,
 } from '@/lib/bookOfKnowledge/getBookOfKnowledgeHref'
 
 describe('getBookOfKnowledgeHref', () => {
-  it('builds tab query links', () => {
+  it('builds tab-only links', () => {
+    expect(getBookOfKnowledgeHref('map')).toBe('/book-of-knowledge?tab=map')
+  })
+
+  it('builds tab and entry query links', () => {
     expect(getBookOfKnowledgeHref('items', 'palm-log')).toBe(
-      '/book-of-knowledge?tab=items#palm-log',
+      '/book-of-knowledge?tab=items&entry=palm-log',
     )
+  })
+})
+
+describe('parseBookOfKnowledgeEntry', () => {
+  it('returns trimmed entry ids', () => {
+    expect(parseBookOfKnowledgeEntry('  monkey  ')).toBe('monkey')
+  })
+
+  it('returns null when missing or blank', () => {
+    expect(parseBookOfKnowledgeEntry(null)).toBeNull()
+    expect(parseBookOfKnowledgeEntry('   ')).toBeNull()
   })
 })
 
