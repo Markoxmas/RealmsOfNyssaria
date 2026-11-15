@@ -1,5 +1,13 @@
 @import 'tailwindcss';
 
+@utility scrollbar-hidden {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 html,
 body,
 #root {

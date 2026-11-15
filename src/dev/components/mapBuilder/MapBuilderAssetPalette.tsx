@@ -8,7 +8,7 @@ export function MapBuilderAssetPalette() {
       <p className="shrink-0 text-xs text-stone-500">
         Drag an icon onto the map. Drag placed icons to move them.
       </p>
-      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain rounded bg-white">
+      <div className="scrollbar-hidden min-h-0 flex-1 overflow-y-auto overscroll-contain rounded bg-white">
         <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 xl:grid-cols-3">
           {mapBuilderAssetNames.map((asset) => (
             <MapBuilderAssetSwatch key={asset} asset={asset} />

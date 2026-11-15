@@ -25,7 +25,7 @@ export function AppShell() {
             </div>
           </header>
 
-          <main className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-4 py-4 pb-24 md:px-8 md:pb-6">
+          <main className="scrollbar-hidden flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-4 py-4 pb-24 md:px-8 md:pb-6">
             <Outlet />
           </main>
         </div>

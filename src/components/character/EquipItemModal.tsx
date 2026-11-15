@@ -113,7 +113,7 @@ export function EquipItemModal({ slotId, onClose }: EquipItemModalProps) {
           </button>
         </div>
 
-        <div className="mt-5 flex max-h-64 flex-wrap gap-3 overflow-y-auto">
+        <div className="scrollbar-hidden mt-5 flex max-h-64 flex-wrap gap-3 overflow-y-auto">
           {candidates.length > 0 ? (
             candidates.map((entry) => (
               <EquipItemCandidateCell

@@ -25,7 +25,7 @@ export function MainNav({ variant }: MainNavProps) {
   return (
     <nav
       aria-label="Main"
-      className="flex overflow-x-auto overscroll-x-contain border-t border-stone-700/70 bg-stone-950/95 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      className="scrollbar-hidden flex overflow-x-auto overscroll-x-contain border-t border-stone-700/70 bg-stone-950/95"
     >
       {mainNavItems.map((item) => (
         <NavLinkItem

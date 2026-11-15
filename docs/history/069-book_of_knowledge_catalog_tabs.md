@@ -1,6 +1,6 @@
 # 069 — Book of Knowledge catalog tabs
 
-**Commit:** ·
+**Commit:** `f08a50a` ·
 
 ## What was done
 
