@@ -1,6 +1,7 @@
 import { defaultItemsById } from '@/config/default/loaders/items'
 import { applyExpGain } from '@/lib/character/applyExpGain'
 import { getEquipmentAttributeBonuses } from '@/lib/character/getEquipmentAttributeBonuses'
+import { recalculateCharacterCombatStats } from '@/lib/character/recalculateCharacterCombatStats'
 import type { Character } from '@/types/character/character'
 
 /** Applies experience to a character and resolves level-ups. */
@@ -39,7 +40,8 @@ export function applyCharacterExpGain(character: Character, gainedExp: number): 
     gainedExp,
   )
 
-  return {
+  const leveledUp = leveled.level > character.level
+  const recalculated = recalculateCharacterCombatStats({
     ...character,
     level: leveled.level,
     exp: leveled.exp,
@@ -47,9 +49,10 @@ export function applyCharacterExpGain(character: Character, gainedExp: number): 
     sta: leveled.sta,
     int: leveled.int,
     dex: leveled.dex,
-    hp: leveled.hp,
-    totalHp: leveled.maxHp,
-    atk: leveled.atk,
-    def: leveled.def,
+  })
+
+  return {
+    ...recalculated,
+    hp: leveledUp ? recalculated.totalHp : recalculated.hp,
   }
 }

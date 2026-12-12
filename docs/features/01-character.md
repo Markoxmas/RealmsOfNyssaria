@@ -28,4 +28,4 @@ Route: `/character` (default home).
 ## Stats table
 
 - User sees a **stats table** (class, damage type, STR/STA/INT/DEX with equipment bonuses where applicable, ATK, DEF, max HP, attack speed, crit, block, absorb, shield, bloodsuck, etc.).
-- Values update when gear or underlying combat stats change.
+- Values update when gear or underlying combat stats change; **socketed gems** on equipped items add their stat bonuses (attributes, ATK/DEF, crit, attack speed, absorb, bloodsuck, etc.).

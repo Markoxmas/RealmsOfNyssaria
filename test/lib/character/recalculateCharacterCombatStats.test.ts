@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { createEmptyEquipment } from '@/lib/character/createEmptyEquipment'
 import { createInitialCharacter } from '@/lib/character/createInitialCharacter'
 import { recalculateCharacterCombatStats } from '@/lib/character/recalculateCharacterCombatStats'
 
@@ -13,5 +14,20 @@ describe('recalculateCharacterCombatStats', () => {
     expect(bumped.totalHp).toBeGreaterThan(character.totalHp)
     expect(bumped.def).toBeGreaterThan(character.def)
     expect(bumped.hp).toBeLessThanOrEqual(bumped.totalHp)
+  })
+
+  it('applies socketed gem bonuses to combat stats when gear is equipped', () => {
+    const character = createInitialCharacter()
+    const equipment = createEmptyEquipment()
+    equipment.chest = { itemId: 'chest' }
+
+    const equipped = recalculateCharacterCombatStats({
+      ...character,
+      equipment,
+    })
+
+    expect(equipped.atk).toBeGreaterThan(character.atk)
+    expect(equipped.critDamage).toBeCloseTo(character.baseCritDamage + 0.11)
+    expect(equipped.bloodsuck).toBeCloseTo(character.baseBloodsuck + 0.05)
   })
 })

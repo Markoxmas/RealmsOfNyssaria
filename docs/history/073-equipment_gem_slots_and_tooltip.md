@@ -1,6 +1,6 @@
 # 073 — Equipment gem slots and tooltip display
 
-**Commit:** · Sat Dec 12, 2026 · *Add equipment gem slots, socketed gems in config, and gem bonus lines on tooltips.*
+**Commit:** `73afe36` · Sat Dec 12, 2026 · *Add equipment gem slots and socket stat lines on item tooltips.*
 
 ## What was done
 

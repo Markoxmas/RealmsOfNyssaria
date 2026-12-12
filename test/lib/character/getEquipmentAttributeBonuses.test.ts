@@ -9,7 +9,7 @@ describe('getEquipmentAttributeBonuses', () => {
     equipment.head = { itemId: 'helmet', amount: 1 }
 
     expect(getEquipmentAttributeBonuses(equipment, defaultItemsById)).toEqual({
-      str: 5,
+      str: 10,
       sta: 10,
       int: 0,
       dex: 0,

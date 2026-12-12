@@ -54,6 +54,17 @@ export type Character = {
   /** Fraction faster than baseSpeed (0 = none, 0.5 = 50% faster). */
   atkSpeed: number
 
+  /** Base crit rate before equipment and gems (0-1). */
+  baseCritRate: number
+  /** Base crit damage bonus before equipment and gems (0.3 = +30%). */
+  baseCritDamage: number
+  /** Base attack speed bonus before equipment and gems. */
+  baseAtkSpeed: number
+  /** Base damage absorb before equipment and gems. */
+  baseAbsorb: number
+  /** Base bloodsuck before equipment and gems. */
+  baseBloodsuck: number
+
   /** Chance to critically strike (0-1). */
   critRate: number
   /** Bonus damage fraction on crit (0.3 = +30%). */
