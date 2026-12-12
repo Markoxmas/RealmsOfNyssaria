@@ -9,6 +9,8 @@ const ring = {
   subtype: 'neck' as const,
   rarity: 'uncommon' as const,
   tier: 1,
+  gemSlots: 0,
+  gems: [],
 }
 
 describe('buildEquipmentKnowledgeEntries', () => {

@@ -1,4 +1,5 @@
 import type { RefObject } from 'react'
+import { emptyEquipmentGemSlotTooltipLabel } from '@/lib/items/buildEquipmentGemSlotTooltipLines'
 import { itemRarityTextClassName } from '@/lib/items/itemRarityTextClassName'
 import type { EquipmentTooltipContent } from '@/types/items/equipmentTooltipContent'
 
@@ -29,6 +30,19 @@ export function EquipmentTooltip({ content, left, top, tooltipRef }: EquipmentTo
       {content.tierLabel ? (
         <p className="mt-0.5 text-sm text-stone-300">{content.tierLabel}</p>
       ) : null}
+
+      {content.gemSlotLines?.map((line, slotIndex) => (
+        <p
+          key={`gem-slot-${slotIndex}`}
+          className={`mt-0.5 text-sm ${
+            line === emptyEquipmentGemSlotTooltipLabel
+              ? 'text-stone-400'
+              : 'text-violet-300/95'
+          }`}
+        >
+          {line}
+        </p>
+      ))}
 
       {content.stats.length > 0 ? (
         <ul className="mt-2 flex flex-col gap-0.5 text-sm text-emerald-300/90">

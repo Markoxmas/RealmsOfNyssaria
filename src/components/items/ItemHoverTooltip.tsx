@@ -7,6 +7,7 @@ import {
 } from 'react'
 import { createPortal } from 'react-dom'
 import { useAppSelector } from '@/app/hooks'
+import { defaultItemsById } from '@/config/default/loaders/items'
 import { EquipmentTooltip } from '@/components/items/EquipmentTooltip'
 import { selectCharacter } from '@/features/character/characterSlice'
 import { getEquipmentTooltipContent } from '@/lib/items/getEquipmentTooltipContent'
@@ -58,6 +59,7 @@ export function ItemHoverTooltip({ item, children, className }: ItemHoverTooltip
     const content = getEquipmentTooltipContent(item, {
       classId: character.classId,
       level: character.level,
+      itemsById: defaultItemsById,
     })
     if (!content) {
       return

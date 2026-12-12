@@ -16,6 +16,34 @@ function isPositiveInteger(value: unknown): value is number {
   return typeof value === 'number' && Number.isInteger(value) && value > 0
 }
 
+function isGemSlotCount(value: unknown): value is number {
+  return typeof value === 'number' && Number.isInteger(value) && value >= 0 && value <= 3
+}
+
+function parseGemIdList(value: unknown): string[] | null {
+  if (value === undefined) {
+    return []
+  }
+  if (!Array.isArray(value)) {
+    return null
+  }
+
+  const ids: string[] = []
+  const seen = new Set<string>()
+  for (const entry of value) {
+    if (typeof entry !== 'string' || entry.trim() === '') {
+      return null
+    }
+    if (seen.has(entry)) {
+      return null
+    }
+    seen.add(entry)
+    ids.push(entry)
+  }
+
+  return ids
+}
+
 function parseEquipmentItem(value: unknown): EquipmentItem | null {
   const base = parseItemBaseFields(value)
   if (!base) {
@@ -57,6 +85,16 @@ function parseEquipmentItem(value: unknown): EquipmentItem | null {
     return null
   }
 
+  const gemSlots = item.gemSlots === undefined ? 0 : item.gemSlots
+  if (!isGemSlotCount(gemSlots)) {
+    return null
+  }
+
+  const gems = parseGemIdList(item.gems)
+  if (gems === null || gems.length > gemSlots) {
+    return null
+  }
+
   // Reject profession/quest-only fields.
   if (
     item.duration !== undefined ||
@@ -74,6 +112,8 @@ function parseEquipmentItem(value: unknown): EquipmentItem | null {
     subtype: item.subtype,
     rarity: item.rarity,
     tier: item.tier,
+    gemSlots,
+    gems,
   }
 
   if (item.classId !== undefined) {

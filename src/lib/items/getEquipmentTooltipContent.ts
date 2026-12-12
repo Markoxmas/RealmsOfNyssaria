@@ -1,6 +1,7 @@
 import { canEquipItemForClass } from '@/lib/character/canEquipItemForClass'
 import { canEquipItemForLevel } from '@/lib/character/canEquipItemForLevel'
 import { characterClassLabel } from '@/lib/character/characterClassLabel'
+import { buildEquipmentGemSlotTooltipLines } from '@/lib/items/buildEquipmentGemSlotTooltipLines'
 import { formatCharacterStatBonusTooltipLine } from '@/lib/items/formatCharacterStatBonus'
 import { formatItemTierLabel } from '@/lib/items/formatItemTierLabel'
 import type { EquipmentTooltipContent } from '@/types/items/equipmentTooltipContent'
@@ -40,6 +41,7 @@ export function getEquipmentTooltipContent(
   }
 
   const tierLabel = formatItemTierLabel(item.tier) ?? undefined
+  const gemSlotLines = buildEquipmentGemSlotTooltipLines(item, context.itemsById)
   const stats: string[] = []
   if (item.str !== undefined && item.str > 0) {
     stats.push(`+${item.str} STR`)
@@ -58,6 +60,7 @@ export function getEquipmentTooltipContent(
     name: item.name,
     rarity: item.rarity,
     tierLabel,
+    gemSlotLines: gemSlotLines.length > 0 ? gemSlotLines : undefined,
     stats,
     classRestriction: item.classId
       ? {

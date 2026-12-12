@@ -36,6 +36,8 @@ describe('isGatherProfessionItem', () => {
         subtype: 'head',
         rarity: 'common',
         tier: 0,
+        gemSlots: 0,
+        gems: [],
       }),
     ).toBe(false)
   })

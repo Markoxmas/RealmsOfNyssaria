@@ -1,6 +1,6 @@
 # 072 — Gem and enchantment item types
 
-**Commit:** · Mon Nov 16, 2026 · *Add gem and enchantment item types with config and hover tooltips.*
+**Commit:** `593a9ef` · Mon Nov 16, 2026 · *Add gem and enchantment item types with config and hover tooltips.*
 
 ## What was done
 

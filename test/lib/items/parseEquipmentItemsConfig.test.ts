@@ -19,6 +19,47 @@ describe('parseEquipmentItemsConfig', () => {
     expect(items).toHaveLength(1)
     expect(items[0]?.type).toBe('equipment')
     expect(items[0]?.str).toBe(2)
+    expect(items[0]?.gemSlots).toBe(0)
+    expect(items[0]?.gems).toEqual([])
+  })
+
+  it('parses gemSlots and gems when set', () => {
+    const yaml = `
+items:
+  - id: test-chest
+    name: Test Chest
+    subtype: chest
+    rarity: rare
+    tier: 1
+    icon: chest
+    gemSlots: 3
+    gems:
+      - garnet-of-strength
+      - sapphire-of-focus
+`
+
+    const items = parseEquipmentItemsConfig(yaml)
+
+    expect(items[0]?.gemSlots).toBe(3)
+    expect(items[0]?.gems).toEqual(['garnet-of-strength', 'sapphire-of-focus'])
+  })
+
+  it('throws when gems exceed gemSlots', () => {
+    const yaml = `
+items:
+  - id: bad-gems
+    name: Bad
+    subtype: chest
+    rarity: common
+    tier: 0
+    icon: chest
+    gemSlots: 1
+    gems:
+      - gem-a
+      - gem-b
+`
+
+    expect(() => parseEquipmentItemsConfig(yaml)).toThrow('entry at index 0 is invalid')
   })
 
   it('throws when an entry is invalid', () => {

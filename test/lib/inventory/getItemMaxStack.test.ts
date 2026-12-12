@@ -13,6 +13,8 @@ describe('getItemMaxStack', () => {
       subtype: 'head',
       rarity: 'common',
       tier: 0,
+      gemSlots: 0,
+      gems: [],
     }
 
     expect(getItemMaxStack(helmet)).toBe(1)

@@ -7,7 +7,8 @@
 # tier: non-negative integer (0+). Tier 0 is not shown in UI; T1+ show as badges / tooltip.
 # icon: asset name under public/assets/items/ (always .png).
 # Equipment is always unstackable (maxStack is not configured).
-# Optional: classId (warrior | mage | ranger), requiredLevel, str, sta, int, dex
+# Optional: classId (warrior | mage | ranger), requiredLevel, str, sta, int, dex,
+#   gemSlots (0–3, default 0), gems (array of gem item ids, length ≤ gemSlots; default [])
 items:
   - id: necklace
     name: Necklace
@@ -19,6 +20,9 @@ items:
     icon: necklace
     str: 5
     sta: 10
+    gemSlots: 1
+    gems:
+      - sapphire-of-focus
   - id: ring
     name: Ring
     subtype: ring
@@ -29,6 +33,7 @@ items:
     icon: ring
     str: 5
     sta: 10
+    gemSlots: 0
   - id: veteran-ring
     name: Veteran Ring
     subtype: ring
@@ -39,6 +44,10 @@ items:
     icon: ring
     str: 20
     sta: 30
+    gemSlots: 2
+    gems:
+      - garnet-of-strength
+      - onyx-of-leech
   - id: helmet
     name: Helmet
     subtype: head
@@ -49,6 +58,9 @@ items:
     icon: helmet
     str: 5
     sta: 10
+    gemSlots: 1
+    gems:
+      - garnet-of-strength
   - id: shoulder-pads
     name: Shoulder Pads
     subtype: shoulder
@@ -59,6 +71,9 @@ items:
     icon: shoulder
     str: 5
     sta: 10
+    gemSlots: 2
+    gems:
+      - garnet-of-strength
   - id: chest
     name: Chest
     subtype: chest
@@ -69,6 +84,11 @@ items:
     icon: chest
     str: 5
     sta: 10
+    gemSlots: 3
+    gems:
+      - garnet-of-strength
+      - sapphire-of-focus
+      - onyx-of-leech
   - id: gauntlet
     name: Gauntlet
     subtype: hands
@@ -79,6 +99,7 @@ items:
     icon: gauntlet
     str: 5
     sta: 10
+    gemSlots: 0
   - id: greaves
     name: Greaves
     subtype: legs
@@ -89,6 +110,9 @@ items:
     icon: legs
     str: 5
     sta: 10
+    gemSlots: 1
+    gems:
+      - onyx-of-leech
   - id: sword
     name: Sword
     subtype: mainHand
@@ -99,6 +123,10 @@ items:
     icon: sword
     str: 5
     sta: 10
+    gemSlots: 3
+    gems:
+      - garnet-of-strength
+      - sapphire-of-focus
   - id: bow
     name: Bow
     subtype: offHand
@@ -109,6 +137,10 @@ items:
     icon: bow
     str: 5
     sta: 10
+    gemSlots: 2
+    gems:
+      - sapphire-of-focus
+      - onyx-of-leech
   - id: cloak
     name: Cloak
     subtype: cloak
@@ -119,6 +151,7 @@ items:
     icon: cloak
     str: 5
     sta: 10
+    gemSlots: 0
   - id: boots
     name: Boots
     subtype: shoes
@@ -129,6 +162,9 @@ items:
     icon: boots
     str: 5
     sta: 10
+    gemSlots: 1
+    gems:
+      - garnet-of-strength
   - id: trinket
     name: Trinket
     subtype: trinket
@@ -139,3 +175,6 @@ items:
     icon: trinket
     str: 5
     sta: 10
+    gemSlots: 2
+    gems:
+      - sapphire-of-focus

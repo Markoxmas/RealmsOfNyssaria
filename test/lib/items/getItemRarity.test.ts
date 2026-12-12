@@ -12,6 +12,8 @@ describe('getItemRarity', () => {
       subtype: 'head',
       rarity: 'uncommon',
       tier: 0,
+      gemSlots: 0,
+      gems: [],
     }
 
     expect(getItemRarity(helmet)).toBe('uncommon')

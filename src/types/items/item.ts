@@ -51,6 +51,10 @@ export type EquipmentItem = ItemBase & {
   sta?: number
   int?: number
   dex?: number
+  /** Number of gem sockets (0–3). */
+  gemSlots: number
+  /** Gem item ids socketed in this piece (length ≤ gemSlots). */
+  gems: string[]
 }
 
 /** Quest objective items (e.g. tokens collected from kills). */

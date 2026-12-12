@@ -6,9 +6,12 @@ describe('formatCharacterStatBonusTooltipLine', () => {
     expect(formatCharacterStatBonusTooltipLine({ stat: 'str', value: 5 })).toBe('+5 STR')
   })
 
-  it('keeps combat stat ids as configured', () => {
+  it('formats fractional stats between 0 and 1 as percents with labels', () => {
     expect(formatCharacterStatBonusTooltipLine({ stat: 'critDamage', value: 0.11 })).toBe(
-      '+0.11 critDamage',
+      '+11% Critical Damage',
+    )
+    expect(formatCharacterStatBonusTooltipLine({ stat: 'bloodsuck', value: 0.05 })).toBe(
+      '+5% Bloodsuck',
     )
   })
 })

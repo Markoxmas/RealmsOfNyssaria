@@ -29,6 +29,8 @@ describe('buildQuestKnowledgeEntries', () => {
           subtype: 'neck',
           rarity: 'common',
           tier: 0,
+          gemSlots: 0,
+          gems: [],
         },
         'palm-log': {
           id: 'palm-log',

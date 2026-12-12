@@ -20,6 +20,8 @@ const itemsById = {
     subtype: 'neck' as const,
     rarity: 'uncommon' as const,
     tier: 0,
+    gemSlots: 0,
+    gems: [],
   },
 }
 

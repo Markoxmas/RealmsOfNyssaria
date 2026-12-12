@@ -11,6 +11,8 @@ export type EquipmentTooltipContent = {
   rarity: ItemRarity
   /** Present when tier is 1 or higher (e.g. "Tier 2"). */
   tierLabel?: string
+  /** One line per gem socket (gem stat bonus or "<empty>"). */
+  gemSlotLines?: string[]
   stats: string[]
   classRestriction?: EquipmentTooltipRestriction
   levelRestriction?: EquipmentTooltipRestriction
