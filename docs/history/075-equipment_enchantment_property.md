@@ -1,6 +1,6 @@
 # 075 — Equipment enchantment property
 
-**Commit:** · Sat Dec 12, 2026 · *Add equipment enchantment id, tooltip lines, and combat stat bonuses.*
+**Commit:** `4928ebc` · Sat Dec 12, 2026 · *Add equipment enchantment id, tooltip lines, and combat stat bonuses.*
 
 ## What was done
 

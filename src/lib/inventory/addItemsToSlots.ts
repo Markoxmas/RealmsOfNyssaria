@@ -1,3 +1,4 @@
+import type { EquipmentInstanceCustomization } from '@/types/inventory/equipmentInstanceCustomization'
 import type { InventorySlot } from '@/types/inventory/inventorySlot'
 
 export type AddItemsToSlotsResult = {
@@ -17,6 +18,8 @@ export function addItemsToSlots(args: {
   itemId: string
   amount: number
   maxStack: number
+  /** Applied to each new stack when maxStack is 1 (equipment). */
+  equipmentCustomization?: EquipmentInstanceCustomization
 }): AddItemsToSlotsResult {
   if (args.amount <= 0) {
     return { slots: args.slots, addedAmount: 0 }
@@ -48,7 +51,14 @@ export function addItemsToSlots(args: {
     }
 
     const moved = Math.min(maxStack, remaining)
-    slots[emptyIndex] = { itemId: args.itemId, amount: moved }
+    slots[emptyIndex] = {
+      itemId: args.itemId,
+      amount: moved,
+      equipmentCustomization:
+        args.maxStack === 1 && args.equipmentCustomization !== undefined
+          ? args.equipmentCustomization
+          : undefined,
+    }
     remaining -= moved
   }
 

@@ -102,6 +102,7 @@ Redux slices and closely related orchestration (one domain per folder).
 | `map/` | Current map part coordinates |
 | `tasks/` | Timed queue: gather, craft, battle, dungeon, boss |
 | `inventory/` | Slots, stacking, gold |
+| `upgrade/` | Equipment chosen on the Upgrade screen (socketing/enchanting flow) |
 | `professions/` | Profession XP; craft queue helpers |
 | `quests/` | Accept, progress, complete |
 | `bosses/` | Boss defeat and respawn timers |
@@ -158,6 +159,7 @@ Presentational UI by gameplay domain. Shared chrome at `components/` root: `AppS
 | `bosses/`, `dungeons/` | Boss/dungeon task forms |
 | `bookOfKnowledge/` | Book tabs, map region guide panels |
 | `items/` | Tooltips, tier badges, loot cells |
+| `upgrade/` | Upgrade screen equipment slot and picker modal |
 
 ## `src/dev/`
 
@@ -171,9 +173,10 @@ Matches `mainNavItems` routes:
 2. **Tasks** — action queue and offline catch-up via timestamps  
 3. **Map** — multi-part world; places open task selection  
 4. **Inventory** — items and gold  
-5. **Professions** — gathering/crafting levels and recipes  
-6. **Quests** — kill, gather, craft, collect assignments  
-7. **Book of Knowledge** — tabbed config guide (`src/lib/bookOfKnowledge/`, Map tab complete)  
+5. **Upgrade** — pick inventory equipment for gemming/enchanting (selection UI first)  
+6. **Professions** — gathering/crafting levels and recipes  
+7. **Quests** — kill, gather, craft, collect assignments  
+8. **Book of Knowledge** — tabbed config guide (`src/lib/bookOfKnowledge/`, Map tab complete)  
 
 With dev flag: **Map Builder**.
 

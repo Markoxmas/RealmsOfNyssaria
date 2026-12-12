@@ -27,6 +27,7 @@ const characterSlice = createSlice({
 
       state.character.equipment[action.payload.slotId] = {
         itemId: action.payload.itemId,
+        equipmentCustomization: action.payload.equipmentCustomization,
       }
 
       state.character = recalculateCharacterCombatStats(state.character)

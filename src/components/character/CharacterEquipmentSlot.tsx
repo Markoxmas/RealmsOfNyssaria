@@ -3,6 +3,7 @@ import { ItemTierBadge } from '@/components/items/ItemTierBadge'
 import { defaultItemsById } from '@/config/default/loaders/items'
 import { equipmentSlotLabel } from '@/lib/character/equipmentSlotLabel'
 import { itemIconUrl } from '@/lib/inventory/itemIconUrl'
+import { resolveEquipmentStackItem } from '@/lib/inventory/resolveInventorySlotItem'
 import { getItemRarity } from '@/lib/items/getItemRarity'
 import { itemRarityBorderClassName } from '@/lib/items/itemRarityBorderClassName'
 import type { EquipmentSlot } from '@/types/character/equipmentSlot'
@@ -16,7 +17,9 @@ type CharacterEquipmentSlotProps = {
 
 export function CharacterEquipmentSlot({ slotId, slot, onSelect }: CharacterEquipmentSlotProps) {
   const label = equipmentSlotLabel(slotId)
-  const item = slot ? defaultItemsById[slot.itemId] : undefined
+  const item = slot
+    ? resolveEquipmentStackItem(slot.itemId, defaultItemsById, slot.equipmentCustomization)
+    : undefined
   const isEmpty = slot === null
   const borderClassName = isEmpty
     ? 'border-stone-700/70 hover:border-stone-500'

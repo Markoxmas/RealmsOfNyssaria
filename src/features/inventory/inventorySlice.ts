@@ -14,8 +14,17 @@ import {
   createEmptyInventoryState,
   createStarterInventoryState,
 } from '@/lib/inventory/createStarterInventoryState'
+import { equipmentEnchanted } from '@/features/inventory/equipmentEnchanted'
+import { equipmentEnchantmentExtracted } from '@/features/inventory/equipmentEnchantmentExtracted'
+import { equipmentGemExtracted } from '@/features/inventory/equipmentGemExtracted'
+import { equipmentGemInserted } from '@/features/inventory/equipmentGemInserted'
+import { getEffectiveEquipmentCustomization } from '@/lib/items/getEffectiveEquipmentCustomization'
+import { buildEquipmentGemSocketCustomizationAfterExtract } from '@/lib/upgrade/buildEquipmentGemSocketCustomizationAfterExtract'
+import { compactEquipmentGemSockets } from '@/lib/upgrade/compactEquipmentGemSockets'
+import { storedEquipmentEnchantmentCustomization } from '@/lib/upgrade/storedEquipmentEnchantmentCustomization'
 import { removeAmountFromSlot } from '@/lib/inventory/removeAmountFromSlot'
 import { removeItemsFromSlots } from '@/lib/inventory/removeItemsFromSlots'
+import type { EquipmentInstanceCustomization } from '@/types/inventory/equipmentInstanceCustomization'
 import type { InventorySlot } from '@/types/inventory/inventorySlot'
 
 type InventoryState = {
@@ -32,7 +41,12 @@ const initialState: InventoryState = starterInventoryEnabled
   ? createStarterInventoryState()
   : createEmptyInventoryState()
 
-function placeItems(state: InventoryState, itemId: string, amount: number) {
+function placeItems(
+  state: InventoryState,
+  itemId: string,
+  amount: number,
+  equipmentCustomization?: EquipmentInstanceCustomization,
+) {
   const item = defaultItemsById[itemId]
   if (!item || amount <= 0) {
     return
@@ -43,9 +57,236 @@ function placeItems(state: InventoryState, itemId: string, amount: number) {
     itemId,
     amount,
     maxStack: getItemMaxStack(item),
+    equipmentCustomization,
   })
 
   state.slots = result.slots
+}
+
+function applyEquipmentGemInserted(state: InventoryState, payload: {
+  equipmentInventorySlotIndex: number
+  equipmentItemId: string
+  gemInventorySlotIndex: number
+  gemId: string
+}) {
+  const equipmentSlot = state.slots[payload.equipmentInventorySlotIndex]
+  if (
+    !equipmentSlot ||
+    equipmentSlot.itemId !== payload.equipmentItemId ||
+    equipmentSlot.amount < 1
+  ) {
+    return
+  }
+
+  const baseItem = defaultItemsById[payload.equipmentItemId]
+  if (!baseItem || baseItem.type !== 'equipment') {
+    return
+  }
+
+  const effective = getEffectiveEquipmentCustomization(
+    baseItem,
+    equipmentSlot.equipmentCustomization,
+  )
+  const compactGems = compactEquipmentGemSockets(effective.gems, baseItem.gemSlots)
+  if (compactGems.length >= baseItem.gemSlots) {
+    return
+  }
+
+  const gemRemoval = removeAmountFromSlot({
+    slots: state.slots,
+    slotIndex: payload.gemInventorySlotIndex,
+    itemId: payload.gemId,
+    amount: 1,
+  })
+  if (gemRemoval.removedAmount !== 1) {
+    return
+  }
+
+  state.slots = gemRemoval.slots
+  const target = state.slots[payload.equipmentInventorySlotIndex]
+  if (!target) {
+    return
+  }
+
+  state.slots[payload.equipmentInventorySlotIndex] = {
+    itemId: target.itemId,
+    amount: target.amount,
+    equipmentCustomization: {
+      gems: [...compactGems, payload.gemId],
+      enchantment: storedEquipmentEnchantmentCustomization(
+        equipmentSlot.equipmentCustomization,
+        effective.enchantment,
+      ),
+    },
+  }
+}
+
+function applyEquipmentEnchanted(state: InventoryState, payload: {
+  equipmentInventorySlotIndex: number
+  equipmentItemId: string
+  enchantmentInventorySlotIndex: number
+  enchantmentId: string
+}) {
+  const equipmentSlot = state.slots[payload.equipmentInventorySlotIndex]
+  if (
+    !equipmentSlot ||
+    equipmentSlot.itemId !== payload.equipmentItemId ||
+    equipmentSlot.amount < 1
+  ) {
+    return
+  }
+
+  const baseItem = defaultItemsById[payload.equipmentItemId]
+  const enchantmentItem = defaultItemsById[payload.enchantmentId]
+  if (
+    !baseItem ||
+    baseItem.type !== 'equipment' ||
+    !enchantmentItem ||
+    enchantmentItem.type !== 'enchantment' ||
+    !enchantmentItem.equipment.includes(baseItem.subtype)
+  ) {
+    return
+  }
+
+  const effective = getEffectiveEquipmentCustomization(
+    baseItem,
+    equipmentSlot.equipmentCustomization,
+  )
+  if (effective.enchantment !== undefined) {
+    return
+  }
+
+  const enchantRemoval = removeAmountFromSlot({
+    slots: state.slots,
+    slotIndex: payload.enchantmentInventorySlotIndex,
+    itemId: payload.enchantmentId,
+    amount: 1,
+  })
+  if (enchantRemoval.removedAmount !== 1) {
+    return
+  }
+
+  state.slots = enchantRemoval.slots
+  const target = state.slots[payload.equipmentInventorySlotIndex]
+  if (!target) {
+    return
+  }
+
+  state.slots[payload.equipmentInventorySlotIndex] = {
+    itemId: target.itemId,
+    amount: target.amount,
+    equipmentCustomization: {
+      gems: effective.gems,
+      enchantment: payload.enchantmentId,
+    },
+  }
+}
+
+function applyEquipmentGemExtracted(
+  state: InventoryState,
+  payload: {
+    equipmentInventorySlotIndex: number
+    equipmentItemId: string
+    gemSlotIndex: number
+  },
+) {
+  const equipmentSlot = state.slots[payload.equipmentInventorySlotIndex]
+  if (
+    !equipmentSlot ||
+    equipmentSlot.itemId !== payload.equipmentItemId ||
+    equipmentSlot.amount < 1
+  ) {
+    return
+  }
+
+  const baseItem = defaultItemsById[payload.equipmentItemId]
+  if (!baseItem || baseItem.type !== 'equipment') {
+    return
+  }
+
+  const effective = getEffectiveEquipmentCustomization(
+    baseItem,
+    equipmentSlot.equipmentCustomization,
+  )
+  const gemId = effective.gems[payload.gemSlotIndex]
+  const gemItem = gemId ? defaultItemsById[gemId] : undefined
+  if (!gemId || !gemItem || gemItem.type !== 'gem') {
+    return
+  }
+
+  placeItems(state, gemId, 1)
+
+  const target = state.slots[payload.equipmentInventorySlotIndex]
+  if (!target) {
+    return
+  }
+
+  state.slots[payload.equipmentInventorySlotIndex] = {
+    itemId: target.itemId,
+    amount: target.amount,
+    equipmentCustomization: {
+      gems: buildEquipmentGemSocketCustomizationAfterExtract(
+        baseItem,
+        effective.gems,
+        payload.gemSlotIndex,
+      ),
+      enchantment: storedEquipmentEnchantmentCustomization(
+        equipmentSlot.equipmentCustomization,
+        effective.enchantment,
+      ),
+    },
+  }
+}
+
+function applyEquipmentEnchantmentExtracted(
+  state: InventoryState,
+  payload: {
+    equipmentInventorySlotIndex: number
+    equipmentItemId: string
+  },
+) {
+  const equipmentSlot = state.slots[payload.equipmentInventorySlotIndex]
+  if (
+    !equipmentSlot ||
+    equipmentSlot.itemId !== payload.equipmentItemId ||
+    equipmentSlot.amount < 1
+  ) {
+    return
+  }
+
+  const baseItem = defaultItemsById[payload.equipmentItemId]
+  if (!baseItem || baseItem.type !== 'equipment') {
+    return
+  }
+
+  const effective = getEffectiveEquipmentCustomization(
+    baseItem,
+    equipmentSlot.equipmentCustomization,
+  )
+  if (effective.enchantment === undefined) {
+    return
+  }
+
+  const enchantmentItem = defaultItemsById[effective.enchantment]
+  if (!enchantmentItem || enchantmentItem.type !== 'enchantment') {
+    return
+  }
+
+  placeItems(state, effective.enchantment, 1)
+
+  const target = state.slots[payload.equipmentInventorySlotIndex]
+  if (!target) {
+    return
+  }
+
+  state.slots[payload.equipmentInventorySlotIndex] = {
+    itemId: target.itemId,
+    amount: target.amount,
+    equipmentCustomization: {
+      gems: effective.gems,
+      enchantment: null,
+    },
+  }
 }
 
 const inventorySlice = createSlice({
@@ -128,11 +369,23 @@ const inventorySlice = createSlice({
       state.slots = removal.slots
 
       if (replacedItemId) {
-        placeItems(state, replacedItemId, 1)
+        placeItems(state, replacedItemId, 1, action.payload.replacedEquipmentCustomization)
       }
     })
     builder.addCase(equipmentUnequipped, (state, action) => {
-      placeItems(state, action.payload.itemId, 1)
+      placeItems(state, action.payload.itemId, 1, action.payload.equipmentCustomization)
+    })
+    builder.addCase(equipmentGemInserted, (state, action) => {
+      applyEquipmentGemInserted(state, action.payload)
+    })
+    builder.addCase(equipmentEnchanted, (state, action) => {
+      applyEquipmentEnchanted(state, action.payload)
+    })
+    builder.addCase(equipmentGemExtracted, (state, action) => {
+      applyEquipmentGemExtracted(state, action.payload)
+    })
+    builder.addCase(equipmentEnchantmentExtracted, (state, action) => {
+      applyEquipmentEnchantmentExtracted(state, action.payload)
     })
   },
 })

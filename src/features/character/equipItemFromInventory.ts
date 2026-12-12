@@ -31,12 +31,16 @@ export function equipItemFromInventory(args: {
       return
     }
 
+    const replaced = character.equipment[args.slotId]
+
     dispatch(
       equipmentEquipped({
         slotId: args.slotId,
         inventorySlotIndex: args.inventorySlotIndex,
         itemId: args.itemId,
-        replacedItemId: character.equipment[args.slotId]?.itemId ?? null,
+        replacedItemId: replaced?.itemId ?? null,
+        equipmentCustomization: inventorySlot.equipmentCustomization,
+        replacedEquipmentCustomization: replaced?.equipmentCustomization,
       }),
     )
   }

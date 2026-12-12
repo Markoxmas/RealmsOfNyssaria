@@ -29,7 +29,14 @@ export function removeAmountFromSlot(args: {
   const removedAmount = Math.min(target.amount, args.amount)
   const remaining = target.amount - removedAmount
 
-  slots[args.slotIndex] = remaining > 0 ? { itemId: target.itemId, amount: remaining } : null
+  slots[args.slotIndex] =
+    remaining > 0
+      ? {
+          itemId: target.itemId,
+          amount: remaining,
+          equipmentCustomization: target.equipmentCustomization,
+        }
+      : null
 
   return { slots, removedAmount }
 }

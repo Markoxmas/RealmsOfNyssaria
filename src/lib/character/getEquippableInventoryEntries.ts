@@ -1,6 +1,7 @@
 import { canEquipItemForClass } from '@/lib/character/canEquipItemForClass'
 import { canEquipItemForLevel } from '@/lib/character/canEquipItemForLevel'
 import { equipmentSlotItemSubtype } from '@/lib/character/equipmentSlotItemSubtype'
+import { resolveInventorySlotItem } from '@/lib/inventory/resolveInventorySlotItem'
 import type { CharacterClassId } from '@/types/character/characterClassId'
 import type { EquippableInventoryEntry } from '@/types/character/equippableInventoryEntry'
 import type { EquipmentSlotId } from '@/types/character/equipmentSlotId'
@@ -22,14 +23,19 @@ export function getEquippableInventoryEntries(
       return []
     }
 
-    const item = itemsById[slot.itemId]
+    const baseItem = itemsById[slot.itemId]
     if (
-      !item ||
-      item.type !== 'equipment' ||
-      item.subtype !== subtype ||
-      !canEquipItemForClass(item, classId) ||
-      !canEquipItemForLevel(item, characterLevel)
+      !baseItem ||
+      baseItem.type !== 'equipment' ||
+      baseItem.subtype !== subtype ||
+      !canEquipItemForClass(baseItem, classId) ||
+      !canEquipItemForLevel(baseItem, characterLevel)
     ) {
+      return []
+    }
+
+    const item = resolveInventorySlotItem(slot, itemsById)
+    if (!item || item.type !== 'equipment') {
       return []
     }
 

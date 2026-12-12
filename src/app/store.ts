@@ -8,6 +8,7 @@ import mapReducer from '@/features/map/mapSlice'
 import professionsReducer from '@/features/professions/professionsSlice'
 import questsReducer from '@/features/quests/questsSlice'
 import tasksReducer from '@/features/tasks/tasksSlice'
+import upgradeReducer from '@/features/upgrade/upgradeSlice'
 import { createPersistMiddleware } from '@/lib/persist/createPersistMiddleware'
 import { loadPersistedState } from '@/lib/persist/loadPersistedState'
 
@@ -40,6 +41,7 @@ export const store = configureStore({
     professions: professionsReducer,
     quests: questsReducer,
     tasks: tasksReducer,
+    upgrade: upgradeReducer,
   },
   preloadedState,
   middleware: (getDefaultMiddleware) => {

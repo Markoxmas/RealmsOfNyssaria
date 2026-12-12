@@ -22,6 +22,7 @@ describe('store', () => {
         'professions',
         'quests',
         'tasks',
+        'upgrade',
       ].sort(),
     )
   })
