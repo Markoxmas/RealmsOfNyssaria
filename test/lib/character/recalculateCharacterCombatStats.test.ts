@@ -30,4 +30,18 @@ describe('recalculateCharacterCombatStats', () => {
     expect(equipped.critDamage).toBeCloseTo(character.baseCritDamage + 0.11)
     expect(equipped.bloodsuck).toBeCloseTo(character.baseBloodsuck + 0.05)
   })
+
+  it('applies enchantment bonuses from equipped gear', () => {
+    const character = createInitialCharacter()
+    const equipment = createEmptyEquipment()
+    equipment.mainHand = { itemId: 'sword' }
+
+    const equipped = recalculateCharacterCombatStats({
+      ...character,
+      equipment,
+    })
+
+    expect(equipped.atk).toBeGreaterThan(character.atk + 5)
+    expect(equipped.critRate).toBeCloseTo(character.baseCritRate + 0.03)
+  })
 })

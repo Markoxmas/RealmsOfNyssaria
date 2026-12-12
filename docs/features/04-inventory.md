@@ -11,7 +11,7 @@ Route: `/inventory`.
 
 - User sees a **grid of slots**; empty slots are visibly empty.
 - Filled slots show **item icon**, **stack count** when relevant, **rarity** border styling, and **tier badge** on equipment.
-- User can **hover** an item to see a **tooltip** — equipment shows **gem sockets** when the piece has slots (each socket shows the gem’s **stat bonus** in violet, or `<empty>` in neutral text, under the name/tier), base stats/requirements; **gems** and **enchantments** show stat bonuses (and valid equipment slots for enchantments).
+- User can **hover** an item to see a **tooltip** — equipment shows **gem sockets** when the piece has slots (each socket shows the gem’s **stat bonus** in violet, or `<empty>` in neutral text, under the name/tier), base stats/requirements, then **enchantment stat bonuses** in amber when the piece has an `enchantment` applied; standalone **gems** and **enchantment** items show stat bonuses (and valid equipment slots for enchantment items).
 
 ## Gold
 

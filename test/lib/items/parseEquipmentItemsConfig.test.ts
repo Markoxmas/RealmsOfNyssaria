@@ -44,6 +44,24 @@ items:
     expect(items[0]?.gems).toEqual(['garnet-of-strength', 'sapphire-of-focus'])
   })
 
+  it('parses an optional enchantment id', () => {
+    const yaml = `
+items:
+  - id: enchanted-sword
+    name: Enchanted Sword
+    subtype: mainHand
+    rarity: epic
+    tier: 2
+    icon: sword
+    gemSlots: 0
+    enchantment: savage-edge
+`
+
+    const items = parseEquipmentItemsConfig(yaml)
+
+    expect(items[0]?.enchantment).toBe('savage-edge')
+  })
+
   it('throws when gems exceed gemSlots', () => {
     const yaml = `
 items:

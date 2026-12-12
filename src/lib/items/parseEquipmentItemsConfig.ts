@@ -95,6 +95,12 @@ function parseEquipmentItem(value: unknown): EquipmentItem | null {
     return null
   }
 
+  if (item.enchantment !== undefined) {
+    if (typeof item.enchantment !== 'string' || item.enchantment.trim() === '') {
+      return null
+    }
+  }
+
   // Reject profession/quest-only fields.
   if (
     item.duration !== undefined ||
@@ -133,6 +139,9 @@ function parseEquipmentItem(value: unknown): EquipmentItem | null {
   }
   if (typeof item.dex === 'number') {
     equipmentItem.dex = item.dex
+  }
+  if (typeof item.enchantment === 'string') {
+    equipmentItem.enchantment = item.enchantment
   }
 
   return equipmentItem

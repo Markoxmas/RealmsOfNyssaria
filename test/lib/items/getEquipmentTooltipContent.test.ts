@@ -38,6 +38,19 @@ describe('getEquipmentTooltipContent', () => {
     expect(content?.gemSlotLines).toEqual(['+5 STR', '+11% Critical Damage', '<empty>'])
   })
 
+  it('shows enchantment stat lines on equipment after restrictions', () => {
+    const sword = defaultItemsById.sword
+    expect(sword?.type).toBe('equipment')
+
+    const content = getEquipmentTooltipContent(sword, {
+      classId: 'warrior',
+      level: 1,
+      itemsById: defaultItemsById,
+    })
+
+    expect(content?.enchantmentStatLines).toEqual(['+8 ATK', '+3% Crit Rate'])
+  })
+
   it('shows gem stat bonus on hover content', () => {
     const gem = defaultItemsById['garnet-of-strength']
     expect(gem?.type).toBe('gem')

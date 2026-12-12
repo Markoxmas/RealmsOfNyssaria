@@ -55,6 +55,8 @@ export type EquipmentItem = ItemBase & {
   gemSlots: number
   /** Gem item ids socketed in this piece (length ≤ gemSlots). */
   gems: string[]
+  /** Applied enchantment item id, at most one per piece. */
+  enchantment?: string
 }
 
 /** Quest objective items (e.g. tokens collected from kills). */

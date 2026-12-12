@@ -16,6 +16,8 @@ export type EquipmentTooltipContent = {
   stats: string[]
   classRestriction?: EquipmentTooltipRestriction
   levelRestriction?: EquipmentTooltipRestriction
+  /** Stat lines from an enchantment applied to this equipment piece. */
+  enchantmentStatLines?: string[]
   /** Extra neutral lines (e.g. enchantment valid slots). */
   infoLines?: string[]
 }

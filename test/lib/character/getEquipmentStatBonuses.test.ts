@@ -25,4 +25,14 @@ describe('getEquipmentStatBonuses', () => {
     expect(bonuses.critDamage).toBeCloseTo(0.11)
     expect(bonuses.bloodsuck).toBeCloseTo(0.05)
   })
+
+  it('adds bonuses from an applied enchantment', () => {
+    const equipment = createEmptyEquipment()
+    equipment.mainHand = { itemId: 'sword' }
+
+    const bonuses = getEquipmentStatBonuses(equipment, defaultItemsById)
+
+    expect(bonuses.atk).toBe(8)
+    expect(bonuses.critRate).toBeCloseTo(0.03)
+  })
 })

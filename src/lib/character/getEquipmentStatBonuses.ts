@@ -1,3 +1,4 @@
+import { addCharacterStatBonusesToTotals } from '@/lib/character/addCharacterStatBonusesToTotals'
 import { createEmptyCharacterBonusStatTotals } from '@/lib/character/createEmptyCharacterBonusStatTotals'
 import { equipmentSlotIds } from '@/lib/character/equipmentSlotIds'
 import type { CharacterBonusStatTotals } from '@/types/character/characterBonusStatTotals'
@@ -26,6 +27,13 @@ function addEquipmentItemBonuses(
     const gemItem = itemsById[gemId]
     if (gemItem?.type === 'gem') {
       totals[gemItem.bonus.stat] += gemItem.bonus.value
+    }
+  }
+
+  if (item.enchantment !== undefined) {
+    const enchantmentItem = itemsById[item.enchantment]
+    if (enchantmentItem?.type === 'enchantment') {
+      addCharacterStatBonusesToTotals(totals, enchantmentItem.bonuses)
     }
   }
 }

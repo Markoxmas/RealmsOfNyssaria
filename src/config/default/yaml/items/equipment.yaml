@@ -8,7 +8,8 @@
 # icon: asset name under public/assets/items/ (always .png).
 # Equipment is always unstackable (maxStack is not configured).
 # Optional: classId (warrior | mage | ranger), requiredLevel, str, sta, int, dex,
-#   gemSlots (0–3, default 0), gems (array of gem item ids, length ≤ gemSlots; default [])
+#   gemSlots (0–3, default 0), gems (array of gem item ids, length ≤ gemSlots; default []),
+#   enchantment (optional enchantment item id, one per piece)
 items:
   - id: necklace
     name: Necklace
@@ -61,6 +62,7 @@ items:
     gemSlots: 1
     gems:
       - garnet-of-strength
+    enchantment: bulwark-rune
   - id: shoulder-pads
     name: Shoulder Pads
     subtype: shoulder
@@ -89,6 +91,7 @@ items:
       - garnet-of-strength
       - sapphire-of-focus
       - onyx-of-leech
+    enchantment: bulwark-rune
   - id: gauntlet
     name: Gauntlet
     subtype: hands
@@ -113,6 +116,7 @@ items:
     gemSlots: 1
     gems:
       - onyx-of-leech
+    enchantment: bulwark-rune
   - id: sword
     name: Sword
     subtype: mainHand
@@ -127,6 +131,7 @@ items:
     gems:
       - garnet-of-strength
       - sapphire-of-focus
+    enchantment: savage-edge
   - id: bow
     name: Bow
     subtype: offHand

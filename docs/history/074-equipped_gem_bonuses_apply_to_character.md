@@ -1,6 +1,6 @@
 # 074 — Equipped gem bonuses apply to character stats
 
-**Commit:** · Sat Dec 12, 2026 · *Apply socketed gem stat bonuses when gear is equipped.*
+**Commit:** `c7bf531` · Sat Dec 12, 2026 · *Apply socketed gem bonuses to character combat stats on equip.*
 
 ## What was done
 

@@ -64,6 +64,12 @@ export function EquipmentTooltip({ content, left, top, tooltipRef }: EquipmentTo
         </p>
       ) : null}
 
+      {content.enchantmentStatLines?.map((line, lineIndex) => (
+        <p key={`enchant-stat-${lineIndex}`} className="mt-1 text-sm text-amber-300/95">
+          {line}
+        </p>
+      ))}
+
       {content.infoLines?.map((line) => (
         <p key={line} className="mt-2 text-sm text-stone-400">
           {line}

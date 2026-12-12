@@ -1,6 +1,7 @@
 import { canEquipItemForClass } from '@/lib/character/canEquipItemForClass'
 import { canEquipItemForLevel } from '@/lib/character/canEquipItemForLevel'
 import { characterClassLabel } from '@/lib/character/characterClassLabel'
+import { buildEquipmentEnchantmentTooltipLines } from '@/lib/items/buildEquipmentEnchantmentTooltipLines'
 import { buildEquipmentGemSlotTooltipLines } from '@/lib/items/buildEquipmentGemSlotTooltipLines'
 import { formatCharacterStatBonusTooltipLine } from '@/lib/items/formatCharacterStatBonus'
 import { formatItemTierLabel } from '@/lib/items/formatItemTierLabel'
@@ -42,6 +43,7 @@ export function getEquipmentTooltipContent(
 
   const tierLabel = formatItemTierLabel(item.tier) ?? undefined
   const gemSlotLines = buildEquipmentGemSlotTooltipLines(item, context.itemsById)
+  const enchantmentStatLines = buildEquipmentEnchantmentTooltipLines(item, context.itemsById)
   const stats: string[] = []
   if (item.str !== undefined && item.str > 0) {
     stats.push(`+${item.str} STR`)
@@ -74,5 +76,7 @@ export function getEquipmentTooltipContent(
           met: canEquipItemForLevel(item, context.level),
         }
       : undefined,
+    enchantmentStatLines:
+      enchantmentStatLines.length > 0 ? enchantmentStatLines : undefined,
   }
 }
