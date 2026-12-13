@@ -1,28 +1,33 @@
 import type { AppThunk } from '@/app/store'
 import { defaultItemsById } from '@/config/default/loaders/items'
 import { equipmentEnchantmentExtracted } from '@/features/inventory/equipmentEnchantmentExtracted'
+import { getEquipmentAtUpgradeLocation } from '@/lib/upgrade/getEquipmentAtUpgradeLocation'
+import type { UpgradeEquipmentLocation } from '@/types/upgrade/upgradeEquipmentLocation'
 
 export function extractEnchantmentFromUpgradeEquipment(
-  equipmentInventorySlotIndex: number,
+  location: UpgradeEquipmentLocation,
 ): AppThunk {
   return (dispatch, getState) => {
-    const equipmentSlot = getState().inventory.slots[equipmentInventorySlotIndex]
-    if (!equipmentSlot || equipmentSlot.amount < 1 || equipmentSlot.item.type !== 'equipment') {
+    const state = getState()
+    const equipmentItem = getEquipmentAtUpgradeLocation(
+      location,
+      state.inventory.slots,
+      state.character.character.equipment,
+    )
+    if (!equipmentItem) {
       return
     }
 
-    const enchantmentId = equipmentSlot.item.enchantment
-    if (
-      enchantmentId === undefined ||
-      defaultItemsById[enchantmentId]?.type !== 'enchantment'
-    ) {
+    const enchantmentId = equipmentItem.enchantment
+    if (enchantmentId === undefined || defaultItemsById[enchantmentId]?.type !== 'enchantment') {
       return
     }
 
     dispatch(
       equipmentEnchantmentExtracted({
-        equipmentInventorySlotIndex,
-        equipmentItemId: equipmentSlot.item.id,
+        location,
+        equipmentItemId: equipmentItem.id,
+        enchantmentId,
       }),
     )
   }

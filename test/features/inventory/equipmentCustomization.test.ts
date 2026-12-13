@@ -22,7 +22,7 @@ describe('inventory equipment customization', () => {
     const next = inventoryReducer(
       initial,
       equipmentGemInserted({
-        equipmentInventorySlotIndex: 0,
+        location: { kind: 'inventory', inventorySlotIndex: 0 },
         equipmentItemId: 'sword',
         gemInventorySlotIndex: 1,
         gemId: 'garnet-of-strength',
@@ -44,7 +44,7 @@ describe('inventory equipment customization', () => {
     const next = inventoryReducer(
       initial,
       equipmentEnchanted({
-        equipmentInventorySlotIndex: 0,
+        location: { kind: 'inventory', inventorySlotIndex: 0 },
         equipmentItemId: 'bow',
         enchantmentInventorySlotIndex: 2,
         enchantmentId: 'savage-edge',
@@ -71,9 +71,10 @@ describe('inventory equipment customization', () => {
     const next = inventoryReducer(
       initial,
       equipmentGemExtracted({
-        equipmentInventorySlotIndex: 0,
+        location: { kind: 'inventory', inventorySlotIndex: 0 },
         equipmentItemId: 'sword',
         gemSlotIndex: 0,
+        gemId: 'garnet-of-strength',
       }),
     )
 
@@ -91,8 +92,9 @@ describe('inventory equipment customization', () => {
     const next = inventoryReducer(
       initial,
       equipmentEnchantmentExtracted({
-        equipmentInventorySlotIndex: 0,
+        location: { kind: 'inventory', inventorySlotIndex: 0 },
         equipmentItemId: 'sword',
+        enchantmentId: 'savage-edge',
       }),
     )
 
@@ -101,5 +103,23 @@ describe('inventory equipment customization', () => {
       expect(next.slots[0].item.enchantment).toBeUndefined()
     }
     expect(next.slots.some((slot) => slot?.item.id === 'savage-edge')).toBe(true)
+  })
+
+  it('consumes a gem from inventory when socketing worn gear without changing bag equipment', () => {
+    const initial = { ...createEmptyInventoryState() }
+    initial.slots[1] = testInventorySlot('garnet-of-strength', 2)
+
+    const next = inventoryReducer(
+      initial,
+      equipmentGemInserted({
+        location: { kind: 'equipped', slotId: 'mainHand' },
+        equipmentItemId: 'sword',
+        gemInventorySlotIndex: 1,
+        gemId: 'garnet-of-strength',
+      }),
+    )
+
+    expect(next.slots[1]?.amount).toBe(1)
+    expect(next.slots[0]).toBeNull()
   })
 })

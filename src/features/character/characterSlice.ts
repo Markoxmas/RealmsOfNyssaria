@@ -1,13 +1,23 @@
 import { createSlice } from '@reduxjs/toolkit'
-import { cloneItem } from '@/lib/items/cloneItem'
+import { defaultItemsById } from '@/config/default/loaders/items'
 import { characterCombatSynced } from '@/features/character/characterCombatSynced'
 import { equipmentEquipped } from '@/features/character/equipmentEquipped'
 import { equipmentUnequipped } from '@/features/character/equipmentUnequipped'
+import { equipmentEnchanted } from '@/features/inventory/equipmentEnchanted'
+import { equipmentEnchantmentExtracted } from '@/features/inventory/equipmentEnchantmentExtracted'
+import { equipmentGemExtracted } from '@/features/inventory/equipmentGemExtracted'
+import { equipmentGemInserted } from '@/features/inventory/equipmentGemInserted'
 import { questCompleted } from '@/features/quests/questCompleted'
 import { battleKillsCompleted } from '@/features/tasks/battleKillsCompleted'
 import { applyCharacterExpGain } from '@/lib/character/applyCharacterExpGain'
+import { applyCharacterWornEquipmentItem } from '@/lib/character/applyCharacterWornEquipmentItem'
 import { createInitialCharacter } from '@/lib/character/createInitialCharacter'
 import { recalculateCharacterCombatStats } from '@/lib/character/recalculateCharacterCombatStats'
+import { cloneItem } from '@/lib/items/cloneItem'
+import { canEnchantEquipmentWith } from '@/lib/upgrade/canEnchantEquipmentWith'
+import { canInsertGemIntoEquipment } from '@/lib/upgrade/canInsertGemIntoEquipment'
+import { compactEquipmentGemSockets } from '@/lib/upgrade/compactEquipmentGemSockets'
+import { repackEquipmentGemsAfterExtract } from '@/lib/upgrade/repackEquipmentGemsAfterExtract'
 import type { Character } from '@/types/character/character'
 
 type CharacterState = {
@@ -48,6 +58,91 @@ const characterSlice = createSlice({
 
       state.character.equipment[action.payload.slotId] = null
       state.character = recalculateCharacterCombatStats(state.character)
+    })
+    builder.addCase(equipmentGemInserted, (state, action) => {
+      const { location } = action.payload
+      if (location.kind !== 'equipped') {
+        return
+      }
+
+      const equipped = state.character.equipment[location.slotId]
+      if (!equipped || equipped.item.id !== action.payload.equipmentItemId) {
+        return
+      }
+
+      if (!canInsertGemIntoEquipment(equipped.item)) {
+        return
+      }
+
+      const compactGems = compactEquipmentGemSockets(equipped.item.gems, equipped.item.gemSlots)
+      state.character = applyCharacterWornEquipmentItem(state.character, location.slotId, {
+        ...equipped.item,
+        gems: [...compactGems, action.payload.gemId],
+      })
+    })
+    builder.addCase(equipmentEnchanted, (state, action) => {
+      const { location } = action.payload
+      if (location.kind !== 'equipped') {
+        return
+      }
+
+      const equipped = state.character.equipment[location.slotId]
+      const enchantmentItem = defaultItemsById[action.payload.enchantmentId]
+      if (
+        !equipped ||
+        equipped.item.id !== action.payload.equipmentItemId ||
+        !enchantmentItem ||
+        enchantmentItem.type !== 'enchantment' ||
+        !canEnchantEquipmentWith(equipped.item, enchantmentItem)
+      ) {
+        return
+      }
+
+      state.character = applyCharacterWornEquipmentItem(state.character, location.slotId, {
+        ...equipped.item,
+        enchantment: action.payload.enchantmentId,
+      })
+    })
+    builder.addCase(equipmentGemExtracted, (state, action) => {
+      const { location } = action.payload
+      if (location.kind !== 'equipped') {
+        return
+      }
+
+      const equipped = state.character.equipment[location.slotId]
+      if (!equipped || equipped.item.id !== action.payload.equipmentItemId) {
+        return
+      }
+
+      const compactGems = compactEquipmentGemSockets(equipped.item.gems, equipped.item.gemSlots)
+      if (compactGems[action.payload.gemSlotIndex] !== action.payload.gemId) {
+        return
+      }
+
+      state.character = applyCharacterWornEquipmentItem(state.character, location.slotId, {
+        ...equipped.item,
+        gems: repackEquipmentGemsAfterExtract(equipped.item, action.payload.gemSlotIndex),
+      })
+    })
+    builder.addCase(equipmentEnchantmentExtracted, (state, action) => {
+      const { location } = action.payload
+      if (location.kind !== 'equipped') {
+        return
+      }
+
+      const equipped = state.character.equipment[location.slotId]
+      if (
+        !equipped ||
+        equipped.item.id !== action.payload.equipmentItemId ||
+        equipped.item.enchantment !== action.payload.enchantmentId
+      ) {
+        return
+      }
+
+      state.character = applyCharacterWornEquipmentItem(state.character, location.slotId, {
+        ...equipped.item,
+        enchantment: undefined,
+      })
     })
     builder.addCase(battleKillsCompleted, (state, action) => {
       if (action.payload.expAmount <= 0) {

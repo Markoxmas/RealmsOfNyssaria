@@ -13,12 +13,12 @@ import { getGemInventoryEntries } from '@/lib/inventory/getGemInventoryEntries'
 import { canExtractUpgradeSelection } from '@/lib/upgrade/canExtractUpgradeSelection'
 import { canEnchantEquipmentWith } from '@/lib/upgrade/canEnchantEquipmentWith'
 import { canInsertGemIntoEquipment } from '@/lib/upgrade/canInsertGemIntoEquipment'
-import type { EquipmentInventoryEntry } from '@/types/inventory/equipmentInventoryEntry'
+import type { UpgradeEquipmentEntry } from '@/types/upgrade/upgradeEquipmentEntry'
 import type { UpgradeExtractSelection } from '@/types/upgrade/upgradeExtractSelection'
 import type { UpgradeMaterialTabId } from '@/types/upgrade/upgradeMaterialTabId'
 
 type UpgradeMaterialsPanelProps = {
-  equipmentEntry: EquipmentInventoryEntry
+  equipmentEntry: UpgradeEquipmentEntry
   extractSelection: UpgradeExtractSelection | null
   onExtractSelectionChange: (selection: UpgradeExtractSelection | null) => void
 }
@@ -79,7 +79,7 @@ export function UpgradeMaterialsPanel({
 
     dispatch(
       insertGemIntoUpgradeEquipment({
-        equipmentInventorySlotIndex: equipmentEntry.inventorySlotIndex,
+        location: equipmentEntry.location,
         gemInventorySlotIndex: selectedGemEntry.inventorySlotIndex,
         gemId: selectedGemEntry.itemId,
       }),
@@ -94,7 +94,7 @@ export function UpgradeMaterialsPanel({
 
     dispatch(
       enchantUpgradeEquipment({
-        equipmentInventorySlotIndex: equipmentEntry.inventorySlotIndex,
+        location: equipmentEntry.location,
         enchantmentInventorySlotIndex: selectedEnchantmentEntry.inventorySlotIndex,
         enchantmentId: selectedEnchantmentEntry.itemId,
       }),
@@ -110,12 +110,12 @@ export function UpgradeMaterialsPanel({
     if (extractSelection.kind === 'gem') {
       dispatch(
         extractGemFromUpgradeEquipment({
-          equipmentInventorySlotIndex: equipmentEntry.inventorySlotIndex,
+          location: equipmentEntry.location,
           gemSlotIndex: extractSelection.gemSlotIndex,
         }),
       )
     } else {
-      dispatch(extractEnchantmentFromUpgradeEquipment(equipmentEntry.inventorySlotIndex))
+      dispatch(extractEnchantmentFromUpgradeEquipment(equipmentEntry.location))
     }
 
     onExtractSelectionChange(null)

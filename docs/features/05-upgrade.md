@@ -9,7 +9,7 @@ Route: `/upgrade`.
 ## Choose equipment
 
 - User sees a **horizontally centered square slot** with a **+** when no equipment is chosen.
-- User **clicks the square** to open a modal listing **all equipment in inventory**.
+- User **clicks the square** to open a modal listing **worn equipment** (marked **Worn**) and **all equipment in inventory**.
 - User **selects one item** in the modal (click again on the selected item to deselect).
 - User confirms with **Choose** or dismisses with **Cancel**, **X**, **Escape**, or by clicking the backdrop.
 - **Cancel** closes the modal without changing the item already shown in the square.
@@ -30,4 +30,4 @@ Route: `/upgrade`.
 - User can **click a filled gem socket line** or **any enchantment stat line** (all enchantment lines select together) under the chosen piece to mark it for extraction; click again to deselect.
 - Above the tabs, **Extract** is shown while equipment is chosen; it is **disabled** until a filled gem socket or an applied enchantment is selected. **Extract** returns that gem or enchantment item to inventory and removes it from the piece (gems in the material tabs update accordingly).
 - **Insert** (Gems tab) and **Enchant** (Enchantments tab) are always visible; each is **disabled** until a material is selected and the piece meets the usual rules (free socket / no enchantment yet).
-- Socketed gems and applied enchantments on customized inventory gear carry over when the player **equips** or **unequips** that piece; worn gear uses the same bonuses in combat.
+- Socketed gems and applied enchantments on inventory or **worn** gear update the piece immediately; when the piece is equipped, **character stats** (and combat bonuses) update to match. Equipping or unequipping still carries sockets and enchantments with the item.

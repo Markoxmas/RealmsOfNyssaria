@@ -1,16 +1,22 @@
 import type { AppThunk } from '@/app/store'
 import { equipmentEnchanted } from '@/features/inventory/equipmentEnchanted'
 import { canEnchantEquipmentWith } from '@/lib/upgrade/canEnchantEquipmentWith'
+import { getEquipmentAtUpgradeLocation } from '@/lib/upgrade/getEquipmentAtUpgradeLocation'
+import type { UpgradeEquipmentLocation } from '@/types/upgrade/upgradeEquipmentLocation'
 
 export function enchantUpgradeEquipment(args: {
-  equipmentInventorySlotIndex: number
+  location: UpgradeEquipmentLocation
   enchantmentInventorySlotIndex: number
   enchantmentId: string
 }): AppThunk {
   return (dispatch, getState) => {
     const state = getState()
-    const equipmentSlot = state.inventory.slots[args.equipmentInventorySlotIndex]
-    if (!equipmentSlot || equipmentSlot.amount < 1 || equipmentSlot.item.type !== 'equipment') {
+    const equipmentItem = getEquipmentAtUpgradeLocation(
+      args.location,
+      state.inventory.slots,
+      state.character.character.equipment,
+    )
+    if (!equipmentItem) {
       return
     }
 
@@ -24,14 +30,14 @@ export function enchantUpgradeEquipment(args: {
       return
     }
 
-    if (!canEnchantEquipmentWith(equipmentSlot.item, enchantmentSlot.item)) {
+    if (!canEnchantEquipmentWith(equipmentItem, enchantmentSlot.item)) {
       return
     }
 
     dispatch(
       equipmentEnchanted({
-        equipmentInventorySlotIndex: args.equipmentInventorySlotIndex,
-        equipmentItemId: equipmentSlot.item.id,
+        location: args.location,
+        equipmentItemId: equipmentItem.id,
         enchantmentInventorySlotIndex: args.enchantmentInventorySlotIndex,
         enchantmentId: args.enchantmentId,
       }),

@@ -1,6 +1,6 @@
 # 078 — Hide Unequip in the equip modal when the slot is empty
 
-**Commit:** · Sun Dec 13, 2026 · *Hide Unequip in the equip modal when the slot is empty.*
+**Commit:** `aec3528` · Sun Dec 13, 2026 · *Hide Unequip in the equip modal when the slot is empty.*
 
 ## What was done
 

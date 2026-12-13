@@ -2,10 +2,10 @@ import { ItemHoverTooltip } from '@/components/items/ItemHoverTooltip'
 import { ItemTierBadge } from '@/components/items/ItemTierBadge'
 import { itemIconUrl } from '@/lib/inventory/itemIconUrl'
 import { itemRarityBorderClassName } from '@/lib/items/itemRarityBorderClassName'
-import type { EquipmentInventoryEntry } from '@/types/inventory/equipmentInventoryEntry'
+import type { UpgradeEquipmentEntry } from '@/types/upgrade/upgradeEquipmentEntry'
 
 type UpgradeEquipmentPickerSlotProps = {
-  selectedEntry: EquipmentInventoryEntry | null
+  selectedEntry: UpgradeEquipmentEntry | null
   onOpenPicker: () => void
 }
 
@@ -44,6 +44,11 @@ export function UpgradeEquipmentPickerSlot({
           draggable={false}
         />
         <ItemTierBadge tier={item.tier} />
+        {selectedEntry.location.kind === 'equipped' ? (
+          <span className="absolute inset-x-0 bottom-0 bg-stone-950/85 px-1 py-0.5 text-center text-[10px] leading-tight text-amber-100">
+            Worn
+          </span>
+        ) : null}
       </button>
     </ItemHoverTooltip>
   )

@@ -6,6 +6,8 @@ import characterReducer, {
 import { characterCombatSynced } from '@/features/character/characterCombatSynced'
 import { equipmentEquipped } from '@/features/character/equipmentEquipped'
 import { equipmentUnequipped } from '@/features/character/equipmentUnequipped'
+import { equipmentEnchanted } from '@/features/inventory/equipmentEnchanted'
+import { equipmentGemInserted } from '@/features/inventory/equipmentGemInserted'
 import { questCompleted } from '@/features/quests/questCompleted'
 import { battleKillsCompleted } from '@/features/tasks/battleKillsCompleted'
 import { equipItemFromInventory } from '@/features/character/equipItemFromInventory'
@@ -15,7 +17,7 @@ import { expRequiredForLevel } from '@/lib/character/expRequiredForLevel'
 import { inventoryItemsAdded } from '@/features/inventory/inventorySlice'
 import type { EquipmentSlotId } from '@/types/character/equipmentSlotId'
 import { createCharacterTestStore, runAppThunk } from '../../helpers/createCharacterTestStore'
-import { testEquippedSlot } from '../../helpers/inventoryTestFixtures'
+import { testEquipmentInstance, testEquippedSlot } from '../../helpers/inventoryTestFixtures'
 
 function characterState() {
   return {
@@ -189,6 +191,81 @@ describe('characterReducer', () => {
 
       expect(next.character.equipment.head).toBeNull()
       expect(next.character.totalHp).toBeLessThan(equippedTotalHp)
+    })
+  })
+
+  describe('equipmentGemInserted', () => {
+    it('sockets a gem on worn gear and recalculates combat stats', () => {
+      const helmet = testEquipmentInstance('helmet', { gems: [], enchantment: undefined })
+      let state = characterState()
+      state = characterReducer(
+        state,
+        equipmentEquipped({
+          slotId: 'head',
+          inventorySlotIndex: 0,
+          equipmentItem: helmet,
+          replacedItem: null,
+        }),
+      )
+      const atkBeforeGem = state.character.atk
+
+      const next = characterReducer(
+        state,
+        equipmentGemInserted({
+          location: { kind: 'equipped', slotId: 'head' },
+          equipmentItemId: 'helmet',
+          gemInventorySlotIndex: 1,
+          gemId: 'garnet-of-strength',
+        }),
+      )
+
+      expect(next.character.equipment.head?.item.gems).toEqual(['garnet-of-strength'])
+      expect(next.character.atk).toBeGreaterThan(atkBeforeGem)
+    })
+
+    it('ignores gem inserts that target inventory instead of worn gear', () => {
+      const state = characterState()
+      const next = characterReducer(
+        state,
+        equipmentGemInserted({
+          location: { kind: 'inventory', inventorySlotIndex: 0 },
+          equipmentItemId: 'helmet',
+          gemInventorySlotIndex: 1,
+          gemId: 'garnet-of-strength',
+        }),
+      )
+
+      expect(next).toEqual(state)
+    })
+  })
+
+  describe('equipmentEnchanted', () => {
+    it('applies an enchantment on worn gear and recalculates combat stats', () => {
+      const helmet = testEquipmentInstance('helmet', { gems: [], enchantment: undefined })
+      let state = characterState()
+      state = characterReducer(
+        state,
+        equipmentEquipped({
+          slotId: 'head',
+          inventorySlotIndex: 0,
+          equipmentItem: helmet,
+          replacedItem: null,
+        }),
+      )
+      const defBefore = state.character.def
+
+      const next = characterReducer(
+        state,
+        equipmentEnchanted({
+          location: { kind: 'equipped', slotId: 'head' },
+          equipmentItemId: 'helmet',
+          enchantmentInventorySlotIndex: 2,
+          enchantmentId: 'bulwark-rune',
+        }),
+      )
+
+      expect(next.character.equipment.head?.item.enchantment).toBe('bulwark-rune')
+      expect(next.character.def).toBeGreaterThan(defBefore)
     })
   })
 

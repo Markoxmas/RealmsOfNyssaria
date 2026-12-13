@@ -116,7 +116,8 @@ export function EquipItemModal({ slotId, onClose }: EquipItemModalProps) {
             candidates.map((entry) => (
               <EquipItemCandidateCell
                 key={entry.inventorySlotIndex}
-                entry={entry}
+                item={entry.item}
+                amount={entry.amount}
                 selected={selectedInventorySlotIndex === entry.inventorySlotIndex}
                 onToggle={() => handleToggle(entry.inventorySlotIndex)}
               />

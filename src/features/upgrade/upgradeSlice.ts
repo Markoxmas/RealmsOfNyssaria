@@ -1,18 +1,21 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
-import type { EquipmentInventoryEntry } from '@/types/inventory/equipmentInventoryEntry'
+import { getEquipmentAtUpgradeLocation } from '@/lib/upgrade/getEquipmentAtUpgradeLocation'
+import type { CharacterEquipment } from '@/types/character/characterEquipment'
 import type { InventorySlot } from '@/types/inventory/inventorySlot'
+import type { UpgradeEquipmentEntry } from '@/types/upgrade/upgradeEquipmentEntry'
+import type { UpgradeEquipmentLocation } from '@/types/upgrade/upgradeEquipmentLocation'
 
 export type UpgradeState = {
-  /** Inventory slot index of the equipment chosen for upgrading, or null when empty. */
-  selectedInventorySlotIndex: number | null
+  /** Chosen Upgrade target, or null when the picker square is empty. */
+  selectedLocation: UpgradeEquipmentLocation | null
 }
 
 const initialState: UpgradeState = {
-  selectedInventorySlotIndex: null,
+  selectedLocation: null,
 }
 
 type UpgradeEquipmentSelectionChosenPayload = {
-  inventorySlotIndex: number | null
+  location: UpgradeEquipmentLocation | null
 }
 
 const upgradeSlice = createSlice({
@@ -23,36 +26,40 @@ const upgradeSlice = createSlice({
       state,
       action: PayloadAction<UpgradeEquipmentSelectionChosenPayload>,
     ) {
-      state.selectedInventorySlotIndex = action.payload.inventorySlotIndex
+      state.selectedLocation = action.payload.location
     },
   },
 })
 
 export const { upgradeEquipmentSelectionChosen } = upgradeSlice.actions
 
-export const selectUpgradeSelectedInventorySlotIndex = (state: {
-  upgrade: UpgradeState
-}) => state.upgrade.selectedInventorySlotIndex
+export const selectUpgradeSelectedLocation = (state: { upgrade: UpgradeState }) =>
+  state.upgrade.selectedLocation
 
 export function selectUpgradeSelectedEquipmentEntry(state: {
   upgrade: UpgradeState
   inventory: { slots: InventorySlot[] }
-}): EquipmentInventoryEntry | null {
-  const slotIndex = state.upgrade.selectedInventorySlotIndex
-  if (slotIndex === null) {
+  character: { character: { equipment: CharacterEquipment } }
+}): UpgradeEquipmentEntry | null {
+  const location = state.upgrade.selectedLocation
+  if (location === null) {
     return null
   }
 
-  const slot = state.inventory.slots[slotIndex]
-  if (!slot || slot.amount < 1 || slot.item.type !== 'equipment') {
+  const item = getEquipmentAtUpgradeLocation(
+    location,
+    state.inventory.slots,
+    state.character.character.equipment,
+  )
+  if (!item) {
     return null
   }
 
   return {
-    inventorySlotIndex: slotIndex,
-    itemId: slot.item.id,
-    amount: slot.amount,
-    item: slot.item,
+    location,
+    itemId: item.id,
+    amount: 1,
+    item,
   }
 }
 

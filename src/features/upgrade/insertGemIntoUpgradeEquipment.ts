@@ -1,16 +1,22 @@
 import type { AppThunk } from '@/app/store'
 import { equipmentGemInserted } from '@/features/inventory/equipmentGemInserted'
 import { canInsertGemIntoEquipment } from '@/lib/upgrade/canInsertGemIntoEquipment'
+import { getEquipmentAtUpgradeLocation } from '@/lib/upgrade/getEquipmentAtUpgradeLocation'
+import type { UpgradeEquipmentLocation } from '@/types/upgrade/upgradeEquipmentLocation'
 
 export function insertGemIntoUpgradeEquipment(args: {
-  equipmentInventorySlotIndex: number
+  location: UpgradeEquipmentLocation
   gemInventorySlotIndex: number
   gemId: string
 }): AppThunk {
   return (dispatch, getState) => {
     const state = getState()
-    const equipmentSlot = state.inventory.slots[args.equipmentInventorySlotIndex]
-    if (!equipmentSlot || equipmentSlot.amount < 1 || equipmentSlot.item.type !== 'equipment') {
+    const equipmentItem = getEquipmentAtUpgradeLocation(
+      args.location,
+      state.inventory.slots,
+      state.character.character.equipment,
+    )
+    if (!equipmentItem) {
       return
     }
 
@@ -19,14 +25,14 @@ export function insertGemIntoUpgradeEquipment(args: {
       return
     }
 
-    if (!canInsertGemIntoEquipment(equipmentSlot.item)) {
+    if (!canInsertGemIntoEquipment(equipmentItem)) {
       return
     }
 
     dispatch(
       equipmentGemInserted({
-        equipmentInventorySlotIndex: args.equipmentInventorySlotIndex,
-        equipmentItemId: equipmentSlot.item.id,
+        location: args.location,
+        equipmentItemId: equipmentItem.id,
         gemInventorySlotIndex: args.gemInventorySlotIndex,
         gemId: args.gemId,
       }),

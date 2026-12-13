@@ -1,24 +1,29 @@
 import { useEffect, useState } from 'react'
 import { useAppSelector } from '@/app/hooks'
 import { EquipItemCandidateCell } from '@/components/character/EquipItemCandidateCell'
+import { selectCharacterEquipment } from '@/features/character/characterSlice'
 import { selectInventorySlots } from '@/features/inventory/inventorySlice'
-import { getEquipmentInventoryEntries } from '@/lib/inventory/getEquipmentInventoryEntries'
+import { getUpgradeEquipmentEntries } from '@/lib/upgrade/getUpgradeEquipmentEntries'
+import { upgradeEquipmentLocationKey } from '@/lib/upgrade/upgradeEquipmentLocationKey'
+import { upgradeEquipmentLocationsEqual } from '@/lib/upgrade/upgradeEquipmentLocationsEqual'
+import type { UpgradeEquipmentLocation } from '@/types/upgrade/upgradeEquipmentLocation'
 
 type ChooseUpgradeEquipmentModalProps = {
-  committedInventorySlotIndex: number | null
+  committedLocation: UpgradeEquipmentLocation | null
   onCancel: () => void
-  onChoose: (inventorySlotIndex: number | null) => void
+  onChoose: (location: UpgradeEquipmentLocation | null) => void
 }
 
 export function ChooseUpgradeEquipmentModal({
-  committedInventorySlotIndex,
+  committedLocation,
   onCancel,
   onChoose,
 }: ChooseUpgradeEquipmentModalProps) {
   const slots = useAppSelector(selectInventorySlots)
-  const entries = getEquipmentInventoryEntries(slots)
-  const [draftInventorySlotIndex, setDraftInventorySlotIndex] = useState<number | null>(
-    committedInventorySlotIndex,
+  const equipment = useAppSelector(selectCharacterEquipment)
+  const entries = getUpgradeEquipmentEntries(slots, equipment)
+  const [draftLocation, setDraftLocation] = useState<UpgradeEquipmentLocation | null>(
+    committedLocation,
   )
 
   useEffect(() => {
@@ -34,14 +39,14 @@ export function ChooseUpgradeEquipmentModal({
     }
   }, [onCancel])
 
-  function handleToggle(inventorySlotIndex: number) {
-    setDraftInventorySlotIndex((current) =>
-      current === inventorySlotIndex ? null : inventorySlotIndex,
+  function handleToggle(location: UpgradeEquipmentLocation) {
+    setDraftLocation((current) =>
+      upgradeEquipmentLocationsEqual(current, location) ? null : location,
     )
   }
 
   function handleChoose() {
-    onChoose(draftInventorySlotIndex)
+    onChoose(draftLocation)
   }
 
   return (
@@ -62,7 +67,9 @@ export function ChooseUpgradeEquipmentModal({
             <h2 id="choose-upgrade-equipment-title" className="font-serif text-xl text-amber-50">
               Choose equipment
             </h2>
-            <p className="mt-1 text-sm text-stone-400">Pick a piece from your inventory.</p>
+            <p className="mt-1 text-sm text-stone-400">
+              Pick a worn piece or an item from your inventory.
+            </p>
           </div>
           <button
             type="button"
@@ -78,14 +85,16 @@ export function ChooseUpgradeEquipmentModal({
           {entries.length > 0 ? (
             entries.map((entry) => (
               <EquipItemCandidateCell
-                key={entry.inventorySlotIndex}
-                entry={entry}
-                selected={draftInventorySlotIndex === entry.inventorySlotIndex}
-                onToggle={() => handleToggle(entry.inventorySlotIndex)}
+                key={upgradeEquipmentLocationKey(entry.location)}
+                item={entry.item}
+                amount={entry.amount}
+                overlayLabel={entry.location.kind === 'equipped' ? 'Worn' : undefined}
+                selected={upgradeEquipmentLocationsEqual(draftLocation, entry.location)}
+                onToggle={() => handleToggle(entry.location)}
               />
             ))
           ) : (
-            <p className="text-sm text-stone-400">No equipment in inventory.</p>
+            <p className="text-sm text-stone-400">No equipment worn or in inventory.</p>
           )}
         </div>
 

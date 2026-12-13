@@ -173,7 +173,7 @@ Matches `mainNavItems` routes:
 2. **Tasks** — action queue and offline catch-up via timestamps  
 3. **Map** — multi-part world; places open task selection  
 4. **Inventory** — items and gold  
-5. **Upgrade** — pick inventory equipment for gemming/enchanting (selection UI first)  
+5. **Upgrade** — pick worn or inventory equipment for gemming/enchanting  
 6. **Professions** — gathering/crafting levels and recipes  
 7. **Quests** — kill, gather, craft, collect assignments  
 8. **Book of Knowledge** — tabbed config guide (`src/lib/bookOfKnowledge/`, Map tab complete)  
