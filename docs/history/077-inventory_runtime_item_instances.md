@@ -1,6 +1,6 @@
 # 077 — Inventory runtime item instances
 
-**Commit:** · Sun Dec 14, 2026 · *Store runtime item objects in inventory and worn gear instead of config id + overlay.*
+**Commit:** `051f98c` · Sun Dec 13, 2026 · *Store runtime item instances in inventory and document future plans.*
 
 ## What was done
 

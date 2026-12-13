@@ -127,14 +127,15 @@ export function EquipItemModal({ slotId, onClose }: EquipItemModalProps) {
         </div>
 
         <div className="mt-6 flex flex-wrap gap-3">
-          <button
-            type="button"
-            onClick={handleUnequip}
-            disabled={!canUnequip}
-            className="rounded-sm border border-stone-600/80 bg-stone-800/60 px-4 py-2 text-sm text-stone-200 transition-colors hover:border-stone-500 hover:bg-stone-700/60 disabled:cursor-not-allowed disabled:border-stone-700 disabled:bg-stone-800/40 disabled:text-stone-500"
-          >
-            Unequip
-          </button>
+          {canUnequip ? (
+            <button
+              type="button"
+              onClick={handleUnequip}
+              className="rounded-sm border border-stone-600/80 bg-stone-800/60 px-4 py-2 text-sm text-stone-200 transition-colors hover:border-stone-500 hover:bg-stone-700/60"
+            >
+              Unequip
+            </button>
+          ) : null}
           <button
             type="button"
             onClick={handleEquip}
