@@ -1,6 +1,6 @@
 # 076 — Upgrade page equipment picker
 
-**Commit:** · Sat Dec 12, 2026 · *Add Upgrade screen with equipment picker, gemming, and enchanting.*
+**Commit:** `e489fe0` · Sat Dec 12, 2026 · *Add Upgrade screen with equipment picker, gemming, and enchanting.*
 
 ## What was done
 

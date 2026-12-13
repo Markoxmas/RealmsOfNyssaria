@@ -1,5 +1,4 @@
 import type { AppThunk } from '@/app/store'
-import { defaultItemsById } from '@/config/default/loaders/items'
 import { equipmentEquipped } from '@/features/character/equipmentEquipped'
 import { canEquipItemForClass } from '@/lib/character/canEquipItemForClass'
 import { canEquipItemForLevel } from '@/lib/character/canEquipItemForLevel'
@@ -15,15 +14,18 @@ export function equipItemFromInventory(args: {
   return (dispatch, getState) => {
     const state = getState()
     const inventorySlot = state.inventory.slots[args.inventorySlotIndex]
-    if (!inventorySlot || inventorySlot.itemId !== args.itemId || inventorySlot.amount < 1) {
+    if (
+      !inventorySlot ||
+      inventorySlot.item.id !== args.itemId ||
+      inventorySlot.amount < 1 ||
+      inventorySlot.item.type !== 'equipment'
+    ) {
       return
     }
 
-    const item = defaultItemsById[args.itemId]
+    const item = inventorySlot.item
     const character = state.character.character
     if (
-      !item ||
-      item.type !== 'equipment' ||
       item.subtype !== equipmentSlotItemSubtype(args.slotId) ||
       !canEquipItemForClass(item, character.classId) ||
       !canEquipItemForLevel(item, character.level)
@@ -37,10 +39,8 @@ export function equipItemFromInventory(args: {
       equipmentEquipped({
         slotId: args.slotId,
         inventorySlotIndex: args.inventorySlotIndex,
-        itemId: args.itemId,
-        replacedItemId: replaced?.itemId ?? null,
-        equipmentCustomization: inventorySlot.equipmentCustomization,
-        replacedEquipmentCustomization: replaced?.equipmentCustomization,
+        equipmentItem: item,
+        replacedItem: replaced?.item ?? null,
       }),
     )
   }

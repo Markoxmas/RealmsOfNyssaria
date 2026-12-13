@@ -35,7 +35,7 @@ describe('store', () => {
     const state = store.getState()
     expect(state.map).toEqual({ row: 2, col: 3 })
     expect(state.quests.byId['pirate-trouble']?.status).toBe('ongoing')
-    expect(state.inventory.slots.some((slot) => slot?.itemId === 'palm-log')).toBe(true)
+    expect(state.inventory.slots.some((slot) => slot?.item.id === 'palm-log')).toBe(true)
   })
 })
 

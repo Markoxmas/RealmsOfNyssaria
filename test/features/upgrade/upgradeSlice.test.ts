@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { defaultItemsById } from '@/config/default/loaders/items'
+import { testInventorySlot } from '../../helpers/inventoryTestFixtures'
 import upgradeReducer, {
   selectUpgradeSelectedEquipmentEntry,
   selectUpgradeSelectedInventorySlotIndex,
@@ -24,10 +24,11 @@ describe('upgradeReducer', () => {
 
   describe('selectUpgradeSelectedEquipmentEntry', () => {
     it('resolves the equipment item at the chosen slot', () => {
+      const helmetSlot = testInventorySlot('helmet', 1)
       const state = {
         upgrade: { selectedInventorySlotIndex: 0 },
         inventory: {
-          slots: [{ itemId: 'helmet', amount: 1 }],
+          slots: [helmetSlot],
         },
       }
 
@@ -35,7 +36,7 @@ describe('upgradeReducer', () => {
       expect(selectUpgradeSelectedEquipmentEntry(state)).toMatchObject({
         inventorySlotIndex: 0,
         itemId: 'helmet',
-        item: defaultItemsById.helmet,
+        item: { id: 'helmet', type: 'equipment' },
       })
     })
 
@@ -46,7 +47,7 @@ describe('upgradeReducer', () => {
       }
       const wrongItemState = {
         upgrade: { selectedInventorySlotIndex: 0 },
-        inventory: { slots: [{ itemId: 'missing-item', amount: 1 }] },
+        inventory: { slots: [testInventorySlot('palm-log', 1)] },
       }
 
       expect(selectUpgradeSelectedEquipmentEntry(emptySlotState)).toBeNull()

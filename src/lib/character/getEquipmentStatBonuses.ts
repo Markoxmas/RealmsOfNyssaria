@@ -1,7 +1,6 @@
 import { addCharacterStatBonusesToTotals } from '@/lib/character/addCharacterStatBonusesToTotals'
 import { createEmptyCharacterBonusStatTotals } from '@/lib/character/createEmptyCharacterBonusStatTotals'
 import { equipmentSlotIds } from '@/lib/character/equipmentSlotIds'
-import { getEffectiveEquipmentItem } from '@/lib/items/getEffectiveEquipmentItem'
 import type { CharacterBonusStatTotals } from '@/types/character/characterBonusStatTotals'
 import type { CharacterEquipment } from '@/types/character/characterEquipment'
 import type { Item } from '@/types/items/item'
@@ -52,13 +51,7 @@ export function getEquipmentStatBonuses(
       continue
     }
 
-    const baseItem = itemsById[slot.itemId]
-    if (!baseItem || baseItem.type !== 'equipment') {
-      continue
-    }
-
-    const item = getEffectiveEquipmentItem(baseItem, slot.equipmentCustomization)
-    addEquipmentItemBonuses(totals, item, itemsById)
+    addEquipmentItemBonuses(totals, slot.item, itemsById)
   }
 
   return totals

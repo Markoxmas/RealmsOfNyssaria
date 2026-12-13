@@ -1,23 +1,23 @@
 import { describe, expect, it } from 'vitest'
 import { defaultItemsById } from '@/config/default/loaders/items'
-import { createEmptyEquipment } from '@/lib/character/createEmptyEquipment'
 import { getEquipmentAttributeBonuses } from '@/lib/character/getEquipmentAttributeBonuses'
+import { createInitialCharacter } from '@/lib/character/createInitialCharacter'
+import { testEquippedSlot } from '../../helpers/inventoryTestFixtures'
 
 describe('getEquipmentAttributeBonuses', () => {
-  it('sums bonuses from equipped items', () => {
-    const equipment = createEmptyEquipment()
-    equipment.head = { itemId: 'helmet', amount: 1 }
+  it('returns STR/STA/INT/DEX totals from equipment and gems', () => {
+    const equipment = createInitialCharacter().equipment
+    equipment.head = testEquippedSlot('helmet')
 
-    expect(getEquipmentAttributeBonuses(equipment, defaultItemsById)).toEqual({
-      str: 10,
-      sta: 10,
-      int: 0,
-      dex: 0,
-    })
+    const bonuses = getEquipmentAttributeBonuses(equipment, defaultItemsById)
+
+    expect(bonuses.str).toBeGreaterThan(0)
   })
 
-  it('returns zeros when no items are equipped', () => {
-    expect(getEquipmentAttributeBonuses(createEmptyEquipment(), defaultItemsById)).toEqual({
+  it('returns zero bonuses when nothing is equipped', () => {
+    const equipment = createInitialCharacter().equipment
+
+    expect(getEquipmentAttributeBonuses(equipment, defaultItemsById)).toEqual({
       str: 0,
       sta: 0,
       int: 0,

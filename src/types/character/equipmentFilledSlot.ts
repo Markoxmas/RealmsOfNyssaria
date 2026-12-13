@@ -1,7 +1,6 @@
-import type { EquipmentInstanceCustomization } from '@/types/inventory/equipmentInstanceCustomization'
+import type { EquipmentItem } from '@/types/items/item'
 
-/** Occupied equipment slot holding one equipped item. */
+/** Occupied equipment slot holding one equipped runtime item. */
 export type EquipmentFilledSlot = {
-  itemId: string
-  equipmentCustomization?: EquipmentInstanceCustomization
+  item: EquipmentItem
 }

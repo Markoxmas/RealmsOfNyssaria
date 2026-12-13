@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest'
+import { testInventorySlot } from '../../helpers/inventoryTestFixtures'
 import { removeAmountFromSlot } from '@/lib/inventory/removeAmountFromSlot'
 import type { InventorySlot } from '@/types/inventory/inventorySlot'
 
 describe('removeAmountFromSlot', () => {
-  it('removes units from the targeted slot and clears it when empty', () => {
-    const slots: InventorySlot[] = [{ itemId: 'helmet', amount: 1 }, null]
+  it('removes the slot when amount reaches zero', () => {
+    const slots: InventorySlot[] = [testInventorySlot('helmet', 1), null]
 
     const result = removeAmountFromSlot({
       slots,
@@ -17,8 +18,8 @@ describe('removeAmountFromSlot', () => {
     expect(result.slots[0]).toBeNull()
   })
 
-  it('removes only part of a stack when amount is lower than slot amount', () => {
-    const slots: InventorySlot[] = [{ itemId: 'palm-log', amount: 10 }]
+  it('leaves a partial stack when removing less than the slot amount', () => {
+    const slots: InventorySlot[] = [testInventorySlot('palm-log', 10)]
 
     const result = removeAmountFromSlot({
       slots,
@@ -28,11 +29,11 @@ describe('removeAmountFromSlot', () => {
     })
 
     expect(result.removedAmount).toBe(4)
-    expect(result.slots[0]).toEqual({ itemId: 'palm-log', amount: 6 })
+    expect(result.slots[0]).toMatchObject({ amount: 6, item: { id: 'palm-log' } })
   })
 
-  it('removes nothing when the slot item does not match', () => {
-    const slots: InventorySlot[] = [{ itemId: 'helmet', amount: 1 }]
+  it('returns removedAmount zero when item id does not match', () => {
+    const slots: InventorySlot[] = [testInventorySlot('helmet', 1)]
 
     const result = removeAmountFromSlot({
       slots,
@@ -42,6 +43,6 @@ describe('removeAmountFromSlot', () => {
     })
 
     expect(result.removedAmount).toBe(0)
-    expect(result.slots).toEqual(slots)
+    expect(result.slots[0]?.item.id).toBe('helmet')
   })
 })

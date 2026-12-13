@@ -1,29 +1,20 @@
 import type { AppThunk } from '@/app/store'
 import { defaultItemsById } from '@/config/default/loaders/items'
 import { equipmentEnchantmentExtracted } from '@/features/inventory/equipmentEnchantmentExtracted'
-import { getEffectiveEquipmentCustomization } from '@/lib/items/getEffectiveEquipmentCustomization'
 
 export function extractEnchantmentFromUpgradeEquipment(
   equipmentInventorySlotIndex: number,
 ): AppThunk {
   return (dispatch, getState) => {
     const equipmentSlot = getState().inventory.slots[equipmentInventorySlotIndex]
-    if (!equipmentSlot || equipmentSlot.amount < 1) {
+    if (!equipmentSlot || equipmentSlot.amount < 1 || equipmentSlot.item.type !== 'equipment') {
       return
     }
 
-    const baseItem = defaultItemsById[equipmentSlot.itemId]
-    if (!baseItem || baseItem.type !== 'equipment') {
-      return
-    }
-
-    const effective = getEffectiveEquipmentCustomization(
-      baseItem,
-      equipmentSlot.equipmentCustomization,
-    )
+    const enchantmentId = equipmentSlot.item.enchantment
     if (
-      effective.enchantment === undefined ||
-      defaultItemsById[effective.enchantment]?.type !== 'enchantment'
+      enchantmentId === undefined ||
+      defaultItemsById[enchantmentId]?.type !== 'enchantment'
     ) {
       return
     }
@@ -31,7 +22,7 @@ export function extractEnchantmentFromUpgradeEquipment(
     dispatch(
       equipmentEnchantmentExtracted({
         equipmentInventorySlotIndex,
-        equipmentItemId: equipmentSlot.itemId,
+        equipmentItemId: equipmentSlot.item.id,
       }),
     )
   }

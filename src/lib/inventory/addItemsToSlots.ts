@@ -1,5 +1,6 @@
-import type { EquipmentInstanceCustomization } from '@/types/inventory/equipmentInstanceCustomization'
+import { cloneItem } from '@/lib/items/cloneItem'
 import type { InventorySlot } from '@/types/inventory/inventorySlot'
+import type { Item } from '@/types/items/item'
 
 export type AddItemsToSlotsResult = {
   slots: InventorySlot[]
@@ -8,33 +9,31 @@ export type AddItemsToSlotsResult = {
 }
 
 /**
- * Places `amount` of `itemId` into inventory slots.
- * Fills existing non-full stacks first, then empty slots.
- * With maxStack 1, each unit always takes its own slot.
- * Leftover units that do not fit are not placed.
+ * Places `amount` of `item` into inventory slots.
+ * Fills existing non-full stacks with the same template id first, then empty slots.
+ * With maxStack 1, each unit gets a cloned item (equipment).
  */
 export function addItemsToSlots(args: {
   slots: InventorySlot[]
-  itemId: string
+  item: Item
   amount: number
   maxStack: number
-  /** Applied to each new stack when maxStack is 1 (equipment). */
-  equipmentCustomization?: EquipmentInstanceCustomization
 }): AddItemsToSlotsResult {
   if (args.amount <= 0) {
     return { slots: args.slots, addedAmount: 0 }
   }
 
-  const slots = args.slots.map((slot) => (slot ? { ...slot } : null))
+  const slots = args.slots.map((slot) => (slot ? { ...slot, item: cloneItem(slot.item) } : null))
   let remaining = args.amount
   const maxStack = args.maxStack
+  const templateId = args.item.id
 
   for (const slot of slots) {
     if (remaining <= 0) {
       break
     }
 
-    if (slot === null || slot.itemId !== args.itemId || slot.amount >= maxStack) {
+    if (slot === null || slot.item.id !== templateId || slot.amount >= maxStack) {
       continue
     }
 
@@ -52,12 +51,8 @@ export function addItemsToSlots(args: {
 
     const moved = Math.min(maxStack, remaining)
     slots[emptyIndex] = {
-      itemId: args.itemId,
+      item: cloneItem(args.item),
       amount: moved,
-      equipmentCustomization:
-        args.maxStack === 1 && args.equipmentCustomization !== undefined
-          ? args.equipmentCustomization
-          : undefined,
     }
     remaining -= moved
   }

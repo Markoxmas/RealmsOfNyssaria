@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useAppSelector } from '@/app/hooks'
 import { EquipItemCandidateCell } from '@/components/character/EquipItemCandidateCell'
-import { defaultItemsById } from '@/config/default/loaders/items'
 import { selectInventorySlots } from '@/features/inventory/inventorySlice'
 import { getEquipmentInventoryEntries } from '@/lib/inventory/getEquipmentInventoryEntries'
 
@@ -17,7 +16,7 @@ export function ChooseUpgradeEquipmentModal({
   onChoose,
 }: ChooseUpgradeEquipmentModalProps) {
   const slots = useAppSelector(selectInventorySlots)
-  const entries = getEquipmentInventoryEntries(slots, defaultItemsById)
+  const entries = getEquipmentInventoryEntries(slots)
   const [draftInventorySlotIndex, setDraftInventorySlotIndex] = useState<number | null>(
     committedInventorySlotIndex,
   )

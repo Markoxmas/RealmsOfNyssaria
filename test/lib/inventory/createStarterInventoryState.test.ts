@@ -18,7 +18,7 @@ describe('createStarterInventoryState', () => {
 
     for (const itemId of itemIds) {
       const total = state.slots.reduce(
-        (sum, slot) => (slot?.itemId === itemId ? sum + slot.amount : sum),
+        (sum, slot) => (slot?.item.id === itemId ? sum + slot.amount : sum),
         0,
       )
       expect(total).toBe(1)

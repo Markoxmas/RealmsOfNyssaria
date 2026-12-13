@@ -1,6 +1,7 @@
 import { defaultItemsById } from '@/config/default/loaders/items'
 import { addItemsToSlots } from '@/lib/inventory/addItemsToSlots'
 import { getItemMaxStack } from '@/lib/inventory/getItemMaxStack'
+import { instantiateItemFromTemplate } from '@/lib/items/instantiateItemFromTemplate'
 import { inventorySlotCount } from '@/lib/inventory/inventorySlotCount'
 import type { InventorySlot } from '@/types/inventory/inventorySlot'
 
@@ -24,10 +25,14 @@ export function createStarterInventoryState(): InventoryStateShape {
   )
 
   for (const itemId of itemIds) {
-    const item = defaultItemsById[itemId]
+    const item = instantiateItemFromTemplate(itemId, defaultItemsById)
+    if (!item) {
+      continue
+    }
+
     const result = addItemsToSlots({
       slots,
-      itemId,
+      item,
       amount: 1,
       maxStack: getItemMaxStack(item),
     })

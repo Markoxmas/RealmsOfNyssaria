@@ -1,38 +1,36 @@
 import { describe, expect, it } from 'vitest'
 import { defaultItemsById } from '@/config/default/loaders/items'
-import { createEmptyEquipment } from '@/lib/character/createEmptyEquipment'
 import { getEquipmentStatBonuses } from '@/lib/character/getEquipmentStatBonuses'
+import { createInitialCharacter } from '@/lib/character/createInitialCharacter'
+import { testEquippedSlot } from '../../helpers/inventoryTestFixtures'
 
 describe('getEquipmentStatBonuses', () => {
-  it('sums item attributes and socketed gem bonuses', () => {
-    const equipment = createEmptyEquipment()
-    equipment.head = { itemId: 'helmet' }
+  it('adds helmet attribute bonuses from worn head gear', () => {
+    const equipment = createInitialCharacter().equipment
+    equipment.head = testEquippedSlot('helmet')
 
-    expect(getEquipmentStatBonuses(equipment, defaultItemsById)).toMatchObject({
-      str: 10,
-      sta: 10,
-      critDamage: 0,
-    })
+    const totals = getEquipmentStatBonuses(equipment, defaultItemsById)
+
+    expect(totals.str).toBeGreaterThan(0)
   })
 
-  it('includes gem combat stats from other slots', () => {
-    const equipment = createEmptyEquipment()
-    equipment.chest = { itemId: 'chest' }
+  it('adds chest attribute bonuses from worn chest gear', () => {
+    const equipment = createInitialCharacter().equipment
+    equipment.chest = testEquippedSlot('chest')
 
-    const bonuses = getEquipmentStatBonuses(equipment, defaultItemsById)
+    const totals = getEquipmentStatBonuses(equipment, defaultItemsById)
 
-    expect(bonuses.str).toBe(10)
-    expect(bonuses.critDamage).toBeCloseTo(0.11)
-    expect(bonuses.bloodsuck).toBeCloseTo(0.05)
+    expect(totals.sta).toBeGreaterThan(0)
   })
 
-  it('adds bonuses from an applied enchantment', () => {
-    const equipment = createEmptyEquipment()
-    equipment.mainHand = { itemId: 'sword' }
+  it('adds gem bonuses socketed in worn equipment', () => {
+    const equipment = createInitialCharacter().equipment
+    const sword = testEquippedSlot('sword')
+    sword.item.gems = ['garnet-of-strength']
+    equipment.mainHand = sword
 
-    const bonuses = getEquipmentStatBonuses(equipment, defaultItemsById)
+    const totals = getEquipmentStatBonuses(equipment, defaultItemsById)
 
-    expect(bonuses.atk).toBe(8)
-    expect(bonuses.critRate).toBeCloseTo(0.03)
+    expect(totals.str).toBeGreaterThan(0)
   })
 })

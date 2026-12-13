@@ -1,3 +1,4 @@
+import { cloneItem } from '@/lib/items/cloneItem'
 import type { InventorySlot } from '@/types/inventory/inventorySlot'
 
 /**
@@ -14,7 +15,9 @@ export function removeItemsFromSlots(args: {
   }
 
   let remaining = args.amount
-  const slots = args.slots.map((slot) => (slot ? { ...slot } : null))
+  const slots = args.slots.map((slot) =>
+    slot ? { item: cloneItem(slot.item), amount: slot.amount } : null,
+  )
 
   for (let index = 0; index < slots.length; index += 1) {
     if (remaining <= 0) {
@@ -22,13 +25,13 @@ export function removeItemsFromSlots(args: {
     }
 
     const slot = slots[index]
-    if (!slot || slot.itemId !== args.itemId) {
+    if (!slot || slot.item.id !== args.itemId) {
       continue
     }
 
     const removed = Math.min(slot.amount, remaining)
     const nextAmount = slot.amount - removed
-    slots[index] = nextAmount > 0 ? { itemId: slot.itemId, amount: nextAmount } : null
+    slots[index] = nextAmount > 0 ? { item: slot.item, amount: nextAmount } : null
     remaining -= removed
   }
 

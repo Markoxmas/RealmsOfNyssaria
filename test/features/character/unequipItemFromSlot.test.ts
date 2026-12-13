@@ -20,7 +20,10 @@ describe('unequipItemFromSlot', () => {
     runAppThunk(store, unequipItemFromSlot('head'))
 
     expect(store.getState().character.character.equipment.head).toBeNull()
-    expect(store.getState().inventory.slots[0]).toEqual({ itemId: 'helmet', amount: 1 })
+    expect(store.getState().inventory.slots[0]).toMatchObject({
+      amount: 1,
+      item: { id: 'helmet' },
+    })
   })
 
   it('does nothing when the equipment slot is empty', () => {

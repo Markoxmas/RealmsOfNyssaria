@@ -5,16 +5,19 @@ import { equipmentEnchantmentExtracted } from '@/features/inventory/equipmentEnc
 import { equipmentGemExtracted } from '@/features/inventory/equipmentGemExtracted'
 import { equipmentGemInserted } from '@/features/inventory/equipmentGemInserted'
 import { createEmptyInventoryState } from '@/lib/inventory/createStarterInventoryState'
+import {
+  testEquipmentInstance,
+  testInventorySlot,
+} from '../../helpers/inventoryTestFixtures'
 
 describe('inventory equipment customization', () => {
   it('socketes a gem into equipment and consumes one gem from inventory', () => {
     const initial = { ...createEmptyInventoryState() }
     initial.slots[0] = {
-      itemId: 'sword',
+      item: testEquipmentInstance('sword', { gems: [], enchantment: 'savage-edge' }),
       amount: 1,
-      equipmentCustomization: { gems: [], enchantment: 'savage-edge' },
     }
-    initial.slots[1] = { itemId: 'garnet-of-strength', amount: 2 }
+    initial.slots[1] = testInventorySlot('garnet-of-strength', 2)
 
     const next = inventoryReducer(
       initial,
@@ -26,14 +29,17 @@ describe('inventory equipment customization', () => {
       }),
     )
 
-    expect(next.slots[0]?.equipmentCustomization?.gems).toEqual(['garnet-of-strength'])
+    expect(next.slots[0]?.item.type).toBe('equipment')
+    if (next.slots[0]?.item.type === 'equipment') {
+      expect(next.slots[0].item.gems).toEqual(['garnet-of-strength'])
+    }
     expect(next.slots[1]?.amount).toBe(1)
   })
 
   it('applies an enchantment and consumes one enchantment scroll', () => {
     const initial = { ...createEmptyInventoryState() }
-    initial.slots[0] = { itemId: 'bow', amount: 1 }
-    initial.slots[2] = { itemId: 'savage-edge', amount: 1 }
+    initial.slots[0] = testInventorySlot('bow', 1)
+    initial.slots[2] = testInventorySlot('savage-edge', 1)
 
     const next = inventoryReducer(
       initial,
@@ -45,19 +51,21 @@ describe('inventory equipment customization', () => {
       }),
     )
 
-    expect(next.slots[0]?.equipmentCustomization?.enchantment).toBe('savage-edge')
+    expect(next.slots[0]?.item.type).toBe('equipment')
+    if (next.slots[0]?.item.type === 'equipment') {
+      expect(next.slots[0].item.enchantment).toBe('savage-edge')
+    }
     expect(next.slots[2]).toBeNull()
   })
 
   it('extracts a socketed gem back into inventory', () => {
     const initial = { ...createEmptyInventoryState() }
     initial.slots[0] = {
-      itemId: 'sword',
-      amount: 1,
-      equipmentCustomization: {
+      item: testEquipmentInstance('sword', {
         gems: ['garnet-of-strength'],
         enchantment: 'savage-edge',
-      },
+      }),
+      amount: 1,
     }
 
     const next = inventoryReducer(
@@ -69,13 +77,16 @@ describe('inventory equipment customization', () => {
       }),
     )
 
-    expect(next.slots[0]?.equipmentCustomization?.gems).toEqual([])
-    expect(next.slots.some((slot) => slot?.itemId === 'garnet-of-strength')).toBe(true)
+    expect(next.slots[0]?.item.type).toBe('equipment')
+    if (next.slots[0]?.item.type === 'equipment') {
+      expect(next.slots[0].item.gems).toEqual([])
+    }
+    expect(next.slots.some((slot) => slot?.item.id === 'garnet-of-strength')).toBe(true)
   })
 
   it('extracts an enchantment back into inventory and clears it on the piece', () => {
     const initial = { ...createEmptyInventoryState() }
-    initial.slots[0] = { itemId: 'sword', amount: 1 }
+    initial.slots[0] = testInventorySlot('sword', 1)
 
     const next = inventoryReducer(
       initial,
@@ -85,7 +96,10 @@ describe('inventory equipment customization', () => {
       }),
     )
 
-    expect(next.slots[0]?.equipmentCustomization?.enchantment).toBe(null)
-    expect(next.slots.some((slot) => slot?.itemId === 'savage-edge')).toBe(true)
+    expect(next.slots[0]?.item.type).toBe('equipment')
+    if (next.slots[0]?.item.type === 'equipment') {
+      expect(next.slots[0].item.enchantment).toBeUndefined()
+    }
+    expect(next.slots.some((slot) => slot?.item.id === 'savage-edge')).toBe(true)
   })
 })

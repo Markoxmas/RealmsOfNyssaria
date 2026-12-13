@@ -13,6 +13,7 @@ import { craftUnitsCompleted } from '@/features/tasks/craftUnitsCompleted'
 import { gatherUnitsCompleted } from '@/features/tasks/gatherUnitsCompleted'
 import { inventorySlotCount } from '@/lib/inventory/inventorySlotCount'
 import type { InventorySlot } from '@/types/inventory/inventorySlot'
+import { testEquippedSlot } from '../../helpers/inventoryTestFixtures'
 
 type InventoryState = {
   slots: InventorySlot[]
@@ -28,7 +29,7 @@ function emptyInventoryState(): InventoryState {
 
 function itemAmountInSlots(slots: InventorySlot[], itemId: string): number {
   return slots.reduce(
-    (total, slot) => (slot?.itemId === itemId ? total + slot.amount : total),
+    (total, slot) => (slot?.item.id === itemId ? total + slot.amount : total),
     0,
   )
 }
@@ -64,7 +65,7 @@ describe('inventoryReducer', () => {
       state = inventoryReducer(state, inventoryItemsAdded({ itemId: 'helmet', amount: 1 }))
 
       expect(itemAmountInSlots(state.slots, 'palm-log')).toBe(12)
-      expect(state.slots.filter((slot) => slot?.itemId === 'palm-log')).toHaveLength(1)
+      expect(state.slots.filter((slot) => slot?.item.id === 'palm-log')).toHaveLength(1)
       expect(itemAmountInSlots(state.slots, 'ring')).toBe(1)
       expect(itemAmountInSlots(state.slots, 'helmet')).toBe(1)
       expect(occupiedSlotCount(state.slots)).toBe(3)
@@ -72,13 +73,13 @@ describe('inventoryReducer', () => {
 
     it('splits stackable items across slots when a single stack would exceed maxStack', () => {
       let state = emptyInventoryState()
-      state.slots[0] = { itemId: 'palm-log', amount: 9998 }
+      state = inventoryReducer(state, inventoryItemsAdded({ itemId: 'palm-log', amount: 9998 }))
 
       state = inventoryReducer(state, inventoryItemsAdded({ itemId: 'palm-log', amount: 5 }))
 
       expect(itemAmountInSlots(state.slots, 'palm-log')).toBe(10003)
-      expect(state.slots[0]).toEqual({ itemId: 'palm-log', amount: 9999 })
-      expect(state.slots[1]).toEqual({ itemId: 'palm-log', amount: 4 })
+      expect(state.slots[0]).toMatchObject({ amount: 9999, item: { id: 'palm-log' } })
+      expect(state.slots[1]).toMatchObject({ amount: 4, item: { id: 'palm-log' } })
     })
 
     it('does not add items when every inventory slot is already occupied', () => {
@@ -174,7 +175,7 @@ describe('inventoryReducer', () => {
       )
 
       expect(itemAmountInSlots(state.slots, 'palm-log')).toBe(10)
-      expect(state.slots.filter((slot) => slot?.itemId === 'palm-log')).toHaveLength(1)
+      expect(state.slots.filter((slot) => slot?.item.id === 'palm-log')).toHaveLength(1)
       expect(itemAmountInSlots(state.slots, 'helmet')).toBe(1)
       expect(itemAmountInSlots(state.slots, 'ring')).toBe(1)
     })
@@ -251,8 +252,8 @@ describe('inventoryReducer', () => {
         equipmentEquipped({
           slotId: 'head',
           inventorySlotIndex: 0,
-          itemId: 'helmet',
-          replacedItemId: null,
+          equipmentItem: testEquippedSlot('helmet').item,
+          replacedItem: null,
         }),
       )
 
@@ -269,7 +270,7 @@ describe('inventoryReducer', () => {
         state,
         equipmentUnequipped({
           slotId: 'head',
-          itemId: 'helmet',
+          equipmentItem: testEquippedSlot('helmet').item,
         }),
       )
 

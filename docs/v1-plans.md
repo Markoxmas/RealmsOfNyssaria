@@ -4,7 +4,7 @@ Realms of Nyssaria is an idle RPG: you have a character who travels a map, plans
 
 ## Engine and config
 
-The game is driven by a shared **engine** that accepts a **world config**. Rules for characters, spells, monsters, the map, locations, and what you can do where live in **YAML-based configs** (multiple files, since a full world gets large).
+The game is driven by a shared **engine** that accepts a **world config**. Rules for characters, combat skills, monsters, the map, locations, and what you can do where live in **YAML-based configs** (multiple files, since a full world gets large).
 
 - The engine defines what is possible in the game.
 - A config pack defines a concrete world: monsters, locations, art references, drop tables, and so on.
@@ -30,7 +30,7 @@ The game is driven by a shared **engine** that accepts a **world config**. Rules
 
 - Characters have a **level** (maximum level decided later).
 - **Classes** for v1: **warrior**, **mage**, **ranger**.
-- **Spells** for combat (class-appropriate).
+- **Combat skills** (class-appropriate): defined in config with **cooldowns**; **instant**, **cast**, and **channeled** skills; **buffs** and **debuffs** on character and monsters. Unattended fights use a configured **rotation / priority** so queued battles match playback. *(Not implemented yet—see [plans/005-combat-skills-system.md](plans/005-combat-skills-system.md).)*
 - **Gear** can be equipped; gemming and upgrading are part of the gear progression direction for v1.
 - **Inventory** holds items, materials, quest items, and unequipped gear.
 
@@ -40,14 +40,22 @@ Combat is resolved by the engine into a calculated sequence of events, then opti
 
 ### Encounter types
 
-- **Random spawn chain**: a sequence of monsters spawn one after another (can be only one monster).
+- **Monster fights** (map locations): the location lists **specific monsters**; you choose **which monster** and **how many** kills to queue. Each battle task repeats that same monster (not a random pick from the location pool). Combat damage and drops are still random.
 - **Dungeon**: a fixed chain of monsters you must defeat in order.
 - **Boss**: larger fights with a **respawn timer**; typically longer encounters.
 
+### Combat skills (v1 target)
+
+- Skills are **data-driven** (YAML), shared by classes and eventually monsters.
+- Effects include damage, healing, shields, and applying timed **buffs/debuffs** (stat changes, DoT, control—exact set TBD).
+- **Cooldowns** and cast/channel **time** affect when the next action can occur and how long fights take.
+- **Today:** combat is **basic attacks** only (no skill system). Implementation tracked in [plans/005-combat-skills-system.md](plans/005-combat-skills-system.md).
+
 ### Resolution and playback
 
-- Damage and battle outcomes are computed up front into an **array of actions**.
+- Damage and battle outcomes are computed up front into an **array of actions** (today: auto-attacks; later: skill events included).
 - If you watch the fight, actions carry **timestamps** that drive short animations.
+- **Combat feedback (v1 target):** while watching, show **floating damage and heal numbers** (MMORPG-style)—crits **larger and distinct**, damage taken vs dealt visually clear, blocks/heals styled separately. *(Not implemented yet—see [plans/006-combat-floating-feedback.md](plans/006-combat-floating-feedback.md).)*
 - You can watch, or let the fight finish while offline / unattended.
 - Results (loot, XP, quest progress) apply the same either way.
 
@@ -91,6 +99,7 @@ Entries fill in as you **unlock** content. Includes **search** so you can find e
 
 ## Related docs
 
+- [plans/](plans/) — planned refactors and improvements (not necessarily v1 scope)  
 - [architecture.md](architecture.md) — where engine/config, `src/lib/`, Redux, and UI live in the repo  
 - [tech-stack.md](tech-stack.md) — stack, Redux naming, tests, npm age policy  
 - [history/](history/) — chronological log of what was already implemented (use to gap-check v1)  

@@ -2,11 +2,12 @@ import { describe, expect, it } from 'vitest'
 import { getQuestAssignmentProgress } from '@/lib/quests/getQuestAssignmentProgress'
 import type { InventorySlot } from '@/types/inventory/inventorySlot'
 import type { QuestAssignment } from '@/types/quests/questAssignment'
+import { testInventorySlot } from '../../helpers/inventoryTestFixtures'
 
 describe('getQuestAssignmentProgress', () => {
   const slots: InventorySlot[] = [
-    { itemId: 'palm-log', amount: 12 },
-    { itemId: 'sand-bar', amount: 3 },
+    testInventorySlot('palm-log', 12),
+    testInventorySlot('sand-bar', 3),
   ]
 
   it('reads kill progress from quest entry kills map', () => {
@@ -20,7 +21,7 @@ describe('getQuestAssignmentProgress', () => {
     expect(
       getQuestAssignmentProgress({
         assignment,
-        entry: { status: 'active', killsByTargetId: { pirate: 4 } },
+        entry: { status: 'ongoing', killsByTargetId: { pirate: 4 } },
         slots,
       }),
     ).toBe(4)
@@ -35,6 +36,7 @@ describe('getQuestAssignmentProgress', () => {
           targetId: 'palm-log',
           amount: 20,
         },
+        entry: undefined,
         slots,
       }),
     ).toBe(12)
@@ -49,6 +51,7 @@ describe('getQuestAssignmentProgress', () => {
           targetId: 'sand-bar',
           amount: 5,
         },
+        entry: undefined,
         slots,
       }),
     ).toBe(3)

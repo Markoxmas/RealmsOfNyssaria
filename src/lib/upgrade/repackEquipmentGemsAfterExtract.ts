@@ -2,11 +2,10 @@ import { compactEquipmentGemSockets } from '@/lib/upgrade/compactEquipmentGemSoc
 import type { EquipmentItem } from '@/types/items/item'
 
 /** Removes the gem shown at `gemSlotIndex` and repacks remaining gems toward the start. */
-export function buildEquipmentGemSocketCustomizationAfterExtract(
-  baseItem: EquipmentItem,
-  currentGems: string[],
+export function repackEquipmentGemsAfterExtract(
+  equipmentItem: EquipmentItem,
   gemSlotIndex: number,
 ): string[] {
-  const compact = compactEquipmentGemSockets(currentGems, baseItem.gemSlots)
+  const compact = compactEquipmentGemSockets(equipmentItem.gems, equipmentItem.gemSlots)
   return compact.filter((_, index) => index !== gemSlotIndex)
 }

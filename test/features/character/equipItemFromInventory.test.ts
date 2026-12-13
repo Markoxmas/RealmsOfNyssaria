@@ -17,7 +17,7 @@ describe('equipItemFromInventory', () => {
       }),
     )
 
-    expect(store.getState().character.character.equipment.head).toEqual({ itemId: 'helmet' })
+    expect(store.getState().character.character.equipment.head?.item.id).toBe('helmet')
     expect(store.getState().inventory.slots[0]).toBeNull()
   })
 

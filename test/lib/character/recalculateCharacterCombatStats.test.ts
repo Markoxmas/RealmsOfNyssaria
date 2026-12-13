@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { createEmptyEquipment } from '@/lib/character/createEmptyEquipment'
 import { createInitialCharacter } from '@/lib/character/createInitialCharacter'
 import { recalculateCharacterCombatStats } from '@/lib/character/recalculateCharacterCombatStats'
+import { testEquippedSlot } from '../../helpers/inventoryTestFixtures'
 
 describe('recalculateCharacterCombatStats', () => {
   it('recomputes atk def and totalHp from attributes', () => {
@@ -19,7 +20,7 @@ describe('recalculateCharacterCombatStats', () => {
   it('applies socketed gem bonuses to combat stats when gear is equipped', () => {
     const character = createInitialCharacter()
     const equipment = createEmptyEquipment()
-    equipment.chest = { itemId: 'chest' }
+    equipment.chest = testEquippedSlot('chest')
 
     const equipped = recalculateCharacterCombatStats({
       ...character,
@@ -34,7 +35,7 @@ describe('recalculateCharacterCombatStats', () => {
   it('applies enchantment bonuses from equipped gear', () => {
     const character = createInitialCharacter()
     const equipment = createEmptyEquipment()
-    equipment.mainHand = { itemId: 'sword' }
+    equipment.mainHand = testEquippedSlot('sword')
 
     const equipped = recalculateCharacterCombatStats({
       ...character,

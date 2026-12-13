@@ -2,10 +2,11 @@ import { describe, expect, it } from 'vitest'
 import { defaultQuestsById } from '@/config/default/loaders/quests'
 import { canCreateQuestAssignmentTask } from '@/lib/quests/canCreateQuestAssignmentTask'
 import type { InventorySlot } from '@/types/inventory/inventorySlot'
+import { testInventorySlot } from '../../helpers/inventoryTestFixtures'
 
 const baseArgs = {
   entry: undefined,
-  slots: [{ itemId: 'sand-ore', amount: 10 }] as InventorySlot[],
+  slots: [testInventorySlot('sand-ore', 10)] as InventorySlot[],
   professionLevels: { woodcutting: 1, mining: 1, smithing: 1 },
   characterHp: 100,
 }
@@ -18,7 +19,7 @@ describe('canCreateQuestAssignmentTask', () => {
       canCreateQuestAssignmentTask({
         ...baseArgs,
         assignment,
-        slots: [{ itemId: 'palm-log', amount: 25 }],
+        slots: [testInventorySlot('palm-log', 25)],
       }),
     ).toBe(false)
   })

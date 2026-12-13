@@ -1,4 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit'
+import { cloneItem } from '@/lib/items/cloneItem'
 import { characterCombatSynced } from '@/features/character/characterCombatSynced'
 import { equipmentEquipped } from '@/features/character/equipmentEquipped'
 import { equipmentUnequipped } from '@/features/character/equipmentUnequipped'
@@ -26,8 +27,7 @@ const characterSlice = createSlice({
       const previousTotalHp = state.character.totalHp
 
       state.character.equipment[action.payload.slotId] = {
-        itemId: action.payload.itemId,
-        equipmentCustomization: action.payload.equipmentCustomization,
+        item: cloneItem(action.payload.equipmentItem) as typeof action.payload.equipmentItem,
       }
 
       state.character = recalculateCharacterCombatStats(state.character)
@@ -42,7 +42,7 @@ const characterSlice = createSlice({
     })
     builder.addCase(equipmentUnequipped, (state, action) => {
       const equipped = state.character.equipment[action.payload.slotId]
-      if (!equipped || equipped.itemId !== action.payload.itemId) {
+      if (!equipped || equipped.item.id !== action.payload.equipmentItem.id) {
         return
       }
 

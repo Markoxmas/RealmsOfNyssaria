@@ -1,9 +1,7 @@
-import type { EquipmentInstanceCustomization } from '@/types/inventory/equipmentInstanceCustomization'
+import type { Item } from '@/types/items/item'
 
-/** Occupied inventory slot holding a stack of one item. */
+/** Occupied inventory slot holding a stack of one runtime item instance. */
 export type InventoryFilledSlot = {
-  itemId: string
+  item: Item
   amount: number
-  /** Per-piece sockets and enchantment when this stack is equipment (amount is always 1). */
-  equipmentCustomization?: EquipmentInstanceCustomization
 }

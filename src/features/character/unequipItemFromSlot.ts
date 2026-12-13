@@ -13,8 +13,7 @@ export function unequipItemFromSlot(slotId: EquipmentSlotId): AppThunk {
     dispatch(
       equipmentUnequipped({
         slotId,
-        itemId: equipped.itemId,
-        equipmentCustomization: equipped.equipmentCustomization,
+        equipmentItem: equipped.item,
       }),
     )
   }

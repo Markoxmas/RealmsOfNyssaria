@@ -1,10 +1,9 @@
 import { createAction } from '@reduxjs/toolkit'
 import type { EquipmentSlotId } from '@/types/character/equipmentSlotId'
-import type { EquipmentInstanceCustomization } from '@/types/inventory/equipmentInstanceCustomization'
+import type { EquipmentItem } from '@/types/items/item'
 
-/** Fired when the player removes an item from a character equipment slot back to inventory. */
+/** Fired when the player returns an equipped item to inventory. */
 export const equipmentUnequipped = createAction<{
   slotId: EquipmentSlotId
-  itemId: string
-  equipmentCustomization?: EquipmentInstanceCustomization
+  equipmentItem: EquipmentItem
 }>('character/equipmentUnequipped')

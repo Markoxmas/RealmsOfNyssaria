@@ -3,7 +3,6 @@ import { useAppDispatch, useAppSelector } from '@/app/hooks'
 import { UpgradeMaterialCandidateCell } from '@/components/upgrade/UpgradeMaterialCandidateCell'
 import { UpgradeMaterialTabBar } from '@/components/upgrade/UpgradeMaterialTabBar'
 import { upgradeActionButtonClassName } from '@/components/upgrade/upgradeActionButtonClassName'
-import { defaultItemsById } from '@/config/default/loaders/items'
 import { selectInventorySlots } from '@/features/inventory/inventorySlice'
 import { enchantUpgradeEquipment } from '@/features/upgrade/enchantUpgradeEquipment'
 import { extractEnchantmentFromUpgradeEquipment } from '@/features/upgrade/extractEnchantmentFromUpgradeEquipment'
@@ -34,21 +33,13 @@ export function UpgradeMaterialsPanel({
   const [activeTab, setActiveTab] = useState<UpgradeMaterialTabId>('gems')
   const [selectedMaterialSlotIndex, setSelectedMaterialSlotIndex] = useState<number | null>(null)
 
-  const equipmentSlot = slots[equipmentEntry.inventorySlotIndex]
-  const baseItem = defaultItemsById[equipmentEntry.itemId]
-  const baseEquipment = baseItem?.type === 'equipment' ? baseItem : null
+  const equipmentItem = equipmentEntry.item
 
-  const gemEntries = useMemo(
-    () => getGemInventoryEntries(slots, defaultItemsById),
-    [slots],
+  const gemEntries = useMemo(() => getGemInventoryEntries(slots), [slots])
+  const enchantmentEntries = useMemo(
+    () => getEnchantmentInventoryEntries(slots, equipmentItem.subtype),
+    [equipmentItem.subtype, slots],
   )
-  const enchantmentEntries = useMemo(() => {
-    if (!baseEquipment) {
-      return []
-    }
-
-    return getEnchantmentInventoryEntries(slots, defaultItemsById, baseEquipment.subtype)
-  }, [baseEquipment, slots])
 
   const selectedGemEntry =
     activeTab === 'gems' && selectedMaterialSlotIndex !== null
@@ -62,20 +53,11 @@ export function UpgradeMaterialsPanel({
       : undefined
 
   const canInsert =
-    baseEquipment !== null &&
-    equipmentSlot !== null &&
-    selectedGemEntry !== undefined &&
-    canInsertGemIntoEquipment(baseEquipment, equipmentSlot.equipmentCustomization)
+    selectedGemEntry !== undefined && canInsertGemIntoEquipment(equipmentItem)
 
   const canEnchant =
-    baseEquipment !== null &&
-    equipmentSlot !== null &&
     selectedEnchantmentEntry !== undefined &&
-    canEnchantEquipmentWith(
-      baseEquipment,
-      equipmentSlot.equipmentCustomization,
-      selectedEnchantmentEntry.item,
-    )
+    canEnchantEquipmentWith(equipmentItem, selectedEnchantmentEntry.item)
 
   const canExtract = canExtractUpgradeSelection(equipmentEntry.item, extractSelection)
 

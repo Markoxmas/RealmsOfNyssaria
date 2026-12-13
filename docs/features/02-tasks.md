@@ -24,6 +24,7 @@ Routes: `/tasks`, `/tasks/:taskId/battle` (live battle view for combat tasks).
 
 ## Battle tasks (monsters)
 
+- Each task fights the **monster type and kill count** the user chose on the location screen (not a random monster from that place).
 - User sees kill count progress and countdown until the simulated fights finish.
 - User can **open the battle view** while the task is running (link from the task row).
 - When complete, user opens a **loot modal** to collect **gold and item drops** into inventory.

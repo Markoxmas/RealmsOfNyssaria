@@ -1,6 +1,4 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
-import { defaultItemsById } from '@/config/default/loaders/items'
-import { resolveInventorySlotItem } from '@/lib/inventory/resolveInventorySlotItem'
 import type { EquipmentInventoryEntry } from '@/types/inventory/equipmentInventoryEntry'
 import type { InventorySlot } from '@/types/inventory/inventorySlot'
 
@@ -46,20 +44,15 @@ export function selectUpgradeSelectedEquipmentEntry(state: {
   }
 
   const slot = state.inventory.slots[slotIndex]
-  if (!slot || slot.amount < 1) {
-    return null
-  }
-
-  const item = resolveInventorySlotItem(slot, defaultItemsById)
-  if (!item || item.type !== 'equipment') {
+  if (!slot || slot.amount < 1 || slot.item.type !== 'equipment') {
     return null
   }
 
   return {
     inventorySlotIndex: slotIndex,
-    itemId: slot.itemId,
+    itemId: slot.item.id,
     amount: slot.amount,
-    item,
+    item: slot.item,
   }
 }
 

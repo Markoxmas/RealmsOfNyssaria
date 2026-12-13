@@ -15,6 +15,7 @@ import { expRequiredForLevel } from '@/lib/character/expRequiredForLevel'
 import { inventoryItemsAdded } from '@/features/inventory/inventorySlice'
 import type { EquipmentSlotId } from '@/types/character/equipmentSlotId'
 import { createCharacterTestStore, runAppThunk } from '../../helpers/createCharacterTestStore'
+import { testEquippedSlot } from '../../helpers/inventoryTestFixtures'
 
 function characterState() {
   return {
@@ -34,12 +35,12 @@ describe('characterReducer', () => {
         equipmentEquipped({
           slotId: 'head',
           inventorySlotIndex: 0,
-          itemId: 'helmet',
-          replacedItemId: null,
+          equipmentItem: testEquippedSlot('helmet').item,
+          replacedItem: null,
         }),
       )
 
-      expect(next.character.equipment.head).toEqual({ itemId: 'helmet' })
+      expect(next.character.equipment.head?.item.id).toBe('helmet')
       expect(next.character.totalHp).toBeGreaterThan(baseTotalHp)
       expect(next.character.atk).toBeGreaterThan(baseAtk)
     })
@@ -51,8 +52,8 @@ describe('characterReducer', () => {
         equipmentEquipped({
           slotId: 'ring1',
           inventorySlotIndex: 0,
-          itemId: 'ring',
-          replacedItemId: null,
+          equipmentItem: testEquippedSlot('ring').item,
+          replacedItem: null,
         }),
       )
 
@@ -61,12 +62,12 @@ describe('characterReducer', () => {
         equipmentEquipped({
           slotId: 'ring1',
           inventorySlotIndex: 1,
-          itemId: 'veteran-ring',
-          replacedItemId: 'ring',
+          equipmentItem: testEquippedSlot('veteran-ring').item,
+          replacedItem: testEquippedSlot('ring').item,
         }),
       )
 
-      expect(next.character.equipment.ring1).toEqual({ itemId: 'veteran-ring' })
+      expect(next.character.equipment.ring1?.item.id).toBe('veteran-ring')
       expect(next.character.atk).toBeGreaterThan(state.character.atk)
     })
 
@@ -97,15 +98,15 @@ describe('characterReducer', () => {
           equipmentEquipped({
             slotId,
             inventorySlotIndex,
-            itemId: itemBySlot[slotId],
-            replacedItemId: null,
+            equipmentItem: testEquippedSlot(itemBySlot[slotId]).item,
+            replacedItem: null,
           }),
         )
         inventorySlotIndex += 1
       }
 
       for (const slotId of equipmentSlotIds) {
-        expect(state.character.equipment[slotId]).toEqual({ itemId: itemBySlot[slotId] })
+        expect(state.character.equipment[slotId]?.item.id).toBe(itemBySlot[slotId])
       }
       expect(state.character.totalHp).toBeGreaterThan(baseTotalHp)
     })
@@ -172,8 +173,8 @@ describe('characterReducer', () => {
         equipmentEquipped({
           slotId: 'head',
           inventorySlotIndex: 0,
-          itemId: 'helmet',
-          replacedItemId: null,
+          equipmentItem: testEquippedSlot('helmet').item,
+          replacedItem: null,
         }),
       )
       const equippedTotalHp = state.character.totalHp
@@ -182,7 +183,7 @@ describe('characterReducer', () => {
         state,
         equipmentUnequipped({
           slotId: 'head',
-          itemId: 'helmet',
+          equipmentItem: testEquippedSlot('helmet').item,
         }),
       )
 

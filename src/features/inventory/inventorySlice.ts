@@ -18,14 +18,14 @@ import { equipmentEnchanted } from '@/features/inventory/equipmentEnchanted'
 import { equipmentEnchantmentExtracted } from '@/features/inventory/equipmentEnchantmentExtracted'
 import { equipmentGemExtracted } from '@/features/inventory/equipmentGemExtracted'
 import { equipmentGemInserted } from '@/features/inventory/equipmentGemInserted'
-import { getEffectiveEquipmentCustomization } from '@/lib/items/getEffectiveEquipmentCustomization'
-import { buildEquipmentGemSocketCustomizationAfterExtract } from '@/lib/upgrade/buildEquipmentGemSocketCustomizationAfterExtract'
+import { cloneItem } from '@/lib/items/cloneItem'
+import { instantiateItemFromTemplate } from '@/lib/items/instantiateItemFromTemplate'
 import { compactEquipmentGemSockets } from '@/lib/upgrade/compactEquipmentGemSockets'
-import { storedEquipmentEnchantmentCustomization } from '@/lib/upgrade/storedEquipmentEnchantmentCustomization'
+import { repackEquipmentGemsAfterExtract } from '@/lib/upgrade/repackEquipmentGemsAfterExtract'
 import { removeAmountFromSlot } from '@/lib/inventory/removeAmountFromSlot'
 import { removeItemsFromSlots } from '@/lib/inventory/removeItemsFromSlots'
-import type { EquipmentInstanceCustomization } from '@/types/inventory/equipmentInstanceCustomization'
 import type { InventorySlot } from '@/types/inventory/inventorySlot'
+import type { EquipmentItem, Item } from '@/types/items/item'
 
 type InventoryState = {
   slots: InventorySlot[]
@@ -41,26 +41,50 @@ const initialState: InventoryState = starterInventoryEnabled
   ? createStarterInventoryState()
   : createEmptyInventoryState()
 
-function placeItems(
-  state: InventoryState,
-  itemId: string,
-  amount: number,
-  equipmentCustomization?: EquipmentInstanceCustomization,
-) {
-  const item = defaultItemsById[itemId]
+function placeItemTemplate(state: InventoryState, itemId: string, amount: number) {
+  const item = instantiateItemFromTemplate(itemId, defaultItemsById)
   if (!item || amount <= 0) {
     return
   }
 
   const result = addItemsToSlots({
     slots: state.slots,
-    itemId,
+    item,
     amount,
     maxStack: getItemMaxStack(item),
-    equipmentCustomization,
   })
 
   state.slots = result.slots
+}
+
+function placeRuntimeItem(state: InventoryState, item: Item, amount: number) {
+  if (amount <= 0) {
+    return
+  }
+
+  const result = addItemsToSlots({
+    slots: state.slots,
+    item: cloneItem(item),
+    amount,
+    maxStack: getItemMaxStack(item),
+  })
+
+  state.slots = result.slots
+}
+
+function updateEquipmentSlotItem(
+  slots: InventorySlot[],
+  slotIndex: number,
+  nextItem: EquipmentItem,
+): InventorySlot[] {
+  const current = slots[slotIndex]
+  if (!current || current.amount < 1) {
+    return slots
+  }
+
+  return slots.map((slot, index) =>
+    index === slotIndex ? { item: cloneItem(nextItem), amount: current.amount } : slot,
+  )
 }
 
 function applyEquipmentGemInserted(state: InventoryState, payload: {
@@ -72,23 +96,16 @@ function applyEquipmentGemInserted(state: InventoryState, payload: {
   const equipmentSlot = state.slots[payload.equipmentInventorySlotIndex]
   if (
     !equipmentSlot ||
-    equipmentSlot.itemId !== payload.equipmentItemId ||
-    equipmentSlot.amount < 1
+    equipmentSlot.item.id !== payload.equipmentItemId ||
+    equipmentSlot.amount < 1 ||
+    equipmentSlot.item.type !== 'equipment'
   ) {
     return
   }
 
-  const baseItem = defaultItemsById[payload.equipmentItemId]
-  if (!baseItem || baseItem.type !== 'equipment') {
-    return
-  }
-
-  const effective = getEffectiveEquipmentCustomization(
-    baseItem,
-    equipmentSlot.equipmentCustomization,
-  )
-  const compactGems = compactEquipmentGemSockets(effective.gems, baseItem.gemSlots)
-  if (compactGems.length >= baseItem.gemSlots) {
+  const equipmentItem = equipmentSlot.item
+  const compactGems = compactEquipmentGemSockets(equipmentItem.gems, equipmentItem.gemSlots)
+  if (compactGems.length >= equipmentItem.gemSlots) {
     return
   }
 
@@ -102,23 +119,10 @@ function applyEquipmentGemInserted(state: InventoryState, payload: {
     return
   }
 
-  state.slots = gemRemoval.slots
-  const target = state.slots[payload.equipmentInventorySlotIndex]
-  if (!target) {
-    return
-  }
-
-  state.slots[payload.equipmentInventorySlotIndex] = {
-    itemId: target.itemId,
-    amount: target.amount,
-    equipmentCustomization: {
-      gems: [...compactGems, payload.gemId],
-      enchantment: storedEquipmentEnchantmentCustomization(
-        equipmentSlot.equipmentCustomization,
-        effective.enchantment,
-      ),
-    },
-  }
+  state.slots = updateEquipmentSlotItem(gemRemoval.slots, payload.equipmentInventorySlotIndex, {
+    ...equipmentItem,
+    gems: [...compactGems, payload.gemId],
+  })
 }
 
 function applyEquipmentEnchanted(state: InventoryState, payload: {
@@ -130,29 +134,20 @@ function applyEquipmentEnchanted(state: InventoryState, payload: {
   const equipmentSlot = state.slots[payload.equipmentInventorySlotIndex]
   if (
     !equipmentSlot ||
-    equipmentSlot.itemId !== payload.equipmentItemId ||
-    equipmentSlot.amount < 1
+    equipmentSlot.item.id !== payload.equipmentItemId ||
+    equipmentSlot.amount < 1 ||
+    equipmentSlot.item.type !== 'equipment'
   ) {
     return
   }
 
-  const baseItem = defaultItemsById[payload.equipmentItemId]
   const enchantmentItem = defaultItemsById[payload.enchantmentId]
   if (
-    !baseItem ||
-    baseItem.type !== 'equipment' ||
     !enchantmentItem ||
     enchantmentItem.type !== 'enchantment' ||
-    !enchantmentItem.equipment.includes(baseItem.subtype)
+    !enchantmentItem.equipment.includes(equipmentSlot.item.subtype) ||
+    equipmentSlot.item.enchantment !== undefined
   ) {
-    return
-  }
-
-  const effective = getEffectiveEquipmentCustomization(
-    baseItem,
-    equipmentSlot.equipmentCustomization,
-  )
-  if (effective.enchantment !== undefined) {
     return
   }
 
@@ -166,20 +161,14 @@ function applyEquipmentEnchanted(state: InventoryState, payload: {
     return
   }
 
-  state.slots = enchantRemoval.slots
-  const target = state.slots[payload.equipmentInventorySlotIndex]
-  if (!target) {
-    return
-  }
-
-  state.slots[payload.equipmentInventorySlotIndex] = {
-    itemId: target.itemId,
-    amount: target.amount,
-    equipmentCustomization: {
-      gems: effective.gems,
+  state.slots = updateEquipmentSlotItem(
+    enchantRemoval.slots,
+    payload.equipmentInventorySlotIndex,
+    {
+      ...equipmentSlot.item,
       enchantment: payload.enchantmentId,
     },
-  }
+  )
 }
 
 function applyEquipmentGemExtracted(
@@ -193,49 +182,27 @@ function applyEquipmentGemExtracted(
   const equipmentSlot = state.slots[payload.equipmentInventorySlotIndex]
   if (
     !equipmentSlot ||
-    equipmentSlot.itemId !== payload.equipmentItemId ||
-    equipmentSlot.amount < 1
+    equipmentSlot.item.id !== payload.equipmentItemId ||
+    equipmentSlot.amount < 1 ||
+    equipmentSlot.item.type !== 'equipment'
   ) {
     return
   }
 
-  const baseItem = defaultItemsById[payload.equipmentItemId]
-  if (!baseItem || baseItem.type !== 'equipment') {
-    return
-  }
-
-  const effective = getEffectiveEquipmentCustomization(
-    baseItem,
-    equipmentSlot.equipmentCustomization,
-  )
-  const gemId = effective.gems[payload.gemSlotIndex]
+  const equipmentItem = equipmentSlot.item
+  const compactGems = compactEquipmentGemSockets(equipmentItem.gems, equipmentItem.gemSlots)
+  const gemId = compactGems[payload.gemSlotIndex]
   const gemItem = gemId ? defaultItemsById[gemId] : undefined
   if (!gemId || !gemItem || gemItem.type !== 'gem') {
     return
   }
 
-  placeItems(state, gemId, 1)
+  placeItemTemplate(state, gemId, 1)
 
-  const target = state.slots[payload.equipmentInventorySlotIndex]
-  if (!target) {
-    return
-  }
-
-  state.slots[payload.equipmentInventorySlotIndex] = {
-    itemId: target.itemId,
-    amount: target.amount,
-    equipmentCustomization: {
-      gems: buildEquipmentGemSocketCustomizationAfterExtract(
-        baseItem,
-        effective.gems,
-        payload.gemSlotIndex,
-      ),
-      enchantment: storedEquipmentEnchantmentCustomization(
-        equipmentSlot.equipmentCustomization,
-        effective.enchantment,
-      ),
-    },
-  }
+  state.slots = updateEquipmentSlotItem(state.slots, payload.equipmentInventorySlotIndex, {
+    ...equipmentItem,
+    gems: repackEquipmentGemsAfterExtract(equipmentItem, payload.gemSlotIndex),
+  })
 }
 
 function applyEquipmentEnchantmentExtracted(
@@ -248,45 +215,29 @@ function applyEquipmentEnchantmentExtracted(
   const equipmentSlot = state.slots[payload.equipmentInventorySlotIndex]
   if (
     !equipmentSlot ||
-    equipmentSlot.itemId !== payload.equipmentItemId ||
-    equipmentSlot.amount < 1
+    equipmentSlot.item.id !== payload.equipmentItemId ||
+    equipmentSlot.amount < 1 ||
+    equipmentSlot.item.type !== 'equipment'
   ) {
     return
   }
 
-  const baseItem = defaultItemsById[payload.equipmentItemId]
-  if (!baseItem || baseItem.type !== 'equipment') {
+  const equipmentItem = equipmentSlot.item
+  if (equipmentItem.enchantment === undefined) {
     return
   }
 
-  const effective = getEffectiveEquipmentCustomization(
-    baseItem,
-    equipmentSlot.equipmentCustomization,
-  )
-  if (effective.enchantment === undefined) {
-    return
-  }
-
-  const enchantmentItem = defaultItemsById[effective.enchantment]
+  const enchantmentItem = defaultItemsById[equipmentItem.enchantment]
   if (!enchantmentItem || enchantmentItem.type !== 'enchantment') {
     return
   }
 
-  placeItems(state, effective.enchantment, 1)
+  placeItemTemplate(state, equipmentItem.enchantment, 1)
 
-  const target = state.slots[payload.equipmentInventorySlotIndex]
-  if (!target) {
-    return
-  }
-
-  state.slots[payload.equipmentInventorySlotIndex] = {
-    itemId: target.itemId,
-    amount: target.amount,
-    equipmentCustomization: {
-      gems: effective.gems,
-      enchantment: null,
-    },
-  }
+  state.slots = updateEquipmentSlotItem(state.slots, payload.equipmentInventorySlotIndex, {
+    ...equipmentItem,
+    enchantment: undefined,
+  })
 }
 
 const inventorySlice = createSlice({
@@ -294,12 +245,12 @@ const inventorySlice = createSlice({
   initialState,
   reducers: {
     inventoryItemsAdded(state, action: PayloadAction<InventoryItemsAddedPayload>) {
-      placeItems(state, action.payload.itemId, action.payload.amount)
+      placeItemTemplate(state, action.payload.itemId, action.payload.amount)
     },
   },
   extraReducers: (builder) => {
     builder.addCase(gatherUnitsCompleted, (state, action) => {
-      placeItems(state, action.payload.itemId, action.payload.amount)
+      placeItemTemplate(state, action.payload.itemId, action.payload.amount)
     })
     builder.addCase(craftUnitsCompleted, (state, action) => {
       let slots = state.slots
@@ -317,12 +268,12 @@ const inventorySlice = createSlice({
       state.slots = slots
 
       for (const output of action.payload.outputs) {
-        placeItems(state, output.id, output.amount)
+        placeItemTemplate(state, output.id, output.amount)
       }
     })
     builder.addCase(battleKillsCompleted, (state, action) => {
       for (const drop of action.payload.questItems) {
-        placeItems(state, drop.itemId, drop.amount)
+        placeItemTemplate(state, drop.itemId, drop.amount)
       }
     })
     builder.addCase(battleLootCollected, (state, action) => {
@@ -331,7 +282,7 @@ const inventorySlice = createSlice({
       }
 
       for (const drop of action.payload.items) {
-        placeItems(state, drop.itemId, drop.amount)
+        placeItemTemplate(state, drop.itemId, drop.amount)
       }
     })
     builder.addCase(questCompleted, (state, action) => {
@@ -350,15 +301,15 @@ const inventorySlice = createSlice({
       state.slots = slots
 
       for (const reward of action.payload.rewards) {
-        placeItems(state, reward.id, reward.amount)
+        placeItemTemplate(state, reward.id, reward.amount)
       }
     })
     builder.addCase(equipmentEquipped, (state, action) => {
-      const { inventorySlotIndex, itemId, replacedItemId } = action.payload
+      const { inventorySlotIndex, equipmentItem, replacedItem } = action.payload
       const removal = removeAmountFromSlot({
         slots: state.slots,
         slotIndex: inventorySlotIndex,
-        itemId,
+        itemId: equipmentItem.id,
         amount: 1,
       })
 
@@ -368,12 +319,12 @@ const inventorySlice = createSlice({
 
       state.slots = removal.slots
 
-      if (replacedItemId) {
-        placeItems(state, replacedItemId, 1, action.payload.replacedEquipmentCustomization)
+      if (replacedItem) {
+        placeRuntimeItem(state, replacedItem, 1)
       }
     })
     builder.addCase(equipmentUnequipped, (state, action) => {
-      placeItems(state, action.payload.itemId, 1, action.payload.equipmentCustomization)
+      placeRuntimeItem(state, action.payload.equipmentItem, 1)
     })
     builder.addCase(equipmentGemInserted, (state, action) => {
       applyEquipmentGemInserted(state, action.payload)

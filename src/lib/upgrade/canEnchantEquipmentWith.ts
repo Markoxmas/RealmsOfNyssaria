@@ -1,16 +1,12 @@
-import { getEffectiveEquipmentCustomization } from '@/lib/items/getEffectiveEquipmentCustomization'
-import type { EquipmentInstanceCustomization } from '@/types/inventory/equipmentInstanceCustomization'
 import type { EnchantmentItem, EquipmentItem } from '@/types/items/item'
 
 export function canEnchantEquipmentWith(
-  baseItem: EquipmentItem,
-  customization: EquipmentInstanceCustomization | undefined,
+  equipmentItem: EquipmentItem,
   enchantmentItem: EnchantmentItem,
 ): boolean {
-  if (!enchantmentItem.equipment.includes(baseItem.subtype)) {
+  if (!enchantmentItem.equipment.includes(equipmentItem.subtype)) {
     return false
   }
 
-  const effective = getEffectiveEquipmentCustomization(baseItem, customization)
-  return effective.enchantment === undefined
+  return equipmentItem.enchantment === undefined
 }
