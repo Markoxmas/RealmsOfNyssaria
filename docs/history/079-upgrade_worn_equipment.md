@@ -1,6 +1,6 @@
 # 079 — Let Upgrade work on worn equipment
 
-**Commit:** · Sun Dec 13, 2026 · *Let Upgrade choose worn gear and refresh character combat stats.*
+**Commit:** `6ba53b0` · Sun Dec 13, 2026 · *Let Upgrade choose worn gear and refresh character combat stats.*
 
 ## What was done
 
