@@ -1,7 +1,12 @@
 import type { AppThunk } from '@/app/store'
 import { deferredCombatLootGranted } from '@/features/tasks/deferredCombatLootGranted'
 import { flushTaskProgressToNow } from '@/features/tasks/flushTaskProgressToNow'
-import { taskCancelled } from '@/features/tasks/taskCancelled'
+import { characterMapLocationUpdated } from '@/features/character/characterMapLocationUpdated'
+import { taskCancellationApplied } from '@/features/tasks/taskCancellationApplied'
+import {
+  applyTaskCancellationToQueue,
+  didCharacterMapLocationChange,
+} from '@/lib/tasks/applyTaskCancellationToQueue'
 import { getCombatDeferredRewardsForKills } from '@/lib/tasks/getCombatDeferredRewardsForKills'
 import { getPartialTaskCompletionRewards } from '@/lib/tasks/getPartialTaskCompletionRewards'
 import { isTaskInProgress } from '@/lib/tasks/isTaskInProgress'
@@ -24,6 +29,10 @@ export function cancelQueuedTask(taskId: string): AppThunk<CancelQueuedTaskResul
       return { showRewardsSummary: false, rewards: null }
     }
 
+    if (task.kind === 'travel') {
+      return { showRewardsSummary: false, rewards: null }
+    }
+
     const showRewardsSummary = isTaskInProgress(task, cancelledAt)
 
     if (
@@ -38,11 +47,35 @@ export function cancelQueuedTask(taskId: string): AppThunk<CancelQueuedTaskResul
 
     const rewards = showRewardsSummary ? getPartialTaskCompletionRewards(task) : null
 
+    const character = getState().character.character
+    const cancellation = applyTaskCancellationToQueue({
+      items: [...getState().tasks.items],
+      cancelTaskId: taskId,
+      nowMs: cancelledAt,
+      characterMapLocation: character.mapLocation,
+      travelSpeed: character.travelSpeed,
+      createId: () => crypto.randomUUID(),
+    })
+
+    if (!cancellation) {
+      return { showRewardsSummary: false, rewards: null }
+    }
+
+    if (
+      didCharacterMapLocationChange(character.mapLocation, cancellation.characterMapLocation)
+    ) {
+      dispatch(characterMapLocationUpdated(cancellation.characterMapLocation))
+    }
+
     dispatch(
-      taskCancelled({
-        taskId,
+      taskCancellationApplied({
+        items: cancellation.items,
         cancelledAt,
-        character: getState().character.character,
+        character: {
+          ...character,
+          mapLocation: cancellation.characterMapLocation,
+        },
+        rescheduleFromIndex: cancellation.rescheduleFromIndex,
       }),
     )
 

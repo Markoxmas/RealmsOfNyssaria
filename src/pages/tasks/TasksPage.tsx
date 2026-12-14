@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
-import { useAppSelector } from '@/app/hooks'
+import { useAppDispatch, useAppSelector } from '@/app/hooks'
+import { flushTaskProgressToNow } from '@/features/tasks/flushTaskProgressToNow'
+import { useAnimationFrameNow } from '@/hooks/useAnimationFrameNow'
 import { CollectAllCompletedTasksButton } from '@/components/tasks/CollectAllCompletedTasksButton'
 import { TaskCompletionRewardsModal } from '@/components/tasks/TaskCompletionRewardsModal'
 import { TaskQueueItem } from '@/components/tasks/TaskQueueItem'
@@ -7,25 +9,21 @@ import { selectTasks } from '@/features/tasks/tasksSlice'
 import type { TaskCancelRewardsSummary } from '@/types/tasks/taskCancelRewardsSummary'
 
 export function TasksPage() {
+  const dispatch = useAppDispatch()
   const tasks = useAppSelector(selectTasks)
-  const [nowMs, setNowMs] = useState(() => Date.now())
+  const nowMs = useAnimationFrameNow()
   const [cancelRewardsSummary, setCancelRewardsSummary] =
     useState<TaskCancelRewardsSummary | null>(null)
 
   useEffect(() => {
-    let frameId = 0
-
-    function tick() {
-      setNowMs(Date.now())
-      frameId = window.requestAnimationFrame(tick)
-    }
-
-    frameId = window.requestAnimationFrame(tick)
+    const intervalId = window.setInterval(() => {
+      dispatch(flushTaskProgressToNow(Date.now()))
+    }, 1000)
 
     return () => {
-      window.cancelAnimationFrame(frameId)
+      window.clearInterval(intervalId)
     }
-  }, [])
+  }, [dispatch])
 
   return (
     <section className="mx-auto flex w-full max-w-2xl flex-col gap-5">

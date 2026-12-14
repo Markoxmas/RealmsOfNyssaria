@@ -3,6 +3,9 @@ export type TravelTask = {
   kind: 'travel'
   id: string
   destinationPlaceName: string
+  fromPartId: string
+  fromRow: number
+  fromCol: number
   toPartId: string
   toRow: number
   toCol: number

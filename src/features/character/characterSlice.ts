@@ -9,6 +9,7 @@ import { equipmentGemExtracted } from '@/features/inventory/equipmentGemExtracte
 import { equipmentGemInserted } from '@/features/inventory/equipmentGemInserted'
 import { questCompleted } from '@/features/quests/questCompleted'
 import { battleKillsCompleted } from '@/features/tasks/battleKillsCompleted'
+import { characterMapLocationUpdated } from '@/features/character/characterMapLocationUpdated'
 import { travelArrived } from '@/features/tasks/travelArrived'
 import { applyCharacterExpGain } from '@/lib/character/applyCharacterExpGain'
 import { applyCharacterWornEquipmentItem } from '@/lib/character/applyCharacterWornEquipmentItem'
@@ -175,6 +176,9 @@ const characterSlice = createSlice({
     })
     builder.addCase(travelArrived, (state, action) => {
       state.character.mapLocation = action.payload.mapLocation
+    })
+    builder.addCase(characterMapLocationUpdated, (state, action) => {
+      state.character.mapLocation = action.payload
     })
   },
 })

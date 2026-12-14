@@ -3,7 +3,7 @@ import { battleKillsCompleted } from '@/features/tasks/battleKillsCompleted'
 import { battleLootCollected } from '@/features/tasks/battleLootCollected'
 import { craftUnitsCompleted } from '@/features/tasks/craftUnitsCompleted'
 import { gatherUnitsCompleted } from '@/features/tasks/gatherUnitsCompleted'
-import { taskCancelled } from '@/features/tasks/taskCancelled'
+import { taskCancellationApplied } from '@/features/tasks/taskCancellationApplied'
 import { travelArrived } from '@/features/tasks/travelArrived'
 import {
   appendTravelBeforeActivity,
@@ -406,16 +406,11 @@ const tasksSlice = createSlice({
 
       task.grantedArrival = true
     })
-    builder.addCase(taskCancelled, (state, action) => {
-      const index = state.items.findIndex((task) => task.id === action.payload.taskId)
-      if (index === -1) {
-        return
-      }
-
-      state.items.splice(index, 1)
+    builder.addCase(taskCancellationApplied, (state, action) => {
+      state.items = action.payload.items
       rescheduleQueueFromIndex({
         items: state.items,
-        fromIndex: index,
+        fromIndex: action.payload.rescheduleFromIndex,
         queueResumeAt: action.payload.cancelledAt,
         character: action.payload.character,
         nowMs: action.payload.cancelledAt,

@@ -14,7 +14,8 @@ import { battleKillsCompleted } from '@/features/tasks/battleKillsCompleted'
 import { battleLootCollected } from '@/features/tasks/battleLootCollected'
 import { craftUnitsCompleted } from '@/features/tasks/craftUnitsCompleted'
 import { gatherUnitsCompleted } from '@/features/tasks/gatherUnitsCompleted'
-import { taskCancelled } from '@/features/tasks/taskCancelled'
+import { taskCancellationApplied } from '@/features/tasks/taskCancellationApplied'
+import { applyTaskCancellationToQueue } from '@/lib/tasks/applyTaskCancellationToQueue'
 import { getDungeonTotalFights } from '@/lib/dungeons/getDungeonTotalFights'
 import { monsterToBattleCombatant } from '@/lib/battle/monsterToBattleCombatant'
 import { createInitialCharacter } from '@/lib/character/createInitialCharacter'
@@ -35,6 +36,34 @@ beforeEach(() => {
 afterEach(() => {
   vi.restoreAllMocks()
 })
+
+function reduceTaskCancellation(
+  state: ReturnType<typeof tasksReducer>,
+  taskId: string,
+  cancelledAt: number,
+) {
+  const cancellation = applyTaskCancellationToQueue({
+    items: [...state.items],
+    cancelTaskId: taskId,
+    nowMs: cancelledAt,
+    characterMapLocation: testCharacter.mapLocation,
+    travelSpeed: testCharacter.travelSpeed,
+    createId: () => crypto.randomUUID(),
+  })
+  if (!cancellation) {
+    throw new Error('cancellation failed')
+  }
+
+  return tasksReducer(
+    state,
+    taskCancellationApplied({
+      items: cancellation.items,
+      cancelledAt,
+      character: testCharacter,
+      rescheduleFromIndex: cancellation.rescheduleFromIndex,
+    }),
+  )
+}
 
 describe('tasksReducer', () => {
   describe('gatherQueued', () => {
@@ -415,7 +444,7 @@ describe('tasksReducer', () => {
     })
   })
 
-  describe('taskCancelled', () => {
+  describe('taskCancellationApplied', () => {
     it('removes the task and reschedules later tasks from the cancel time', () => {
       let state = tasksReducer(
         emptyTasksState,
@@ -460,14 +489,7 @@ describe('tasksReducer', () => {
         return
       }
 
-      state = tasksReducer(
-        state,
-        taskCancelled({
-          taskId: firstId,
-          cancelledAt: 400,
-          character: testCharacter,
-        }),
-      )
+      state = reduceTaskCancellation(state, firstId, 400)
 
       expect(state.items).toHaveLength(1)
       const shifted = state.items[0]
@@ -518,14 +540,7 @@ describe('tasksReducer', () => {
         return
       }
 
-      state = tasksReducer(
-        state,
-        taskCancelled({
-          taskId: firstId,
-          cancelledAt: 0,
-          character: testCharacter,
-        }),
-      )
+      state = reduceTaskCancellation(state, firstId, 0)
 
       const shifted = state.items[0]
       if (shifted?.kind !== 'gather') {
@@ -583,14 +598,7 @@ describe('tasksReducer', () => {
 
       expect(battleBefore.startedAt).toBe(10_000)
 
-      state = tasksReducer(
-        state,
-        taskCancelled({
-          taskId: gatherId,
-          cancelledAt: 500,
-          character: testCharacter,
-        }),
-      )
+      state = reduceTaskCancellation(state, gatherId, 500)
 
       const battle = state.items[0]
       expect(battle?.kind).toBe('battle')

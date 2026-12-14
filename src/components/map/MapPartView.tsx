@@ -1,4 +1,6 @@
 import { MapCharacterMarker } from '@/components/map/MapCharacterMarker'
+import { MapTravelPathOverlay } from '@/components/map/MapTravelPathOverlay'
+import type { MapTravelPathSegmentPercent } from '@/lib/map/getTravelPathLineSegmentsForMapPart'
 import { MapPlaceMarker } from '@/components/map/MapPlaceMarker'
 import { MapTileSprite } from '@/components/map/MapTileSprite'
 import { getMapAssetUrl } from '@/lib/map/getMapAssetUrl'
@@ -9,6 +11,7 @@ type MapPartViewProps = {
   backgroundAsset: string
   tiles: MapTilePlacement[]
   characterTile?: { row: number; col: number }
+  travelPathSegments?: MapTravelPathSegmentPercent[]
   onPlaceSelect: (tile: MapTilePlacement) => void
 }
 
@@ -17,6 +20,7 @@ export function MapPartView({
   backgroundAsset,
   tiles,
   characterTile,
+  travelPathSegments,
   onPlaceSelect,
 }: MapPartViewProps) {
   return (
@@ -37,6 +41,10 @@ export function MapPartView({
           />
         ))}
       </div>
+
+      {travelPathSegments && travelPathSegments.length > 0 ? (
+        <MapTravelPathOverlay segments={travelPathSegments} />
+      ) : null}
 
       {characterTile ? (
         <MapCharacterMarker

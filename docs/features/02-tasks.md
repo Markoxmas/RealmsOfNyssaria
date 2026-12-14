@@ -15,12 +15,14 @@ Routes: `/tasks`, `/tasks/:taskId/battle` (live battle view for combat tasks).
 - Cancelling a **not-yet-started** task only updates the queue (later tasks start sooner); no rewards summary.
 - Cancelling a **running** task keeps rewards already earned; user may see a **Rewards so far** summary (gather/craft items already in inventory; combat grants deferred gold/items for finished kills only). Progress on the current monster or unit is lost.
 - Remaining tasks in the queue are **rescheduled** from the cancel moment; **battle / dungeon / boss** tasks are **re-simulated** so fight timelines match the new slot (using current character stats).
+- Canceling a **map activity** also removes the **travel task** queued right before it. Later travels are **rebuilt** from the character’s real/projected location (e.g. after task 1 at Palm Forest, travel to task 3 skips canceled task 2’s destination).
+- Canceling while **travel is in progress** (or canceling the destination activity mid-travel) moves the character **forward only for fully completed tile squares** (partial progress on the current square is lost); map position updates immediately and downstream travel legs are recalculated.
 
 ## Travel tasks
 
 - When the user queues an activity **at a different map tile** than where the character will be (including after earlier queued work), a **travel task** is inserted **immediately before** that activity.
 - Travel time uses **Manhattan tile distance** on the world map (sum of horizontal and vertical steps; terrain-neutral for now) and the character’s **travel speed** in **squares per hour** (default 10 → 6 minutes per tile).
-- The travel row shows destination name, tile count, progress, and countdown.
+- The travel row shows destination name, tile count, progress, and countdown. **Travel tasks cannot be canceled** from the queue (cancel the following activity instead, which removes the paired travel leg per cancel rules).
 - When travel **finishes**, the character’s **map position** updates to that destination. The completed travel row **stays visible** (tile count, duration context) until the user **clicks it** to clear—**no rewards modal**, and travel is **not** part of **Collect all rewards**.
 
 ## Gather tasks

@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
 import {
@@ -8,7 +9,12 @@ import {
 import { MapNavArrow } from '@/components/map/MapNavArrow'
 import { MapPartView } from '@/components/map/MapPartView'
 import { selectCharacterMapLocation } from '@/features/character/characterSlice'
+import { flushTaskProgressToNow } from '@/features/tasks/flushTaskProgressToNow'
+import { selectTasks } from '@/features/tasks/tasksSlice'
 import { partEntered, selectMapCol, selectMapRow } from '@/features/map/mapSlice'
+import { useAnimationFrameNow } from '@/hooks/useAnimationFrameNow'
+import { getLiveCharacterMapLocation } from '@/lib/character/getLiveCharacterMapLocation'
+import { getTravelPathLineSegmentsForMapPart } from '@/lib/map/getTravelPathLineSegmentsForMapPart'
 import { canNavigateMapDirection } from '@/lib/map/canNavigateMapDirection'
 import { getAdjacentMapCoords } from '@/lib/map/getAdjacentMapCoords'
 import { getMapPartAt } from '@/lib/map/getMapPartAt'
@@ -18,14 +24,30 @@ import type { MapTilePlacement } from '@/types/map/mapTilePlacement'
 export function MapPage() {
   const dispatch = useAppDispatch()
   const navigate = useNavigate()
+  const nowMs = useAnimationFrameNow()
   const row = useAppSelector(selectMapRow)
   const col = useAppSelector(selectMapCol)
+  const tasks = useAppSelector(selectTasks)
   const characterMapLocation = useAppSelector(selectCharacterMapLocation)
+  const liveMapLocation = getLiveCharacterMapLocation(characterMapLocation, tasks, nowMs)
   const part = getMapPartAt(defaultMapGrid, row, col)
   const characterTileOnPart =
-    part && characterMapLocation.partId === part.id
-      ? { row: characterMapLocation.row, col: characterMapLocation.col }
+    part && liveMapLocation.partId === part.id
+      ? { row: liveMapLocation.row, col: liveMapLocation.col }
       : undefined
+  const travelPathOnPart = part
+    ? getTravelPathLineSegmentsForMapPart(tasks, nowMs, part.id)
+    : undefined
+
+  useEffect(() => {
+    const intervalId = window.setInterval(() => {
+      dispatch(flushTaskProgressToNow(Date.now()))
+    }, 1000)
+
+    return () => {
+      window.clearInterval(intervalId)
+    }
+  }, [dispatch])
   const tiles = part ? (defaultMapPartTilesById[part.id] ?? []) : []
 
   function handleNavigate(direction: MapDirection) {
@@ -82,6 +104,7 @@ export function MapPage() {
                 backgroundAsset={defaultMapConfig.backgroundAsset}
                 tiles={tiles}
                 characterTile={characterTileOnPart}
+                travelPathSegments={travelPathOnPart}
                 onPlaceSelect={handlePlaceSelect}
               />
             ) : (

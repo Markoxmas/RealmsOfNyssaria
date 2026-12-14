@@ -1,5 +1,6 @@
 import type { AppThunk } from '@/app/store'
 import { bossDefeated } from '@/features/bosses/bossDefeated'
+import { characterMapLocationUpdated } from '@/features/character/characterMapLocationUpdated'
 import { characterCombatSynced } from '@/features/character/characterCombatSynced'
 import { battleKillsCompleted } from '@/features/tasks/battleKillsCompleted'
 import { craftUnitsCompleted } from '@/features/tasks/craftUnitsCompleted'
@@ -13,8 +14,15 @@ import { getBattleTaskProgress } from '@/lib/tasks/getBattleTaskProgress'
 import { getCraftTaskProgress } from '@/lib/tasks/getCraftTaskProgress'
 import { getDungeonTaskProgress } from '@/lib/tasks/getDungeonTaskProgress'
 import { getGatherTaskProgress } from '@/lib/tasks/getGatherTaskProgress'
+import { areCharacterMapLocationsEqual } from '@/lib/map/areCharacterMapLocationsEqual'
+import { getMapLocationAfterPartialTravel } from '@/lib/map/getMapLocationAfterPartialTravel'
+import { getMapPartPositionsById } from '@/lib/map/getMapPartPositionsById'
+import { defaultMapConfig } from '@/config/default/loaders/map'
+import { isTravelTaskInProgress } from '@/lib/tasks/getTaskActivityLocation'
 import { getTravelTaskProgress } from '@/lib/tasks/getTravelTaskProgress'
 import type { BossTask } from '@/types/tasks/bossTask'
+
+const mapPartPositionsById = getMapPartPositionsById(defaultMapConfig)
 
 /** Applies pending gather/craft/battle progress immediately (same rules as background sync). */
 export function flushTaskProgressToNow(nowMs: number): AppThunk {
@@ -35,6 +43,21 @@ export function flushTaskProgressToNow(nowMs: number): AppThunk {
               },
             }),
           )
+        } else if (isTravelTaskInProgress(task, nowMs)) {
+          const liveLocation = getMapLocationAfterPartialTravel({
+            travelTask: task,
+            nowMs,
+            mapParts: defaultMapConfig.parts,
+            partsById: mapPartPositionsById,
+            tileGridSize: defaultMapConfig.tileGridSize,
+          })
+          const characterLocation = getState().character.character.mapLocation
+          if (
+            liveLocation &&
+            !areCharacterMapLocationsEqual(liveLocation, characterLocation)
+          ) {
+            dispatch(characterMapLocationUpdated(liveLocation))
+          }
         }
         continue
       }

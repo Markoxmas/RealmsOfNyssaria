@@ -6,7 +6,7 @@ Routes: `/map`, `/map/:partId/place/:row/:col` (activities at a location).
 
 - User sees the **current map part** name and its position in the **world grid** (e.g. part 1,1 of N×N).
 - User sees the **tile artwork** for that part and **place markers** on the grid.
-- When the character is in the **map part you are viewing**, a **green dot** marks their **tile position** within that part (starter: Palm Forest on Verdant Marches).
+- When the character is in the **map part you are viewing**, a **green dot** marks their **tile position** within that part (starter: Palm Forest on Verdant Marches). During **travel**, the dot **steps tile-by-tile** as each full square of travel time elapses, and a **green path line** shows the remaining route (half a tile from you, then full segments through tiles ahead; the line shortens as you move).
 - User can move to **adjacent parts** with **up / down / left / right** controls when those neighbors exist; disabled arrows when blocked by grid edge or empty cells.
 - Moving to a new part **updates saved map position** in game state.
 

@@ -68,6 +68,11 @@ function isTravelTask(value: unknown): value is TravelTask {
     typeof task.id === 'string' &&
     task.id.length > 0 &&
     typeof task.destinationPlaceName === 'string' &&
+    typeof task.fromPartId === 'string' &&
+    typeof task.fromRow === 'number' &&
+    Number.isInteger(task.fromRow) &&
+    typeof task.fromCol === 'number' &&
+    Number.isInteger(task.fromCol) &&
     typeof task.toPartId === 'string' &&
     typeof task.toRow === 'number' &&
     Number.isInteger(task.toRow) &&
