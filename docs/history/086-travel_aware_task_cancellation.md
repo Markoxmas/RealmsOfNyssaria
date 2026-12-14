@@ -1,6 +1,6 @@
 # 086 — Travel-aware task cancellation
 
-**Commit:** · Mon Dec 14, 2026 · *Cancel activities with their travel leg and recalc partial movement.*
+**Commit:** `84be18f` · Mon Dec 14, 2026 · *Cancel activities with their travel leg and recalc partial movement.*
 
 ## What was done
 
