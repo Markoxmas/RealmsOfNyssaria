@@ -3,22 +3,29 @@ import { useNavigate } from 'react-router-dom'
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
 import { GatherItemAmountRow } from '@/components/professions/GatherItemAmountRow'
 import { selectProfessionLevel } from '@/features/professions/professionsSlice'
+import { selectCharacter, selectCharacterMapLocation } from '@/features/character/characterSlice'
 import { gatherQueued } from '@/features/tasks/tasksSlice'
+import { createTaskQueueTravelContext } from '@/lib/tasks/createTaskQueueTravelContext'
+import type { PlaceActivityContext } from '@/types/map/placeActivityContext'
 import type { ProfessionGatherItem } from '@/types/professions/professionGatherItem'
 
 type ProfessionTaskFormProps = {
   professionId: string
   professionName: string
   items: ProfessionGatherItem[]
+  place: PlaceActivityContext
 }
 
 export function ProfessionTaskForm({
   professionId,
   professionName,
   items,
+  place,
 }: ProfessionTaskFormProps) {
   const dispatch = useAppDispatch()
   const navigate = useNavigate()
+  const character = useAppSelector(selectCharacter)
+  const characterMapLocation = useAppSelector(selectCharacterMapLocation)
   const professionLevel = useAppSelector((state) => selectProfessionLevel(state, professionId))
   const [amounts, setAmounts] = useState<Record<string, number>>(() =>
     Object.fromEntries(items.map((item) => [item.id, 0])),
@@ -36,6 +43,11 @@ export function ProfessionTaskForm({
       gatherQueued({
         professionName,
         queuedAt: Date.now(),
+        travel: createTaskQueueTravelContext(
+          characterMapLocation,
+          character.travelSpeed,
+          place,
+        ),
         items: unlockedItems.map((item) => ({
           itemId: item.id,
           itemName: item.name,

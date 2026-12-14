@@ -2,20 +2,24 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
 import { MonsterAmountRow } from '@/components/battle/MonsterAmountRow'
-import { selectCharacter } from '@/features/character/characterSlice'
+import { selectCharacter, selectCharacterMapLocation } from '@/features/character/characterSlice'
 import { battleQueued } from '@/features/tasks/tasksSlice'
+import { createTaskQueueTravelContext } from '@/lib/tasks/createTaskQueueTravelContext'
+import type { PlaceActivityContext } from '@/types/map/placeActivityContext'
 import { characterToBattleCharacter } from '@/lib/battle/characterToBattleCharacter'
 import { monsterToBattleCombatant } from '@/lib/battle/monsterToBattleCombatant'
 import type { Monster } from '@/types/monsters/monster'
 
 type MonsterBattleTaskFormProps = {
   monsters: Monster[]
+  place: PlaceActivityContext
 }
 
-export function MonsterBattleTaskForm({ monsters }: MonsterBattleTaskFormProps) {
+export function MonsterBattleTaskForm({ monsters, place }: MonsterBattleTaskFormProps) {
   const dispatch = useAppDispatch()
   const navigate = useNavigate()
   const character = useAppSelector(selectCharacter)
+  const characterMapLocation = useAppSelector(selectCharacterMapLocation)
   const [amounts, setAmounts] = useState<Record<string, number>>(() =>
     Object.fromEntries(monsters.map((monster) => [monster.id, 0])),
   )
@@ -30,6 +34,11 @@ export function MonsterBattleTaskForm({ monsters }: MonsterBattleTaskFormProps) 
     dispatch(
       battleQueued({
         queuedAt: Date.now(),
+        travel: createTaskQueueTravelContext(
+          characterMapLocation,
+          character.travelSpeed,
+          place,
+        ),
         characterName: character.name,
         characterTotalHp: character.totalHp,
         character: characterToBattleCharacter(character),

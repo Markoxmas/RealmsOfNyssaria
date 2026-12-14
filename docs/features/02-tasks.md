@@ -16,6 +16,13 @@ Routes: `/tasks`, `/tasks/:taskId/battle` (live battle view for combat tasks).
 - Cancelling a **running** task keeps rewards already earned; user may see a **Rewards so far** summary (gather/craft items already in inventory; combat grants deferred gold/items for finished kills only). Progress on the current monster or unit is lost.
 - Remaining tasks in the queue are **rescheduled** from the cancel moment; **battle / dungeon / boss** tasks are **re-simulated** so fight timelines match the new slot (using current character stats).
 
+## Travel tasks
+
+- When the user queues an activity **at a different map tile** than where the character will be (including after earlier queued work), a **travel task** is inserted **immediately before** that activity.
+- Travel time uses **Manhattan tile distance** on the world map (sum of horizontal and vertical steps; terrain-neutral for now) and the character’s **travel speed** in **squares per hour** (default 10 → 6 minutes per tile).
+- The travel row shows destination name, tile count, progress, and countdown.
+- When travel **finishes**, the character’s **map position** updates to that destination. The completed travel row **stays visible** (tile count, duration context) until the user **clicks it** to clear—**no rewards modal**, and travel is **not** part of **Collect all rewards**.
+
 ## Gather tasks
 
 - User sees profession gather work (item, amount, progress bar, countdown).
@@ -30,8 +37,8 @@ Routes: `/tasks`, `/tasks/:taskId/battle` (live battle view for combat tasks).
 
 ## Collect all completed tasks
 
-- When one or more tasks are **finished**, the Tasks page shows **Collect all rewards**.
-- User opens one **merged** rewards modal (combined gold and items) and **Collect** clears every completed task in the queue (combat loot is claimed; gather/craft rows are dismissed).
+- When one or more **reward-bearing** tasks are **finished** (gather, craft, combat), the Tasks page shows **Collect all rewards**.
+- User opens one **merged** rewards modal (combined gold and items) and **Collect** clears those completed tasks (combat loot is claimed; gather/craft rows are dismissed). **Travel** rows are excluded—they are dismissed only by clicking the travel row itself.
 
 ## Battle tasks (monsters)
 

@@ -46,6 +46,13 @@ export function PlaceTasksPage() {
     boss !== undefined ||
     professionGroups.length > 0
 
+  const place = {
+    partId,
+    row,
+    col,
+    placeName: tile.place,
+  }
+
   return (
     <section className="mx-auto flex w-full max-w-xl flex-col gap-5">
       <div>
@@ -62,19 +69,19 @@ export function PlaceTasksPage() {
       <div className="flex flex-col gap-3">
         {monsters.length > 0 ? (
           <ActivityAccordion title="Monsters">
-            <MonsterBattleTaskForm monsters={monsters} />
+            <MonsterBattleTaskForm monsters={monsters} place={place} />
           </ActivityAccordion>
         ) : null}
 
         {boss ? (
           <ActivityAccordion title="Boss">
-            <BossTaskForm boss={boss} />
+            <BossTaskForm boss={boss} place={place} />
           </ActivityAccordion>
         ) : null}
 
         {dungeons.length > 0 ? (
           <ActivityAccordion title="Dungeons">
-            <DungeonTaskForm dungeons={dungeons} />
+            <DungeonTaskForm dungeons={dungeons} place={place} />
           </ActivityAccordion>
         ) : null}
 
@@ -84,6 +91,7 @@ export function PlaceTasksPage() {
               professionId={profession.id}
               professionName={profession.name}
               items={items}
+              place={place}
             />
           </ActivityAccordion>
         ))}

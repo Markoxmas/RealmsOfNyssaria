@@ -4,6 +4,11 @@ import { battleLootCollected } from '@/features/tasks/battleLootCollected'
 import { craftUnitsCompleted } from '@/features/tasks/craftUnitsCompleted'
 import { gatherUnitsCompleted } from '@/features/tasks/gatherUnitsCompleted'
 import { taskCancelled } from '@/features/tasks/taskCancelled'
+import { travelArrived } from '@/features/tasks/travelArrived'
+import {
+  appendTravelBeforeActivity,
+  type TaskQueueTravelContext,
+} from '@/lib/tasks/appendTravelBeforeActivity'
 import { rescheduleQueueFromIndex } from '@/lib/tasks/rescheduleQueueFromIndex'
 import { simulateBattleTask } from '@/lib/battle/simulateBattleTask'
 import { simulateDungeonTask } from '@/lib/battle/simulateDungeonTask'
@@ -28,6 +33,7 @@ type GatherQueuedPayload = {
   professionName: string
   items: GatherQueueItem[]
   queuedAt: number
+  travel?: TaskQueueTravelContext
 }
 
 type CraftQueuedPayload = {
@@ -60,6 +66,7 @@ type BattleQueuedPayload = {
   character: BattleCharacter
   monsters: BattleQueueMonster[]
   queuedAt: number
+  travel?: TaskQueueTravelContext
 }
 
 type DungeonQueueEntry = {
@@ -75,6 +82,7 @@ type DungeonQueuedPayload = {
   character: BattleCharacter
   dungeons: DungeonQueueEntry[]
   queuedAt: number
+  travel?: TaskQueueTravelContext
 }
 
 type BossQueuedPayload = {
@@ -90,6 +98,7 @@ type BossQueuedPayload = {
   itemDrops: MonsterItemDrop[]
   respawnSeconds: number
   queuedAt: number
+  travel?: TaskQueueTravelContext
 }
 
 const initialState: TasksState = {
@@ -102,14 +111,22 @@ const tasksSlice = createSlice({
   reducers: {
     gatherQueued(state, action: PayloadAction<GatherQueuedPayload>) {
       const lastEndsAt = getTaskQueueEndsAt(state.items)
-      const queueStartsAt =
+      let queueStartsAt =
         lastEndsAt === undefined ? action.payload.queuedAt : Math.max(lastEndsAt, action.payload.queuedAt)
+
+      queueStartsAt = appendTravelBeforeActivity(
+        state.items,
+        action.payload.travel,
+        queueStartsAt,
+        () => crypto.randomUUID(),
+      )
 
       const nextTasks = buildGatherTasks({
         professionName: action.payload.professionName,
         items: action.payload.items,
         queueStartsAt,
         createId: () => crypto.randomUUID(),
+        activityLocation: action.payload.travel?.activityLocation,
       })
 
       state.items.push(...nextTasks)
@@ -133,7 +150,14 @@ const tasksSlice = createSlice({
       const lastEndsAt = getTaskQueueEndsAt(state.items)
       let cursor =
         lastEndsAt === undefined ? action.payload.queuedAt : Math.max(lastEndsAt, action.payload.queuedAt)
+      cursor = appendTravelBeforeActivity(
+        state.items,
+        action.payload.travel,
+        cursor,
+        () => crypto.randomUUID(),
+      )
       let character: BattleCharacter = { ...action.payload.character }
+      const activityLocation = action.payload.travel?.activityLocation
 
       for (const entry of action.payload.monsters) {
         if (entry.amount <= 0 || character.hp <= 0) {
@@ -193,6 +217,7 @@ const tasksSlice = createSlice({
                 inventoryBaseline: entry.collectUntil.inventoryBaseline,
               }
             : undefined,
+          activityLocation,
         }
 
         state.items.push(battleTask)
@@ -206,7 +231,14 @@ const tasksSlice = createSlice({
         lastEndsAt === undefined
           ? action.payload.queuedAt
           : Math.max(lastEndsAt, action.payload.queuedAt)
+      cursor = appendTravelBeforeActivity(
+        state.items,
+        action.payload.travel,
+        cursor,
+        () => crypto.randomUUID(),
+      )
       let character: BattleCharacter = { ...action.payload.character }
+      const activityLocation = action.payload.travel?.activityLocation
 
       for (const entry of action.payload.dungeons) {
         if (entry.amount <= 0 || entry.sequence.length === 0 || character.hp <= 0) {
@@ -247,6 +279,7 @@ const tasksSlice = createSlice({
           outcome: simulation.outcome,
           drops: simulation.drops,
           dropsByKill: simulation.dropsByKill,
+          activityLocation,
         }
 
         state.items.push(dungeonTask)
@@ -267,10 +300,17 @@ const tasksSlice = createSlice({
       }
 
       const lastEndsAt = getTaskQueueEndsAt(state.items)
-      const startedAt =
+      let startedAt =
         lastEndsAt === undefined
           ? action.payload.queuedAt
           : Math.max(lastEndsAt, action.payload.queuedAt)
+
+      startedAt = appendTravelBeforeActivity(
+        state.items,
+        action.payload.travel,
+        startedAt,
+        () => crypto.randomUUID(),
+      )
 
       const simulation = simulateBattleTask({
         id: crypto.randomUUID(),
@@ -310,6 +350,7 @@ const tasksSlice = createSlice({
         outcome: simulation.outcome,
         drops: simulation.drops,
         dropsByKill: simulation.dropsByKill,
+        activityLocation: action.payload.travel?.activityLocation,
       }
 
       state.items.push(bossTask)
@@ -356,6 +397,14 @@ const tasksSlice = createSlice({
     })
     builder.addCase(battleLootCollected, (state, action) => {
       state.items = state.items.filter((task) => task.id !== action.payload.taskId)
+    })
+    builder.addCase(travelArrived, (state, action) => {
+      const task = state.items.find((item) => item.id === action.payload.taskId)
+      if (!task || task.kind !== 'travel' || task.grantedArrival) {
+        return
+      }
+
+      task.grantedArrival = true
     })
     builder.addCase(taskCancelled, (state, action) => {
       const index = state.items.findIndex((task) => task.id === action.payload.taskId)

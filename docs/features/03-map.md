@@ -13,6 +13,7 @@ Routes: `/map`, `/map/:partId/place/:row/:col` (activities at a location).
 ## Selecting a location
 
 - User **clicks a place dot** on the map to open that location’s **activity** screen.
+- Starting an activity **away from the character’s current (or queued) position** queues **travel** on the Tasks screen first; travel time is based on tile distance and travel speed.
 
 ## Location activities (place screen)
 

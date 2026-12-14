@@ -1,0 +1,15 @@
+/** Timed movement between map tiles before an activity at another location. */
+export type TravelTask = {
+  kind: 'travel'
+  id: string
+  destinationPlaceName: string
+  toPartId: string
+  toRow: number
+  toCol: number
+  /** Manhattan tile distance used for duration. */
+  distanceSquares: number
+  startedAt: number
+  endsAt: number
+  /** Whether arrival has updated the character map position. */
+  grantedArrival: boolean
+}

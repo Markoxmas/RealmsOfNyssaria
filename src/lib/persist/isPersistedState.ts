@@ -7,6 +7,7 @@ import type { BossTask } from '@/types/tasks/bossTask'
 import type { CraftTask } from '@/types/tasks/craftTask'
 import type { DungeonTask } from '@/types/tasks/dungeonTask'
 import type { GatherTask } from '@/types/tasks/gatherTask'
+import type { TravelTask } from '@/types/tasks/travelTask'
 import type { TaskItem } from '@/types/tasks/taskItem'
 
 function isCraftStack(value: unknown): value is CraftStack {
@@ -52,6 +53,34 @@ function isGatherTask(value: unknown): value is GatherTask {
     typeof task.grantedAmount === 'number' &&
     Number.isInteger(task.grantedAmount) &&
     task.grantedAmount >= 0
+  )
+}
+
+function isTravelTask(value: unknown): value is TravelTask {
+  if (typeof value !== 'object' || value === null) {
+    return false
+  }
+
+  const task = value as Record<string, unknown>
+
+  return (
+    task.kind === 'travel' &&
+    typeof task.id === 'string' &&
+    task.id.length > 0 &&
+    typeof task.destinationPlaceName === 'string' &&
+    typeof task.toPartId === 'string' &&
+    typeof task.toRow === 'number' &&
+    Number.isInteger(task.toRow) &&
+    typeof task.toCol === 'number' &&
+    Number.isInteger(task.toCol) &&
+    typeof task.distanceSquares === 'number' &&
+    Number.isInteger(task.distanceSquares) &&
+    task.distanceSquares > 0 &&
+    typeof task.startedAt === 'number' &&
+    Number.isFinite(task.startedAt) &&
+    typeof task.endsAt === 'number' &&
+    Number.isFinite(task.endsAt) &&
+    typeof task.grantedArrival === 'boolean'
   )
 }
 
@@ -388,7 +417,8 @@ function isTaskItem(value: unknown): value is TaskItem {
     isCraftTask(value) ||
     isBattleTask(value) ||
     isDungeonTask(value) ||
-    isBossTask(value)
+    isBossTask(value) ||
+    isTravelTask(value)
   )
 }
 

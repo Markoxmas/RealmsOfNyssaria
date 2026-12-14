@@ -147,6 +147,52 @@ describe('tasksReducer', () => {
       expect(task.endsAt).toBeGreaterThan(task.startedAt)
       expect(task.events.length).toBeGreaterThan(0)
     })
+
+    it('prepends travel when the activity is at another tile', () => {
+      const monkey = defaultMonstersById.monkey
+
+      const next = tasksReducer(
+        emptyTasksState,
+        battleQueued({
+          characterName: 'Hero',
+          characterTotalHp: 5000,
+          character: createTestBattleCharacter(),
+          queuedAt: 1_000,
+          travel: {
+            characterMapLocation: { partId: 'verdant-marches', row: 2, col: 3 },
+            travelSpeed: 10,
+            activityLocation: {
+              partId: 'verdant-marches',
+              row: 4,
+              col: 3,
+              placeName: "Monkey's Hut",
+            },
+          },
+          monsters: [
+            {
+              monsterId: monkey.id,
+              monsterName: monkey.name,
+              amount: 1,
+              monster: monsterToBattleCombatant(monkey),
+              monsterExp: monkey.exp,
+              lowGold: monkey.lowGold,
+              highGold: monkey.highGold,
+              itemDrops: monkey.drops,
+            },
+          ],
+        }),
+      )
+
+      expect(next.items).toHaveLength(2)
+      expect(next.items[0].kind).toBe('travel')
+      if (next.items[0].kind !== 'travel' || next.items[1].kind !== 'battle') {
+        return
+      }
+
+      expect(next.items[0].distanceSquares).toBe(2)
+      expect(next.items[0].endsAt - next.items[0].startedAt).toBe(12 * 60 * 1_000)
+      expect(next.items[1].startedAt).toBe(next.items[0].endsAt)
+    })
   })
 
   describe('dungeonQueued', () => {

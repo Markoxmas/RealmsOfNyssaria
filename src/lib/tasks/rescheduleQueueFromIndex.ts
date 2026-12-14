@@ -7,7 +7,6 @@ import { simulateDungeonTask } from '@/lib/battle/simulateDungeonTask'
 import { getDungeonBattleViewState } from '@/lib/battle/getDungeonBattleViewState'
 import { applyBattleTaskSimulation } from '@/lib/tasks/applyBattleTaskSimulation'
 import type { BattleCharacter } from '@/types/battle/battleCharacter'
-import type { BattleTaskSimulation } from '@/types/battle/battleTaskSimulation'
 import type { Character } from '@/types/character/character'
 import type { DungeonTaskSimulation } from '@/types/battle/dungeonTaskSimulation'
 import type { TaskItem } from '@/types/tasks/taskItem'
@@ -65,6 +64,14 @@ export function rescheduleQueueFromIndex({
 
   for (let index = fromIndex; index < items.length; index += 1) {
     const task = items[index]
+
+    if (task.kind === 'travel') {
+      const durationMs = task.endsAt - task.startedAt
+      task.startedAt = cursor
+      task.endsAt = cursor + durationMs
+      cursor = task.endsAt
+      continue
+    }
 
     if (task.kind === 'gather' || task.kind === 'craft') {
       const durationMs = task.endsAt - task.startedAt

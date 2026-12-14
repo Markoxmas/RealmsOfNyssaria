@@ -1,3 +1,5 @@
+import type { TaskActivityLocation } from '@/types/tasks/taskActivityLocation'
+
 export type GatherTask = {
   kind: 'gather'
   id: string
@@ -11,4 +13,5 @@ export type GatherTask = {
   endsAt: number
   /** How many completed units have already been granted to inventory. */
   grantedAmount: number
+  activityLocation?: TaskActivityLocation
 }

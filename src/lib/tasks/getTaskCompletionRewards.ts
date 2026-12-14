@@ -1,5 +1,6 @@
 import { getCraftTaskCompletionRewards } from '@/lib/tasks/getCraftTaskCompletionRewards'
 import { getGatherTaskCompletionRewards } from '@/lib/tasks/getGatherTaskCompletionRewards'
+import { getTravelTaskCompletionRewards } from '@/lib/tasks/getTravelTaskCompletionRewards'
 import type { BossTask } from '@/types/tasks/bossTask'
 import type { BattleTask } from '@/types/tasks/battleTask'
 import type { DungeonTask } from '@/types/tasks/dungeonTask'
@@ -30,6 +31,8 @@ export function getTaskCompletionRewards(task: TaskItem): TaskCompletionRewards 
       return getGatherTaskCompletionRewards(task)
     case 'craft':
       return getCraftTaskCompletionRewards(task)
+    case 'travel':
+      return getTravelTaskCompletionRewards(task)
     case 'battle':
     case 'dungeon':
     case 'boss':

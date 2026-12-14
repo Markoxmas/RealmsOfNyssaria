@@ -3,20 +3,24 @@ import { useNavigate } from 'react-router-dom'
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
 import { DungeonAmountRow } from '@/components/dungeons/DungeonAmountRow'
 import { defaultMonstersById } from '@/config/default/loaders/monsters'
-import { selectCharacter } from '@/features/character/characterSlice'
+import { selectCharacter, selectCharacterMapLocation } from '@/features/character/characterSlice'
 import { dungeonQueued } from '@/features/tasks/tasksSlice'
+import { createTaskQueueTravelContext } from '@/lib/tasks/createTaskQueueTravelContext'
+import type { PlaceActivityContext } from '@/types/map/placeActivityContext'
 import { characterToBattleCharacter } from '@/lib/battle/characterToBattleCharacter'
 import { resolveMonsters } from '@/lib/monsters/resolveMonsters'
 import type { Dungeon } from '@/types/dungeons/dungeon'
 
 type DungeonTaskFormProps = {
   dungeons: Dungeon[]
+  place: PlaceActivityContext
 }
 
-export function DungeonTaskForm({ dungeons }: DungeonTaskFormProps) {
+export function DungeonTaskForm({ dungeons, place }: DungeonTaskFormProps) {
   const dispatch = useAppDispatch()
   const navigate = useNavigate()
   const character = useAppSelector(selectCharacter)
+  const characterMapLocation = useAppSelector(selectCharacterMapLocation)
   const [amounts, setAmounts] = useState<Record<string, number>>(() =>
     Object.fromEntries(dungeons.map((dungeon) => [dungeon.id, 0])),
   )
@@ -56,6 +60,11 @@ export function DungeonTaskForm({ dungeons }: DungeonTaskFormProps) {
     dispatch(
       dungeonQueued({
         queuedAt: Date.now(),
+        travel: createTaskQueueTravelContext(
+          characterMapLocation,
+          character.travelSpeed,
+          place,
+        ),
         characterName: character.name,
         characterTotalHp: character.totalHp,
         character: characterToBattleCharacter(character),

@@ -12,6 +12,8 @@ export function getPartialTaskCompletionRewards(task: TaskItem): TaskCompletionR
       return getGatherTaskCompletionRewards(task, task.grantedAmount)
     case 'craft':
       return getCraftTaskCompletionRewards(task, task.grantedAmount)
+    case 'travel':
+      return getTaskCompletionRewards(task)
     case 'battle':
     case 'dungeon':
     case 'boss': {

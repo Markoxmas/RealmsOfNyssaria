@@ -2,8 +2,10 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
 import { selectBossRemainingMs } from '@/features/bosses/bossesSlice'
-import { selectCharacter } from '@/features/character/characterSlice'
+import { selectCharacter, selectCharacterMapLocation } from '@/features/character/characterSlice'
 import { bossQueued, selectTasks } from '@/features/tasks/tasksSlice'
+import { createTaskQueueTravelContext } from '@/lib/tasks/createTaskQueueTravelContext'
+import type { PlaceActivityContext } from '@/types/map/placeActivityContext'
 import { characterToBattleCharacter } from '@/lib/battle/characterToBattleCharacter'
 import { monsterToBattleCombatant } from '@/lib/battle/monsterToBattleCombatant'
 import type { BossMonster } from '@/lib/monsters/isBossMonster'
@@ -11,12 +13,14 @@ import { formatTaskCountdown } from '@/lib/tasks/formatTaskCountdown'
 
 type BossTaskFormProps = {
   boss: BossMonster
+  place: PlaceActivityContext
 }
 
-export function BossTaskForm({ boss }: BossTaskFormProps) {
+export function BossTaskForm({ boss, place }: BossTaskFormProps) {
   const dispatch = useAppDispatch()
   const navigate = useNavigate()
   const character = useAppSelector(selectCharacter)
+  const characterMapLocation = useAppSelector(selectCharacterMapLocation)
   const tasks = useAppSelector(selectTasks)
   const [nowMs, setNowMs] = useState(() => Date.now())
   const remainingMs = useAppSelector((state) =>
@@ -50,6 +54,11 @@ export function BossTaskForm({ boss }: BossTaskFormProps) {
     dispatch(
       bossQueued({
         queuedAt: Date.now(),
+        travel: createTaskQueueTravelContext(
+          characterMapLocation,
+          character.travelSpeed,
+          place,
+        ),
         characterName: character.name,
         characterTotalHp: character.totalHp,
         character: characterToBattleCharacter(character),

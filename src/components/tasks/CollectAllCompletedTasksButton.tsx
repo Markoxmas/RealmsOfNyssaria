@@ -17,7 +17,10 @@ export function CollectAllCompletedTasksButton({ nowMs }: CollectAllCompletedTas
   const [isModalOpen, setIsModalOpen] = useState(false)
 
   const completedTasks = useMemo(
-    () => tasks.filter((task) => isTaskComplete(task, nowMs)),
+    () =>
+      tasks.filter(
+        (task) => task.kind !== 'travel' && isTaskComplete(task, nowMs),
+      ),
     [tasks, nowMs],
   )
 

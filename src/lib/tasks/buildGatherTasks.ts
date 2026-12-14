@@ -1,4 +1,5 @@
 import type { GatherTask } from '@/types/tasks/gatherTask'
+import type { TaskActivityLocation } from '@/types/tasks/taskActivityLocation'
 
 export type GatherQueueItem = {
   itemId: string
@@ -12,6 +13,7 @@ export function buildGatherTasks(args: {
   items: GatherQueueItem[]
   queueStartsAt: number
   createId: () => string
+  activityLocation?: TaskActivityLocation
 }): GatherTask[] {
   let cursor = args.queueStartsAt
   const tasks: GatherTask[] = []
@@ -35,6 +37,7 @@ export function buildGatherTasks(args: {
       startedAt,
       endsAt,
       grantedAmount: 0,
+      activityLocation: args.activityLocation,
     })
 
     cursor = endsAt

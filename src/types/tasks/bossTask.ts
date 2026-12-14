@@ -2,6 +2,7 @@ import type { BattleEvent } from '@/types/battle/battleEvent'
 import type { BattleOutcome } from '@/types/battle/battleOutcome'
 import type { BattleKillDrops } from '@/types/tasks/battleKillDrops'
 import type { BattleTaskDrops } from '@/types/tasks/battleTaskDrops'
+import type { TaskActivityLocation } from '@/types/tasks/taskActivityLocation'
 
 export type BossTask = {
   kind: 'boss'
@@ -28,4 +29,5 @@ export type BossTask = {
   drops: BattleTaskDrops
   /** Per-kill loot timeline for real-time quest item grants. */
   dropsByKill: BattleKillDrops[]
+  activityLocation?: TaskActivityLocation
 }

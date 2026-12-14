@@ -4,6 +4,7 @@ import { characterCombatSynced } from '@/features/character/characterCombatSynce
 import { battleKillsCompleted } from '@/features/tasks/battleKillsCompleted'
 import { craftUnitsCompleted } from '@/features/tasks/craftUnitsCompleted'
 import { gatherUnitsCompleted } from '@/features/tasks/gatherUnitsCompleted'
+import { travelArrived } from '@/features/tasks/travelArrived'
 import { getLiveCharacterCombatState } from '@/lib/battle/getLiveCharacterCombatState'
 import { getRealtimeBattleItemDrops } from '@/lib/battle/getRealtimeBattleItemDrops'
 import { getDungeonFightAtIndex } from '@/lib/dungeons/getDungeonFightAtIndex'
@@ -12,6 +13,7 @@ import { getBattleTaskProgress } from '@/lib/tasks/getBattleTaskProgress'
 import { getCraftTaskProgress } from '@/lib/tasks/getCraftTaskProgress'
 import { getDungeonTaskProgress } from '@/lib/tasks/getDungeonTaskProgress'
 import { getGatherTaskProgress } from '@/lib/tasks/getGatherTaskProgress'
+import { getTravelTaskProgress } from '@/lib/tasks/getTravelTaskProgress'
 import type { BossTask } from '@/types/tasks/bossTask'
 
 /** Applies pending gather/craft/battle progress immediately (same rules as background sync). */
@@ -20,6 +22,23 @@ export function flushTaskProgressToNow(nowMs: number): AppThunk {
     const tasks = getState().tasks.items
 
     for (const task of tasks) {
+      if (task.kind === 'travel') {
+        const { isComplete } = getTravelTaskProgress(task, nowMs)
+        if (isComplete && !task.grantedArrival) {
+          dispatch(
+            travelArrived({
+              taskId: task.id,
+              mapLocation: {
+                partId: task.toPartId,
+                row: task.toRow,
+                col: task.toCol,
+              },
+            }),
+          )
+        }
+        continue
+      }
+
       if (task.kind === 'gather') {
         const { unitsCompleted } = getGatherTaskProgress(task, nowMs)
         const amount = unitsCompleted - task.grantedAmount
