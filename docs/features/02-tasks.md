@@ -15,12 +15,19 @@ Routes: `/tasks`, `/tasks/:taskId/battle` (live battle view for combat tasks).
 ## Gather tasks
 
 - User sees profession gather work (item, amount, progress bar, countdown).
-- When a gather task **finishes**, the row becomes clickable to **dismiss** it from the queue (loot/items are applied as part of task completion logic).
+- Items and profession experience are granted **as each unit completes** (including while away).
+- When a gather task **finishes**, the row opens a **rewards modal** summarizing everything earned on that task; **Collect** removes the row from the queue (inventory is not granted again).
 
 ## Craft tasks
 
 - User sees crafting work (recipe, amount, progress, countdown).
-- When a craft task **finishes**, user can **dismiss** the completed row from the queue.
+- Materials, outputs, and profession experience apply **as each craft completes** (including while away).
+- When a craft task **finishes**, user opens a **rewards modal** summarizing outputs for the full run, then **Collect** clears the row from the queue.
+
+## Collect all completed tasks
+
+- When one or more tasks are **finished**, the Tasks page shows **Collect all rewards**.
+- User opens one **merged** rewards modal (combined gold and items) and **Collect** clears every completed task in the queue (combat loot is claimed; gather/craft rows are dismissed).
 
 ## Battle tasks (monsters)
 

@@ -1,6 +1,6 @@
 # 080 — Add plan 007 combat queue reconcile
 
-**Commit:** · Sun Dec 13, 2026 · *Add plan 007 for reconciling combat queue when character power changes.*
+**Commit:** `278f8bb` · Sun Dec 13, 2026 · *Add plan 007 for reconciling combat queue when character power changes.*
 
 ## What was done
 

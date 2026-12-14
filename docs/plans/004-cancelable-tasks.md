@@ -68,6 +68,10 @@ Cancellation must **not** contradict [003 — Stochastic task time estimation](0
 - Implementing cancel in Redux/UI.
 - Refunding resources or “undo” beyond earned partial progress.
 
+## Related delivery (not cancel)
+
+- **Completion rewards modals** for gather/craft and **Collect all rewards** on the Tasks page (mirrors battle loot UX; items already sync during the run).
+
 ## Why change
 
 - Players need control over the queue without waiting for artificial **endsAt** on long or unfavorable tasks.
