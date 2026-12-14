@@ -14,9 +14,13 @@ import { battleKillsCompleted } from '@/features/tasks/battleKillsCompleted'
 import { battleLootCollected } from '@/features/tasks/battleLootCollected'
 import { craftUnitsCompleted } from '@/features/tasks/craftUnitsCompleted'
 import { gatherUnitsCompleted } from '@/features/tasks/gatherUnitsCompleted'
+import { taskCancelled } from '@/features/tasks/taskCancelled'
 import { getDungeonTotalFights } from '@/lib/dungeons/getDungeonTotalFights'
 import { monsterToBattleCombatant } from '@/lib/battle/monsterToBattleCombatant'
+import { createInitialCharacter } from '@/lib/character/createInitialCharacter'
 import { createTestBattleCharacter } from '../../helpers/createTestBattleCharacter'
+
+const testCharacter = createInitialCharacter()
 
 const emptyTasksState = { items: [] as ReturnType<typeof selectTasks> }
 
@@ -362,6 +366,195 @@ describe('tasksReducer', () => {
 
       expect(state.items).toHaveLength(1)
       expect(state.items[0]?.id).toBe(secondId)
+    })
+  })
+
+  describe('taskCancelled', () => {
+    it('removes the task and reschedules later tasks from the cancel time', () => {
+      let state = tasksReducer(
+        emptyTasksState,
+        gatherQueued({
+          professionName: 'Woodcutting',
+          queuedAt: 0,
+          items: [
+            {
+              itemId: 'palm-log',
+              itemName: 'Palm Log',
+              amount: 1,
+              durationMs: 1000,
+            },
+          ],
+        }),
+      )
+      state = tasksReducer(
+        state,
+        gatherQueued({
+          professionName: 'Mining',
+          queuedAt: 0,
+          items: [
+            {
+              itemId: 'sand-ore',
+              itemName: 'Sand Ore',
+              amount: 1,
+              durationMs: 2000,
+            },
+          ],
+        }),
+      )
+
+      const firstId = state.items[0]?.id
+      expect(firstId).toBeDefined()
+      if (firstId === undefined) {
+        return
+      }
+
+      const secondBefore = state.items[1]
+      expect(secondBefore?.kind).toBe('gather')
+      if (secondBefore?.kind !== 'gather') {
+        return
+      }
+
+      state = tasksReducer(
+        state,
+        taskCancelled({
+          taskId: firstId,
+          cancelledAt: 400,
+          character: testCharacter,
+        }),
+      )
+
+      expect(state.items).toHaveLength(1)
+      const shifted = state.items[0]
+      expect(shifted?.kind).toBe('gather')
+      if (shifted?.kind !== 'gather') {
+        return
+      }
+
+      expect(shifted.startedAt).toBe(400)
+      expect(shifted.endsAt).toBe(2400)
+    })
+
+    it('reschedules a waiting task to start at the cancel time when nothing is running', () => {
+      let state = tasksReducer(
+        emptyTasksState,
+        gatherQueued({
+          professionName: 'Woodcutting',
+          queuedAt: 0,
+          items: [
+            {
+              itemId: 'palm-log',
+              itemName: 'Palm Log',
+              amount: 1,
+              durationMs: 1000,
+            },
+          ],
+        }),
+      )
+      state = tasksReducer(
+        state,
+        gatherQueued({
+          professionName: 'Mining',
+          queuedAt: 0,
+          items: [
+            {
+              itemId: 'sand-ore',
+              itemName: 'Sand Ore',
+              amount: 1,
+              durationMs: 1500,
+            },
+          ],
+        }),
+      )
+
+      const firstId = state.items[0]?.id
+      const secondBefore = state.items[1]
+      if (firstId === undefined || secondBefore?.kind !== 'gather') {
+        return
+      }
+
+      state = tasksReducer(
+        state,
+        taskCancelled({
+          taskId: firstId,
+          cancelledAt: 0,
+          character: testCharacter,
+        }),
+      )
+
+      const shifted = state.items[0]
+      if (shifted?.kind !== 'gather') {
+        return
+      }
+
+      expect(shifted.startedAt).toBe(0)
+      expect(shifted.endsAt).toBe(1500)
+    })
+
+    it('re-simulates a queued battle after cancelling an earlier gather', () => {
+      let state = tasksReducer(
+        emptyTasksState,
+        gatherQueued({
+          professionName: 'Woodcutting',
+          queuedAt: 0,
+          items: [
+            {
+              itemId: 'palm-log',
+              itemName: 'Palm Log',
+              amount: 1,
+              durationMs: 10_000,
+            },
+          ],
+        }),
+      )
+      const monkey = defaultMonstersById.monkey
+      state = tasksReducer(
+        state,
+        battleQueued({
+          characterName: 'Hero',
+          characterTotalHp: testCharacter.totalHp,
+          character: createTestBattleCharacter(),
+          queuedAt: 0,
+          monsters: [
+            {
+              monsterId: monkey.id,
+              monsterName: monkey.name,
+              amount: 1,
+              monster: monsterToBattleCombatant(monkey),
+              monsterExp: monkey.exp,
+              lowGold: monkey.lowGold,
+              highGold: monkey.highGold,
+              itemDrops: monkey.drops ?? [],
+            },
+          ],
+        }),
+      )
+
+      const gatherId = state.items[0]?.id
+      const battleBefore = state.items[1]
+      if (gatherId === undefined || battleBefore?.kind !== 'battle') {
+        return
+      }
+
+      expect(battleBefore.startedAt).toBe(10_000)
+
+      state = tasksReducer(
+        state,
+        taskCancelled({
+          taskId: gatherId,
+          cancelledAt: 500,
+          character: testCharacter,
+        }),
+      )
+
+      const battle = state.items[0]
+      expect(battle?.kind).toBe('battle')
+      if (battle?.kind !== 'battle') {
+        return
+      }
+
+      expect(battle.startedAt).toBe(500)
+      expect(battle.endsAt).toBeGreaterThan(500)
+      expect(battle.events[0]?.at).toBeGreaterThanOrEqual(500)
     })
   })
 

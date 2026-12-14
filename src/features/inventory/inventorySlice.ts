@@ -6,6 +6,7 @@ import { equipmentUnequipped } from '@/features/character/equipmentUnequipped'
 import { questCompleted } from '@/features/quests/questCompleted'
 import { battleKillsCompleted } from '@/features/tasks/battleKillsCompleted'
 import { battleLootCollected } from '@/features/tasks/battleLootCollected'
+import { deferredCombatLootGranted } from '@/features/tasks/deferredCombatLootGranted'
 import { craftUnitsCompleted } from '@/features/tasks/craftUnitsCompleted'
 import { gatherUnitsCompleted } from '@/features/tasks/gatherUnitsCompleted'
 import { addItemsToSlots } from '@/lib/inventory/addItemsToSlots'
@@ -316,6 +317,15 @@ const inventorySlice = createSlice({
       }
     })
     builder.addCase(battleLootCollected, (state, action) => {
+      if (action.payload.gold > 0) {
+        state.gold += action.payload.gold
+      }
+
+      for (const drop of action.payload.items) {
+        placeItemTemplate(state, drop.itemId, drop.amount)
+      }
+    })
+    builder.addCase(deferredCombatLootGranted, (state, action) => {
       if (action.payload.gold > 0) {
         state.gold += action.payload.gold
       }

@@ -3,29 +3,38 @@ import { BossTaskQueueItem } from '@/components/tasks/BossTaskQueueItem'
 import { CraftTaskQueueItem } from '@/components/tasks/CraftTaskQueueItem'
 import { DungeonTaskQueueItem } from '@/components/tasks/DungeonTaskQueueItem'
 import { GatherTaskQueueItem } from '@/components/tasks/GatherTaskQueueItem'
+import { TaskQueueItemFrame } from '@/components/tasks/TaskQueueItemFrame'
+import type { TaskCancelRewardsSummary } from '@/types/tasks/taskCancelRewardsSummary'
 import type { TaskItem } from '@/types/tasks/taskItem'
 
 type TaskQueueItemProps = {
   task: TaskItem
   nowMs: number
+  onCancelRewardsSummary: (summary: TaskCancelRewardsSummary) => void
 }
 
-export function TaskQueueItem({ task, nowMs }: TaskQueueItemProps) {
+export function TaskQueueItem({ task, nowMs, onCancelRewardsSummary }: TaskQueueItemProps) {
+  let content
+
   if (task.kind === 'battle') {
-    return <BattleTaskQueueItem task={task} nowMs={nowMs} />
+    content = <BattleTaskQueueItem task={task} nowMs={nowMs} />
+  } else if (task.kind === 'boss') {
+    content = <BossTaskQueueItem task={task} nowMs={nowMs} />
+  } else if (task.kind === 'dungeon') {
+    content = <DungeonTaskQueueItem task={task} nowMs={nowMs} />
+  } else if (task.kind === 'craft') {
+    content = <CraftTaskQueueItem task={task} nowMs={nowMs} />
+  } else {
+    content = <GatherTaskQueueItem task={task} nowMs={nowMs} />
   }
 
-  if (task.kind === 'boss') {
-    return <BossTaskQueueItem task={task} nowMs={nowMs} />
-  }
-
-  if (task.kind === 'dungeon') {
-    return <DungeonTaskQueueItem task={task} nowMs={nowMs} />
-  }
-
-  if (task.kind === 'craft') {
-    return <CraftTaskQueueItem task={task} nowMs={nowMs} />
-  }
-
-  return <GatherTaskQueueItem task={task} nowMs={nowMs} />
+  return (
+    <TaskQueueItemFrame
+      task={task}
+      nowMs={nowMs}
+      onCancelRewardsSummary={onCancelRewardsSummary}
+    >
+      {content}
+    </TaskQueueItemFrame>
+  )
 }

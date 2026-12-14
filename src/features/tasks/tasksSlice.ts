@@ -3,6 +3,8 @@ import { battleKillsCompleted } from '@/features/tasks/battleKillsCompleted'
 import { battleLootCollected } from '@/features/tasks/battleLootCollected'
 import { craftUnitsCompleted } from '@/features/tasks/craftUnitsCompleted'
 import { gatherUnitsCompleted } from '@/features/tasks/gatherUnitsCompleted'
+import { taskCancelled } from '@/features/tasks/taskCancelled'
+import { rescheduleQueueFromIndex } from '@/lib/tasks/rescheduleQueueFromIndex'
 import { simulateBattleTask } from '@/lib/battle/simulateBattleTask'
 import { simulateDungeonTask } from '@/lib/battle/simulateDungeonTask'
 import { getDungeonTotalFights } from '@/lib/dungeons/getDungeonTotalFights'
@@ -354,6 +356,21 @@ const tasksSlice = createSlice({
     })
     builder.addCase(battleLootCollected, (state, action) => {
       state.items = state.items.filter((task) => task.id !== action.payload.taskId)
+    })
+    builder.addCase(taskCancelled, (state, action) => {
+      const index = state.items.findIndex((task) => task.id === action.payload.taskId)
+      if (index === -1) {
+        return
+      }
+
+      state.items.splice(index, 1)
+      rescheduleQueueFromIndex({
+        items: state.items,
+        fromIndex: index,
+        queueResumeAt: action.payload.cancelledAt,
+        character: action.payload.character,
+        nowMs: action.payload.cancelledAt,
+      })
     })
   },
 })

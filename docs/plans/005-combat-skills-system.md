@@ -40,7 +40,7 @@ Introduce a **config-driven combat skill system** used by **characters and monst
 - Battle simulator chooses **when to use skills** according to rules:
   - **Player / idle tasks:** default **rotation or priority list** in config (or per-class loadout) so **unattended** fights match watched fights—no separate “manual only” sim unless we explicitly add player input mode later.
   - Respect **cooldowns**, cast/channel **GCD** if any, and **CC** (cannot cast while stunned, etc.).
-- Pre-queued battle tasks ([003](003-stochastic-task-time-estimation.md)) must include skill usage in the event timeline so **`endsAt`** and cancel loot ([004](004-cancelable-tasks.md)) stay consistent.
+- Pre-queued battle tasks ([003](003-stochastic-task-time-estimation.md)) must include skill usage in the event timeline so **`endsAt`** and cancel loot ([02-tasks.md](../features/02-tasks.md)) stay consistent.
 
 ### Character progression and UI
 
@@ -67,7 +67,7 @@ Introduce a **config-driven combat skill system** used by **characters and monst
 ## Related plans
 
 - [003 — Stochastic task time estimation](003-stochastic-task-time-estimation.md) — fight length variance once skills add RNG and rotation.
-- [004 — Cancelable tasks](004-cancelable-tasks.md) — partial fight state with channels and buffs.
+- [02-tasks.md](../features/02-tasks.md) — partial fight state with channels and buffs on cancel.
 
 ## Out of scope for first delivery (this plan)
 

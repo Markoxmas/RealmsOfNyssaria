@@ -10,6 +10,7 @@ type TaskCompletionRewardsModalProps = {
   subtitle: string
   rewards: TaskCompletionRewards
   onCollect: () => void
+  collectLabel?: string
 }
 
 export function TaskCompletionRewardsModal({
@@ -17,6 +18,7 @@ export function TaskCompletionRewardsModal({
   subtitle,
   rewards,
   onCollect,
+  collectLabel = 'Collect',
 }: TaskCompletionRewardsModalProps) {
   const hasGold = rewards.gold > 0
   const itemEntries = expandLootItemsForDisplay(rewards.items)
@@ -83,7 +85,7 @@ export function TaskCompletionRewardsModal({
           onClick={onCollect}
           className="mt-6 rounded-sm border border-amber-700/60 bg-amber-900/40 px-4 py-2 text-sm text-amber-50 transition-colors hover:bg-amber-800/50"
         >
-          Collect
+          {collectLabel}
         </button>
       </div>
     </div>

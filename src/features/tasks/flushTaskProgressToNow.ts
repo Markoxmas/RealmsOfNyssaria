@@ -1,0 +1,147 @@
+import type { AppThunk } from '@/app/store'
+import { bossDefeated } from '@/features/bosses/bossDefeated'
+import { characterCombatSynced } from '@/features/character/characterCombatSynced'
+import { battleKillsCompleted } from '@/features/tasks/battleKillsCompleted'
+import { craftUnitsCompleted } from '@/features/tasks/craftUnitsCompleted'
+import { gatherUnitsCompleted } from '@/features/tasks/gatherUnitsCompleted'
+import { getLiveCharacterCombatState } from '@/lib/battle/getLiveCharacterCombatState'
+import { getRealtimeBattleItemDrops } from '@/lib/battle/getRealtimeBattleItemDrops'
+import { getDungeonFightAtIndex } from '@/lib/dungeons/getDungeonFightAtIndex'
+import { scaleCraftStacks } from '@/lib/professions/scaleCraftStacks'
+import { getBattleTaskProgress } from '@/lib/tasks/getBattleTaskProgress'
+import { getCraftTaskProgress } from '@/lib/tasks/getCraftTaskProgress'
+import { getDungeonTaskProgress } from '@/lib/tasks/getDungeonTaskProgress'
+import { getGatherTaskProgress } from '@/lib/tasks/getGatherTaskProgress'
+import type { BossTask } from '@/types/tasks/bossTask'
+
+/** Applies pending gather/craft/battle progress immediately (same rules as background sync). */
+export function flushTaskProgressToNow(nowMs: number): AppThunk {
+  return (dispatch, getState) => {
+    const tasks = getState().tasks.items
+
+    for (const task of tasks) {
+      if (task.kind === 'gather') {
+        const { unitsCompleted } = getGatherTaskProgress(task, nowMs)
+        const amount = unitsCompleted - task.grantedAmount
+        if (amount > 0) {
+          dispatch(
+            gatherUnitsCompleted({
+              taskId: task.id,
+              itemId: task.itemId,
+              amount,
+            }),
+          )
+        }
+        continue
+      }
+
+      if (task.kind === 'craft') {
+        const { unitsCompleted } = getCraftTaskProgress(task, nowMs)
+        const amount = unitsCompleted - task.grantedAmount
+        if (amount > 0) {
+          dispatch(
+            craftUnitsCompleted({
+              taskId: task.id,
+              professionId: task.professionId,
+              amount,
+              exp: task.expPerCraft * amount,
+              materials: scaleCraftStacks(task.materials, amount),
+              outputs: scaleCraftStacks(task.outputs, amount),
+            }),
+          )
+        }
+        continue
+      }
+
+      if (task.kind === 'battle' || task.kind === 'boss') {
+        const { defeated } = getBattleTaskProgress(task, nowMs)
+        const killCount = defeated - task.grantedKills
+        if (killCount <= 0) {
+          continue
+        }
+
+        const questItems = getRealtimeBattleItemDrops({
+          dropsByKill: task.dropsByKill,
+          fromKillIndex: task.grantedKills,
+          toKillIndex: defeated,
+          collectItemId: task.kind === 'battle' ? task.collectGoal?.itemId : undefined,
+        })
+
+        dispatch(
+          battleKillsCompleted({
+            taskId: task.id,
+            monsterId: task.monsterId,
+            killCount,
+            expAmount: killCount * task.expPerKill,
+            questItems,
+          }),
+        )
+
+        if (task.kind === 'boss') {
+          dispatch(
+            bossDefeated({
+              bossId: task.monsterId,
+              defeatedAt: getBossDefeatedAt(task),
+              respawnSeconds: task.respawnSeconds,
+            }),
+          )
+        }
+        continue
+      }
+
+      if (task.kind === 'dungeon') {
+        const { defeated } = getDungeonTaskProgress(task, nowMs)
+        if (defeated <= task.grantedKills) {
+          continue
+        }
+
+        for (let killIndex = task.grantedKills; killIndex < defeated; killIndex += 1) {
+          const fight = getDungeonFightAtIndex(task, killIndex)
+          if (!fight) {
+            continue
+          }
+
+          const questItems = getRealtimeBattleItemDrops({
+            dropsByKill: task.dropsByKill,
+            fromKillIndex: killIndex,
+            toKillIndex: killIndex + 1,
+          })
+
+          dispatch(
+            battleKillsCompleted({
+              taskId: task.id,
+              monsterId: fight.monsterId,
+              killCount: 1,
+              expAmount: fight.exp,
+              questItems,
+            }),
+          )
+        }
+      }
+    }
+
+    const refreshedTasks = getState().tasks.items
+    const liveCombat = getLiveCharacterCombatState(refreshedTasks, nowMs)
+    if (liveCombat) {
+      const character = getState().character.character
+      if (character.hp !== liveCombat.hp || character.totalHp !== liveCombat.totalHp) {
+        dispatch(
+          characterCombatSynced({
+            hp: liveCombat.hp,
+            totalHp: liveCombat.totalHp,
+          }),
+        )
+      }
+    }
+  }
+}
+
+function getBossDefeatedAt(task: BossTask): number {
+  for (const event of task.events) {
+    if (event.monsterHp <= 0) {
+      return event.at
+    }
+  }
+
+  return task.endsAt
+}

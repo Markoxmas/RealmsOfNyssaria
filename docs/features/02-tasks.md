@@ -11,6 +11,10 @@ Routes: `/tasks`, `/tasks/:taskId/battle` (live battle view for combat tasks).
 
 - User sees all queued tasks in order, or an empty state when the queue is empty.
 - Each row shows task type, progress, remaining time or completion, and scheduled finish time where applicable.
+- **Incomplete** tasks show a **cancel** control (×). User confirms in a dialog, then the task is removed.
+- Cancelling a **not-yet-started** task only updates the queue (later tasks start sooner); no rewards summary.
+- Cancelling a **running** task keeps rewards already earned; user may see a **Rewards so far** summary (gather/craft items already in inventory; combat grants deferred gold/items for finished kills only). Progress on the current monster or unit is lost.
+- Remaining tasks in the queue are **rescheduled** from the cancel moment; **battle / dungeon / boss** tasks are **re-simulated** so fight timelines match the new slot (using current character stats).
 
 ## Gather tasks
 

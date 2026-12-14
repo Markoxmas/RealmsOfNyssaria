@@ -1,12 +1,16 @@
 import { useEffect, useState } from 'react'
 import { useAppSelector } from '@/app/hooks'
 import { CollectAllCompletedTasksButton } from '@/components/tasks/CollectAllCompletedTasksButton'
+import { TaskCompletionRewardsModal } from '@/components/tasks/TaskCompletionRewardsModal'
 import { TaskQueueItem } from '@/components/tasks/TaskQueueItem'
 import { selectTasks } from '@/features/tasks/tasksSlice'
+import type { TaskCancelRewardsSummary } from '@/types/tasks/taskCancelRewardsSummary'
 
 export function TasksPage() {
   const tasks = useAppSelector(selectTasks)
   const [nowMs, setNowMs] = useState(() => Date.now())
+  const [cancelRewardsSummary, setCancelRewardsSummary] =
+    useState<TaskCancelRewardsSummary | null>(null)
 
   useEffect(() => {
     let frameId = 0
@@ -39,11 +43,24 @@ export function TasksPage() {
         <ul className="flex flex-col gap-3">
           {tasks.map((task) => (
             <li key={task.id}>
-              <TaskQueueItem task={task} nowMs={nowMs} />
+              <TaskQueueItem
+                task={task}
+                nowMs={nowMs}
+                onCancelRewardsSummary={setCancelRewardsSummary}
+              />
             </li>
           ))}
         </ul>
       )}
+      {cancelRewardsSummary ? (
+        <TaskCompletionRewardsModal
+          title="Rewards so far"
+          subtitle={cancelRewardsSummary.subtitle}
+          rewards={cancelRewardsSummary.rewards}
+          collectLabel="Close"
+          onCollect={() => setCancelRewardsSummary(null)}
+        />
+      ) : null}
     </section>
   )
 }

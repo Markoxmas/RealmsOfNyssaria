@@ -1,6 +1,6 @@
 # 081 — Task completion rewards modals
 
-**Commit:** · Sun Dec 14, 2026 · *Show gather/craft completion rewards and collect-all on Tasks.*
+**Commit:** `711e551` · Sun Dec 14, 2026 · *Show gather/craft completion rewards and collect-all on Tasks.*
 
 ## What was done
 

@@ -91,7 +91,7 @@ Keep reconciliation **pure in `lib/`**; Redux applies the returned task array.
 ## Relation to other plans
 
 - **[003 — Stochastic task estimation](003-stochastic-task-time-estimation.md):** Reconcile is **not** a preview reroll; it applies **after** committed progress. Still avoid UI that re-simulates on every hover before Start. Long-term, if tasks move to live simulation (003 Option A), reconcile may become “update forward sim” instead of patch `events`.
-- **[004 — Cancelable tasks](004-cancelable-tasks.md):** Cancel truncates at `nowMs`; reconcile **replaces future timeline** while keeping granted progress. Shared need: consistent “state at time T” from events.
+- **Task cancel** (see [02-tasks.md](../features/02-tasks.md)): Cancel truncates at `nowMs`; reconcile **replaces future timeline** while keeping granted progress. Shared need: consistent “state at time T” from events.
 - **[005 — Skills](005-combat-skills-system.md):** Skill loadout changes should use the same trigger list.
 
 ## Open decisions
