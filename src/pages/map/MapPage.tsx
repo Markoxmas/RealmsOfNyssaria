@@ -7,6 +7,7 @@ import {
 } from '@/config/default/loaders/map'
 import { MapNavArrow } from '@/components/map/MapNavArrow'
 import { MapPartView } from '@/components/map/MapPartView'
+import { selectCharacterMapLocation } from '@/features/character/characterSlice'
 import { partEntered, selectMapCol, selectMapRow } from '@/features/map/mapSlice'
 import { canNavigateMapDirection } from '@/lib/map/canNavigateMapDirection'
 import { getAdjacentMapCoords } from '@/lib/map/getAdjacentMapCoords'
@@ -19,7 +20,12 @@ export function MapPage() {
   const navigate = useNavigate()
   const row = useAppSelector(selectMapRow)
   const col = useAppSelector(selectMapCol)
+  const characterMapLocation = useAppSelector(selectCharacterMapLocation)
   const part = getMapPartAt(defaultMapGrid, row, col)
+  const characterTileOnPart =
+    part && characterMapLocation.partId === part.id
+      ? { row: characterMapLocation.row, col: characterMapLocation.col }
+      : undefined
   const tiles = part ? (defaultMapPartTilesById[part.id] ?? []) : []
 
   function handleNavigate(direction: MapDirection) {
@@ -75,6 +81,7 @@ export function MapPage() {
                 tileGridSize={defaultMapConfig.tileGridSize}
                 backgroundAsset={defaultMapConfig.backgroundAsset}
                 tiles={tiles}
+                characterTile={characterTileOnPart}
                 onPlaceSelect={handlePlaceSelect}
               />
             ) : (

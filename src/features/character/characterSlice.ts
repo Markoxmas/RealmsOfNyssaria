@@ -178,5 +178,7 @@ const characterSlice = createSlice({
 export const selectCharacter = (state: { character: CharacterState }) => state.character.character
 export const selectCharacterEquipment = (state: { character: CharacterState }) =>
   state.character.character.equipment
+export const selectCharacterMapLocation = (state: { character: CharacterState }) =>
+  state.character.character.mapLocation
 
 export default characterSlice.reducer

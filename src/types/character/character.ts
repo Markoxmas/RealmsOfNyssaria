@@ -1,5 +1,6 @@
 import type { CharacterClassId } from '@/types/character/characterClassId'
 import type { CharacterEquipment } from '@/types/character/characterEquipment'
+import type { CharacterMapLocation } from '@/types/character/characterMapLocation'
 
 export type Character = {
   name: string
@@ -85,4 +86,7 @@ export type Character = {
   travelSpeed: number
 
   equipment: CharacterEquipment
+
+  /** Current map part and tile within that part (0-based grid indices). */
+  mapLocation: CharacterMapLocation
 }

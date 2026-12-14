@@ -1,3 +1,4 @@
+import { defaultCharacterMapLocation } from '@/lib/character/defaultCharacterMapLocation'
 import { createEmptyEquipment } from '@/lib/character/createEmptyEquipment'
 import { createStartingAttributes } from '@/lib/character/createStartingAttributes'
 import { recalculateCharacterCombatStats } from '@/lib/character/recalculateCharacterCombatStats'
@@ -46,6 +47,7 @@ export function createInitialCharacter(): Character {
     baseTravelSpeed: 10,
     travelSpeed: 10,
     equipment: createEmptyEquipment(),
+    mapLocation: { ...defaultCharacterMapLocation },
   })
 
   return {

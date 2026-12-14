@@ -1,3 +1,4 @@
+import { MapCharacterMarker } from '@/components/map/MapCharacterMarker'
 import { MapPlaceMarker } from '@/components/map/MapPlaceMarker'
 import { MapTileSprite } from '@/components/map/MapTileSprite'
 import { getMapAssetUrl } from '@/lib/map/getMapAssetUrl'
@@ -7,6 +8,7 @@ type MapPartViewProps = {
   tileGridSize: number
   backgroundAsset: string
   tiles: MapTilePlacement[]
+  characterTile?: { row: number; col: number }
   onPlaceSelect: (tile: MapTilePlacement) => void
 }
 
@@ -14,6 +16,7 @@ export function MapPartView({
   tileGridSize,
   backgroundAsset,
   tiles,
+  characterTile,
   onPlaceSelect,
 }: MapPartViewProps) {
   return (
@@ -34,6 +37,14 @@ export function MapPartView({
           />
         ))}
       </div>
+
+      {characterTile ? (
+        <MapCharacterMarker
+          row={characterTile.row}
+          col={characterTile.col}
+          tileGridSize={tileGridSize}
+        />
+      ) : null}
 
       {tiles.map((tile) =>
         tile.place ? (

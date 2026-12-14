@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { defaultCharacterMapLocation } from '@/lib/character/defaultCharacterMapLocation'
 import { createInitialCharacter } from '@/lib/character/createInitialCharacter'
 import { startingAttributeValue } from '@/lib/character/startingAttributeValue'
 
@@ -14,5 +15,6 @@ describe('createInitialCharacter', () => {
     expect(character.atk).toBeGreaterThan(0)
     expect(character.baseTravelSpeed).toBe(10)
     expect(character.travelSpeed).toBe(10)
+    expect(character.mapLocation).toEqual(defaultCharacterMapLocation)
   })
 })

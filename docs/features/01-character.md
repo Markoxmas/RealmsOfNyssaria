@@ -26,6 +26,10 @@ Route: `/character` (default home).
 - When the slot already has gear, user can **Unequip** to return it to inventory; stats recalculate and the item can appear in the equippable list again without closing the modal.
 - If nothing qualifies, user sees a message that no equippable items are available.
 
+## Map position
+
+- Character state tracks **map location**: **map part id** plus **tile row/col** within that part (0-based, same grid as place markers). New characters start at **Palm Forest** on **Verdant Marches**; the map screen shows a **green dot** on that tile when you view that part.
+
 ## Stats table
 
 - User sees a **stats table** (class, damage type, STR/STA/INT/DEX with equipment bonuses where applicable, ATK, DEF, max HP, attack speed, crit, block, absorb, shield, bloodsuck, **travel speed** (default 10), etc.).
