@@ -1,9 +1,11 @@
 import { CharacterEquipmentSlot } from '@/components/character/CharacterEquipmentSlot'
+import { CharacterWingsSlot } from '@/components/character/CharacterWingsSlot'
 import {
   equipmentBottomSlotIds,
   equipmentLeftSlotIds,
   equipmentRightSlotIds,
   equipmentTopSlotIds,
+  equipmentWingsSlotId,
 } from '@/lib/character/equipmentSlotIds'
 import type { CharacterEquipment } from '@/types/character/characterEquipment'
 import type { EquipmentSlotId } from '@/types/character/equipmentSlotId'
@@ -39,11 +41,11 @@ export function CharacterEquipmentCircle({
       <div aria-hidden="true" />
 
       <CharacterEquipmentSlot slotId={head} slot={equipment[head]} onSelect={onSelectSlot} />
-      <div
-        className="row-span-4 flex items-center justify-center self-stretch"
-        aria-hidden="true"
-      >
-        <div className="aspect-square h-full max-h-40 w-auto max-w-full rounded-full border border-dashed border-stone-700/50 bg-stone-950/20" />
+      <div className="row-span-4 flex items-center justify-center self-stretch">
+        <CharacterWingsSlot
+          slot={equipment[equipmentWingsSlotId]}
+          onSelect={() => onSelectSlot(equipmentWingsSlotId)}
+        />
       </div>
       <CharacterEquipmentSlot slotId={chest} slot={equipment[chest]} onSelect={onSelectSlot} />
 

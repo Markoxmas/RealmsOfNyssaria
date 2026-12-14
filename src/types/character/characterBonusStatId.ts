@@ -11,3 +11,4 @@ export type CharacterBonusStatId =
   | 'atkSpeed'
   | 'absorb'
   | 'bloodsuck'
+  | 'travelSpeed'

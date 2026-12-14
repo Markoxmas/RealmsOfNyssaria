@@ -40,5 +40,6 @@ export function getCharacterStatRows(character: Character): CharacterStatRow[] {
     { label: 'Absorb', value: formatPercentStat(character.absorb) },
     { label: 'Shield', value: String(character.shield) },
     { label: 'Bloodsuck', value: formatPercentStat(character.bloodsuck) },
+    { label: 'Travel speed', value: String(character.travelSpeed) },
   ]
 }

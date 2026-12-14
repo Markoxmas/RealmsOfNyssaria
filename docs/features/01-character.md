@@ -14,8 +14,9 @@ Route: `/character` (default home).
 
 ## Equipment
 
-- User sees an **equipment layout** (head, shoulders, weapons, armor slots, etc.) around a central silhouette.
-- User can **click an equipment slot** to open the equip flow.
+- User sees an **equipment layout** (head, shoulders, weapons, armor slots, etc.) around a central **wings** slot (larger square, fixed size).
+- User can **click an equipment slot** (including **wings**) to open the equip flow.
+- **Wings** are normal **equipment** (`subtype: wings`) in config; they support rarity, gem slots, and enchantments like other gear. Direct **stats** on the piece (e.g. travel speed) apply when equipped.
 - Equipped items show in their slots; empty slots are visible and clickable.
 
 ## Equip flow (modal)
@@ -27,5 +28,5 @@ Route: `/character` (default home).
 
 ## Stats table
 
-- User sees a **stats table** (class, damage type, STR/STA/INT/DEX with equipment bonuses where applicable, ATK, DEF, max HP, attack speed, crit, block, absorb, shield, bloodsuck, etc.).
-- Values update when gear or underlying combat stats change; **socketed gems** and the piece’s **enchantment** (if set in config) add their stat bonuses (attributes, ATK/DEF, crit, attack speed, absorb, bloodsuck, etc.).
+- User sees a **stats table** (class, damage type, STR/STA/INT/DEX with equipment bonuses where applicable, ATK, DEF, max HP, attack speed, crit, block, absorb, shield, bloodsuck, **travel speed** (default 10), etc.).
+- Values update when gear or underlying combat stats change; **socketed gems**, the piece’s **enchantment** (if set in config), and **direct stats** on equipment (e.g. wings travel speed) add their bonuses.

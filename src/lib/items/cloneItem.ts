@@ -6,6 +6,7 @@ export function cloneItem(item: Item): Item {
     return {
       ...item,
       gems: [...item.gems],
+      bonuses: item.bonuses.map((bonus) => ({ ...bonus })),
     }
   }
 

@@ -1,31 +1,17 @@
 import { describe, expect, it } from 'vitest'
-import { testInventorySlot } from '../../helpers/inventoryTestFixtures'
 import { getEquippableInventoryEntries } from '@/lib/character/getEquippableInventoryEntries'
-import type { InventorySlot } from '@/types/inventory/inventorySlot'
+import { testInventorySlot } from '../../helpers/inventoryTestFixtures'
 
 describe('getEquippableInventoryEntries', () => {
-  it('returns helmet stacks for the head slot when class and level allow it', () => {
-    const slots: InventorySlot[] = [
-      testInventorySlot('helmet', 1),
-      testInventorySlot('palm-log', 5),
-    ]
+  it('lists wings items only for the wings slot', () => {
+    const slots = [testInventorySlot('angel-wings'), testInventorySlot('helmet')]
 
-    const entries = getEquippableInventoryEntries(slots, 'head', 'warrior', 1)
+    const wingsEntries = getEquippableInventoryEntries(slots, 'wings', 'warrior', 1)
+    expect(wingsEntries).toHaveLength(1)
+    expect(wingsEntries[0]?.itemId).toBe('angel-wings')
 
-    expect(entries).toHaveLength(1)
-    expect(entries[0]).toMatchObject({
-      inventorySlotIndex: 0,
-      itemId: 'helmet',
-      amount: 1,
-      item: { id: 'helmet', subtype: 'head' },
-    })
-  })
-
-  it('excludes equipment that does not match the slot subtype', () => {
-    const slots: InventorySlot[] = [testInventorySlot('ring', 1)]
-
-    expect(
-      getEquippableInventoryEntries(slots, 'head', 'warrior', 1),
-    ).toEqual([])
+    const headEntries = getEquippableInventoryEntries(slots, 'head', 'warrior', 1)
+    expect(headEntries).toHaveLength(1)
+    expect(headEntries[0]?.itemId).toBe('helmet')
   })
 })

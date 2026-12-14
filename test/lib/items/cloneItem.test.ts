@@ -14,6 +14,7 @@ describe('cloneItem', () => {
       tier: 0,
       gemSlots: 2,
       gems: ['garnet-of-strength'],
+      bonuses: [],
       enchantment: 'savage-edge',
     }
 

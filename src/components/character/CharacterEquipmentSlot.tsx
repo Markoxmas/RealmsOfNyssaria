@@ -38,7 +38,7 @@ export function CharacterEquipmentSlot({ slotId, slot, onSelect }: CharacterEqui
                 className="size-full object-contain"
                 draggable={false}
               />
-              <ItemTierBadge tier={item.tier} />
+              {item.type === 'equipment' ? <ItemTierBadge tier={item.tier} /> : null}
             </>
           ) : (
             <span className="text-xs text-stone-600">+</span>

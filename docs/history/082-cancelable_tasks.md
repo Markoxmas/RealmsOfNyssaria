@@ -1,6 +1,6 @@
 # 082 — Cancelable tasks
 
-**Commit:** · Sun Dec 14, 2026 · *Add task cancel with queue shift and rewards summary.*
+**Commit:** `0959e70` · Sun Dec 14, 2026 · *Add task cancel with queue shift and rewards summary.*
 
 ## What was done
 

@@ -1,6 +1,7 @@
 import type { EquipmentSlotId } from '@/types/character/equipmentSlotId'
 
 const equipmentSlotLabels: Record<EquipmentSlotId, string> = {
+  wings: 'Wings',
   necklace: 'Necklace',
   ring1: 'Ring',
   ring2: 'Ring',

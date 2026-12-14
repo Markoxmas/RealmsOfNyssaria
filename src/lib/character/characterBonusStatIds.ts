@@ -12,4 +12,5 @@ export const characterBonusStatIds: readonly CharacterBonusStatId[] = [
   'atkSpeed',
   'absorb',
   'bloodsuck',
+  'travelSpeed',
 ]

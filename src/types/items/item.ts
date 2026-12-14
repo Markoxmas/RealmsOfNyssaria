@@ -57,6 +57,8 @@ export type EquipmentItem = ItemBase & {
   gems: string[]
   /** Applied enchantment item id, at most one per piece. */
   enchantment?: string
+  /** Direct stat bonuses on the piece (e.g. wings travel speed), in addition to gems/enchantment. */
+  bonuses: CharacterStatBonus[]
 }
 
 /** Quest objective items (e.g. tokens collected from kills). */
@@ -80,4 +82,9 @@ export type EnchantmentItem = ItemBase & {
 }
 
 /** Discriminated union of all item kinds. */
-export type Item = ProfessionItem | EquipmentItem | QuestItem | GemItem | EnchantmentItem
+export type Item =
+  | ProfessionItem
+  | EquipmentItem
+  | QuestItem
+  | GemItem
+  | EnchantmentItem

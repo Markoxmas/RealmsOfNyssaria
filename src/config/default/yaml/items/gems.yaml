@@ -1,6 +1,6 @@
 # Gem items (type: gem) — socketed into equipment gem slots.
 # Required: id, name, icon, and exactly one bonus stat key with a numeric value.
-# Allowed stat keys: str, sta, dex, int, atk, def, critRate, critDamage, atkSpeed, absorb, bloodsuck
+# Allowed stat keys: str, sta, dex, int, atk, def, critRate, critDamage, atkSpeed, absorb, bloodsuck, travelSpeed
 # icon: asset name under public/assets/items/ (always .png).
 # maxStack is optional (default 9999).
 items:

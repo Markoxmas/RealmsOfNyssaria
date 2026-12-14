@@ -139,3 +139,21 @@ items:
     icon: trinket
     str: 5
     sta: 10
+  - id: angel-wings
+    name: Angel Wings
+    subtype: wings
+    rarity: common
+    tier: 0
+    icon: angelWings
+    gemSlots: 0
+    stats:
+      - travelSpeed: 10
+  - id: rapid-angel-wings
+    name: Rapid Angel Wings
+    subtype: wings
+    rarity: epic
+    tier: 0
+    icon: angelWings
+    gemSlots: 0
+    stats:
+      - travelSpeed: 3600

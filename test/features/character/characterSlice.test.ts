@@ -17,7 +17,11 @@ import { expRequiredForLevel } from '@/lib/character/expRequiredForLevel'
 import { inventoryItemsAdded } from '@/features/inventory/inventorySlice'
 import type { EquipmentSlotId } from '@/types/character/equipmentSlotId'
 import { createCharacterTestStore, runAppThunk } from '../../helpers/createCharacterTestStore'
-import { testEquipmentInstance, testEquippedSlot } from '../../helpers/inventoryTestFixtures'
+import {
+  testEquipmentInstance,
+  testEquippedSlot,
+  testWornItem,
+} from '../../helpers/inventoryTestFixtures'
 
 function characterState() {
   return {
@@ -75,6 +79,7 @@ describe('characterReducer', () => {
 
     it('equips every equipment slot and recalculates stats for full gear', () => {
       const itemBySlot: Record<EquipmentSlotId, string> = {
+        wings: 'angel-wings',
         necklace: 'necklace',
         ring1: 'ring',
         ring2: 'ring',
@@ -100,7 +105,7 @@ describe('characterReducer', () => {
           equipmentEquipped({
             slotId,
             inventorySlotIndex,
-            equipmentItem: testEquippedSlot(itemBySlot[slotId]).item,
+            equipmentItem: testWornItem(itemBySlot[slotId]),
             replacedItem: null,
           }),
         )
@@ -164,6 +169,25 @@ describe('characterReducer', () => {
       )
 
       expect(store.getState()).toEqual(before)
+    })
+
+    it('equips wings into the wings slot and increases travel speed', () => {
+      const store = createCharacterTestStore()
+      store.dispatch(inventoryItemsAdded({ itemId: 'angel-wings', amount: 1 }))
+      expect(store.getState().character.character.travelSpeed).toBe(10)
+
+      runAppThunk(
+        store,
+        equipItemFromInventory({
+          slotId: 'wings',
+          inventorySlotIndex: 0,
+          itemId: 'angel-wings',
+        }),
+      )
+
+      const character = store.getState().character.character
+      expect(character.equipment.wings?.item.id).toBe('angel-wings')
+      expect(character.travelSpeed).toBe(20)
     })
   })
 

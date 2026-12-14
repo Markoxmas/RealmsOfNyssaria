@@ -43,6 +43,8 @@ export function createInitialCharacter(): Character {
     absorb: 0,
     shield: 0,
     bloodsuck: 0,
+    baseTravelSpeed: 10,
+    travelSpeed: 10,
     equipment: createEmptyEquipment(),
   })
 

@@ -79,5 +79,10 @@ export type Character = {
   /** Fraction of dealt damage healed (0.1 = heal 10% of damage dealt). */
   bloodsuck: number
 
+  /** Base map travel speed before worn-item bonuses (default 10). */
+  baseTravelSpeed: number
+  /** Effective map travel speed including wings and other bonuses. */
+  travelSpeed: number
+
   equipment: CharacterEquipment
 }

@@ -1,11 +1,12 @@
 import { ItemHoverTooltip } from '@/components/items/ItemHoverTooltip'
 import { ItemTierBadge } from '@/components/items/ItemTierBadge'
 import { itemIconUrl } from '@/lib/inventory/itemIconUrl'
+import { getItemRarity } from '@/lib/items/getItemRarity'
 import { itemRarityBorderClassName } from '@/lib/items/itemRarityBorderClassName'
-import type { EquipmentItem } from '@/types/items/item'
+import type { WornItem } from '@/types/items/wornItem'
 
 type EquipItemCandidateCellProps = {
-  item: EquipmentItem
+  item: WornItem
   amount: number
   selected: boolean
   onToggle: () => void
@@ -21,7 +22,8 @@ export function EquipItemCandidateCell({
 }: EquipItemCandidateCellProps) {
   const borderClassName = selected
     ? 'border-amber-400'
-    : itemRarityBorderClassName(item.rarity)
+    : itemRarityBorderClassName(getItemRarity(item))
+  const showStackCount = amount > 1
 
   return (
     <ItemHoverTooltip item={item}>
@@ -33,7 +35,7 @@ export function EquipItemCandidateCell({
         aria-label={
           overlayLabel
             ? `${item.name}, ${overlayLabel}`
-            : amount > 1
+            : showStackCount
               ? `${item.name} x${amount}`
               : item.name
         }
@@ -44,12 +46,12 @@ export function EquipItemCandidateCell({
           className="size-full object-contain"
           draggable={false}
         />
-        <ItemTierBadge tier={item.tier} />
+        {item.type === 'equipment' ? <ItemTierBadge tier={item.tier} /> : null}
         {overlayLabel ? (
           <span className="absolute inset-x-0 bottom-0 bg-stone-950/85 px-0.5 py-0.5 text-center text-[9px] leading-tight text-amber-100">
             {overlayLabel}
           </span>
-        ) : amount > 1 ? (
+        ) : showStackCount ? (
           <span className="absolute right-0.5 bottom-0.5 rounded-sm bg-stone-950/85 px-1 text-[10px] leading-4 font-medium text-amber-50 tabular-nums">
             {amount}
           </span>

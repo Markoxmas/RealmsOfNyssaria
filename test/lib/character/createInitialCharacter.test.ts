@@ -12,5 +12,7 @@ describe('createInitialCharacter', () => {
     expect(character.str).toBe(startingAttributeValue)
     expect(character.hp).toBe(character.totalHp)
     expect(character.atk).toBeGreaterThan(0)
+    expect(character.baseTravelSpeed).toBe(10)
+    expect(character.travelSpeed).toBe(10)
   })
 })

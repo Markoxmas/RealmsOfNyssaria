@@ -4,7 +4,6 @@ import { equipmentSlotIds } from '@/lib/character/equipmentSlotIds'
 import type { CharacterBonusStatTotals } from '@/types/character/characterBonusStatTotals'
 import type { CharacterEquipment } from '@/types/character/characterEquipment'
 import type { Item } from '@/types/items/item'
-
 function addEquipmentItemBonuses(
   totals: CharacterBonusStatTotals,
   item: Extract<Item, { type: 'equipment' }>,
@@ -22,6 +21,8 @@ function addEquipmentItemBonuses(
   if (item.dex !== undefined) {
     totals.dex += item.dex
   }
+
+  addCharacterStatBonusesToTotals(totals, item.bonuses)
 
   for (const gemId of item.gems) {
     const gemItem = itemsById[gemId]

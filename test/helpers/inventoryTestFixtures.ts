@@ -4,6 +4,7 @@ import { instantiateItemFromTemplate } from '@/lib/items/instantiateItemFromTemp
 import type { EquipmentFilledSlot } from '@/types/character/equipmentFilledSlot'
 import type { InventoryFilledSlot } from '@/types/inventory/inventoryFilledSlot'
 import type { EquipmentItem, Item } from '@/types/items/item'
+import type { WornItem } from '@/types/items/wornItem'
 
 export function testItem(templateId: string): Item {
   const item = instantiateItemFromTemplate(templateId, defaultItemsById)
@@ -22,12 +23,17 @@ export function testInventorySlot(templateId: string, amount = 1): InventoryFill
 }
 
 export function testEquippedSlot(templateId: string): EquipmentFilledSlot {
+  const item = testWornItem(templateId)
+  return { item }
+}
+
+export function testWornItem(templateId: string): WornItem {
   const item = testItem(templateId)
   if (item.type !== 'equipment') {
     throw new Error(`Expected equipment template: ${templateId}`)
   }
 
-  return { item }
+  return item
 }
 
 export function testEquipmentInstance(
@@ -43,5 +49,6 @@ export function testEquipmentInstance(
     ...base,
     ...overrides,
     gems: overrides.gems ? [...overrides.gems] : [...base.gems],
+    bonuses: overrides.bonuses ? overrides.bonuses.map((bonus) => ({ ...bonus })) : [...base.bonuses],
   }) as EquipmentItem
 }

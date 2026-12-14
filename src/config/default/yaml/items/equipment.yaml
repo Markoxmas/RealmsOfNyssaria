@@ -1,6 +1,6 @@
 # Equipment items (type: equipment).
 # Required: id, name, subtype, rarity, icon, tier
-# subtype: necklace | ring | head | shoulder | chest | hands | legs | mainHand | offHand | cloak | shoes | trinket
+# subtype: necklace | ring | head | shoulder | chest | hands | legs | mainHand | offHand | cloak | shoes | trinket | wings
 #   ring equips in ring1 or ring2.
 # rarity: common | uncommon | rare | epic | unique
 #   common=white, uncommon=green, rare=blue, epic=purple, unique=red
@@ -9,7 +9,8 @@
 # Equipment is always unstackable (maxStack is not configured).
 # Optional: classId (warrior | mage | ranger), requiredLevel, str, sta, int, dex,
 #   gemSlots (0–3, default 0), gems (array of gem item ids, length ≤ gemSlots; default []),
-#   enchantment (optional enchantment item id, one per piece)
+#   enchantment (optional enchantment item id, one per piece),
+#   stats (optional array of bonus objects, e.g. travelSpeed — same stat keys as gems/enchantments)
 items:
   - id: necklace
     name: Necklace
@@ -183,3 +184,21 @@ items:
     gemSlots: 2
     gems:
       - sapphire-of-focus
+  - id: angel-wings
+    name: Angel Wings
+    subtype: wings
+    rarity: common
+    tier: 0
+    icon: angelWings
+    gemSlots: 0
+    stats:
+      - travelSpeed: 10
+  - id: rapid-angel-wings
+    name: Rapid Angel Wings
+    subtype: wings
+    rarity: epic
+    tier: 0
+    icon: angelWings
+    gemSlots: 0
+    stats:
+      - travelSpeed: 3600

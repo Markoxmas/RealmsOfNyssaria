@@ -66,7 +66,11 @@ const characterSlice = createSlice({
       }
 
       const equipped = state.character.equipment[location.slotId]
-      if (!equipped || equipped.item.id !== action.payload.equipmentItemId) {
+      if (
+        !equipped ||
+        equipped.item.type !== 'equipment' ||
+        equipped.item.id !== action.payload.equipmentItemId
+      ) {
         return
       }
 
@@ -90,6 +94,7 @@ const characterSlice = createSlice({
       const enchantmentItem = defaultItemsById[action.payload.enchantmentId]
       if (
         !equipped ||
+        equipped.item.type !== 'equipment' ||
         equipped.item.id !== action.payload.equipmentItemId ||
         !enchantmentItem ||
         enchantmentItem.type !== 'enchantment' ||
@@ -110,7 +115,11 @@ const characterSlice = createSlice({
       }
 
       const equipped = state.character.equipment[location.slotId]
-      if (!equipped || equipped.item.id !== action.payload.equipmentItemId) {
+      if (
+        !equipped ||
+        equipped.item.type !== 'equipment' ||
+        equipped.item.id !== action.payload.equipmentItemId
+      ) {
         return
       }
 
@@ -133,6 +142,7 @@ const characterSlice = createSlice({
       const equipped = state.character.equipment[location.slotId]
       if (
         !equipped ||
+        equipped.item.type !== 'equipment' ||
         equipped.item.id !== action.payload.equipmentItemId ||
         equipped.item.enchantment !== action.payload.enchantmentId
       ) {

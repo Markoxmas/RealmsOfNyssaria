@@ -1,4 +1,5 @@
 export type EquipmentSlotId =
+  | 'wings'
   | 'necklace'
   | 'ring1'
   | 'ring2'

@@ -6,6 +6,10 @@ type ItemTierBadgeProps = {
 
 /** Bottom-left tier marker (T1+). Hidden for tier 0. */
 export function ItemTierBadge({ tier }: ItemTierBadgeProps) {
+  if (typeof tier !== 'number' || !Number.isFinite(tier)) {
+    return null
+  }
+
   const label = formatItemTierBadge(tier)
   if (label === null) {
     return null

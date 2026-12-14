@@ -58,6 +58,10 @@ export function getEquipmentTooltipContent(
     stats.push(`+${item.dex} DEX`)
   }
 
+  for (const bonus of item.bonuses) {
+    stats.push(formatCharacterStatBonusTooltipLine(bonus))
+  }
+
   return {
     name: item.name,
     rarity: item.rarity,

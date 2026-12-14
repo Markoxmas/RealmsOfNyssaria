@@ -12,8 +12,12 @@ export const equipmentRightSlotIds: EquipmentSlotId[] = ['chest', 'hands', 'legs
 /** Bottom row: weapons (below the side columns; corners empty). */
 export const equipmentBottomSlotIds: EquipmentSlotId[] = ['mainHand', 'offHand']
 
+/** Center slot on the character screen (wings only). */
+export const equipmentWingsSlotId: EquipmentSlotId = 'wings'
+
 /** All equipment slots (used to initialize empty equipment). */
 export const equipmentSlotIds: EquipmentSlotId[] = [
+  equipmentWingsSlotId,
   ...equipmentTopSlotIds,
   ...equipmentLeftSlotIds,
   ...equipmentRightSlotIds,

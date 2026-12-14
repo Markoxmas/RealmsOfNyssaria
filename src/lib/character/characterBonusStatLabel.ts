@@ -12,6 +12,7 @@ const characterBonusStatLabels: Record<CharacterBonusStatId, string> = {
   atkSpeed: 'Attack Speed',
   absorb: 'Absorb',
   bloodsuck: 'Bloodsuck',
+  travelSpeed: 'Travel Speed',
 }
 
 /** Player-facing label for gem / enchantment stat ids. */

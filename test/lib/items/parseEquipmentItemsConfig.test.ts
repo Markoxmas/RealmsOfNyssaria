@@ -21,6 +21,25 @@ describe('parseEquipmentItemsConfig', () => {
     expect(items[0]?.str).toBe(2)
     expect(items[0]?.gemSlots).toBe(0)
     expect(items[0]?.gems).toEqual([])
+    expect(items[0]?.bonuses).toEqual([])
+  })
+
+  it('parses optional stats bonuses on equipment', () => {
+    const yaml = `
+items:
+  - id: test-wings
+    name: Test Wings
+    subtype: wings
+    rarity: common
+    tier: 0
+    icon: angelWings
+    gemSlots: 0
+    stats:
+      - travelSpeed: 10
+`
+    const items = parseEquipmentItemsConfig(yaml)
+
+    expect(items[0]?.bonuses).toEqual([{ stat: 'travelSpeed', value: 10 }])
   })
 
   it('parses gemSlots and gems when set', () => {

@@ -5,7 +5,9 @@ import { parseItemBaseFields } from '@/lib/items/parseItemBaseFields'
 import { isEquipmentItemSubtype } from '@/lib/items/isEquipmentItemSubtype'
 import { isItemRarity } from '@/lib/items/isItemRarity'
 import { isItemTier } from '@/lib/items/isItemTier'
+import { isCharacterBonusStatId } from '@/lib/character/isCharacterBonusStatId'
 import { isOptionalAttributeStat } from '@/lib/items/isOptionalAttributeStat'
+import { parseCharacterStatBonusList } from '@/lib/items/parseCharacterStatBonusList'
 import type { EquipmentItem } from '@/types/items/item'
 
 type RawEquipmentItemsConfig = {
@@ -101,6 +103,15 @@ function parseEquipmentItem(value: unknown): EquipmentItem | null {
     }
   }
 
+  const bonusStats = item.stats === undefined ? [] : parseCharacterStatBonusList(item.stats)
+  if (bonusStats === null) {
+    return null
+  }
+
+  if (Object.keys(item).some((key) => isCharacterBonusStatId(key) && key !== 'str' && key !== 'sta' && key !== 'int' && key !== 'dex')) {
+    return null
+  }
+
   // Reject profession/quest-only fields.
   if (
     item.duration !== undefined ||
@@ -120,6 +131,7 @@ function parseEquipmentItem(value: unknown): EquipmentItem | null {
     tier: item.tier,
     gemSlots,
     gems,
+    bonuses: bonusStats,
   }
 
   if (item.classId !== undefined) {

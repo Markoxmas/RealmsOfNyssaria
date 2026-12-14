@@ -59,5 +59,6 @@ export function recalculateCharacterCombatStats<T extends Character>(character: 
     critDamage: character.baseCritDamage + bonuses.critDamage,
     absorb: character.baseAbsorb + bonuses.absorb,
     bloodsuck: character.baseBloodsuck + bonuses.bloodsuck,
+    travelSpeed: character.baseTravelSpeed + bonuses.travelSpeed,
   }
 }
