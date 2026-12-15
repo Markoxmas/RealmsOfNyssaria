@@ -9,6 +9,7 @@ import professionsReducer from '@/features/professions/professionsSlice'
 import questsReducer from '@/features/quests/questsSlice'
 import tasksReducer from '@/features/tasks/tasksSlice'
 import upgradeReducer from '@/features/upgrade/upgradeSlice'
+import { combatQueueListener } from '@/app/combatQueueListener'
 import { createPersistMiddleware } from '@/lib/persist/createPersistMiddleware'
 import { loadPersistedState } from '@/lib/persist/loadPersistedState'
 
@@ -45,11 +46,13 @@ export const store = configureStore({
   },
   preloadedState,
   middleware: (getDefaultMiddleware) => {
+    const middleware = getDefaultMiddleware().prepend(combatQueueListener.middleware)
+
     if (!persistEnabled) {
-      return getDefaultMiddleware()
+      return middleware
     }
 
-    return getDefaultMiddleware().concat(createPersistMiddleware())
+    return middleware.concat(createPersistMiddleware())
   },
 })
 

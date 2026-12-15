@@ -3,6 +3,7 @@ import { battleKillsCompleted } from '@/features/tasks/battleKillsCompleted'
 import { battleLootCollected } from '@/features/tasks/battleLootCollected'
 import { craftUnitsCompleted } from '@/features/tasks/craftUnitsCompleted'
 import { gatherUnitsCompleted } from '@/features/tasks/gatherUnitsCompleted'
+import { combatTasksReconciled } from '@/features/tasks/combatTasksReconciled'
 import { taskCancellationApplied } from '@/features/tasks/taskCancellationApplied'
 import { travelArrived } from '@/features/tasks/travelArrived'
 import {
@@ -27,6 +28,7 @@ import type { TaskItem } from '@/types/tasks/taskItem'
 
 type TasksState = {
   items: TaskItem[]
+  combatProfileFingerprint: string
 }
 
 type GatherQueuedPayload = {
@@ -103,6 +105,7 @@ type BossQueuedPayload = {
 
 const initialState: TasksState = {
   items: [],
+  combatProfileFingerprint: '',
 }
 
 const tasksSlice = createSlice({
@@ -415,6 +418,10 @@ const tasksSlice = createSlice({
         character: action.payload.character,
         nowMs: action.payload.cancelledAt,
       })
+    })
+    builder.addCase(combatTasksReconciled, (state, action) => {
+      state.items = action.payload.items
+      state.combatProfileFingerprint = action.payload.combatProfileFingerprint
     })
   },
 })

@@ -1101,7 +1101,7 @@ describe('tasksReducer', () => {
 describe('selectTasks', () => {
   it('returns the task list from root state', () => {
     const items = emptyTasksState.items
-    const root = { tasks: { items } }
+    const root = { tasks: { items, combatProfileFingerprint: '' } }
 
     expect(selectTasks(root)).toBe(items)
   })
@@ -1121,7 +1121,7 @@ describe('selectTaskById', () => {
       endsAt: 100,
       grantedAmount: 0,
     }
-    const root = { tasks: { items: [task] } }
+    const root = { tasks: { items: [task], combatProfileFingerprint: '' } }
 
     expect(selectTaskById(root, 'task-id-1')).toBe(task)
   })

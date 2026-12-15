@@ -1,11 +1,13 @@
 import { defaultMonstersById } from '@/config/default/loaders/monsters'
-import { characterToBattleCharacter } from '@/lib/battle/characterToBattleCharacter'
 import { getBattleViewState } from '@/lib/battle/getBattleViewState'
 import { monsterToBattleCombatant } from '@/lib/battle/monsterToBattleCombatant'
+import { resumeBattleTaskSimulation } from '@/lib/battle/resumeBattleTaskSimulation'
+import { resumeDungeonTaskSimulation } from '@/lib/battle/resumeDungeonTaskSimulation'
 import { simulateBattleTask } from '@/lib/battle/simulateBattleTask'
 import { simulateDungeonTask } from '@/lib/battle/simulateDungeonTask'
 import { getDungeonBattleViewState } from '@/lib/battle/getDungeonBattleViewState'
 import { applyBattleTaskSimulation } from '@/lib/tasks/applyBattleTaskSimulation'
+import { getBattleCharacterChainStart } from '@/lib/tasks/getBattleCharacterChainStart'
 import type { BattleCharacter } from '@/types/battle/battleCharacter'
 import type { Character } from '@/types/character/character'
 import type { DungeonTaskSimulation } from '@/types/battle/dungeonTaskSimulation'
@@ -41,9 +43,33 @@ function applyDungeonTaskSimulation(
   task.sequence = simulation.sequence
 }
 
+function isCombatInProgress(
+  task: Extract<TaskItem, { kind: 'battle' | 'dungeon' | 'boss' }>,
+  nowMs: number,
+): boolean {
+  return nowMs >= task.startedAt && nowMs < task.endsAt
+}
+
+function advanceBattleCharacterFromInProgressView(
+  battleCharacter: BattleCharacter,
+  task: Extract<TaskItem, { kind: 'battle' | 'dungeon' | 'boss' }>,
+  nowMs: number,
+): BattleCharacter {
+  const view =
+    task.kind === 'dungeon'
+      ? getDungeonBattleViewState(task, nowMs)
+      : getBattleViewState(task, nowMs)
+
+  return {
+    ...battleCharacter,
+    hp: view.characterHp,
+    maxHp: view.characterMaxHp,
+  }
+}
+
 /**
- * Re-chains tasks after a cancellation: profession tasks get new timestamps;
- * combat tasks are re-simulated so event timelines match their slot.
+ * Re-chains tasks after a cancellation or combat reconcile: profession tasks get new timestamps;
+ * combat tasks are re-simulated so event timelines match current character power.
  */
 export function rescheduleQueueFromIndex({
   items,
@@ -60,7 +86,12 @@ export function rescheduleQueueFromIndex({
   const nextRandom = createRandom(nextRandomArg)
   let cursor =
     fromIndex === 0 ? queueResumeAt : Math.max(queueResumeAt, items[fromIndex - 1].endsAt)
-  let battleCharacter: BattleCharacter = characterToBattleCharacter(character)
+  let battleCharacter = getBattleCharacterChainStart({
+    items,
+    character,
+    nowMs,
+    fromIndex,
+  })
 
   for (let index = fromIndex; index < items.length; index += 1) {
     const task = items[index]
@@ -82,17 +113,6 @@ export function rescheduleQueueFromIndex({
     }
 
     if (task.kind === 'battle' || task.kind === 'boss') {
-      if (task.grantedKills > 0 && nowMs >= task.startedAt && nowMs < task.endsAt) {
-        cursor = task.endsAt
-        const view = getBattleViewState(task, nowMs)
-        battleCharacter = {
-          ...battleCharacter,
-          hp: view.characterHp,
-          maxHp: view.characterMaxHp,
-        }
-        continue
-      }
-
       const monster = defaultMonstersById[task.monsterId]
       if (!monster || battleCharacter.hp <= 0) {
         cursor = task.endsAt
@@ -101,11 +121,45 @@ export function rescheduleQueueFromIndex({
 
       const characterHpAtStart = battleCharacter.hp
       const characterTotalHp = battleCharacter.maxHp
+      const collectUntil =
+        task.kind === 'battle' && task.collectGoal
+          ? {
+              itemId: task.collectGoal.itemId,
+              amount: task.collectGoal.amount,
+            }
+          : undefined
+
+      if (isCombatInProgress(task, nowMs)) {
+        const simulation = resumeBattleTaskSimulation({
+          task,
+          character: battleCharacter,
+          monster: monsterToBattleCombatant(monster),
+          nowMs,
+          nextRandom,
+          monsterExp: task.expPerKill,
+          lowGold: monster.lowGold,
+          highGold: monster.highGold,
+          itemDrops: monster.drops ?? [],
+        })
+
+        task.monsterMaxHp = monster.hp
+        applyBattleTaskSimulation(task, simulation, characterHpAtStart, characterTotalHp)
+        battleCharacter = simulation.characterAtEnd
+        cursor = task.endsAt
+        continue
+      }
+
+      if (nowMs >= task.endsAt) {
+        battleCharacter = advanceBattleCharacterFromInProgressView(battleCharacter, task, task.endsAt)
+        cursor = task.endsAt
+        continue
+      }
+
       const simulation = simulateBattleTask({
         id: task.id,
         monsterId: task.monsterId,
         monsterName: task.monsterName,
-        amount: task.kind === 'boss' ? 1 : task.amount,
+        amount: task.kind === 'boss' ? 1 : task.amount - task.grantedKills,
         character: battleCharacter,
         monster: monsterToBattleCombatant(monster),
         monsterExp: task.expPerKill,
@@ -114,43 +168,25 @@ export function rescheduleQueueFromIndex({
         itemDrops: monster.drops ?? [],
         startedAt: cursor,
         nextRandom,
-        collectUntil:
-          task.kind === 'battle' && task.collectGoal
-            ? {
-                itemId: task.collectGoal.itemId,
-                amount: task.collectGoal.amount,
-              }
-            : undefined,
+        collectUntil,
       })
 
       if (simulation.battlesCompleted <= 0) {
         applyBattleTaskSimulation(task, simulation, characterHpAtStart, characterTotalHp)
-        task.grantedKills = 0
         battleCharacter = simulation.characterAtEnd
         cursor = simulation.endedAt
         continue
       }
 
       task.monsterMaxHp = monster.hp
+      task.startedAt = cursor
       applyBattleTaskSimulation(task, simulation, characterHpAtStart, characterTotalHp)
-      task.grantedKills = 0
       battleCharacter = simulation.characterAtEnd
       cursor = simulation.endedAt
       continue
     }
 
     if (task.kind === 'dungeon') {
-      if (task.grantedKills > 0 && nowMs >= task.startedAt && nowMs < task.endsAt) {
-        cursor = task.endsAt
-        const view = getDungeonBattleViewState(task, nowMs)
-        battleCharacter = {
-          ...battleCharacter,
-          hp: view.characterHp,
-          maxHp: view.characterMaxHp,
-        }
-        continue
-      }
-
       const sequence = task.sequence
         .map((fight) => defaultMonstersById[fight.monsterId])
         .filter((monster): monster is NonNullable<typeof monster> => monster !== undefined)
@@ -162,6 +198,28 @@ export function rescheduleQueueFromIndex({
 
       const characterHpAtStart = battleCharacter.hp
       const characterTotalHp = battleCharacter.maxHp
+
+      if (isCombatInProgress(task, nowMs)) {
+        const simulation = resumeDungeonTaskSimulation({
+          task,
+          sequence,
+          character: battleCharacter,
+          nowMs,
+          nextRandom,
+        })
+
+        applyDungeonTaskSimulation(task, simulation, characterHpAtStart, characterTotalHp)
+        battleCharacter = simulation.characterAtEnd
+        cursor = task.endsAt
+        continue
+      }
+
+      if (nowMs >= task.endsAt) {
+        battleCharacter = advanceBattleCharacterFromInProgressView(battleCharacter, task, task.endsAt)
+        cursor = task.endsAt
+        continue
+      }
+
       const simulation = simulateDungeonTask({
         id: task.id,
         dungeonId: task.dungeonId,
@@ -175,14 +233,12 @@ export function rescheduleQueueFromIndex({
 
       if (simulation.battlesCompleted <= 0) {
         applyDungeonTaskSimulation(task, simulation, characterHpAtStart, characterTotalHp)
-        task.grantedKills = 0
         battleCharacter = simulation.characterAtEnd
         cursor = simulation.endedAt
         continue
       }
 
       applyDungeonTaskSimulation(task, simulation, characterHpAtStart, characterTotalHp)
-      task.grantedKills = 0
       battleCharacter = simulation.characterAtEnd
       cursor = simulation.endedAt
     }
