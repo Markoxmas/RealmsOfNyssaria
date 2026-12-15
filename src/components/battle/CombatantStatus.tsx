@@ -1,11 +1,13 @@
 import { CharacterExpBar } from '@/components/character/CharacterExpBar'
 import { CharacterHpBar } from '@/components/character/CharacterHpBar'
+import type { CombatFloatingTextItem } from '@/types/battle/combatFloatingText'
 
 type CombatantStatusProps = {
   name: string
   hp: number
   totalHp: number
   detail?: string
+  floatingTexts?: CombatFloatingTextItem[]
   exp?: {
     level: number
     exp: number
@@ -13,14 +15,21 @@ type CombatantStatusProps = {
   }
 }
 
-export function CombatantStatus({ name, hp, totalHp, detail, exp }: CombatantStatusProps) {
+export function CombatantStatus({
+  name,
+  hp,
+  totalHp,
+  detail,
+  floatingTexts,
+  exp,
+}: CombatantStatusProps) {
   return (
     <div className="flex flex-col gap-2 rounded-sm border border-stone-700/70 bg-stone-950/40 px-4 py-4">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="font-serif text-xl text-amber-50">{name}</h2>
         {detail ? <span className="text-sm text-stone-400">{detail}</span> : null}
       </div>
-      <CharacterHpBar hp={hp} totalHp={totalHp} />
+      <CharacterHpBar hp={hp} totalHp={totalHp} floatingTexts={floatingTexts} />
       {exp ? (
         <CharacterExpBar level={exp.level} exp={exp.exp} expToLevel={exp.expToLevel} />
       ) : null}

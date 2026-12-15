@@ -55,7 +55,7 @@ Combat is resolved by the engine into a calculated sequence of events, then opti
 
 - Damage and battle outcomes are computed up front into an **array of actions** (today: auto-attacks; later: skill events included).
 - If you watch the fight, actions carry **timestamps** that drive short animations.
-- **Combat feedback (v1 target):** while watching, show **floating damage and heal numbers** (MMORPG-style)—crits **larger and distinct**, damage taken vs dealt visually clear, blocks/heals styled separately. *(Not implemented yet—see [plans/006-combat-floating-feedback.md](plans/006-combat-floating-feedback.md).)*
+- **Combat feedback:** while watching the battle page, **floating damage and heal numbers** (MMORPG-style)—**red** damage on the defender’s HP bar, **green** heals on the character, crits **larger** with faster motion; blocked-hit labels still TBD.
 - You can watch, or let the fight finish while offline / unattended.
 - Results (loot, XP, quest progress) apply the same either way.
 

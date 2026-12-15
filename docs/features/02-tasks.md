@@ -65,5 +65,6 @@ Routes: `/tasks`, `/tasks/:taskId/battle` (live battle view for combat tasks).
 ## Battle view (sub-page)
 
 - User sees **monster and character HP** (and character EXP bar) updating in real time during playback.
+- **Floating combat numbers** rise from the center of each HP bar when hits and heals occur: **red** damage values (larger, faster motion with a shake for **critical** strikes) and **green** heal values (e.g. bloodsuck).
 - Dungeons show **which fight** in the chain is active (e.g. 2/5).
 - User can navigate **back to Tasks** from the battle page.

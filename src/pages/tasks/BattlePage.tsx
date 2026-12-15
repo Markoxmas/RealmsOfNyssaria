@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { useAppSelector } from '@/app/hooks'
 import { CombatantStatus } from '@/components/battle/CombatantStatus'
 import { selectCharacter } from '@/features/character/characterSlice'
+import { useBattleCombatFloatingTexts } from '@/hooks/useBattleCombatFloatingTexts'
 import { getBattleViewState } from '@/lib/battle/getBattleViewState'
 import { getDungeonBattleViewState } from '@/lib/battle/getDungeonBattleViewState'
 import { getDungeonFightAtIndex } from '@/lib/dungeons/getDungeonFightAtIndex'
@@ -31,6 +32,27 @@ export function BattlePage() {
       window.cancelAnimationFrame(frameId)
     }
   }, [])
+
+  const isCombatTask =
+    task != null &&
+    (task.kind === 'battle' || task.kind === 'dungeon' || task.kind === 'boss')
+
+  const playbackBattleIndex = useMemo(() => {
+    if (!isCombatTask || !task) {
+      return 0
+    }
+    if (task.kind === 'dungeon') {
+      return getDungeonBattleViewState(task, nowMs).battleIndex
+    }
+    return getBattleViewState(task, nowMs).battleIndex
+  }, [isCombatTask, task, nowMs])
+
+  const { characterFloats, monsterFloats } = useBattleCombatFloatingTexts(
+    isCombatTask ? task.events : [],
+    nowMs,
+    isCombatTask ? task.id : '',
+    playbackBattleIndex,
+  )
 
   if (
     !taskId ||
@@ -72,12 +94,14 @@ export function BattlePage() {
           hp={view.monsterHp}
           totalHp={monsterMaxHp}
           detail={`Enemy ${view.battleIndex + 1}/${totalFights}`}
+          floatingTexts={monsterFloats}
         />
 
         <CombatantStatus
           name={task.characterName}
           hp={view.characterHp}
           totalHp={view.characterMaxHp}
+          floatingTexts={characterFloats}
           exp={{
             level: character.level,
             exp: character.exp,
@@ -117,12 +141,14 @@ export function BattlePage() {
         hp={view.monsterHp}
         totalHp={task.monsterMaxHp}
         detail={fightDetail}
+        floatingTexts={monsterFloats}
       />
 
       <CombatantStatus
         name={task.characterName}
         hp={view.characterHp}
         totalHp={view.characterMaxHp}
+        floatingTexts={characterFloats}
         exp={{
           level: character.level,
           exp: character.exp,
