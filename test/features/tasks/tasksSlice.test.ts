@@ -146,6 +146,7 @@ describe('tasksReducer', () => {
           characterName: 'Hero',
           characterTotalHp: 5000,
           character: createTestBattleCharacter(),
+          estimationCharacter: testCharacter,
           queuedAt: 0,
           monsters: [
             {
@@ -186,6 +187,7 @@ describe('tasksReducer', () => {
           characterName: 'Hero',
           characterTotalHp: 5000,
           character: createTestBattleCharacter(),
+          estimationCharacter: testCharacter,
           queuedAt: 1_000,
           travel: {
             characterMapLocation: { partId: 'verdant-marches', row: 2, col: 3 },
@@ -235,6 +237,7 @@ describe('tasksReducer', () => {
           characterName: 'Hero',
           characterTotalHp: 5000,
           character: createTestBattleCharacter(),
+          estimationCharacter: testCharacter,
           queuedAt: 500,
           dungeons: [
             {
@@ -273,6 +276,7 @@ describe('tasksReducer', () => {
           characterName: 'Hero',
           characterTotalHp: 5000,
           character: createTestBattleCharacter(),
+          estimationCharacter: testCharacter,
           monsterId: dragon.id,
           monsterName: dragon.name,
           monster: monsterToBattleCombatant(dragon),
@@ -304,6 +308,7 @@ describe('tasksReducer', () => {
         characterName: 'Hero',
         characterTotalHp: 5000,
         character: createTestBattleCharacter(),
+        estimationCharacter: testCharacter,
         monsterId: dragon.id,
         monsterName: dragon.name,
         monster: monsterToBattleCombatant(dragon),
@@ -369,6 +374,7 @@ describe('tasksReducer', () => {
           characterName: 'Hero',
           characterTotalHp: 5000,
           character: createTestBattleCharacter(),
+          estimationCharacter: testCharacter,
           queuedAt: 0,
           monsters: [
             {
@@ -574,6 +580,7 @@ describe('tasksReducer', () => {
           characterName: 'Hero',
           characterTotalHp: testCharacter.totalHp,
           character: createTestBattleCharacter(),
+          estimationCharacter: testCharacter,
           queuedAt: 0,
           monsters: [
             {
@@ -850,6 +857,7 @@ describe('tasksReducer', () => {
           characterName: 'Hero',
           characterTotalHp: 5000,
           character: createTestBattleCharacter(),
+          estimationCharacter: testCharacter,
           queuedAt: 0,
           monsters: [
             {
@@ -929,6 +937,7 @@ describe('tasksReducer', () => {
           characterName: 'Hero',
           characterTotalHp: 5000,
           character: createTestBattleCharacter(),
+          estimationCharacter: testCharacter,
           monsterId: dragon.id,
           monsterName: dragon.name,
           monster: monsterToBattleCombatant(dragon),
@@ -970,6 +979,7 @@ describe('tasksReducer', () => {
           characterName: 'Hero',
           characterTotalHp: 5000,
           character: createTestBattleCharacter(),
+          estimationCharacter: testCharacter,
           queuedAt: 0,
           dungeons: [
             {
@@ -1050,6 +1060,7 @@ describe('tasksReducer', () => {
           characterName: 'Hero',
           characterTotalHp: 5000,
           character: createTestBattleCharacter(),
+          estimationCharacter: testCharacter,
           queuedAt: 0,
           monsters: [
             {

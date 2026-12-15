@@ -25,6 +25,7 @@ const preloadedState = loadedState
       map: loadedState.map,
       tasks: {
         items: loadedState.tasks.items,
+        combatProfileFingerprint: loadedState.tasks.combatProfileFingerprint ?? '',
       },
       quests: loadedState.quests,
       bosses: loadedState.bosses,

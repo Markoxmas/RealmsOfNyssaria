@@ -6,8 +6,7 @@ import { TaskProgressBar } from '@/components/tasks/TaskProgressBar'
 import { selectInventorySlots } from '@/features/inventory/inventorySlice'
 import { battleLootCollected } from '@/features/tasks/battleLootCollected'
 import { countItemInSlots } from '@/lib/inventory/countItemInSlots'
-import { formatTaskCompletionTime } from '@/lib/tasks/formatTaskCompletionTime'
-import { formatTaskCountdown } from '@/lib/tasks/formatTaskCountdown'
+import { CombatTaskQueueTiming } from '@/components/tasks/CombatTaskQueueTiming'
 import { getBattleTaskProgress } from '@/lib/tasks/getBattleTaskProgress'
 import type { BattleTask } from '@/types/tasks/battleTask'
 
@@ -81,18 +80,18 @@ export function BattleTaskQueueItem({ task, nowMs }: BattleTaskQueueItemProps) {
               </>
             )}
           </div>
-          <div className="text-right text-sm text-stone-400">
-            <p>{progress.isComplete ? 'Done' : formatTaskCountdown(progress.remainingMs)}</p>
-            <p className="mt-1">{formatTaskCompletionTime(task.endsAt)}</p>
-          </div>
+          <CombatTaskQueueTiming progress={progress} />
         </div>
 
-        <div className="mt-3">
+        <div className="mt-3 flex flex-col gap-3">
           {collectGoal ? (
             <TaskProgressBar fraction={collectFraction} label="Quest items collected" />
           ) : (
             <TaskProgressBar fraction={progress.fraction} label="Monsters defeated" />
           )}
+          {progress.timeFraction !== undefined ? (
+            <TaskProgressBar fraction={progress.timeFraction} label="Time" />
+          ) : null}
         </div>
       </button>
 

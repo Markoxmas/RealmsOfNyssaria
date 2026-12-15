@@ -23,10 +23,19 @@ combatQueueListener.startListening({
     questCompleted,
     battleKillsCompleted,
   ),
-  effect: async (_action, listenerApi) => {
+  effect: async (action, listenerApi) => {
     await listenerApi.delay(0)
     const nowMs = Date.now()
+    const fromKillExp = battleKillsCompleted.match(action)
+
     listenerApi.dispatch(flushTaskProgressToNow(nowMs))
-    listenerApi.dispatch(reconcileCombatTasks(nowMs))
+
+    listenerApi.dispatch(
+      reconcileCombatTasks({
+        nowMs,
+        skipCombatEstimateRefresh: fromKillExp,
+        resetCombatEstimateEpoch: !fromKillExp,
+      }),
+    )
   },
 })

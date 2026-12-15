@@ -6,6 +6,7 @@ type StoreStateWithPersistedSlices = {
   map: PersistedState['map']
   tasks: {
     items: PersistedState['tasks']['items']
+    combatProfileFingerprint: string
   }
   quests: PersistedState['quests']
   bosses: PersistedState['bosses']
@@ -20,6 +21,7 @@ export function createPersistMiddleware(): Middleware {
       map: state.map,
       tasks: {
         items: state.tasks.items,
+        combatProfileFingerprint: state.tasks.combatProfileFingerprint,
       },
       quests: state.quests,
       bosses: state.bosses,

@@ -3,6 +3,7 @@ import type { BattleOutcome } from '@/types/battle/battleOutcome'
 import type { BattleKillDrops } from '@/types/tasks/battleKillDrops'
 import type { BattleTaskCollectGoal } from '@/types/tasks/battleTaskCollectGoal'
 import type { BattleTaskDrops } from '@/types/tasks/battleTaskDrops'
+import type { CombatTaskTimeEstimate } from '@/types/tasks/combatTaskTimeEstimate'
 import type { TaskActivityLocation } from '@/types/tasks/taskActivityLocation'
 
 export type BattleTask = {
@@ -30,4 +31,4 @@ export type BattleTask = {
   /** When set, the task farms this quest item until the goal is met. */
   collectGoal?: BattleTaskCollectGoal
   activityLocation?: TaskActivityLocation
-}
+} & CombatTaskTimeEstimate

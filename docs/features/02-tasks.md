@@ -6,6 +6,7 @@ Routes: `/tasks`, `/tasks/:taskId/battle` (live battle view for combat tasks).
 
 - User sees the **global action queue** — timed work runs in order; progress continues based on task timestamps (including while away if state is persisted).
 - The Tasks page **updates countdowns in real time** (animation-frame clock) while the page is open.
+- The Tasks header shows **queue total** remaining time (centered, prominent): a plain duration when only deterministic tasks (gather, craft, travel) remain, or **`Est.`** when any **combat** task is still in the queue.
 
 ## Queue list
 
@@ -46,14 +47,16 @@ Routes: `/tasks`, `/tasks/:taskId/battle` (live battle view for combat tasks).
 ## Battle tasks (monsters)
 
 - Each task fights the **monster type and kill count** the user chose on the location screen (not a random monster from that place).
-- User sees kill count progress and countdown until the simulated fights finish.
+- User sees kill count progress, **elapsed** time and **Est.** total from a **deterministic** combat estimate (mid damage, expected crit/block, deterministic drop kills for collect goals), and a **time** bar. The **actual** task schedule still comes from a one-time **random** upfront simulation.
+- When battle power changes mid-queue from **gear / gems / enchants / quest rewards**, the fight timeline is **re-simulated with RNG** and the Est. **timer resets** with a fresh deterministic remaining duration.
+- **Level-ups from kill EXP** may re-simulate the committed RNG timeline when stats change, but **do not** refresh or reset the deterministic Est. (that was already computed with level-ups in the kill chain).
 - User can **open the battle view** while the task is running (link from the task row).
 - When complete, user opens a **loot modal** to collect **gold and item drops** into inventory.
 - Some battle tasks are **quest collect** tasks: progress tracks **quest items collected** into inventory vs a goal, not only kill count.
 
 ## Dungeon tasks
 
-- User sees dungeon name and progress through chained monster fights.
+- User sees dungeon name, fight progress, and the same elapsed + **Est.** time UI as other combat tasks.
 - User can **watch the fight** on the battle page during the run.
 - When the dungeon run is complete, user **collects loot** via a modal (similar to battle).
 

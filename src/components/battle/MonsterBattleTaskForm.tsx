@@ -42,6 +42,7 @@ export function MonsterBattleTaskForm({ monsters, place }: MonsterBattleTaskForm
         characterName: character.name,
         characterTotalHp: character.totalHp,
         character: characterToBattleCharacter(character),
+        estimationCharacter: character,
         monsters: monsters.flatMap((monster) => {
           const amount = amounts[monster.id] ?? 0
           if (amount <= 0) {

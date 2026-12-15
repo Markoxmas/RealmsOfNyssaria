@@ -1,6 +1,6 @@
 # 089 — Combat queue reconcile on character change
 
-**Commit:** · · *Combat queue reconcile on character change*
+**Commit:** `41160f2` · Tue Dec 15, 2026 · *Reconcile combat tasks when character battle stats change mid-queue*
 
 ## What was done
 

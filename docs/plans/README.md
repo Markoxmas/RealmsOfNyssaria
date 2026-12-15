@@ -4,7 +4,6 @@ Notes on **intended refactors and follow-ups** that are not yet implemented. The
 
 | # | Plan | Summary |
 | --- | --- | --- |
-| [003](003-stochastic-task-time-estimation.md) | Stochastic task time estimation | Estimates vs exact ETAs for combat/collect; progress-aware remaining time; anti-reroll rules |
 | [005](005-combat-skills-system.md) | Combat skills system | Config skills: cooldowns, cast/channel, buffs/debuffs; sim + UI + class loadouts |
 
 When you start work on a plan, compare with current code in [architecture.md](../architecture.md) and recent [history/](../history/) entries.

@@ -63,6 +63,7 @@ export function createTaskFromQuestAssignment(
             characterName: character.name,
             characterTotalHp: character.totalHp,
             character: characterToBattleCharacter(character),
+            estimationCharacter: character,
             monsters: [
               {
                 monsterId: monster.id,
@@ -156,6 +157,7 @@ export function createTaskFromQuestAssignment(
             characterName: character.name,
             characterTotalHp: character.totalHp,
             character: characterToBattleCharacter(character),
+            estimationCharacter: character,
             monsters: [
               {
                 monsterId: monster.id,

@@ -10,6 +10,7 @@ export type PersistedState = {
   }
   tasks: {
     items: TaskItem[]
+    combatProfileFingerprint?: string
   }
   quests: {
     byId: Record<string, QuestEntry>

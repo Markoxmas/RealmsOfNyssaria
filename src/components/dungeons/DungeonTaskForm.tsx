@@ -68,6 +68,7 @@ export function DungeonTaskForm({ dungeons, place }: DungeonTaskFormProps) {
         characterName: character.name,
         characterTotalHp: character.totalHp,
         character: characterToBattleCharacter(character),
+        estimationCharacter: character,
         dungeons: queueEntries,
       }),
     )

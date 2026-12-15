@@ -17,7 +17,10 @@ import { getDungeonTotalFights } from '@/lib/dungeons/getDungeonTotalFights'
 import { buildCraftTasks, type CraftQueueItem } from '@/lib/tasks/buildCraftTasks'
 import { buildGatherTasks, type GatherQueueItem } from '@/lib/tasks/buildGatherTasks'
 import { getTaskQueueEndsAt } from '@/lib/tasks/getTaskQueueEndsAt'
+import { getBattleCombatProfileFingerprint } from '@/lib/battle/getBattleCombatProfileFingerprint'
+import { syncCombatTaskEstimateEpoch } from '@/lib/tasks/syncCombatTaskEstimateEpoch'
 import type { BattleCharacter } from '@/types/battle/battleCharacter'
+import type { Character } from '@/types/character/character'
 import type { BattleCombatant } from '@/types/battle/battleCombatant'
 import type { BattleTask } from '@/types/tasks/battleTask'
 import type { BossTask } from '@/types/tasks/bossTask'
@@ -66,6 +69,7 @@ type BattleQueuedPayload = {
   characterName: string
   characterTotalHp: number
   character: BattleCharacter
+  estimationCharacter: Character
   monsters: BattleQueueMonster[]
   queuedAt: number
   travel?: TaskQueueTravelContext
@@ -82,6 +86,7 @@ type DungeonQueuedPayload = {
   characterName: string
   characterTotalHp: number
   character: BattleCharacter
+  estimationCharacter: Character
   dungeons: DungeonQueueEntry[]
   queuedAt: number
   travel?: TaskQueueTravelContext
@@ -91,6 +96,7 @@ type BossQueuedPayload = {
   characterName: string
   characterTotalHp: number
   character: BattleCharacter
+  estimationCharacter: Character
   monsterId: string
   monsterName: string
   monster: BattleCombatant
@@ -223,10 +229,21 @@ const tasksSlice = createSlice({
           activityLocation,
         }
 
+        syncCombatTaskEstimateEpoch({
+          task: battleTask,
+          character: action.payload.estimationCharacter,
+          nowMs: action.payload.queuedAt,
+          collectCollectedAmount: 0,
+        })
+
         state.items.push(battleTask)
         character = simulation.characterAtEnd
         cursor = simulation.endedAt
       }
+
+      state.combatProfileFingerprint = getBattleCombatProfileFingerprint(
+        action.payload.estimationCharacter,
+      )
     },
     dungeonQueued(state, action: PayloadAction<DungeonQueuedPayload>) {
       const lastEndsAt = getTaskQueueEndsAt(state.items)
@@ -285,10 +302,20 @@ const tasksSlice = createSlice({
           activityLocation,
         }
 
+        syncCombatTaskEstimateEpoch({
+          task: dungeonTask,
+          character: action.payload.estimationCharacter,
+          nowMs: action.payload.queuedAt,
+        })
+
         state.items.push(dungeonTask)
         character = simulation.characterAtEnd
         cursor = simulation.endedAt
       }
+
+      state.combatProfileFingerprint = getBattleCombatProfileFingerprint(
+        action.payload.estimationCharacter,
+      )
     },
     bossQueued(state, action: PayloadAction<BossQueuedPayload>) {
       if (action.payload.respawnSeconds <= 0 || action.payload.character.hp <= 0) {
@@ -356,7 +383,17 @@ const tasksSlice = createSlice({
         activityLocation: action.payload.travel?.activityLocation,
       }
 
+      syncCombatTaskEstimateEpoch({
+        task: bossTask,
+        character: action.payload.estimationCharacter,
+        nowMs: action.payload.queuedAt,
+      })
+
       state.items.push(bossTask)
+
+      state.combatProfileFingerprint = getBattleCombatProfileFingerprint(
+        action.payload.estimationCharacter,
+      )
     },
     completedTaskDismissed(state, action: PayloadAction<{ taskId: string }>) {
       state.items = state.items.filter((task) => task.id !== action.payload.taskId)

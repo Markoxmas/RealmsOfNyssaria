@@ -490,6 +490,8 @@ export function isPersistedState(value: unknown): value is PersistedState {
     Number.isInteger(mapRecord.col) &&
     Array.isArray(tasksRecord.items) &&
     tasksRecord.items.every(isTaskItem) &&
+    (tasksRecord.combatProfileFingerprint === undefined ||
+      typeof tasksRecord.combatProfileFingerprint === 'string') &&
     entriesValid
   )
 }
