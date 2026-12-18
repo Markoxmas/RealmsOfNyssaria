@@ -1,8 +1,8 @@
 import { formatSkillAffectedStatAmount } from '@/lib/skills/formatSkillAffectedStatAmount'
 import { formatSkillScalingStatLabel } from '@/lib/skills/formatSkillScalingStatLabel'
+import { formatSkillTimingSummary } from '@/lib/skills/formatSkillTimingSummary'
 import { formatSkillTypeLabel } from '@/lib/skills/formatSkillTypeLabel'
 import { skillIconUrl } from '@/lib/skills/skillIconUrl'
-import { formatTaskCountdown } from '@/lib/tasks/formatTaskCountdown'
 import type { Skill } from '@/types/skills/skill'
 import type { SkillScalingStat } from '@/types/skills/skillScalingStat'
 
@@ -30,8 +30,6 @@ function SkillDamageDetails({ skill }: { skill: DamageSkillView }) {
 }
 
 export function SkillCard({ skill }: SkillCardProps) {
-  const timingLine = `CD ${formatTaskCountdown(skill.cooldown)} · ${skill.duration > 0 ? `Duration ${formatTaskCountdown(skill.duration)}` : 'Instant'}`
-
   return (
     <article className="flex gap-4 rounded-sm border border-stone-700/70 bg-stone-950/40 p-4">
       <div className="flex size-14 shrink-0 items-center justify-center rounded-sm border border-stone-700/60 bg-stone-900/80">
@@ -49,7 +47,7 @@ export function SkillCard({ skill }: SkillCardProps) {
           <span className="text-xs uppercase tracking-wide text-stone-500">{skill.id}</span>
         </div>
         <p className="text-sm text-stone-400">
-          {formatSkillTypeLabel(skill.skillType)} · {timingLine}
+          {formatSkillTypeLabel(skill.skillType)} · {formatSkillTimingSummary(skill)}
         </p>
 
         {skill.skillType === 'buff' ? (

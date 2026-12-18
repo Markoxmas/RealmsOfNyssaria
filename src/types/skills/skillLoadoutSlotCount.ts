@@ -1,0 +1,1 @@
+export const skillLoadoutSlotCount = 5

@@ -4,6 +4,13 @@
 # All skills: id, name, icon, skillType, cooldown (ms), duration (ms).
 # skillType: casting-spell | physical-attack | dot | channeling-spell | buff
 #
+# Timing (always set both fields; use cooldown: 0 when there is no cooldown):
+#   casting-spell — duration = cast time; cooldown often 0 (or post-cast CD when > 0).
+#   physical-attack — duration 0 (instant); cooldown = reuse wait.
+#   dot — duration = debuff/tick window (refresh to keep damage); cooldown 0.
+#   channeling-spell — duration = channel length; cooldown 0 (blocks other casts while active).
+#   buff — duration = aura length; cooldown 0 unless the buff ability has a reuse CD.
+#
 # Damage skills (casting-spell, physical-attack, dot, channeling-spell):
 #   baseDmg, coefficient, scalingStat (STR | DEX | INT)
 # dot and channeling-spell also require tickCount (> 0).
@@ -16,8 +23,8 @@ skills:
     name: Arcane Bolt
     icon: arcaneBolt
     skillType: casting-spell
-    cooldown: 3000
-    duration: 0
+    cooldown: 0
+    duration: 3000
     baseDmg: 12
     coefficient: 1.4
     scalingStat: INT
@@ -46,7 +53,7 @@ skills:
     name: Ignite
     icon: ignite
     skillType: dot
-    cooldown: 8000
+    cooldown: 0
     duration: 12000
     tickCount: 4
     baseDmg: 3
@@ -57,7 +64,7 @@ skills:
     name: Rend
     icon: rend
     skillType: dot
-    cooldown: 7000
+    cooldown: 0
     duration: 9000
     tickCount: 3
     baseDmg: 5
@@ -68,8 +75,8 @@ skills:
     name: Blizzard
     icon: blizzard
     skillType: channeling-spell
-    cooldown: 15000
-    duration: 4000
+    cooldown: 0
+    duration: 10000
     tickCount: 4
     baseDmg: 8
     coefficient: 0.5
@@ -79,8 +86,8 @@ skills:
     name: Whirlwind
     icon: whirlwindChannel
     skillType: channeling-spell
-    cooldown: 12000
-    duration: 3000
+    cooldown: 0
+    duration: 5000
     tickCount: 3
     baseDmg: 6
     coefficient: 0.75
@@ -90,7 +97,7 @@ skills:
     name: Battle Shout
     icon: battleShout
     skillType: buff
-    cooldown: 20000
+    cooldown: 0
     duration: 30000
     affected: self
     affectedStats:
@@ -103,7 +110,7 @@ skills:
     name: Marksman's Focus
     icon: marksmansFocus
     skillType: buff
-    cooldown: 18000
+    cooldown: 0
     duration: 25000
     affected: self
     affectedStats:
@@ -116,7 +123,7 @@ skills:
     name: Curse of Weakness
     icon: curseOfWeakness
     skillType: buff
-    cooldown: 10000
+    cooldown: 0
     duration: 15000
     affected: enemy
     affectedStats:

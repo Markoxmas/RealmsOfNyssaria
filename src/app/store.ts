@@ -7,6 +7,7 @@ import inventoryReducer from '@/features/inventory/inventorySlice'
 import mapReducer from '@/features/map/mapSlice'
 import professionsReducer from '@/features/professions/professionsSlice'
 import questsReducer from '@/features/quests/questsSlice'
+import skillsReducer from '@/features/skills/skillsSlice'
 import tasksReducer from '@/features/tasks/tasksSlice'
 import upgradeReducer from '@/features/upgrade/upgradeSlice'
 import { combatQueueListener } from '@/app/combatQueueListener'
@@ -42,6 +43,7 @@ export const store = configureStore({
     mapBuilder: mapBuilderReducer,
     professions: professionsReducer,
     quests: questsReducer,
+    skills: skillsReducer,
     tasks: tasksReducer,
     upgrade: upgradeReducer,
   },

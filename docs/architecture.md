@@ -108,6 +108,7 @@ Redux slices and closely related orchestration (one domain per folder).
 | `upgrade/` | Equipment chosen on the Upgrade screen (socketing/enchanting flow) |
 | `professions/` | Profession XP; craft queue helpers |
 | `quests/` | Accept, progress, complete |
+| `skills/` | Five-slot combat skill loadout (drag from catalog) |
 | `bosses/` | Boss defeat and respawn timers |
 
 ## `src/lib/`

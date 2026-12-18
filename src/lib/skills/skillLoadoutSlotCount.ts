@@ -1,0 +1,1 @@
+export { skillLoadoutSlotCount } from '@/types/skills/skillLoadoutSlotCount'

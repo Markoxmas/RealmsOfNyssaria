@@ -1,6 +1,6 @@
 # 091 — Skills nav, yaml config, and catalog preview
 
-**Commit:** · Fri Dec 18, 2026 · *Add Skills nav, skills.yaml config, and catalog preview page.*
+**Commit:** `3324a05` · Fri Dec 18, 2026 · *Add Skills nav, skills.yaml config, and catalog preview page.*
 
 ## What was done
 
