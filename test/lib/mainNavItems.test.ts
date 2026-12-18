@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 
 const coreRoutes = [
   '/character',
+  '/skills',
   '/tasks',
   '/map',
   '/inventory',

@@ -1,18 +1,19 @@
 # Feature docs
 
-User-facing behavior for each **main nav** area (see `src/lib/mainNavItems.ts`). Files are prefixed **`01`–`09`** in **menu order** so they sort alphabetically. These are **product overviews**, not implementation guides — for code layout use [architecture.md](../architecture.md).
+User-facing behavior for each **main nav** area (see `src/lib/mainNavItems.ts`). Files are prefixed **`01`–`10`** in **menu order** so they sort alphabetically. These are **product overviews**, not implementation guides — for code layout use [architecture.md](../architecture.md).
 
 | Doc | Nav label | Route |
 | --- | --- | --- |
 | [01-character.md](01-character.md) | Character | `/character` |
-| [02-tasks.md](02-tasks.md) | Tasks | `/tasks` (+ battle sub-routes) |
-| [03-map.md](03-map.md) | Map | `/map` (+ place activities) |
-| [04-inventory.md](04-inventory.md) | Inventory | `/inventory` |
-| [05-upgrade.md](05-upgrade.md) | Upgrade | `/upgrade` |
-| [06-professions.md](06-professions.md) | Professions | `/professions` |
-| [07-quests.md](07-quests.md) | Quests | `/quests`, `/quests/:questId` |
-| [08-book-of-knowledge.md](08-book-of-knowledge.md) | Book of Knowledge | `/book-of-knowledge` |
-| [09-map-builder.md](09-map-builder.md) | Map Builder (dev) | `/dev/map-builder` |
+| [02-skills.md](02-skills.md) | Skills | `/skills` |
+| [03-tasks.md](03-tasks.md) | Tasks | `/tasks` (+ battle sub-routes) |
+| [04-map.md](04-map.md) | Map | `/map` (+ place activities) |
+| [05-inventory.md](05-inventory.md) | Inventory | `/inventory` |
+| [06-upgrade.md](06-upgrade.md) | Upgrade | `/upgrade` |
+| [07-professions.md](07-professions.md) | Professions | `/professions` |
+| [08-quests.md](08-quests.md) | Quests | `/quests`, `/quests/:questId` |
+| [09-book-of-knowledge.md](09-book-of-knowledge.md) | Book of Knowledge | `/book-of-knowledge` |
+| [10-map-builder.md](10-map-builder.md) | Map Builder (dev) | `/dev/map-builder` |
 
 ## Agent rule (required)
 

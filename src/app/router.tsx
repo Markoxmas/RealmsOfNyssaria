@@ -12,6 +12,7 @@ import { PlaceTasksPage } from '@/pages/tasks/PlaceTasksPage'
 import { ProfessionsPage } from '@/pages/professions/ProfessionsPage'
 import { QuestPage } from '@/pages/quests/QuestPage'
 import { QuestsPage } from '@/pages/quests/QuestsPage'
+import { SkillsPage } from '@/pages/skills/SkillsPage'
 import { TasksPage } from '@/pages/tasks/TasksPage'
 
 export function AppRouter() {
@@ -21,6 +22,7 @@ export function AppRouter() {
         <Route element={<AppShell />}>
           <Route index element={<Navigate to="/character" replace />} />
           <Route path="character" element={<CharacterPage />} />
+          <Route path="skills" element={<SkillsPage />} />
           <Route path="tasks" element={<TasksPage />} />
           <Route path="tasks/:taskId/battle" element={<BattlePage />} />
           <Route path="map" element={<MapPage />} />

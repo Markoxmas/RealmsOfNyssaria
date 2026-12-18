@@ -17,7 +17,7 @@ Introduce a **config-driven combat skill system** used by **characters and monst
 
 ### Skill definitions (YAML / config)
 
-- Skills live in world config (dedicated YAML or nested under classes/monsters—**to be decided**), not hardcoded in React.
+- Skills live in **`src/config/default/yaml/skills.yaml`** (parsed via `loaders/skills.ts`), not hardcoded in React.
 - Each skill describes at least:
   - **Identity** — id, name, icon ref, which **classes** or **actors** can use it.
   - **Targeting** — self, enemy, etc. (v1 scope **to be decided**).
@@ -40,7 +40,7 @@ Introduce a **config-driven combat skill system** used by **characters and monst
 - Battle simulator chooses **when to use skills** according to rules:
   - **Player / idle tasks:** default **rotation or priority list** in config (or per-class loadout) so **unattended** fights match watched fights—no separate “manual only” sim unless we explicitly add player input mode later.
   - Respect **cooldowns**, cast/channel **GCD** if any, and **CC** (cannot cast while stunned, etc.).
-- Pre-queued battle tasks must include skill usage in the event timeline so **`endsAt`** and cancel loot ([02-tasks.md](../features/02-tasks.md)) stay consistent.
+- Pre-queued battle tasks must include skill usage in the event timeline so **`endsAt`** and cancel loot ([03-tasks.md](../features/03-tasks.md)) stay consistent.
 
 ### Character progression and UI
 
@@ -66,7 +66,7 @@ Introduce a **config-driven combat skill system** used by **characters and monst
 
 ## Related docs
 
-- [02-tasks.md](../features/02-tasks.md) — queue Est. vs RNG schedule; partial fight state with channels and buffs on cancel.
+- [03-tasks.md](../features/03-tasks.md) — queue Est. vs RNG schedule; partial fight state with channels and buffs on cancel.
 
 ## Out of scope for first delivery (this plan)
 

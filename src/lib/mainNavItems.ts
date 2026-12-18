@@ -2,6 +2,7 @@ import { devFeaturesEnabled } from '@/app/devFeaturesEnabled'
 
 const coreNavItems = [
   { to: '/character', label: 'Character', shortLabel: 'Char' },
+  { to: '/skills', label: 'Skills', shortLabel: 'Skill' },
   { to: '/tasks', label: 'Tasks', shortLabel: 'Tasks' },
   { to: '/map', label: 'Map', shortLabel: 'Map' },
   { to: '/inventory', label: 'Inventory', shortLabel: 'Inv' },

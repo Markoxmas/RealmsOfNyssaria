@@ -1,0 +1,126 @@
+# Combat skill definitions.
+# Icons: public/assets/skills/<icon>.png
+#
+# All skills: id, name, icon, skillType, cooldown (ms), duration (ms).
+# skillType: casting-spell | physical-attack | dot | channeling-spell | buff
+#
+# Damage skills (casting-spell, physical-attack, dot, channeling-spell):
+#   baseDmg, coefficient, scalingStat (STR | DEX | INT)
+# dot and channeling-spell also require tickCount (> 0).
+#
+# buff skills:
+#   affected (self | enemy), affectedStats: [{ stat, amount }]
+#   amount: |value| > 1 flat +/- stat; (0,1) or (0,-1) percent change; sign = buff/debuff.
+skills:
+  - id: arcane-bolt
+    name: Arcane Bolt
+    icon: arcaneBolt
+    skillType: casting-spell
+    cooldown: 3000
+    duration: 0
+    baseDmg: 12
+    coefficient: 1.4
+    scalingStat: INT
+
+  - id: crushing-blow
+    name: Crushing Blow
+    icon: crushingBlow
+    skillType: physical-attack
+    cooldown: 5000
+    duration: 0
+    baseDmg: 18
+    coefficient: 0.9
+    scalingStat: STR
+
+  - id: venom-cut
+    name: Venom Cut
+    icon: venomCut
+    skillType: physical-attack
+    cooldown: 6000
+    duration: 0
+    baseDmg: 10
+    coefficient: 1.1
+    scalingStat: DEX
+
+  - id: ignite
+    name: Ignite
+    icon: ignite
+    skillType: dot
+    cooldown: 8000
+    duration: 12000
+    tickCount: 4
+    baseDmg: 3
+    coefficient: 0.35
+    scalingStat: INT
+
+  - id: rend
+    name: Rend
+    icon: rend
+    skillType: dot
+    cooldown: 7000
+    duration: 9000
+    tickCount: 3
+    baseDmg: 5
+    coefficient: 0.6
+    scalingStat: STR
+
+  - id: blizzard
+    name: Blizzard
+    icon: blizzard
+    skillType: channeling-spell
+    cooldown: 15000
+    duration: 4000
+    tickCount: 4
+    baseDmg: 8
+    coefficient: 0.5
+    scalingStat: INT
+
+  - id: whirlwind-channel
+    name: Whirlwind
+    icon: whirlwindChannel
+    skillType: channeling-spell
+    cooldown: 12000
+    duration: 3000
+    tickCount: 3
+    baseDmg: 6
+    coefficient: 0.75
+    scalingStat: STR
+
+  - id: battle-shout
+    name: Battle Shout
+    icon: battleShout
+    skillType: buff
+    cooldown: 20000
+    duration: 30000
+    affected: self
+    affectedStats:
+      - stat: str
+        amount: 5
+      - stat: atk
+        amount: 0.1
+
+  - id: marksmans-focus
+    name: Marksman's Focus
+    icon: marksmansFocus
+    skillType: buff
+    cooldown: 18000
+    duration: 25000
+    affected: self
+    affectedStats:
+      - stat: dex
+        amount: 4
+      - stat: critRate
+        amount: 0.05
+
+  - id: curse-of-weakness
+    name: Curse of Weakness
+    icon: curseOfWeakness
+    skillType: buff
+    cooldown: 10000
+    duration: 15000
+    affected: enemy
+    affectedStats:
+      - stat: def
+        amount: -0.15
+      - stat: atk
+        amount: -3

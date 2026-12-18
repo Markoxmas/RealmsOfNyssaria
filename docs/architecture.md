@@ -31,6 +31,7 @@ There is no separate `src/engine/` package: simulation and rules are implemented
 | --- | --- |
 | `public/assets/mapAssets/` | Map tile PNGs referenced from map part YAML |
 | `public/assets/items/` | Item/equipment icons referenced from item config |
+| `public/assets/skills/` | Skill icons referenced from skills config |
 
 ## Layer diagram
 
@@ -70,6 +71,7 @@ default/
     currency.yaml
     crafting.yaml
     monsters.yaml
+    skills.yaml
     dungeons.yaml
     professions.yaml
     quests.yaml
@@ -81,6 +83,7 @@ default/
     crafting.ts
     items.ts            # merges items/*.yaml
     monsters.ts
+    skills.ts
     dungeons.ts
     professions.ts
     quests.ts
@@ -170,13 +173,14 @@ Developer-only tools (same internal layout: `components/`, `features/`, `pages/`
 Matches `mainNavItems` routes:
 
 1. **Character** — attributes, combat stats, HP/EXP, equipment  
-2. **Tasks** — action queue and offline catch-up via timestamps  
-3. **Map** — multi-part world; places open task selection  
-4. **Inventory** — items and gold  
-5. **Upgrade** — pick worn or inventory equipment for gemming/enchanting  
-6. **Professions** — gathering/crafting levels and recipes  
-7. **Quests** — kill, gather, craft, collect assignments  
-8. **Book of Knowledge** — tabbed config guide (`src/lib/bookOfKnowledge/`, Map tab complete)  
+2. **Skills** — combat abilities and loadouts (placeholder page; `/skills`)  
+3. **Tasks** — action queue and offline catch-up via timestamps  
+4. **Map** — multi-part world; places open task selection  
+5. **Inventory** — items and gold  
+6. **Upgrade** — pick worn or inventory equipment for gemming/enchanting  
+7. **Professions** — gathering/crafting levels and recipes  
+8. **Quests** — kill, gather, craft, collect assignments  
+9. **Book of Knowledge** — tabbed config guide (`src/lib/bookOfKnowledge/`, Map tab complete)  
 
 With dev flag: **Map Builder**.
 
