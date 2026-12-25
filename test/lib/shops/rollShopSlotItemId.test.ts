@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { rollShopSlotItemId } from '@/lib/shops/rollShopSlotItemId'
 
 const offers = [
-  { itemId: 'palm-log', probability: 0.7 },
-  { itemId: 'super-palm-log', probability: 0.3 },
+  { itemId: 'palm-log', probability: 0.7, goldCost: 2, amount: 5 },
+  { itemId: 'super-palm-log', probability: 0.3, goldCost: 8, amount: 3 },
 ]
 
 describe('rollShopSlotItemId', () => {

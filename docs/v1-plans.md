@@ -75,7 +75,7 @@ Players collect materials, queue crafts/gathers, and improve profession skill th
 ## Gear
 
 - Drops from **monsters**, **dungeons**, and **bosses**.
-- **Shops** — map places can host a merchant. Stock is a configured slot grid, rolled from per-slot item probabilities, and rerolled daily, weekly (on a configured weekday), or monthly (1st). Palm Forest has a daily example shop. Buying a slot once per refresh is still planned. Spec: [plans/006-random-map-shops.md](plans/006-random-map-shops.md).
+- **Shops** — map places can host a merchant. Stock is a configured slot grid, rolled from per-slot item probabilities, gold costs, and amounts, and rerolled daily, weekly (on a configured weekday), or monthly (1st). Stackable offers can sell more than one unit; unstackable gear sells as 1. Palm Forest has a daily example shop. The player selects a slot and buys it once per refresh if they have enough gold and inventory space. Spec: [plans/006-random-map-shops.md](plans/006-random-map-shops.md).
 - **Rarity**: generated as white / green / blue / purple.
 - **Tier**: e.g. tier 1, tier 2, tier 3 (and beyond as content grows).
 - Equipped gear can be **gemmed** and **upgraded** as part of progression.

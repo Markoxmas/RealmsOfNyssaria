@@ -7,7 +7,7 @@ const dailyShop: Shop = {
   merchantName: 'Daily',
   slotGrid: [1, 1],
   refresh: 'daily',
-  slots: [[{ itemId: 'palm-log', probability: 1 }]],
+  slots: [[{ itemId: 'palm-log', probability: 1, goldCost: 2, amount: 1 }]],
 }
 
 const weeklyShop: Shop = {

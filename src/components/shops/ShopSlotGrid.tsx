@@ -5,9 +5,22 @@ import type { ShopSlotStock } from '@/types/shops/shopSlotStock'
 type ShopSlotGridProps = {
   columns: number
   slots: ShopSlotStock[]
+  goldCosts: Array<number | undefined>
+  amounts: Array<number | undefined>
+  playerGold: number
+  selectedSlotIndex: number | null
+  onSelectSlot: (slotIndex: number) => void
 }
 
-export function ShopSlotGrid({ columns, slots }: ShopSlotGridProps) {
+export function ShopSlotGrid({
+  columns,
+  slots,
+  goldCosts,
+  amounts,
+  playerGold,
+  selectedSlotIndex,
+  onSelectSlot,
+}: ShopSlotGridProps) {
   return (
     <div
       className="grid gap-2"
@@ -19,6 +32,13 @@ export function ShopSlotGrid({ columns, slots }: ShopSlotGridProps) {
           index={index}
           stock={stock}
           item={defaultItemsById[stock.itemId]}
+          goldCost={goldCosts[index]}
+          amount={amounts[index]}
+          playerGold={playerGold}
+          selected={selectedSlotIndex === index}
+          onSelect={() => {
+            onSelectSlot(index)
+          }}
         />
       ))}
     </div>

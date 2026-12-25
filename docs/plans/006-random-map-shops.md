@@ -1,12 +1,12 @@
 # 006 — Random map shops
 
-**Status:** Stock, refresh, and shop view are implemented. Buying is not (items have no gold price yet).
+**Status:** Stock, refresh, shop view, gold costs, and buying are implemented.
 
 ## Problem (today)
 
-- Map places can offer combat, gathering, dungeons, and bosses. There is **no merchant or shop**.
-- Gear and other items come from drops, gathering, crafting, and quests. Gold is tracked in inventory, but nothing spends it at a location.
-- [v1-plans.md](../v1-plans.md) listed shops as later work. This plan records the intended shop model before any config or code is added.
+- Map places can offer combat, gathering, dungeons, bosses, and merchant shops.
+- Gear and other items come from drops, gathering, crafting, quests, and shop purchases. Gold is tracked in inventory and spent when buying shop stock.
+- [v1-plans.md](../v1-plans.md) listed shops as later work. This plan records the shop model.
 
 ## Direction (target)
 
@@ -24,12 +24,14 @@ Places on the map can host a **merchant shop**. Shop definitions live in config.
     - **`weekly`** — also requires **`refreshWeekday`** (`monday` … `sunday`). Refresh on that weekday.
     - **`monthly`** — refresh on the **1st** of each month.
   - **`slots`** — one entry per shop slot, in row-major order. Length must equal `rows * columns`.
-- Each slot is an array of **`[itemId, probability]`** pairs:
+- Each slot is an array of **`[itemId, probability, goldCost, amount]`** tuples:
   - `itemId` must exist in the items pack.
   - `probability` is a number in **`[0, 1]`**.
   - Probabilities in a slot **must sum to 1**, so a roll always picks exactly one item for that slot.
+  - `goldCost` is a non-negative integer gold price for that offer in this slot.
+  - `amount` is how many units are sold. Stackable items may use more than 1. Unstackable items must use 1.
 
-Illustrative shape (not a real config file yet):
+Illustrative shape:
 
 ```yaml
 shops:
@@ -39,8 +41,8 @@ shops:
     refresh: weekly
     refreshWeekday: monday
     slots:
-      - - [palm-log, 0.7]
-        - [super-palm-log, 0.3]
+      - - [palm-log, 0.7, 2, 5]
+        - [super-palm-log, 0.3, 8, 3]
       # … remaining slots, 10 total for [2, 5]
 ```
 
@@ -76,42 +78,45 @@ Persist shop runtime with the rest of the save (when persistence is enabled):
 - **`lastRefreshedOn`** — date of the last stock generation.
 - **Per slot** — rolled `itemId` and whether that slot is **bought**.
 
-Refresh cadence itself stays in config; state does not duplicate `daily` / `weekly` / `monthly`.
+Refresh cadence and gold costs stay in config; state does not duplicate `daily` / `weekly` / `monthly` or prices.
 
 On load, visit, or date change: if a refresh is due, reroll and reset bought flags before showing the shop.
+
+### Buying
+
+- The shop view shows each unsold slot’s gold cost under the item, with the gold marker.
+- Cost text is white when the player has enough gold, red when they do not.
+- The player selects a slot, then clicks **Buy**. Buy is disabled until a slot is selected.
+- A successful buy subtracts gold, adds the offered amount of the item to inventory, and marks the slot sold.
+- Buy does nothing when gold is insufficient or inventory cannot hold the item.
 
 ### Layers (when implemented)
 
 | Layer | Role |
 | --- | --- |
-| `shops.yaml` + loader | Merchant name, grid, refresh rules, slot probability tables |
+| `shops.yaml` + loader | Merchant name, grid, refresh rules, slot probability tables and gold costs |
 | `mapParts/*.yaml` | Which place shows which shop id |
-| `src/lib/` | Parse/validate shops, roll stock, decide if refresh is due |
-| Redux | Current stock, bought slots, last refresh date |
-| Place UI | Merchant name, slot grid, buy action, sold-out slots |
+| `src/lib/` | Parse/validate shops, roll stock, decide if refresh is due, look up slot gold cost |
+| Redux | Current stock, bought slots, last refresh date; inventory gold and items on buy |
+| Place UI | Merchant name, slot grid, gold costs, buy action, sold-out slots |
 
-Buying spends gold and adds the item to inventory. **Item buy prices are not specified yet** (items currently have no shop price field). That must be decided before purchase can be implemented.
-
-## Design decisions still needed (before implementation)
+## Design decisions still needed
 
 | Topic | Notes |
 | --- | --- |
-| Buy price | Where gold cost lives (item YAML vs shop slot) and whether price is fixed |
 | Timezone | Local device date vs a fixed game timezone for “midnight” |
 | Shared shops | Same shop id on two places: shared stock vs separate instances |
-| UI route | Shop as a section on the place screen vs a nested shop view |
 | Book of Knowledge | Whether merchants/shops appear in the library |
 
 ## Out of scope for first delivery (this plan)
 
-- Buying and selling (no gold price on items yet).
 - Selling items back to the merchant.
 - Haggling, reputation, or limited gold sinks beyond buying listed stock.
 - Combat skills or other unrelated systems.
 
 ## Related docs
 
-- [04-map.md](../features/04-map.md) — place activity screen (shops will appear here once implemented)
+- [04-map.md](../features/04-map.md) — place activity screen and shop buy flow
 - [05-inventory.md](../features/05-inventory.md) — gold and item slots
 - [architecture.md](../architecture.md) — YAML / `lib/` / Redux / UI layers
 - [v1-plans.md](../v1-plans.md) — product scope

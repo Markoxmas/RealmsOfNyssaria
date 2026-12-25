@@ -24,4 +24,8 @@ describe('createStarterInventoryState', () => {
       expect(total).toBe(1)
     }
   })
+
+  it('starts with 10000 gold', () => {
+    expect(createStarterInventoryState().gold).toBe(10_000)
+  })
 })

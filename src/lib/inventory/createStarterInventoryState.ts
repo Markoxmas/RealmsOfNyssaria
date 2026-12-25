@@ -39,5 +39,5 @@ export function createStarterInventoryState(): InventoryStateShape {
     slots = result.slots
   }
 
-  return { slots, gold: 0 }
+  return { slots, gold: 10_000 }
 }

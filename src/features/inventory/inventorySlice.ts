@@ -4,6 +4,7 @@ import { defaultItemsById } from '@/config/default/loaders/items'
 import { equipmentEquipped } from '@/features/character/equipmentEquipped'
 import { equipmentUnequipped } from '@/features/character/equipmentUnequipped'
 import { questCompleted } from '@/features/quests/questCompleted'
+import { shopSlotPurchased } from '@/features/shops/shopsSlice'
 import { battleKillsCompleted } from '@/features/tasks/battleKillsCompleted'
 import { battleLootCollected } from '@/features/tasks/battleLootCollected'
 import { deferredCombatLootGranted } from '@/features/tasks/deferredCombatLootGranted'
@@ -386,6 +387,29 @@ const inventorySlice = createSlice({
     })
     builder.addCase(equipmentEnchantmentExtracted, (state, action) => {
       applyEquipmentEnchantmentExtracted(state, action.payload)
+    })
+    builder.addCase(shopSlotPurchased, (state, action) => {
+      if (action.payload.amount < 1 || state.gold < action.payload.goldCost) {
+        return
+      }
+
+      const item = instantiateItemFromTemplate(action.payload.itemId, defaultItemsById)
+      if (!item) {
+        return
+      }
+
+      const result = addItemsToSlots({
+        slots: state.slots,
+        item,
+        amount: action.payload.amount,
+        maxStack: getItemMaxStack(item),
+      })
+      if (result.addedAmount !== action.payload.amount) {
+        return
+      }
+
+      state.gold -= action.payload.goldCost
+      state.slots = result.slots
     })
   },
 })

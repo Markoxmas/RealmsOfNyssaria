@@ -2,11 +2,11 @@ import { shopProbabilitySumTolerance } from '@/lib/shops/shopProbabilitySumToler
 import type { ShopSlotOffer } from '@/types/shops/shopSlotOffer'
 
 function parseShopSlotOffer(value: unknown): ShopSlotOffer | null {
-  if (!Array.isArray(value) || value.length !== 2) {
+  if (!Array.isArray(value) || value.length !== 4) {
     return null
   }
 
-  const [itemId, probability] = value
+  const [itemId, probability, goldCost, amount] = value
   if (typeof itemId !== 'string' || itemId.length === 0) {
     return null
   }
@@ -16,11 +16,17 @@ function parseShopSlotOffer(value: unknown): ShopSlotOffer | null {
   if (probability < 0 || probability > 1) {
     return null
   }
+  if (typeof goldCost !== 'number' || !Number.isInteger(goldCost) || goldCost < 0) {
+    return null
+  }
+  if (typeof amount !== 'number' || !Number.isInteger(amount) || amount < 1) {
+    return null
+  }
 
-  return { itemId, probability }
+  return { itemId, probability, goldCost, amount }
 }
 
-/** Parses one slot's `[itemId, probability]` pairs and checks they sum to 1. */
+/** Parses one slot's `[itemId, probability, goldCost, amount]` tuples and checks probabilities sum to 1. */
 export function parseShopSlotOffers(value: unknown): ShopSlotOffer[] | null {
   if (!Array.isArray(value) || value.length === 0) {
     return null

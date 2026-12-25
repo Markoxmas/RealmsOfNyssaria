@@ -6,7 +6,7 @@ Route: `/inventory`.
 
 - User sees **fixed-size inventory** with pagination (slots per page shown in the header).
 - Slot contents and **gold** come from Redux; each filled slot stores a **runtime copy** of the item (created from config when the item enters inventory). Socketed gems and enchantments live **on that equipment object**, not as a separate overlay.
-- Contents update when tasks complete, loot is collected, crafting consumes or produces items, equipping moves items, or quests complete.
+- Contents update when tasks complete, loot is collected, crafting consumes or produces items, equipping moves items, quests complete, or a shop item is bought.
 
 ## Item slots
 
@@ -16,7 +16,9 @@ Route: `/inventory`.
 
 ## Gold
 
-- User sees **total gold** carried in inventory.
+- User sees **total gold** carried in inventory, with a gold marker beside the amount.
+- A new game starts with **10000 gold**.
+- Buying a shop offer **subtracts** that slot’s gold cost and adds the offered amount of the item.
 
 ## Pagination
 

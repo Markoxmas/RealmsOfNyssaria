@@ -1,6 +1,6 @@
 # 094 — Palm Forest shop stock and refresh
 
-**Commit:** · Fri Dec 25, 2026 · *Add Palm Forest shop stock, refresh rules, and shop view.*
+**Commit:** `513ed49` · Fri Dec 25, 2026 · *Add Palm Forest shop stock, refresh rules, and shop view.*
 
 ## What was done
 

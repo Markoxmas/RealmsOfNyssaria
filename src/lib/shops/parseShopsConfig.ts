@@ -1,5 +1,7 @@
 import { parse } from 'yaml'
+import { getItemMaxStack } from '@/lib/inventory/getItemMaxStack'
 import { parseShop } from '@/lib/shops/parseShop'
+import type { Item } from '@/types/items/item'
 import type { Shop } from '@/types/shops/shop'
 import type { ShopsConfig } from '@/types/shops/shopsConfig'
 
@@ -9,7 +11,10 @@ type RawShopsConfig = {
 
 export function parseShopsConfig(
   yamlText: string,
-  options?: { knownItemIds?: ReadonlySet<string> },
+  options?: {
+    knownItemIds?: ReadonlySet<string>
+    itemsById?: Record<string, Item>
+  },
 ): ShopsConfig {
   const raw = parse(yamlText) as RawShopsConfig
 
@@ -24,12 +29,30 @@ export function parseShopsConfig(
       throw new Error(`Shops config entry at index ${index} is invalid.`)
     }
 
-    if (options?.knownItemIds) {
-      for (const slot of shop.slots) {
-        for (const offer of slot) {
-          if (!options.knownItemIds.has(offer.itemId)) {
+    for (const slot of shop.slots) {
+      for (const offer of slot) {
+        if (options?.knownItemIds && !options.knownItemIds.has(offer.itemId)) {
+          throw new Error(
+            `Shop "${shop.id}" references unknown item id "${offer.itemId}".`,
+          )
+        }
+
+        const item = options?.itemsById?.[offer.itemId]
+        if (options?.itemsById && !item) {
+          throw new Error(
+            `Shop "${shop.id}" references unknown item id "${offer.itemId}".`,
+          )
+        }
+        if (item) {
+          const maxStack = getItemMaxStack(item)
+          if (maxStack === 1 && offer.amount !== 1) {
             throw new Error(
-              `Shop "${shop.id}" references unknown item id "${offer.itemId}".`,
+              `Shop "${shop.id}" offer "${offer.itemId}" is unstackable and must use amount 1.`,
+            )
+          }
+          if (offer.amount > maxStack) {
+            throw new Error(
+              `Shop "${shop.id}" offer "${offer.itemId}" amount exceeds max stack ${maxStack}.`,
             )
           }
         }

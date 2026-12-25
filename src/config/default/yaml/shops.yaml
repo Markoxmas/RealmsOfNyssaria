@@ -5,25 +5,27 @@
 #   daily — reroll every calendar day at midnight
 #   weekly — also set refreshWeekday: monday … sunday
 #   monthly — reroll on the 1st of each month
-# slots: one entry per slot, row-major. Each slot is a list of [itemId, probability] pairs.
+# slots: one entry per slot, row-major. Each slot is a list of [itemId, probability, goldCost, amount] tuples.
 #   probability is in [0, 1]; each slot's probabilities must sum to 1.
+#   goldCost is a non-negative integer gold price for that offer in this slot.
+#   amount is how many units are sold. Unstackable items must use 1.
 shops:
   - id: palm-forest-trader
     merchantName: Sela of the Palms
     slotGrid: [2, 3]
     refresh: daily
     slots:
-      - - [palm-log, 0.7]
-        - [super-palm-log, 0.3]
-      - - [sand-ore, 0.55]
-        - [sand-bar, 0.45]
-      - - [necklace, 0.5]
-        - [ring, 0.5]
-      - - [garnet-of-strength, 0.4]
-        - [sapphire-of-focus, 0.35]
-        - [onyx-of-leech, 0.25]
-      - - [helmet, 0.75]
-        - [boots, 0.25]
-      - - [sword, 0.45]
-        - [bow, 0.35]
-        - [cloak, 0.2]
+      - - [palm-log, 0.7, 2, 5]
+        - [super-palm-log, 0.3, 8, 3]
+      - - [sand-ore, 0.55, 3, 5]
+        - [sand-bar, 0.45, 10, 2]
+      - - [necklace, 0.5, 15, 1]
+        - [ring, 0.5, 15, 1]
+      - - [garnet-of-strength, 0.4, 20, 5]
+        - [sapphire-of-focus, 0.35, 25, 5]
+        - [onyx-of-leech, 0.25, 40, 5]
+      - - [helmet, 0.75, 25, 1]
+        - [boots, 0.25, 18, 1]
+      - - [sword, 0.45, 30, 1]
+        - [bow, 0.35, 28, 1]
+        - [cloak, 0.2, 22, 1]

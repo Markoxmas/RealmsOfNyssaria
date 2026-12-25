@@ -8,6 +8,7 @@ import { equipmentEquipped } from '@/features/character/equipmentEquipped'
 import { equipmentUnequipped } from '@/features/character/equipmentUnequipped'
 import { questCompleted } from '@/features/quests/questCompleted'
 import { battleKillsCompleted } from '@/features/tasks/battleKillsCompleted'
+import { shopSlotPurchased } from '@/features/shops/shopsSlice'
 import { battleLootCollected } from '@/features/tasks/battleLootCollected'
 import { craftUnitsCompleted } from '@/features/tasks/craftUnitsCompleted'
 import { gatherUnitsCompleted } from '@/features/tasks/gatherUnitsCompleted'
@@ -275,6 +276,69 @@ describe('inventoryReducer', () => {
       )
 
       expect(itemAmountInSlots(state.slots, 'helmet')).toBe(1)
+    })
+  })
+
+  describe('shopSlotPurchased', () => {
+    it('subtracts gold and adds the bought item to inventory', () => {
+      let state = emptyInventoryState()
+      state = { ...state, gold: 20 }
+
+      state = inventoryReducer(
+        state,
+        shopSlotPurchased({
+          instanceId: 'verdant-marches:2:3',
+          slotIndex: 0,
+          itemId: 'palm-log',
+          goldCost: 2,
+          amount: 5,
+        }),
+      )
+
+      expect(state.gold).toBe(18)
+      expect(itemAmountInSlots(state.slots, 'palm-log')).toBe(5)
+    })
+
+    it('leaves inventory unchanged when gold is insufficient', () => {
+      let state = emptyInventoryState()
+      state = { ...state, gold: 1 }
+
+      state = inventoryReducer(
+        state,
+        shopSlotPurchased({
+          instanceId: 'verdant-marches:2:3',
+          slotIndex: 0,
+          itemId: 'palm-log',
+          goldCost: 2,
+          amount: 5,
+        }),
+      )
+
+      expect(state.gold).toBe(1)
+      expect(itemAmountInSlots(state.slots, 'palm-log')).toBe(0)
+    })
+
+    it('leaves gold unchanged when inventory cannot hold the item', () => {
+      let state = emptyInventoryState()
+      state = { ...state, gold: 40 }
+
+      for (let index = 0; index < inventorySlotCount; index += 1) {
+        state = inventoryReducer(state, inventoryItemsAdded({ itemId: 'helmet', amount: 1 }))
+      }
+
+      state = inventoryReducer(
+        state,
+        shopSlotPurchased({
+          instanceId: 'verdant-marches:2:3',
+          slotIndex: 0,
+          itemId: 'sword',
+          goldCost: 30,
+          amount: 1,
+        }),
+      )
+
+      expect(state.gold).toBe(40)
+      expect(itemAmountInSlots(state.slots, 'sword')).toBe(0)
     })
   })
 })

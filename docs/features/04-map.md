@@ -36,7 +36,11 @@ Routes: `/map`, `/map/:partId/place/:row/:col` (activities at a location), `/map
 
 - When the place lists a shop, user sees a **Shop** section with the **merchant name**.
 - **Open shop** shows a grid of the current stock (rows and columns from the shop config).
-- Each slot shows the rolled item icon. Stock rerolls automatically when the shop’s refresh date is due (daily, weekly weekday, or the 1st of the month).
+- Each slot shows the rolled item icon and the **gold cost** under the slot, with the same gold marker used for the inventory gold balance. The cost is **white** when the player has enough gold and **red** when they do not.
+- Stackable offers can sell more than one unit; the slot shows that **amount**. Unstackable gear is sold as 1.
+- User **selects** a slot, then clicks **Buy**. Buy stays disabled until a slot is selected.
+- Buying spends the gold cost, adds the offered amount to inventory, and marks the slot **Sold**. A sold slot cannot be bought again until the shop refreshes.
+- Stock rerolls automatically when the shop’s refresh date is due (daily, weekly weekday, or the 1st of the month).
 - **Force refresh shop** rerolls every slot immediately so randomness can be checked.
 
 ### Gathering (professions)

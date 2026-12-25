@@ -13,6 +13,14 @@ type ShopStockRolledPayload = {
   slots: ShopInstanceState['slots']
 }
 
+type ShopSlotPurchasedPayload = {
+  instanceId: string
+  slotIndex: number
+  itemId: string
+  goldCost: number
+  amount: number
+}
+
 const shopsSlice = createSlice({
   name: 'shops',
   initialState,
@@ -24,10 +32,23 @@ const shopsSlice = createSlice({
         slots: action.payload.slots,
       }
     },
+    shopSlotPurchased(state, action: PayloadAction<ShopSlotPurchasedPayload>) {
+      const instance = state.byInstanceId[action.payload.instanceId]
+      if (!instance) {
+        return
+      }
+
+      const slot = instance.slots[action.payload.slotIndex]
+      if (!slot || slot.bought || slot.itemId !== action.payload.itemId) {
+        return
+      }
+
+      slot.bought = true
+    },
   },
 })
 
-export const { shopStockRolled } = shopsSlice.actions
+export const { shopStockRolled, shopSlotPurchased } = shopsSlice.actions
 
 export const selectShopInstanceById =
   (instanceId: string) =>

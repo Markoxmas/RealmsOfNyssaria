@@ -1,20 +1,27 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
+import { InventoryGoldDisplay } from '@/components/inventory/InventoryGoldDisplay'
+import { ShopBuyButton } from '@/components/shops/ShopBuyButton'
 import { ShopForceRefreshButton } from '@/components/shops/ShopForceRefreshButton'
 import { ShopSlotGrid } from '@/components/shops/ShopSlotGrid'
 import { defaultMapPartTilesById } from '@/config/default/loaders/map'
 import { defaultShopsById } from '@/config/default/loaders/shops'
+import { selectInventoryGold } from '@/features/inventory/inventorySlice'
 import { shopForceRefreshed } from '@/features/shops/shopForceRefreshed'
+import { shopItemBought } from '@/features/shops/shopItemBought'
 import { shopOpened } from '@/features/shops/shopOpened'
 import { selectShopInstanceById } from '@/features/shops/shopsSlice'
 import { createShopInstanceId } from '@/lib/shops/createShopInstanceId'
+import { getShopSlotAmount } from '@/lib/shops/getShopSlotAmount'
+import { getShopSlotGoldCost } from '@/lib/shops/getShopSlotGoldCost'
 
 export function ShopPage() {
   const dispatch = useAppDispatch()
   const { partId, row: rowParam, col: colParam } = useParams()
   const row = Number(rowParam)
   const col = Number(colParam)
+  const [selectedSlotIndex, setSelectedSlotIndex] = useState<number | null>(null)
 
   const tiles = partId ? (defaultMapPartTilesById[partId] ?? []) : []
   const tile = tiles.find(
@@ -26,6 +33,7 @@ export function ShopPage() {
       ? createShopInstanceId(partId, row, col)
       : ''
   const instance = useAppSelector(selectShopInstanceById(instanceId))
+  const playerGold = useAppSelector(selectInventoryGold)
 
   useEffect(() => {
     if (!shop || instanceId.length === 0) {
@@ -40,6 +48,13 @@ export function ShopPage() {
   }
 
   const placePath = `/map/${partId}/place/${row}/${col}`
+  const goldCosts =
+    instance?.slots.map((stock, index) => getShopSlotGoldCost(shop, index, stock.itemId)) ?? []
+  const amounts =
+    instance?.slots.map((stock, index) => getShopSlotAmount(shop, index, stock.itemId)) ?? []
+  const selectedStock =
+    selectedSlotIndex !== null ? instance?.slots[selectedSlotIndex] : undefined
+  const canBuy = selectedStock !== undefined && selectedStock.bought === false
 
   return (
     <section className="mx-auto flex w-full max-w-xl flex-col gap-5">
@@ -58,14 +73,42 @@ export function ShopPage() {
       </div>
 
       {instance ? (
-        <ShopSlotGrid columns={shop.slotGrid[1]} slots={instance.slots} />
+        <ShopSlotGrid
+          columns={shop.slotGrid[1]}
+          slots={instance.slots}
+          goldCosts={goldCosts}
+          amounts={amounts}
+          playerGold={playerGold}
+          selectedSlotIndex={selectedSlotIndex}
+          onSelectSlot={setSelectedSlotIndex}
+        />
       ) : (
         <p className="text-sm text-stone-500">Loading shop stock…</p>
       )}
 
+      <InventoryGoldDisplay gold={playerGold} />
+
+      <ShopBuyButton
+        disabled={!canBuy}
+        onBuy={() => {
+          if (selectedSlotIndex === null) {
+            return
+          }
+
+          dispatch(
+            shopItemBought({
+              instanceId,
+              shopId: shop.id,
+              slotIndex: selectedSlotIndex,
+            }),
+          )
+        }}
+      />
+
       <ShopForceRefreshButton
         onRefresh={() => {
           dispatch(shopForceRefreshed({ instanceId, shopId: shop.id }))
+          setSelectedSlotIndex(null)
         }}
       />
     </section>

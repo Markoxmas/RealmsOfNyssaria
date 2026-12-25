@@ -125,7 +125,7 @@ Domain-grouped pure functions (mirror subfolders under `src/types/`).
 | `tasks/` | Build tasks, progress, queue timing |
 | `inventory/` | Add/remove items, stack rules; `items/instantiateItemFromTemplate` clones config into runtime slot objects |
 | `map/` | Parse map YAML, grid navigation |
-| `shops/` | Parse shop YAML, roll slot stock, decide refresh dates |
+| `shops/` | Parse shop YAML, roll slot stock, decide refresh dates, look up slot gold cost |
 | `monsters/`, `dungeons/`, `quests/`, `professions/`, `items/`, `currency/` | Config parsing and domain rules |
 | `persist/` | Load/save/validate persisted snapshot |
 
@@ -161,8 +161,8 @@ Presentational UI by gameplay domain. Shared chrome at `components/` root: `AppS
 | `character/` | Bars, equipment, stats, equip modal |
 | `tasks/` | Queue rows, progress, loot/craft sync |
 | `map/` | Parts, tiles, place markers, nav |
-| `shops/` | Shop slot grid and force-refresh control |
-| `inventory/` | Grid, pagination, gold |
+| `shops/` | Shop slot grid, gold costs, buy button, and force-refresh control |
+| `inventory/` | Grid, pagination, gold amount and gold marker |
 | `professions/` | Cards, gather/craft forms, recipes |
 | `quests/` | Lists, assignments, rewards |
 | `battle/` | Combat UI, monster forms, loot modal |

@@ -9,10 +9,10 @@ const shop: Shop = {
   refresh: 'daily',
   slots: [
     [
-      { itemId: 'palm-log', probability: 0.7 },
-      { itemId: 'super-palm-log', probability: 0.3 },
+      { itemId: 'palm-log', probability: 0.7, goldCost: 2, amount: 5 },
+      { itemId: 'super-palm-log', probability: 0.3, goldCost: 8, amount: 3 },
     ],
-    [{ itemId: 'sand-ore', probability: 1 }],
+    [{ itemId: 'sand-ore', probability: 1, goldCost: 3, amount: 5 }],
   ],
 }
 
