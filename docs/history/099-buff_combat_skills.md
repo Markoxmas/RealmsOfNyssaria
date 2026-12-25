@@ -1,6 +1,6 @@
 # 099 — Buff combat skills
 
-**Commit:** · Sat Dec 26, 2026 · *Add buff skills to combat and the battle HUD.*
+**Commit:** `6d333c7` · Sat Dec 26, 2026 · *Add buff skills to combat and the battle HUD.*
 
 ## What was done
 

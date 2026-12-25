@@ -1,3 +1,4 @@
+import { SkillHoverTooltip } from '@/components/skills/SkillHoverTooltip'
 import { defaultSkillsById } from '@/config/default/loaders/skills'
 import { formatSkillCooldownSeconds } from '@/lib/battle/formatSkillCooldownSeconds'
 import { skillIconUrl } from '@/lib/skills/skillIconUrl'
@@ -13,7 +14,7 @@ export function BattleSkillSlot({ slot, slotNumber }: BattleSkillSlotProps) {
   const cooldownLabel = formatSkillCooldownSeconds(slot.cooldownRemainingMs)
   const onCooldown = cooldownLabel !== null
 
-  return (
+  const slotContent = (
     <div
       className={`relative flex size-14 items-center justify-center overflow-hidden rounded-sm border bg-stone-950/80 ${
         slot.isCasting
@@ -39,5 +40,15 @@ export function BattleSkillSlot({ slot, slotNumber }: BattleSkillSlotProps) {
         </span>
       ) : null}
     </div>
+  )
+
+  if (!skill) {
+    return slotContent
+  }
+
+  return (
+    <SkillHoverTooltip skill={skill} className="inline-flex">
+      {slotContent}
+    </SkillHoverTooltip>
   )
 }

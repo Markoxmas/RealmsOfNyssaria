@@ -1,3 +1,5 @@
+import { SkillHoverTooltip } from '@/components/skills/SkillHoverTooltip'
+import { defaultSkillsById } from '@/config/default/loaders/skills'
 import { formatSkillCooldownSeconds } from '@/lib/battle/formatSkillCooldownSeconds'
 import { skillIconUrl } from '@/lib/skills/skillIconUrl'
 import type { BattleDotPlayback } from '@/types/battle/battleDotPlayback'
@@ -7,13 +9,13 @@ type BattleDotIconProps = {
 }
 
 export function BattleDotIcon({ dot }: BattleDotIconProps) {
+  const skill = defaultSkillsById[dot.skillId]
   const remainingLabel = formatSkillCooldownSeconds(dot.remainingMs)
 
-  return (
+  const icon = (
     <div
-      className="relative flex size-8 items-center justify-center overflow-hidden rounded-sm border border-stone-600/80 bg-stone-950/80"
+      className="relative flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-sm border border-stone-600/80 bg-stone-950/80"
       aria-label={`${dot.skillName}${remainingLabel ? `, ${remainingLabel} seconds remaining` : ''}`}
-      title={dot.skillName}
     >
       <img src={skillIconUrl(dot.icon)} alt="" className="size-7 object-contain" />
       {remainingLabel ? (
@@ -22,5 +24,15 @@ export function BattleDotIcon({ dot }: BattleDotIconProps) {
         </span>
       ) : null}
     </div>
+  )
+
+  if (!skill) {
+    return icon
+  }
+
+  return (
+    <SkillHoverTooltip skill={skill} className="inline-flex shrink-0">
+      {icon}
+    </SkillHoverTooltip>
   )
 }

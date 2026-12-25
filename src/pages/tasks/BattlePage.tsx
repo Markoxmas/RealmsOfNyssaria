@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { useAppSelector } from '@/app/hooks'
-import { BattleBuffRow } from '@/components/battle/BattleBuffRow'
-import { BattleDotRow } from '@/components/battle/BattleDotRow'
+import { BattleStatusEffectRow } from '@/components/battle/BattleStatusEffectRow'
 import { CharacterBattleSkillHud } from '@/components/battle/CharacterBattleSkillHud'
 import { CombatantStatus } from '@/components/battle/CombatantStatus'
 import { defaultSkillsById } from '@/config/default/loaders/skills'
@@ -120,8 +119,7 @@ export function BattlePage() {
           detail={`Enemy ${view.battleIndex + 1}/${totalFights}`}
           floatingTexts={monsterFloats}
         >
-          <BattleDotRow dots={dots.monsterDots} />
-          <BattleBuffRow buffs={buffs.monsterBuffs} />
+          <BattleStatusEffectRow dots={dots.monsterDots} buffs={buffs.monsterBuffs} />
         </CombatantStatus>
 
         <CombatantStatus
@@ -135,8 +133,7 @@ export function BattlePage() {
             expToLevel,
           }}
         >
-          <BattleDotRow dots={dots.characterDots} />
-          <BattleBuffRow buffs={buffs.characterBuffs} />
+          <BattleStatusEffectRow dots={dots.characterDots} buffs={buffs.characterBuffs} />
           <CharacterBattleSkillHud
             events={task.events}
             nowMs={nowMs}
@@ -197,8 +194,7 @@ export function BattlePage() {
         detail={fightDetail}
         floatingTexts={monsterFloats}
       >
-        <BattleDotRow dots={dots.monsterDots} />
-        <BattleBuffRow buffs={buffs.monsterBuffs} />
+        <BattleStatusEffectRow dots={dots.monsterDots} buffs={buffs.monsterBuffs} />
       </CombatantStatus>
 
       <CombatantStatus
@@ -212,8 +208,7 @@ export function BattlePage() {
           expToLevel,
         }}
       >
-        <BattleDotRow dots={dots.characterDots} />
-        <BattleBuffRow buffs={buffs.characterBuffs} />
+        <BattleStatusEffectRow dots={dots.characterDots} buffs={buffs.characterBuffs} />
         <CharacterBattleSkillHud
           events={task.events}
           nowMs={nowMs}
