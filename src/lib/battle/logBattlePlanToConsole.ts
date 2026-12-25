@@ -11,7 +11,7 @@ function formatBattlePlanLine(event: BattleEvent, fightStartedAt: number): strin
       event.castEndsAt === undefined
         ? '?'
         : ((event.castEndsAt - fightStartedAt) / 1000).toFixed(2)
-    return `  +${tSec}s ${who} castStart ${skill} (lands +${landSec}s) | char ${event.characterHp}/${event.characterMaxHp} mon ${event.monsterHp}`
+    return `  +${tSec}s ${who} castStart ${skill} (ends +${landSec}s) | char ${event.characterHp}/${event.characterMaxHp} mon ${event.monsterHp}`
   }
 
   if (event.kind === 'dotApply') {
@@ -20,6 +20,18 @@ function formatBattlePlanLine(event: BattleEvent, fightStartedAt: number): strin
         ? '?'
         : ((event.dotExpiresAt - fightStartedAt) / 1000).toFixed(2)
     return `  +${tSec}s ${who} dotApply ${skill} (expires +${expireSec}s) | char ${event.characterHp}/${event.characterMaxHp} mon ${event.monsterHp}`
+  }
+
+  if (event.kind === 'channelTick') {
+    const flags = [
+      event.isCrit ? 'CRIT' : null,
+      event.isBlocked ? 'BLOCK' : null,
+      event.heal > 0 ? `heal ${event.heal}` : null,
+    ]
+      .filter(Boolean)
+      .join(' ')
+    const suffix = flags.length > 0 ? ` [${flags}]` : ''
+    return `  +${tSec}s ${who} channelTick ${skill} dmg ${event.damage}${suffix} | char ${event.characterHp}/${event.characterMaxHp} mon ${event.monsterHp}`
   }
 
   if (event.kind === 'dotTick') {

@@ -2,7 +2,7 @@ import { isUsableBattleSkill } from '@/lib/skills/isUsableBattleSkill'
 import type { Skill } from '@/types/skills/skill'
 import type { SkillLoadout } from '@/types/skills/skillLoadout'
 
-/** True when at least one loadout slot holds a casting spell, physical attack, or DoT. */
+/** True when at least one loadout slot holds a usable combat skill. */
 export function combatantHasUsableBattleSkills(
   loadout: SkillLoadout,
   skillsById: Record<string, Skill>,

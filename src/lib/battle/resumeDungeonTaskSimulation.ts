@@ -1,4 +1,5 @@
 import { defaultSkillsById, defaultSkillsConfig } from '@/config/default/loaders/skills'
+import { getActiveBattleChannelsFromEvents } from '@/lib/battle/getActiveBattleChannelsFromEvents'
 import { getActiveBattleDotsFromEvents } from '@/lib/battle/getActiveBattleDotsFromEvents'
 import { getDungeonBattleViewState } from '@/lib/battle/getDungeonBattleViewState'
 import { getCharacterShieldAtEventTime } from '@/lib/battle/getCharacterShieldAtEventTime'
@@ -71,6 +72,14 @@ export function resumeDungeonTaskSimulation(args: {
         battleIndex,
         skillsById: defaultSkillsById,
       })
+  let resumeActiveChannels = view.isBetweenBattles
+    ? undefined
+    : getActiveBattleChannelsFromEvents({
+        events: prefixEvents,
+        nowMs: args.nowMs,
+        battleIndex,
+        skillsById: defaultSkillsById,
+      })
 
   for (let killIndex = completedKills; killIndex < totalFights; killIndex += 1) {
     if (character.hp <= 0) {
@@ -99,8 +108,10 @@ export function resumeDungeonTaskSimulation(args: {
       nextRandom: args.nextRandom,
       characterSkillState,
       activeDots: resumeActiveDots,
+      activeChannels: resumeActiveChannels,
     })
     resumeActiveDots = undefined
+    resumeActiveChannels = undefined
     characterSkillState = battle.characterSkillState
 
     events.push(...battle.events)

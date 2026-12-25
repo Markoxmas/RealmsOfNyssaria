@@ -16,7 +16,10 @@ export function commitBattleSkillUse(args: {
     return
   }
 
-  if (args.skill.skillType === 'casting-spell') {
+  if (
+    args.skill.skillType === 'casting-spell' ||
+    args.skill.skillType === 'channeling-spell'
+  ) {
     args.actor.busyUntil = args.at + args.skill.duration
   }
 }

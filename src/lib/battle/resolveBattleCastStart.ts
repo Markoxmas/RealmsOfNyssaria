@@ -1,11 +1,12 @@
 import { beginPendingBattleCast } from '@/lib/battle/beginPendingBattleCast'
+import { beginPendingBattleChannel } from '@/lib/battle/beginPendingBattleChannel'
 import { commitBattleSkillUse } from '@/lib/battle/commitBattleSkillUse'
 import { createBattlePlaybackEvent } from '@/lib/battle/createBattlePlaybackEvent'
 import type { BattleActorRuntime } from '@/types/battle/battleActorRuntime'
 import type { BattleAttacker } from '@/types/battle/battleAttacker'
 import type { BattleEvent } from '@/types/battle/battleEvent'
 
-/** Records a cast-start event and queues the matching damage landing. */
+/** Records a cast-start event and queues the matching landing or first channel tick. */
 export function resolveBattleCastStart(args: {
   actor: BattleActorRuntime
   attacker: BattleAttacker
@@ -47,5 +48,10 @@ export function resolveBattleCastStart(args: {
       castEndsAt,
     }),
   )
+  if (skill.skillType === 'channeling-spell') {
+    beginPendingBattleChannel(args.actor)
+    return
+  }
+
   beginPendingBattleCast(args.actor)
 }

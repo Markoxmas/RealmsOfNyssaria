@@ -1,6 +1,7 @@
 import { applyBloodsuckHeal } from '@/lib/battle/applyBloodsuckHeal'
 import { calculateActorSkillBaseDamage } from '@/lib/battle/calculateActorSkillBaseDamage'
 import { clearBattleActorPendingAction } from '@/lib/battle/clearBattleActorPendingAction'
+import { interruptActiveBattleChannel } from '@/lib/battle/interruptActiveBattleChannel'
 import { createBattlePlaybackEvent } from '@/lib/battle/createBattlePlaybackEvent'
 import type { ActiveBattleDot } from '@/types/battle/activeBattleDot'
 import type { BattleActorRuntime } from '@/types/battle/battleActorRuntime'
@@ -111,9 +112,11 @@ export function resolveActiveBattleDotTick(args: {
 
   if (args.monster.hp <= 0) {
     clearBattleActorPendingAction(args.monster)
+    interruptActiveBattleChannel(args.character, args.at)
     args.dots.length = 0
   } else if (args.character.hp <= 0) {
     clearBattleActorPendingAction(args.character)
+    interruptActiveBattleChannel(args.monster, args.at)
     args.dots.length = 0
   }
 }

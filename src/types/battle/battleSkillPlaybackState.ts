@@ -10,6 +10,8 @@ export type BattleCastPlayback = {
   startedAt: number
   endsAt: number
   progress: number
+  /** Channels drain from full to empty; casts fill from empty to full. */
+  isChanneling: boolean
 }
 
 export type BattleSkillPlaybackState = {

@@ -1,10 +1,11 @@
 import type { Skill } from '@/types/skills/skill'
 
-/** Casting spells, physical attacks, and DoTs are resolved in the current combat sim. */
+/** Casting spells, physical attacks, DoTs, and channels are resolved in combat. */
 export function isUsableBattleSkill(skill: Skill): boolean {
   return (
     skill.skillType === 'casting-spell' ||
     skill.skillType === 'physical-attack' ||
-    skill.skillType === 'dot'
+    skill.skillType === 'dot' ||
+    skill.skillType === 'channeling-spell'
   )
 }

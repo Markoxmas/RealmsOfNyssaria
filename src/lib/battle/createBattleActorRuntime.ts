@@ -24,5 +24,6 @@ export function createBattleActorRuntime(args: {
     pendingSkill: null,
     pendingPhase: null,
     pendingSkillStartedAt: null,
+    pendingChannelTickIndex: null,
   }
 }

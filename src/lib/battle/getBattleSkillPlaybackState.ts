@@ -45,7 +45,8 @@ export function getBattleSkillPlaybackState(args: {
       event.battleIndex === args.battleIndex &&
       activeCast !== null &&
       eventSkillId === activeCast.skillId &&
-      event.kind !== 'castStart'
+      event.kind !== 'castStart' &&
+      event.kind !== 'channelTick'
     ) {
       activeCast = null
     }
@@ -71,6 +72,7 @@ export function getBattleSkillPlaybackState(args: {
         startedAt: event.at,
         endsAt: event.castEndsAt,
         progress: Math.min(1, Math.max(0, (args.nowMs - event.at) / duration)),
+        isChanneling: castSkill?.skillType === 'channeling-spell',
       }
     }
   }

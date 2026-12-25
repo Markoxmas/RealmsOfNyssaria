@@ -25,6 +25,17 @@ describe('selectPriorityBattleSkill', () => {
     expect(skill?.id).toBe('venom-cut')
   })
 
+  it('selects a ready channeling spell', () => {
+    const skill = selectPriorityBattleSkill({
+      loadout: ['blizzard', 'arcane-bolt', null, null, null],
+      skillsById: defaultSkillsById,
+      skillReadyAtById: {},
+      nowMs: 0,
+    })
+
+    expect(skill?.id).toBe('blizzard')
+  })
+
   it('skips unsupported skill types such as buffs', () => {
     const skill = selectPriorityBattleSkill({
       loadout: ['battle-shout', 'arcane-bolt', null, null, null],

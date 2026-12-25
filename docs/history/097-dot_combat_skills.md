@@ -1,6 +1,6 @@
 # 097 — DoT combat skills
 
-**Commit:** · Fri Dec 25, 2026 · *Add damage-over-time skills to combat and the battle HUD.*
+**Commit:** `505d622` · Fri Dec 25, 2026 · *Add damage-over-time skills to combat and the battle HUD.*
 
 ## What was done
 

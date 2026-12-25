@@ -6,4 +6,5 @@ export function clearBattleActorPendingAction(actor: BattleActorRuntime): void {
   actor.pendingSkill = null
   actor.pendingPhase = null
   actor.pendingSkillStartedAt = null
+  actor.pendingChannelTickIndex = null
 }

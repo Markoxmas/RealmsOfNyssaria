@@ -8,7 +8,8 @@ export function calculateActorSkillBaseDamage(actor: BattleActorRuntime, skill: 
   if (
     skill.skillType !== 'casting-spell' &&
     skill.skillType !== 'physical-attack' &&
-    skill.skillType !== 'dot'
+    skill.skillType !== 'dot' &&
+    skill.skillType !== 'channeling-spell'
   ) {
     return 0
   }

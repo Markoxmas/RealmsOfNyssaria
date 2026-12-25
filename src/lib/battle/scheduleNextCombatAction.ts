@@ -25,6 +25,7 @@ export function scheduleNextCombatAction(args: {
     actor.pendingSkill = null
     actor.pendingPhase = null
     actor.pendingSkillStartedAt = null
+    actor.pendingChannelTickIndex = null
     return
   }
 
@@ -32,6 +33,7 @@ export function scheduleNextCombatAction(args: {
     actor.pendingSkill = null
     actor.pendingPhase = 'hit'
     actor.pendingSkillStartedAt = null
+    actor.pendingChannelTickIndex = null
     actor.pendingDamageAt = actor.nextAutoAttackAt
     return
   }
@@ -66,6 +68,7 @@ export function scheduleNextCombatAction(args: {
       actor.pendingSkill = null
       actor.pendingPhase = null
       actor.pendingSkillStartedAt = null
+      actor.pendingChannelTickIndex = null
       return
     }
 
@@ -92,11 +95,13 @@ export function scheduleNextCombatAction(args: {
     actor.pendingSkill = null
     actor.pendingPhase = null
     actor.pendingSkillStartedAt = null
+    actor.pendingChannelTickIndex = null
     return
   }
 
   actor.pendingSkill = skill
   actor.pendingSkillStartedAt = actionAt
+  actor.pendingChannelTickIndex = null
 
   if (skill.skillType === 'physical-attack' || skill.skillType === 'dot') {
     actor.pendingPhase = 'hit'

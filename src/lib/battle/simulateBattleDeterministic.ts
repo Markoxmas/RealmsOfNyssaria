@@ -4,6 +4,7 @@ import { calculateAttackDamage } from '@/lib/battle/calculateAttackDamage'
 import { calculateDeterministicOutgoingAttackDamage } from '@/lib/battle/calculateDeterministicOutgoingAttackDamage'
 import { rollSkillVarianceDamage } from '@/lib/battle/rollSkillVarianceDamage'
 import { runBattleSimulation } from '@/lib/battle/runBattleSimulation'
+import type { ActiveBattleChannel } from '@/types/battle/activeBattleChannel'
 import type { ActiveBattleDot } from '@/types/battle/activeBattleDot'
 import type { BattleCombatant } from '@/types/battle/battleCombatant'
 import type { BattleResult } from '@/types/battle/battleResult'
@@ -37,6 +38,7 @@ export function simulateBattleDeterministic(args: {
   battleIndex: number
   characterSkillState?: BattleSkillRuntimeState
   activeDots?: ActiveBattleDot[]
+  activeChannels?: ActiveBattleChannel[]
 }): BattleResult {
   return runBattleSimulation({
     character: args.character,
@@ -45,6 +47,7 @@ export function simulateBattleDeterministic(args: {
     battleIndex: args.battleIndex,
     characterSkillState: args.characterSkillState,
     activeDots: args.activeDots,
+    activeChannels: args.activeChannels,
     skillsById: defaultSkillsById,
     globalCooldownMs: defaultSkillsConfig.globalCooldownMs,
     rollCharacterAutoDamage: (character) => ({

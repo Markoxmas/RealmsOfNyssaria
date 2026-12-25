@@ -27,6 +27,38 @@ describe('getBattleSkillPlaybackState', () => {
 
     expect(playback.casting?.skillName).toBe('Arcane Bolt')
     expect(playback.casting?.progress).toBeCloseTo(0.5)
+    expect(playback.casting?.isChanneling).toBe(false)
+    expect(playback.slots[0]?.isCasting).toBe(true)
+  })
+
+  it('keeps channel progress after a tick and marks the bar as channeling', () => {
+    const playback = getBattleSkillPlaybackState({
+      events: [
+        minimalBattleEvent({
+          at: 0,
+          kind: 'castStart',
+          skillId: 'blizzard',
+          castEndsAt: 10_000,
+          damage: 0,
+        }),
+        minimalBattleEvent({
+          at: 2_500,
+          kind: 'channelTick',
+          skillId: 'blizzard',
+          damage: 8,
+        }),
+      ],
+      nowMs: 5_000,
+      battleIndex: 0,
+      loadout: ['blizzard', null, null, null, null],
+      skillsById: defaultSkillsById,
+      isComplete: false,
+      isBetweenBattles: false,
+    })
+
+    expect(playback.casting?.skillName).toBe('Blizzard')
+    expect(playback.casting?.isChanneling).toBe(true)
+    expect(playback.casting?.progress).toBeCloseTo(0.5)
     expect(playback.slots[0]?.isCasting).toBe(true)
   })
 

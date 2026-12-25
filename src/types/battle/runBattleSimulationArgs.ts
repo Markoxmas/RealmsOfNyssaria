@@ -1,3 +1,4 @@
+import type { ActiveBattleChannel } from '@/types/battle/activeBattleChannel'
 import type { ActiveBattleDot } from '@/types/battle/activeBattleDot'
 import type { BattleCombatant } from '@/types/battle/battleCombatant'
 import type { BattleOutgoingHit } from '@/types/battle/battleOutgoingHit'
@@ -13,6 +14,8 @@ export type RunBattleSimulationArgs = {
   characterSkillState?: BattleSkillRuntimeState
   /** DoTs still ticking when a fight is resumed mid-combat. */
   activeDots?: ActiveBattleDot[]
+  /** Channels still in progress when a fight is resumed mid-combat. */
+  activeChannels?: ActiveBattleChannel[]
   skillsById: Record<string, Skill>
   globalCooldownMs: number
   rollCharacterAutoDamage: (character: BattleCombatant) => BattleOutgoingHit

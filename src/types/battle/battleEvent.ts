@@ -20,13 +20,14 @@ export type BattleEvent = {
   /** Skill used for this event, when the combatant is on a skill rotation. */
   skillId?: string
   /**
-   * `castStart` marks the beginning of a cast.
+   * `castStart` marks the beginning of a cast or channel.
    * `dotApply` marks a DoT landing with no immediate damage.
    * `dotTick` is one DoT damage pulse.
+   * `channelTick` is one channel damage pulse.
    * Omitted events are hits or bookkeeping.
    */
   kind?: BattleEventKind
-  /** When the matching cast will land, present on `castStart` events. */
+  /** When the matching cast or channel will finish, present on `castStart` events. */
   castEndsAt?: number
   /** When the applied DoT expires, present on `dotApply` and `dotTick` events. */
   dotExpiresAt?: number

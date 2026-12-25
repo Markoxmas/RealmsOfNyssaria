@@ -21,4 +21,24 @@ describe('getCharacterSkillRuntimeStateFromEvents', () => {
     expect(state.skillReadyAtById['venom-cut']).toBe(7_000)
     expect(state.gcdReadyAt).toBe(2_000)
   })
+
+  it('keeps the character busy until a channel ends', () => {
+    const state = getCharacterSkillRuntimeStateFromEvents({
+      events: [
+        minimalBattleEvent({
+          at: 1_000,
+          kind: 'castStart',
+          skillId: 'blizzard',
+          damage: 0,
+          castEndsAt: 11_000,
+        }),
+      ],
+      nowMs: 4_000,
+      skillsById: defaultSkillsById,
+      globalCooldownMs: defaultSkillsConfig.globalCooldownMs,
+    })
+
+    expect(state.busyUntil).toBe(11_000)
+    expect(state.skillReadyAtById.blizzard).toBe(1_000)
+  })
 })

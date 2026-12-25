@@ -13,7 +13,13 @@ export type BattleActorRuntime = {
   nextAutoAttackAt: number
   pendingDamageAt: number | null
   pendingSkill: Skill | null
-  /** `castStart` wakes the sim when a cast begins; `hit` resolves damage. */
-  pendingPhase: 'castStart' | 'hit' | null
+  /**
+   * `castStart` wakes the sim when a cast or channel begins.
+   * `hit` resolves a landing.
+   * `channelTick` resolves the next channel pulse.
+   */
+  pendingPhase: 'castStart' | 'hit' | 'channelTick' | null
   pendingSkillStartedAt: number | null
+  /** 1-based next channel tick, or null when the actor is not channeling. */
+  pendingChannelTickIndex: number | null
 }
