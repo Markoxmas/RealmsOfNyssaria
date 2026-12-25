@@ -427,6 +427,45 @@ function isTaskItem(value: unknown): value is TaskItem {
   )
 }
 
+function isShopSlotStock(value: unknown): boolean {
+  if (typeof value !== 'object' || value === null) {
+    return false
+  }
+
+  const slot = value as Record<string, unknown>
+  return typeof slot.itemId === 'string' && slot.itemId.length > 0 && typeof slot.bought === 'boolean'
+}
+
+function isShopInstanceState(value: unknown): boolean {
+  if (typeof value !== 'object' || value === null) {
+    return false
+  }
+
+  const instance = value as Record<string, unknown>
+  return (
+    typeof instance.shopId === 'string' &&
+    instance.shopId.length > 0 &&
+    typeof instance.lastRefreshedOn === 'string' &&
+    /^\d{4}-\d{2}-\d{2}$/.test(instance.lastRefreshedOn) &&
+    Array.isArray(instance.slots) &&
+    instance.slots.every(isShopSlotStock)
+  )
+}
+
+function isShopsState(value: unknown): value is PersistedState['shops'] {
+  if (typeof value !== 'object' || value === null) {
+    return false
+  }
+
+  const shops = value as Record<string, unknown>
+  const byInstanceId = shops.byInstanceId
+  if (typeof byInstanceId !== 'object' || byInstanceId === null) {
+    return false
+  }
+
+  return Object.values(byInstanceId as Record<string, unknown>).every(isShopInstanceState)
+}
+
 function isBossesState(value: unknown): value is PersistedState['bosses'] {
   if (typeof value !== 'object' || value === null) {
     return false
@@ -454,6 +493,7 @@ export function isPersistedState(value: unknown): value is PersistedState {
   const tasks = state.tasks
   const quests = state.quests
   const bosses = state.bosses
+  const shops = state.shops
 
   if (typeof map !== 'object' || map === null) {
     return false
@@ -469,6 +509,11 @@ export function isPersistedState(value: unknown): value is PersistedState {
 
   // Older saves may omit bosses; treat missing as empty in loadPersistedState.
   if (bosses !== undefined && !isBossesState(bosses)) {
+    return false
+  }
+
+  // Older saves may omit shops; treat missing as empty in loadPersistedState.
+  if (shops !== undefined && !isShopsState(shops)) {
     return false
   }
 

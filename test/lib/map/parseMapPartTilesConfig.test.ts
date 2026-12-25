@@ -10,6 +10,7 @@ tiles:
       - palm-log
     monsterBattle:
       - monkey
+    shop: palm-forest-trader
 `
 
 describe('parseMapPartTilesConfig', () => {
@@ -18,6 +19,7 @@ describe('parseMapPartTilesConfig', () => {
 
     expect(config.tiles).toHaveLength(1)
     expect(config.tiles[0]?.items).toEqual(['palm-log'])
+    expect(config.tiles[0]?.shop).toBe('palm-forest-trader')
   })
 
   it('throws when tiles is not a valid array', () => {

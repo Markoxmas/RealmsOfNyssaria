@@ -10,6 +10,7 @@ type TestRootState = {
   tasks: { items: unknown[] }
   quests: { byId: Record<string, unknown> }
   bosses: { availableAtById: Record<string, number> }
+  shops: { byInstanceId: Record<string, unknown> }
   character: { name: string }
 }
 
@@ -24,12 +25,13 @@ describe('createPersistMiddleware', () => {
     vi.unstubAllGlobals()
   })
 
-  it('saves map, tasks, quests, and bosses after each action', () => {
+  it('saves map, tasks, quests, bosses, and shops after each action', () => {
     const preloaded: TestRootState = {
       map: { row: 2, col: 3 },
       tasks: { items: [] },
       quests: { byId: { 'pirate-trouble': { status: 'ongoing', killsByTargetId: {} } } },
       bosses: { availableAtById: { dragon: 99_000 } },
+      shops: { byInstanceId: {} },
       character: { name: 'Nyssario' },
     }
 
@@ -39,6 +41,7 @@ describe('createPersistMiddleware', () => {
         tasks: (state = preloaded.tasks) => state,
         quests: (state = preloaded.quests) => state,
         bosses: (state = preloaded.bosses) => state,
+        shops: (state = preloaded.shops) => state,
         character: (state = preloaded.character) => state,
       },
       middleware: (getDefaultMiddleware) =>
@@ -56,6 +59,7 @@ describe('createPersistMiddleware', () => {
       tasks: preloaded.tasks,
       quests: preloaded.quests,
       bosses: preloaded.bosses,
+      shops: preloaded.shops,
     })
     expect(saved).not.toHaveProperty('character')
   })

@@ -5,6 +5,7 @@
 # Optional rotate: 1=90deg, 2=180deg, 3=270deg clockwise.
 # Optional items: item ids from the items pack available at this place.
 # Optional monsterBattle: monster ids from monsters.yaml that can be fought here.
+# Optional shop: shop id from shops.yaml available at this place.
 tiles:
   - asset: palm
     row: 2
@@ -13,6 +14,7 @@ tiles:
     row: 2
     col: 3
     place: Palm Forest
+    shop: palm-forest-trader
     items:
       - palm-log
       - super-palm-log

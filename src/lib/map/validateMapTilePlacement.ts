@@ -10,4 +10,10 @@ export function validateMapTilePlacement(
       `Tile "${tile.asset}" on map part "${partId}" is outside the ${tileGridSize}x${tileGridSize} tile grid.`,
     )
   }
+
+  if (tile.shop !== undefined && !tile.place) {
+    throw new Error(
+      `Tile "${tile.asset}" on map part "${partId}" sets shop "${tile.shop}" without a place name.`,
+    )
+  }
 }

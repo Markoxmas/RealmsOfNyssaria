@@ -14,4 +14,10 @@ describe('validateMapTilePlacement', () => {
       'outside the 4x4 tile grid',
     )
   })
+
+  it('throws when a shop is set without a place name', () => {
+    expect(() =>
+      validateMapTilePlacement({ ...tile, shop: 'palm-forest-trader' }, 4, 'palm-beach'),
+    ).toThrow('without a place name')
+  })
 })

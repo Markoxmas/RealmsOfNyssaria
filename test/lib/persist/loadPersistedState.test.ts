@@ -39,6 +39,16 @@ describe('loadPersistedState', () => {
     })
   })
 
+  it('defaults shops when older saves omit shops', () => {
+    const { shops: _shops, ...legacy } = minimalPersistedStateWithBattleTask()
+    storage.set(persistedStateStorageKey, JSON.stringify(legacy))
+
+    expect(loadPersistedState()).toEqual({
+      ...legacy,
+      shops: { byInstanceId: {} },
+    })
+  })
+
   it('returns undefined for invalid JSON', () => {
     storage.set(persistedStateStorageKey, '{not-json')
 

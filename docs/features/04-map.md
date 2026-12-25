@@ -1,6 +1,6 @@
 # Map
 
-Routes: `/map`, `/map/:partId/place/:row/:col` (activities at a location).
+Routes: `/map`, `/map/:partId/place/:row/:col` (activities at a location), `/map/:partId/place/:row/:col/shop` (merchant shop).
 
 ## World map
 
@@ -31,6 +31,13 @@ Routes: `/map`, `/map/:partId/place/:row/:col` (activities at a location).
 ### Dungeons
 
 - User can queue a **dungeon** run (sequential monster chain) when dungeons are listed here.
+
+### Shop
+
+- When the place lists a shop, user sees a **Shop** section with the **merchant name**.
+- **Open shop** shows a grid of the current stock (rows and columns from the shop config).
+- Each slot shows the rolled item icon. Stock rerolls automatically when the shop’s refresh date is due (daily, weekly weekday, or the 1st of the month).
+- **Force refresh shop** rerolls every slot immediately so randomness can be checked.
 
 ### Gathering (professions)
 

@@ -14,13 +14,17 @@ export function loadPersistedState(): PersistedState | undefined {
       return undefined
     }
 
-    const state = parsed as PersistedState & { bosses?: PersistedState['bosses'] }
+    const state = parsed as PersistedState & {
+      bosses?: PersistedState['bosses']
+      shops?: PersistedState['shops']
+    }
 
     return {
       map: state.map,
       tasks: state.tasks,
       quests: state.quests,
       bosses: state.bosses ?? { availableAtById: {} },
+      shops: state.shops ?? { byInstanceId: {} },
     }
   } catch {
     return undefined

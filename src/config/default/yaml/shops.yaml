@@ -1,0 +1,29 @@
+# Merchant shops placed on map locations via mapParts `shop: <id>`.
+# merchantName: display name (only merchant field for now).
+# slotGrid: [rows, columns] — slot count is rows * columns.
+# refresh: daily | weekly | monthly
+#   daily — reroll every calendar day at midnight
+#   weekly — also set refreshWeekday: monday … sunday
+#   monthly — reroll on the 1st of each month
+# slots: one entry per slot, row-major. Each slot is a list of [itemId, probability] pairs.
+#   probability is in [0, 1]; each slot's probabilities must sum to 1.
+shops:
+  - id: palm-forest-trader
+    merchantName: Sela of the Palms
+    slotGrid: [2, 3]
+    refresh: daily
+    slots:
+      - - [palm-log, 0.7]
+        - [super-palm-log, 0.3]
+      - - [sand-ore, 0.55]
+        - [sand-bar, 0.45]
+      - - [necklace, 0.5]
+        - [ring, 0.5]
+      - - [garnet-of-strength, 0.4]
+        - [sapphire-of-focus, 0.35]
+        - [onyx-of-leech, 0.25]
+      - - [helmet, 0.75]
+        - [boots, 0.25]
+      - - [sword, 0.45]
+        - [bow, 0.35]
+        - [cloak, 0.2]

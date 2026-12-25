@@ -9,6 +9,7 @@ export function minimalPersistedState(
     tasks: { items: [] },
     quests: { byId: {} },
     bosses: { availableAtById: {} },
+    shops: { byInstanceId: {} },
     ...overrides,
   }
 }

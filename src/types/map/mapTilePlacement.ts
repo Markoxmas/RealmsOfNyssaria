@@ -16,4 +16,6 @@ export type MapTilePlacement = {
   dungeons?: string[]
   /** Optional boss monster id available at this place. */
   boss?: string
+  /** Optional shop id from shops.yaml available at this place. */
+  shop?: string
 }

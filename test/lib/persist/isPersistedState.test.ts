@@ -19,6 +19,11 @@ describe('isPersistedState', () => {
     expect(isPersistedState(withoutBosses)).toBe(true)
   })
 
+  it('returns true when shops is omitted for older saves', () => {
+    const { shops: _shops, ...withoutShops } = minimalPersistedStateWithBattleTask()
+    expect(isPersistedState(withoutShops)).toBe(true)
+  })
+
   it('returns false for non-objects', () => {
     expect(isPersistedState(null)).toBe(false)
     expect(isPersistedState('state')).toBe(false)

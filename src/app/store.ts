@@ -7,6 +7,7 @@ import inventoryReducer from '@/features/inventory/inventorySlice'
 import mapReducer from '@/features/map/mapSlice'
 import professionsReducer from '@/features/professions/professionsSlice'
 import questsReducer from '@/features/quests/questsSlice'
+import shopsReducer from '@/features/shops/shopsSlice'
 import skillsReducer from '@/features/skills/skillsSlice'
 import tasksReducer from '@/features/tasks/tasksSlice'
 import upgradeReducer from '@/features/upgrade/upgradeSlice'
@@ -30,6 +31,7 @@ const preloadedState = loadedState
       },
       quests: loadedState.quests,
       bosses: loadedState.bosses,
+      shops: loadedState.shops,
     }
   : undefined
 
@@ -43,6 +45,7 @@ export const store = configureStore({
     mapBuilder: mapBuilderReducer,
     professions: professionsReducer,
     quests: questsReducer,
+    shops: shopsReducer,
     skills: skillsReducer,
     tasks: tasksReducer,
     upgrade: upgradeReducer,

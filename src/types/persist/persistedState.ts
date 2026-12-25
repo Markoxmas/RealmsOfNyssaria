@@ -1,5 +1,6 @@
 import type { BossesState } from '@/types/bosses/bossesState'
 import type { QuestEntry } from '@/types/quests/questEntry'
+import type { ShopsState } from '@/types/shops/shopsState'
 import type { TaskItem } from '@/types/tasks/taskItem'
 
 /** Slices written to and restored from localStorage when persistence is enabled. */
@@ -16,4 +17,5 @@ export type PersistedState = {
     byId: Record<string, QuestEntry>
   }
   bosses: BossesState
+  shops: ShopsState
 }

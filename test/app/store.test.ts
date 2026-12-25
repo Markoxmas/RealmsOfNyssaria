@@ -21,6 +21,8 @@ describe('store', () => {
         'mapBuilder',
         'professions',
         'quests',
+        'shops',
+        'skills',
         'tasks',
         'upgrade',
       ].sort(),

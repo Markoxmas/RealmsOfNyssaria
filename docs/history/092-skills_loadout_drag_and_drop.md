@@ -1,6 +1,6 @@
 # 092 — Skill loadout drag-and-drop
 
-**Commit:** · Fri Dec 18, 2026 · *Add five-slot skill loadout with drag-and-drop and skill timing UI.*
+**Commit:** `7c844de` · Fri Dec 18, 2026 · *Add five-slot skill loadout with drag-and-drop and skill timing UI.*
 
 ## What was done
 

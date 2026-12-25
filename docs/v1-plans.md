@@ -24,7 +24,7 @@ The game is driven by a shared **engine** that accepts a **world config**. Rules
 - You move between adjacent parts (**up / down / left / right**).
 - Each part shows **locations** as clickable dots.
 - You **travel** between locations; travel takes time and is queued like other actions.
-- Locations determine what you can do there (combat, gathering, quests, and so on).
+- Locations determine what you can do there (combat, gathering, quests, shops, and so on).
 
 ## Character
 
@@ -75,7 +75,7 @@ Players collect materials, queue crafts/gathers, and improve profession skill th
 ## Gear
 
 - Drops from **monsters**, **dungeons**, and **bosses**.
-- **Shops** (buying gear) come later; not a hard v1 requirement.
+- **Shops** — map places can host a merchant. Stock is a configured slot grid, rolled from per-slot item probabilities, and rerolled daily, weekly (on a configured weekday), or monthly (1st). Palm Forest has a daily example shop. Buying a slot once per refresh is still planned. Spec: [plans/006-random-map-shops.md](plans/006-random-map-shops.md).
 - **Rarity**: generated as white / green / blue / purple.
 - **Tier**: e.g. tier 1, tier 2, tier 3 (and beyond as content grows).
 - Equipped gear can be **gemmed** and **upgraded** as part of progression.

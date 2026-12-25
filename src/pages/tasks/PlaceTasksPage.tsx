@@ -7,6 +7,7 @@ import { ActivityAccordion } from '@/components/tasks/ActivityAccordion'
 import { defaultDungeonsById } from '@/config/default/loaders/dungeons'
 import { defaultItemsById } from '@/config/default/loaders/items'
 import { defaultMapPartTilesById } from '@/config/default/loaders/map'
+import { defaultShopsById } from '@/config/default/loaders/shops'
 import { defaultMonstersById } from '@/config/default/loaders/monsters'
 import { defaultProfessionsConfig } from '@/config/default/loaders/professions'
 import { resolveDungeons } from '@/lib/dungeons/resolveDungeons'
@@ -40,11 +41,13 @@ export function PlaceTasksPage() {
     defaultProfessionsConfig.professions,
     defaultItemsById,
   )
+  const shop = tile.shop ? defaultShopsById[tile.shop] : undefined
   const hasActivities =
     monsters.length > 0 ||
     dungeons.length > 0 ||
     boss !== undefined ||
-    professionGroups.length > 0
+    professionGroups.length > 0 ||
+    shop !== undefined
 
   const place = {
     partId,
@@ -82,6 +85,20 @@ export function PlaceTasksPage() {
         {dungeons.length > 0 ? (
           <ActivityAccordion title="Dungeons">
             <DungeonTaskForm dungeons={dungeons} place={place} />
+          </ActivityAccordion>
+        ) : null}
+
+        {shop ? (
+          <ActivityAccordion title="Shop">
+            <div className="flex flex-col gap-3">
+              <p className="text-sm text-stone-300">{shop.merchantName} is trading here.</p>
+              <Link
+                to={`/map/${partId}/place/${row}/${col}/shop`}
+                className="inline-flex w-fit rounded-sm border border-amber-700/70 bg-amber-950/40 px-3 py-2 text-sm text-amber-100 transition-colors hover:bg-amber-900/50"
+              >
+                Open shop
+              </Link>
+            </div>
           </ActivityAccordion>
         ) : null}
 

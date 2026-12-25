@@ -72,6 +72,7 @@ default/
     crafting.yaml
     monsters.yaml
     skills.yaml
+    shops.yaml
     dungeons.yaml
     professions.yaml
     quests.yaml
@@ -84,6 +85,7 @@ default/
     items.ts            # merges items/*.yaml
     monsters.ts
     skills.ts
+    shops.ts
     dungeons.ts
     professions.ts
     quests.ts
@@ -109,6 +111,7 @@ Redux slices and closely related orchestration (one domain per folder).
 | `professions/` | Profession XP; craft queue helpers |
 | `quests/` | Accept, progress, complete |
 | `skills/` | Five-slot combat skill loadout (drag from catalog) |
+| `shops/` | Merchant stock, last refresh date, and bought slots per map place |
 | `bosses/` | Boss defeat and respawn timers |
 
 ## `src/lib/`
@@ -122,6 +125,7 @@ Domain-grouped pure functions (mirror subfolders under `src/types/`).
 | `tasks/` | Build tasks, progress, queue timing |
 | `inventory/` | Add/remove items, stack rules; `items/instantiateItemFromTemplate` clones config into runtime slot objects |
 | `map/` | Parse map YAML, grid navigation |
+| `shops/` | Parse shop YAML, roll slot stock, decide refresh dates |
 | `monsters/`, `dungeons/`, `quests/`, `professions/`, `items/`, `currency/` | Config parsing and domain rules |
 | `persist/` | Load/save/validate persisted snapshot |
 
@@ -141,6 +145,7 @@ pages/
   map/MapPage.tsx
   tasks/TasksPage.tsx
   tasks/PlaceTasksPage.tsx      # activities at a map place
+  map/ShopPage.tsx              # merchant stock at a place
   tasks/BattlePage.tsx
   professions/ProfessionsPage.tsx
   quests/QuestsPage.tsx
@@ -156,6 +161,7 @@ Presentational UI by gameplay domain. Shared chrome at `components/` root: `AppS
 | `character/` | Bars, equipment, stats, equip modal |
 | `tasks/` | Queue rows, progress, loot/craft sync |
 | `map/` | Parts, tiles, place markers, nav |
+| `shops/` | Shop slot grid and force-refresh control |
 | `inventory/` | Grid, pagination, gold |
 | `professions/` | Cards, gather/craft forms, recipes |
 | `quests/` | Lists, assignments, rewards |
