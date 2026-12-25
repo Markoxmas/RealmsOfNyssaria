@@ -3,6 +3,8 @@ import type { Skill } from '@/types/skills/skill'
 
 /** Mutable per-fight timers and pending damage for one combatant. */
 export type BattleActorRuntime = {
+  /** Unbuffed snapshot used as the base for live stat modifiers. */
+  baseCombatant: BattleCombatant
   combatant: BattleCombatant
   hp: number
   shield: number

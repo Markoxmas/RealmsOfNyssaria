@@ -36,12 +36,24 @@ describe('selectPriorityBattleSkill', () => {
     expect(skill?.id).toBe('blizzard')
   })
 
-  it('skips unsupported skill types such as buffs', () => {
+  it('selects a ready buff', () => {
     const skill = selectPriorityBattleSkill({
       loadout: ['battle-shout', 'arcane-bolt', null, null, null],
       skillsById: defaultSkillsById,
       skillReadyAtById: {},
       nowMs: 0,
+    })
+
+    expect(skill?.id).toBe('battle-shout')
+  })
+
+  it('skips a buff that is still active on the target', () => {
+    const skill = selectPriorityBattleSkill({
+      loadout: ['battle-shout', 'arcane-bolt', null, null, null],
+      skillsById: defaultSkillsById,
+      skillReadyAtById: {},
+      nowMs: 1_000,
+      activeBuffExpiresAtBySkillId: { 'battle-shout': 30_000 },
     })
 
     expect(skill?.id).toBe('arcane-bolt')

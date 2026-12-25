@@ -14,6 +14,14 @@ function formatBattlePlanLine(event: BattleEvent, fightStartedAt: number): strin
     return `  +${tSec}s ${who} castStart ${skill} (ends +${landSec}s) | char ${event.characterHp}/${event.characterMaxHp} mon ${event.monsterHp}`
   }
 
+  if (event.kind === 'buffApply') {
+    const expireSec =
+      event.buffExpiresAt === undefined
+        ? '?'
+        : ((event.buffExpiresAt - fightStartedAt) / 1000).toFixed(2)
+    return `  +${tSec}s ${who} buffApply ${skill} (expires +${expireSec}s) | char ${event.characterHp}/${event.characterMaxHp} mon ${event.monsterHp}`
+  }
+
   if (event.kind === 'dotApply') {
     const expireSec =
       event.dotExpiresAt === undefined

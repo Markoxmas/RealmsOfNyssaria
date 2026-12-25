@@ -19,6 +19,7 @@ export function createBattlePlaybackEvent(args: {
   kind?: BattleEventKind
   castEndsAt?: number
   dotExpiresAt?: number
+  buffExpiresAt?: number
 }): BattleEvent {
   return {
     at: args.at,
@@ -36,5 +37,6 @@ export function createBattlePlaybackEvent(args: {
     ...(args.kind ? { kind: args.kind } : {}),
     ...(args.castEndsAt !== undefined ? { castEndsAt: args.castEndsAt } : {}),
     ...(args.dotExpiresAt !== undefined ? { dotExpiresAt: args.dotExpiresAt } : {}),
+    ...(args.buffExpiresAt !== undefined ? { buffExpiresAt: args.buffExpiresAt } : {}),
   }
 }

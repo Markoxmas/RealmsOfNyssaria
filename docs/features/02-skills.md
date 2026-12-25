@@ -21,15 +21,17 @@ Route: `/skills`.
 - Queued fights use the current loadout. **Slot 1** is tried first, then slot 2, and so on.
 - **Casting spells** wait for their cast time, then deal damage. A cooldown of 0 lets the same spell start again as soon as the cast finishes.
 - **Physical attacks** deal damage immediately and then start that skill’s cooldown.
-- After a physical attack or a DoT apply, a **1 second global cooldown** blocks the next skill so several instant skills cannot fire at once.
+- After a physical attack, a DoT apply, or a buff apply, a **1 second global cooldown** blocks the next skill so several instant skills cannot fire at once.
 - If the priority skill is on cooldown, the next ready slot is used.
 - Skill cooldowns and the global cooldown carry over to the next kill in the same battle task.
-- Combat currently uses **casting spells**, **physical attacks**, **DoTs**, and **channeling spells** from the loadout.
+- Combat currently uses **casting spells**, **physical attacks**, **DoTs**, **channeling spells**, and **buffs** from the loadout.
 - **DoTs** apply instantly and deal no damage on apply. They tick `tickCount` times across `duration` (for example 4 ticks over 4000 ms land at 1000, 2000, 3000, and 4000). Other skills can be used while a DoT is ticking.
 - A DoT is not reapplied while it is still on the target. After it expires, or when a new monster starts, the loadout can apply it again.
 - **Channeling spells** start like casts and keep the caster busy for the full channel duration. Damage ticks `tickCount` times across `duration`, with the last tick at the end of the channel. Other skills cannot start while a channel is active. A cooldown of 0 lets the same channel start again as soon as it finishes; a longer cooldown is respected.
 - If the monster dies mid-channel, remaining ticks stop and the next kill can start a new action.
-- If the loadout has no casting spell, physical attack, DoT, or channeling spell, the character still uses basic attacks on the normal attack interval.
+- **Buffs** apply instantly and deal no damage. They change the listed stats on the caster (`affected: self`) or the opponent (`affected: enemy`) for `duration`. Flat amounts add or subtract; fractional amounts between -1 and 1 are percent changes. Other skills can be used while a buff is active.
+- A buff is not reapplied while it is still active. After it expires, the loadout can apply it again. A self-buff stays on the character for the next kill in the same task. An enemy buff or debuff ends when that monster dies and must be applied again on the next monster.
+- If the loadout has no casting spell, physical attack, DoT, channeling spell, or buff, the character still uses basic attacks on the normal attack interval.
 - Changing the loadout while a fight is queued or running re-simulates unfinished combat with the new skills.
-- The battle page shows the loadout under the character, with a live cast bar and cooldown countdowns on the skill icons. Casting spells fill the bar; channeling spells drain it from full to empty. An active DoT also shows its remaining seconds on the matching slot.
-- Active DoTs appear as small icons with a remaining-seconds timer on the afflicted combatant.
+- The battle page shows the loadout under the character, with a live cast bar and cooldown countdowns on the skill icons. Casting spells fill the bar; channeling spells drain it from full to empty. An active DoT or buff also shows its remaining seconds on the matching slot.
+- Active DoTs and buffs appear as small icons with a remaining-seconds timer on the afflicted combatant.

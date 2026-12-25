@@ -1,3 +1,4 @@
+import { getBattleBuffPlaybackState } from '@/lib/battle/getBattleBuffPlaybackState'
 import { getBattleDotPlaybackState } from '@/lib/battle/getBattleDotPlaybackState'
 import { isSkillCooldownStartEvent } from '@/lib/battle/isSkillCooldownStartEvent'
 import type { BattleEvent } from '@/types/battle/battleEvent'
@@ -89,6 +90,14 @@ export function getBattleSkillPlaybackState(args: {
     isComplete: args.isComplete,
     isBetweenBattles: args.isBetweenBattles,
   }).monsterDots
+  const buffs = getBattleBuffPlaybackState({
+    events: args.events,
+    nowMs: args.nowMs,
+    battleIndex: args.battleIndex,
+    skillsById: args.skillsById,
+    isComplete: args.isComplete,
+    isBetweenBattles: args.isBetweenBattles,
+  })
 
   for (const slot of slots) {
     const slotSkillId = slot.skillId
@@ -106,8 +115,12 @@ export function getBattleSkillPlaybackState(args: {
         : Math.max(0, lastUsedAt + slotSkill.cooldown - args.nowMs)
     const dotRemainingMs =
       monsterDots.find((dot) => dot.skillId === slotSkillId)?.remainingMs ?? 0
+    const buffRemainingMs =
+      buffs.characterBuffs.find((buff) => buff.skillId === slotSkillId)?.remainingMs ??
+      buffs.monsterBuffs.find((buff) => buff.skillId === slotSkillId)?.remainingMs ??
+      0
 
-    slot.cooldownRemainingMs = Math.max(cooldownRemainingMs, dotRemainingMs)
+    slot.cooldownRemainingMs = Math.max(cooldownRemainingMs, dotRemainingMs, buffRemainingMs)
   }
 
   return { casting: activeCast, slots }

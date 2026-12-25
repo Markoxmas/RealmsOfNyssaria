@@ -126,4 +126,26 @@ describe('getBattleSkillPlaybackState', () => {
 
     expect(playback.slots[0]?.cooldownRemainingMs).toBe(9_000)
   })
+
+  it('shows remaining buff duration on the matching loadout slot', () => {
+    const playback = getBattleSkillPlaybackState({
+      events: [
+        minimalBattleEvent({
+          at: 0,
+          kind: 'buffApply',
+          skillId: 'battle-shout',
+          damage: 0,
+          buffExpiresAt: 30_000,
+        }),
+      ],
+      nowMs: 4_000,
+      battleIndex: 0,
+      loadout: ['battle-shout', null, null, null, null],
+      skillsById: defaultSkillsById,
+      isComplete: false,
+      isBetweenBattles: false,
+    })
+
+    expect(playback.slots[0]?.cooldownRemainingMs).toBe(26_000)
+  })
 })

@@ -24,6 +24,7 @@ export type BattleEvent = {
    * `dotApply` marks a DoT landing with no immediate damage.
    * `dotTick` is one DoT damage pulse.
    * `channelTick` is one channel damage pulse.
+   * `buffApply` marks a buff or debuff landing with no immediate damage.
    * Omitted events are hits or bookkeeping.
    */
   kind?: BattleEventKind
@@ -31,4 +32,6 @@ export type BattleEvent = {
   castEndsAt?: number
   /** When the applied DoT expires, present on `dotApply` and `dotTick` events. */
   dotExpiresAt?: number
+  /** When the applied buff expires, present on `buffApply` events. */
+  buffExpiresAt?: number
 }

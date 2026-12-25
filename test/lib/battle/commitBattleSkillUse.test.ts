@@ -55,4 +55,24 @@ describe('commitBattleSkillUse', () => {
     expect(actor.skillReadyAtById['long-channel']).toBe(17_000)
     expect(actor.busyUntil).toBe(12_000)
   })
+
+  it('starts the global cooldown after applying a buff', () => {
+    const actor = createBattleActorRuntime({
+      combatant: createTestBattleCharacter(),
+      startedAt: 0,
+      skillsById: defaultSkillsById,
+    })
+    const skill = defaultSkillsById['battle-shout']
+
+    commitBattleSkillUse({
+      actor,
+      skill,
+      at: 500,
+      globalCooldownMs: 1_000,
+    })
+
+    expect(actor.busyUntil).toBe(500)
+    expect(actor.gcdReadyAt).toBe(1_500)
+    expect(actor.skillReadyAtById['battle-shout']).toBe(500)
+  })
 })

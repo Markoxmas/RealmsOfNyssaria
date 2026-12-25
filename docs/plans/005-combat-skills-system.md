@@ -1,12 +1,11 @@
 # 005 — Combat skills system
 
-**Status:** Partially implemented (casting spells, physical attacks, DoTs, and channeling spells)
+**Status:** Implemented (casting spells, physical attacks, DoTs, channeling spells, and buffs)
 
 ## Problem (today)
 
 - **v1** calls for **class-appropriate combat abilities** ([v1-plans.md](../v1-plans.md)). Skills YAML, the Skills page, and a five-slot loadout exist.
-- Combat now resolves **casting-spell**, **physical-attack**, **dot**, and **channeling-spell** skills with slot priority, cooldowns, cast time, DoT ticks, channel ticks, and a 1s global cooldown after instant physical attacks and DoT applies. Empty loadouts still fall back to basic attacks.
-- Buff skills are defined in config but skipped in simulation.
+- Combat now resolves **casting-spell**, **physical-attack**, **dot**, **channeling-spell**, and **buff** skills with slot priority, cooldowns, cast time, DoT ticks, channel ticks, timed stat buffs, and a 1s global cooldown after instant physical attacks, DoT applies, and buff applies. Empty loadouts still fall back to basic attacks.
 - Book of Knowledge documents monster stats and drops, not abilities.
 
 Without a shared **skill system**, classes (warrior, mage, ranger) cannot diverge in combat, and future content (dungeons, bosses, PvE tuning) stays stuck on plain attacks.

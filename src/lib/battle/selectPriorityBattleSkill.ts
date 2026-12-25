@@ -2,13 +2,14 @@ import { isUsableBattleSkill } from '@/lib/skills/isUsableBattleSkill'
 import type { Skill } from '@/types/skills/skill'
 import type { SkillLoadout } from '@/types/skills/skillLoadout'
 
-/** Picks the first ready combat skill, slot 1 first. Active DoTs count as not ready. */
+/** Picks the first ready combat skill, slot 1 first. Active DoTs and buffs count as not ready. */
 export function selectPriorityBattleSkill(args: {
   loadout: SkillLoadout
   skillsById: Record<string, Skill>
   skillReadyAtById: Record<string, number>
   nowMs: number
   activeDotExpiresAtBySkillId?: Record<string, number>
+  activeBuffExpiresAtBySkillId?: Record<string, number>
 }): Skill | null {
   for (const skillId of args.loadout) {
     if (skillId === null) {
@@ -27,6 +28,11 @@ export function selectPriorityBattleSkill(args: {
 
     const dotExpiresAt = args.activeDotExpiresAtBySkillId?.[skill.id] ?? 0
     if (skill.skillType === 'dot' && dotExpiresAt > args.nowMs) {
+      continue
+    }
+
+    const buffExpiresAt = args.activeBuffExpiresAtBySkillId?.[skill.id] ?? 0
+    if (skill.skillType === 'buff' && buffExpiresAt > args.nowMs) {
       continue
     }
 

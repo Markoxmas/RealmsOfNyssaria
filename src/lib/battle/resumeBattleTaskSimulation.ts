@@ -1,4 +1,5 @@
 import { defaultSkillsById, defaultSkillsConfig } from '@/config/default/loaders/skills'
+import { getActiveBattleBuffsFromEvents } from '@/lib/battle/getActiveBattleBuffsFromEvents'
 import { getActiveBattleChannelsFromEvents } from '@/lib/battle/getActiveBattleChannelsFromEvents'
 import { getActiveBattleDotsFromEvents } from '@/lib/battle/getActiveBattleDotsFromEvents'
 import { getBattleViewState } from '@/lib/battle/getBattleViewState'
@@ -12,6 +13,7 @@ import { splitBattleItemDrops } from '@/lib/battle/splitBattleItemDrops'
 import { applyBattleCharacterExpGain } from '@/lib/battle/applyBattleCharacterExpGain'
 import { getBattleTaskProgress } from '@/lib/tasks/getBattleTaskProgress'
 import { getCombatDeferredRewardsForKills } from '@/lib/tasks/getCombatDeferredRewardsForKills'
+import type { ActiveBattleBuff } from '@/types/battle/activeBattleBuff'
 import type { BattleCharacter } from '@/types/battle/battleCharacter'
 import type { BattleCombatant } from '@/types/battle/battleCombatant'
 import type { BattleEvent } from '@/types/battle/battleEvent'
@@ -130,6 +132,11 @@ export function resumeBattleTaskSimulation(args: ResumeBattleTaskArgs): BattleTa
         battleIndex,
         skillsById: defaultSkillsById,
       })
+  let resumeActiveBuffs: ActiveBattleBuff[] | undefined = getActiveBattleBuffsFromEvents({
+    events: prefixEvents,
+    nowMs: args.nowMs,
+    skillsById: defaultSkillsById,
+  })
 
   while (fightsLeft > 0 && character.hp > 0) {
     const battle = simulateBattle({
@@ -144,9 +151,11 @@ export function resumeBattleTaskSimulation(args: ResumeBattleTaskArgs): BattleTa
       characterSkillState,
       activeDots: resumeActiveDots,
       activeChannels: resumeActiveChannels,
+      activeBuffs: resumeActiveBuffs,
     })
     resumeActiveDots = undefined
     resumeActiveChannels = undefined
+    resumeActiveBuffs = undefined
     characterSkillState = battle.characterSkillState
 
     events.push(...battle.events)

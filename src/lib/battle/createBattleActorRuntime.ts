@@ -11,8 +11,17 @@ export function createBattleActorRuntime(args: {
   skillsById: Record<string, Skill>
   skillState?: BattleSkillRuntimeState
 }): BattleActorRuntime {
+  const baseCombatant: BattleCombatant = {
+    ...args.combatant,
+    skillLoadout: [...args.combatant.skillLoadout],
+  }
+
   return {
-    combatant: args.combatant,
+    baseCombatant,
+    combatant: {
+      ...baseCombatant,
+      skillLoadout: [...baseCombatant.skillLoadout],
+    },
     hp: args.combatant.hp,
     shield: args.combatant.shield,
     usesSkills: combatantHasUsableBattleSkills(args.combatant.skillLoadout, args.skillsById),

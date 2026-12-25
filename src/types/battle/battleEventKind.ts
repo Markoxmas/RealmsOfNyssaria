@@ -1,1 +1,7 @@
-export type BattleEventKind = 'hit' | 'castStart' | 'dotApply' | 'dotTick' | 'channelTick'
+export type BattleEventKind =
+  | 'hit'
+  | 'castStart'
+  | 'dotApply'
+  | 'dotTick'
+  | 'channelTick'
+  | 'buffApply'

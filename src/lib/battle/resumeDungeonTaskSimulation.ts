@@ -1,4 +1,5 @@
 import { defaultSkillsById, defaultSkillsConfig } from '@/config/default/loaders/skills'
+import { getActiveBattleBuffsFromEvents } from '@/lib/battle/getActiveBattleBuffsFromEvents'
 import { getActiveBattleChannelsFromEvents } from '@/lib/battle/getActiveBattleChannelsFromEvents'
 import { getActiveBattleDotsFromEvents } from '@/lib/battle/getActiveBattleDotsFromEvents'
 import { getDungeonBattleViewState } from '@/lib/battle/getDungeonBattleViewState'
@@ -14,6 +15,7 @@ import { getDungeonFightAtIndex } from '@/lib/dungeons/getDungeonFightAtIndex'
 import { getDungeonTotalFights } from '@/lib/dungeons/getDungeonTotalFights'
 import { getDungeonTaskProgress } from '@/lib/tasks/getDungeonTaskProgress'
 import { getCombatDeferredRewardsForKills } from '@/lib/tasks/getCombatDeferredRewardsForKills'
+import type { ActiveBattleBuff } from '@/types/battle/activeBattleBuff'
 import type { BattleCharacter } from '@/types/battle/battleCharacter'
 import type { BattleEvent } from '@/types/battle/battleEvent'
 import type { BattleOutcome } from '@/types/battle/battleOutcome'
@@ -80,6 +82,11 @@ export function resumeDungeonTaskSimulation(args: {
         battleIndex,
         skillsById: defaultSkillsById,
       })
+  let resumeActiveBuffs: ActiveBattleBuff[] | undefined = getActiveBattleBuffsFromEvents({
+    events: prefixEvents,
+    nowMs: args.nowMs,
+    skillsById: defaultSkillsById,
+  })
 
   for (let killIndex = completedKills; killIndex < totalFights; killIndex += 1) {
     if (character.hp <= 0) {
@@ -109,9 +116,11 @@ export function resumeDungeonTaskSimulation(args: {
       characterSkillState,
       activeDots: resumeActiveDots,
       activeChannels: resumeActiveChannels,
+      activeBuffs: resumeActiveBuffs,
     })
     resumeActiveDots = undefined
     resumeActiveChannels = undefined
+    resumeActiveBuffs = undefined
     characterSkillState = battle.characterSkillState
 
     events.push(...battle.events)

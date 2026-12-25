@@ -1,6 +1,6 @@
 # 098 — Channeling combat skills
 
-**Commit:** · Sat Dec 26, 2026 · *Add channeling spells to combat and the battle HUD.*
+**Commit:** `1cf3e18` · Sat Dec 26, 2026 · *Add channeling spells to combat and the battle HUD.*
 
 ## What was done
 

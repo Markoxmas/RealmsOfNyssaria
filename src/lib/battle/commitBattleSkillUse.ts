@@ -10,7 +10,11 @@ export function commitBattleSkillUse(args: {
 }): void {
   args.actor.skillReadyAtById[args.skill.id] = args.at + args.skill.cooldown
 
-  if (args.skill.skillType === 'physical-attack' || args.skill.skillType === 'dot') {
+  if (
+    args.skill.skillType === 'physical-attack' ||
+    args.skill.skillType === 'dot' ||
+    args.skill.skillType === 'buff'
+  ) {
     args.actor.busyUntil = args.at
     args.actor.gcdReadyAt = args.at + args.globalCooldownMs
     return

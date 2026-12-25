@@ -41,4 +41,25 @@ describe('getCharacterSkillRuntimeStateFromEvents', () => {
     expect(state.busyUntil).toBe(11_000)
     expect(state.skillReadyAtById.blizzard).toBe(1_000)
   })
+
+  it('starts a global cooldown from a buff apply and keeps the self-buff', () => {
+    const state = getCharacterSkillRuntimeStateFromEvents({
+      events: [
+        minimalBattleEvent({
+          at: 1_000,
+          kind: 'buffApply',
+          skillId: 'battle-shout',
+          damage: 0,
+          buffExpiresAt: 31_000,
+        }),
+      ],
+      nowMs: 2_000,
+      skillsById: defaultSkillsById,
+      globalCooldownMs: defaultSkillsConfig.globalCooldownMs,
+    })
+
+    expect(state.gcdReadyAt).toBe(2_000)
+    expect(state.activeBuffs?.[0]?.skillId).toBe('battle-shout')
+    expect(state.activeBuffs?.[0]?.expiresAt).toBe(31_000)
+  })
 })

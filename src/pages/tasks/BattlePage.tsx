@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { useAppSelector } from '@/app/hooks'
+import { BattleBuffRow } from '@/components/battle/BattleBuffRow'
 import { BattleDotRow } from '@/components/battle/BattleDotRow'
 import { CharacterBattleSkillHud } from '@/components/battle/CharacterBattleSkillHud'
 import { CombatantStatus } from '@/components/battle/CombatantStatus'
@@ -8,6 +9,7 @@ import { defaultSkillsById } from '@/config/default/loaders/skills'
 import { selectCharacter } from '@/features/character/characterSlice'
 import { selectSkillLoadout } from '@/features/skills/skillsSlice'
 import { useBattleCombatFloatingTexts } from '@/hooks/useBattleCombatFloatingTexts'
+import { getBattleBuffPlaybackState } from '@/lib/battle/getBattleBuffPlaybackState'
 import { getBattleDotPlaybackState } from '@/lib/battle/getBattleDotPlaybackState'
 import { getBattleViewState } from '@/lib/battle/getBattleViewState'
 import { getDungeonBattleViewState } from '@/lib/battle/getDungeonBattleViewState'
@@ -84,6 +86,14 @@ export function BattlePage() {
       isComplete: view.isComplete,
       isBetweenBattles: view.isBetweenBattles,
     })
+    const buffs = getBattleBuffPlaybackState({
+      events: task.events,
+      nowMs,
+      battleIndex: view.battleIndex,
+      skillsById: defaultSkillsById,
+      isComplete: view.isComplete,
+      isBetweenBattles: view.isBetweenBattles,
+    })
 
     return (
       <section className="mx-auto flex w-full max-w-lg flex-col gap-5">
@@ -111,6 +121,7 @@ export function BattlePage() {
           floatingTexts={monsterFloats}
         >
           <BattleDotRow dots={dots.monsterDots} />
+          <BattleBuffRow buffs={buffs.monsterBuffs} />
         </CombatantStatus>
 
         <CombatantStatus
@@ -125,6 +136,7 @@ export function BattlePage() {
           }}
         >
           <BattleDotRow dots={dots.characterDots} />
+          <BattleBuffRow buffs={buffs.characterBuffs} />
           <CharacterBattleSkillHud
             events={task.events}
             nowMs={nowMs}
@@ -145,6 +157,14 @@ export function BattlePage() {
       ? 'Boss fight'
       : `Enemy ${view.battleIndex + 1}/${task.amount}`
   const dots = getBattleDotPlaybackState({
+    events: task.events,
+    nowMs,
+    battleIndex: view.battleIndex,
+    skillsById: defaultSkillsById,
+    isComplete: view.isComplete,
+    isBetweenBattles: view.isBetweenBattles,
+  })
+  const buffs = getBattleBuffPlaybackState({
     events: task.events,
     nowMs,
     battleIndex: view.battleIndex,
@@ -178,6 +198,7 @@ export function BattlePage() {
         floatingTexts={monsterFloats}
       >
         <BattleDotRow dots={dots.monsterDots} />
+        <BattleBuffRow buffs={buffs.monsterBuffs} />
       </CombatantStatus>
 
       <CombatantStatus
@@ -192,6 +213,7 @@ export function BattlePage() {
         }}
       >
         <BattleDotRow dots={dots.characterDots} />
+        <BattleBuffRow buffs={buffs.characterBuffs} />
         <CharacterBattleSkillHud
           events={task.events}
           nowMs={nowMs}
