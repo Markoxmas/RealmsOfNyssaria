@@ -1,11 +1,14 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { useAppSelector } from '@/app/hooks'
+import { BattleDotRow } from '@/components/battle/BattleDotRow'
 import { CharacterBattleSkillHud } from '@/components/battle/CharacterBattleSkillHud'
 import { CombatantStatus } from '@/components/battle/CombatantStatus'
+import { defaultSkillsById } from '@/config/default/loaders/skills'
 import { selectCharacter } from '@/features/character/characterSlice'
 import { selectSkillLoadout } from '@/features/skills/skillsSlice'
 import { useBattleCombatFloatingTexts } from '@/hooks/useBattleCombatFloatingTexts'
+import { getBattleDotPlaybackState } from '@/lib/battle/getBattleDotPlaybackState'
 import { getBattleViewState } from '@/lib/battle/getBattleViewState'
 import { getDungeonBattleViewState } from '@/lib/battle/getDungeonBattleViewState'
 import { getDungeonFightAtIndex } from '@/lib/dungeons/getDungeonFightAtIndex'
@@ -73,6 +76,14 @@ export function BattlePage() {
     const totalFights = getDungeonTotalFights(task)
     const monsterName = fight?.monsterName ?? task.dungeonName
     const monsterMaxHp = fight?.monsterMaxHp ?? 0
+    const dots = getBattleDotPlaybackState({
+      events: task.events,
+      nowMs,
+      battleIndex: view.battleIndex,
+      skillsById: defaultSkillsById,
+      isComplete: view.isComplete,
+      isBetweenBattles: view.isBetweenBattles,
+    })
 
     return (
       <section className="mx-auto flex w-full max-w-lg flex-col gap-5">
@@ -98,7 +109,9 @@ export function BattlePage() {
           totalHp={monsterMaxHp}
           detail={`Enemy ${view.battleIndex + 1}/${totalFights}`}
           floatingTexts={monsterFloats}
-        />
+        >
+          <BattleDotRow dots={dots.monsterDots} />
+        </CombatantStatus>
 
         <CombatantStatus
           name={task.characterName}
@@ -111,6 +124,7 @@ export function BattlePage() {
             expToLevel,
           }}
         >
+          <BattleDotRow dots={dots.characterDots} />
           <CharacterBattleSkillHud
             events={task.events}
             nowMs={nowMs}
@@ -130,6 +144,14 @@ export function BattlePage() {
     task.kind === 'boss'
       ? 'Boss fight'
       : `Enemy ${view.battleIndex + 1}/${task.amount}`
+  const dots = getBattleDotPlaybackState({
+    events: task.events,
+    nowMs,
+    battleIndex: view.battleIndex,
+    skillsById: defaultSkillsById,
+    isComplete: view.isComplete,
+    isBetweenBattles: view.isBetweenBattles,
+  })
 
   return (
     <section className="mx-auto flex w-full max-w-lg flex-col gap-5">
@@ -154,7 +176,9 @@ export function BattlePage() {
         totalHp={task.monsterMaxHp}
         detail={fightDetail}
         floatingTexts={monsterFloats}
-      />
+      >
+        <BattleDotRow dots={dots.monsterDots} />
+      </CombatantStatus>
 
       <CombatantStatus
         name={task.characterName}
@@ -167,6 +191,7 @@ export function BattlePage() {
           expToLevel,
         }}
       >
+        <BattleDotRow dots={dots.characterDots} />
         <CharacterBattleSkillHud
           events={task.events}
           nowMs={nowMs}

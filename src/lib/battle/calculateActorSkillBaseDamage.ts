@@ -5,7 +5,11 @@ import type { Skill } from '@/types/skills/skill'
 
 /** Base skill damage for the actor, or 0 when the skill is not a direct hit. */
 export function calculateActorSkillBaseDamage(actor: BattleActorRuntime, skill: Skill): number {
-  if (skill.skillType !== 'casting-spell' && skill.skillType !== 'physical-attack') {
+  if (
+    skill.skillType !== 'casting-spell' &&
+    skill.skillType !== 'physical-attack' &&
+    skill.skillType !== 'dot'
+  ) {
     return 0
   }
 

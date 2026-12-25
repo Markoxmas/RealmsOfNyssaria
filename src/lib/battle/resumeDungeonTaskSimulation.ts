@@ -1,4 +1,5 @@
 import { defaultSkillsById, defaultSkillsConfig } from '@/config/default/loaders/skills'
+import { getActiveBattleDotsFromEvents } from '@/lib/battle/getActiveBattleDotsFromEvents'
 import { getDungeonBattleViewState } from '@/lib/battle/getDungeonBattleViewState'
 import { getCharacterShieldAtEventTime } from '@/lib/battle/getCharacterShieldAtEventTime'
 import { getCharacterSkillRuntimeStateFromEvents } from '@/lib/battle/getCharacterSkillRuntimeStateFromEvents'
@@ -62,6 +63,15 @@ export function resumeDungeonTaskSimulation(args: {
       globalCooldownMs: defaultSkillsConfig.globalCooldownMs,
     })
 
+  let resumeActiveDots = view.isBetweenBattles
+    ? undefined
+    : getActiveBattleDotsFromEvents({
+        events: prefixEvents,
+        nowMs: args.nowMs,
+        battleIndex,
+        skillsById: defaultSkillsById,
+      })
+
   for (let killIndex = completedKills; killIndex < totalFights; killIndex += 1) {
     if (character.hp <= 0) {
       outcome = 'monsterWon'
@@ -88,7 +98,9 @@ export function resumeDungeonTaskSimulation(args: {
       battleIndex: currentBattleIndex,
       nextRandom: args.nextRandom,
       characterSkillState,
+      activeDots: resumeActiveDots,
     })
+    resumeActiveDots = undefined
     characterSkillState = battle.characterSkillState
 
     events.push(...battle.events)

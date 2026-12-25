@@ -21,10 +21,13 @@ Route: `/skills`.
 - Queued fights use the current loadout. **Slot 1** is tried first, then slot 2, and so on.
 - **Casting spells** wait for their cast time, then deal damage. A cooldown of 0 lets the same spell start again as soon as the cast finishes.
 - **Physical attacks** deal damage immediately and then start that skill’s cooldown.
-- After a physical attack, a **1 second global cooldown** blocks the next skill so several instant attacks cannot fire at once.
+- After a physical attack or a DoT apply, a **1 second global cooldown** blocks the next skill so several instant skills cannot fire at once.
 - If the priority skill is on cooldown, the next ready slot is used.
 - Skill cooldowns and the global cooldown carry over to the next kill in the same battle task.
-- Combat currently uses **casting spells** and **physical attacks** from the loadout.
-- If the loadout has no casting spell or physical attack, the character still uses basic attacks on the normal attack interval.
+- Combat currently uses **casting spells**, **physical attacks**, and **DoTs** from the loadout.
+- **DoTs** apply instantly and deal no damage on apply. They tick `tickCount` times across `duration` (for example 4 ticks over 4000 ms land at 1000, 2000, 3000, and 4000). Other skills can be used while a DoT is ticking.
+- A DoT is not reapplied while it is still on the target. After it expires, or when a new monster starts, the loadout can apply it again.
+- If the loadout has no casting spell, physical attack, or DoT, the character still uses basic attacks on the normal attack interval.
 - Changing the loadout while a fight is queued or running re-simulates unfinished combat with the new skills.
-- The battle page shows the loadout under the character, with a live cast bar and cooldown countdowns on the skill icons.
+- The battle page shows the loadout under the character, with a live cast bar and cooldown countdowns on the skill icons. An active DoT also shows its remaining seconds on the matching slot.
+- Active DoTs appear as small icons with a remaining-seconds timer on the afflicted combatant.

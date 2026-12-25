@@ -30,7 +30,7 @@ export function getCharacterSkillRuntimeStateFromEvents(args: {
 
     skillReadyAtById[event.skillId] = event.at + skill.cooldown
 
-    if (skill.skillType === 'physical-attack') {
+    if (skill.skillType === 'physical-attack' || skill.skillType === 'dot') {
       gcdReadyAt = event.at + args.globalCooldownMs
       busyUntil = event.at
     } else if (event.kind === 'castStart' && event.castEndsAt !== undefined) {

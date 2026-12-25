@@ -1,20 +1,41 @@
-import { applyBloodsuckHeal } from '@/lib/battle/applyBloodsuckHeal'
-import { beginPendingBattleCast } from '@/lib/battle/beginPendingBattleCast'
-import { calculateActorSkillBaseDamage } from '@/lib/battle/calculateActorSkillBaseDamage'
+import { applyPendingBattleDot } from '@/lib/battle/applyPendingBattleDot'
 import { clearBattleActorPendingAction } from '@/lib/battle/clearBattleActorPendingAction'
+import { cloneActiveBattleDots } from '@/lib/battle/cloneActiveBattleDots'
 import { createBattleActorRuntime } from '@/lib/battle/createBattleActorRuntime'
-import { createBattlePlaybackEvent } from '@/lib/battle/createBattlePlaybackEvent'
-import { maxBattleEvents } from '@/lib/battle/maxBattleEvents'
-import { nextBattleEvent } from '@/lib/battle/nextBattleEvent'
-import { pendingCombatActionAt } from '@/lib/battle/pendingCombatActionAt'
-import { scheduleNextCombatAction } from '@/lib/battle/scheduleNextCombatAction'
+import { hasPendingBattleDotTicks } from '@/lib/battle/hasPendingBattleDotTicks'
 import { logBattlePlanToConsole } from '@/lib/battle/logBattlePlanToConsole'
+import { maxBattleEvents } from '@/lib/battle/maxBattleEvents'
+import { pickNextBattleSimulationStep } from '@/lib/battle/pickNextBattleSimulationStep'
+import { resolveActiveBattleDotTick } from '@/lib/battle/resolveActiveBattleDotTick'
+import { resolveBattleActorHit } from '@/lib/battle/resolveBattleActorHit'
+import { resolveBattleCastStart } from '@/lib/battle/resolveBattleCastStart'
+import { scheduleNextCombatAction } from '@/lib/battle/scheduleNextCombatAction'
 import { snapshotBattleSkillRuntimeState } from '@/lib/battle/snapshotBattleSkillRuntimeState'
+import type { ActiveBattleDot } from '@/types/battle/activeBattleDot'
+import type { BattleActorRuntime } from '@/types/battle/battleActorRuntime'
+import type { BattleAttacker } from '@/types/battle/battleAttacker'
 import type { BattleEvent } from '@/types/battle/battleEvent'
 import type { BattleResult } from '@/types/battle/battleResult'
 import type { RunBattleSimulationArgs } from '@/types/battle/runBattleSimulationArgs'
 
-/** Event-by-event fight: schedule each side's next hit, then resolve the sooner action. */
+function scheduleActor(args: {
+  simulation: RunBattleSimulationArgs
+  actor: BattleActorRuntime
+  source: BattleAttacker
+  nowMs: number
+  dots: ActiveBattleDot[]
+}): void {
+  scheduleNextCombatAction({
+    actor: args.actor,
+    nowMs: args.nowMs,
+    skillsById: args.simulation.skillsById,
+    globalCooldownMs: args.simulation.globalCooldownMs,
+    activeDots: args.dots,
+    source: args.source,
+  })
+}
+
+/** Event-by-event fight: schedule each side's next action, then resolve the sooner step. */
 export function runBattleSimulation(args: RunBattleSimulationArgs): BattleResult {
   const character = createBattleActorRuntime({
     combatant: args.character,
@@ -27,18 +48,21 @@ export function runBattleSimulation(args: RunBattleSimulationArgs): BattleResult
     startedAt: args.startedAt,
     skillsById: args.skillsById,
   })
+  const dots = cloneActiveBattleDots(args.activeDots)
 
-  scheduleNextCombatAction({
+  scheduleActor({
+    simulation: args,
     actor: character,
+    source: 'character',
     nowMs: args.startedAt,
-    skillsById: args.skillsById,
-    globalCooldownMs: args.globalCooldownMs,
+    dots,
   })
-  scheduleNextCombatAction({
+  scheduleActor({
+    simulation: args,
     actor: monster,
+    source: 'monster',
     nowMs: args.startedAt,
-    skillsById: args.skillsById,
-    globalCooldownMs: args.globalCooldownMs,
+    dots,
   })
 
   const events: BattleEvent[] = []
@@ -48,155 +72,94 @@ export function runBattleSimulation(args: RunBattleSimulationArgs): BattleResult
     character.hp > 0 &&
     monster.hp > 0 &&
     events.length < maxBattleEvents &&
-    (character.pendingDamageAt !== null || monster.pendingDamageAt !== null)
+    (character.pendingDamageAt !== null ||
+      monster.pendingDamageAt !== null ||
+      hasPendingBattleDotTicks(dots))
   ) {
-    const upcoming = nextBattleEvent({
-      characterNextAttackAt: pendingCombatActionAt(character),
-      monsterNextAttackAt: pendingCombatActionAt(monster),
-    })
+    const upcoming = pickNextBattleSimulationStep({ character, monster, dots })
 
-    if (!Number.isFinite(upcoming.at)) {
+    if (!upcoming || !Number.isFinite(upcoming.at)) {
       break
     }
 
-    const actor = upcoming.attacker === 'character' ? character : monster
-
-    if (actor.pendingPhase === 'castStart' && actor.pendingSkill) {
-      const castEndsAt =
-        (actor.pendingSkillStartedAt ?? upcoming.at) + actor.pendingSkill.duration
-      events.push(
-        createBattlePlaybackEvent({
-          at: upcoming.at,
-          battleIndex: args.battleIndex,
-          attacker: upcoming.attacker,
-          damage: 0,
-          characterHp: character.hp,
-          characterMaxHp: character.combatant.maxHp,
-          characterShield: character.shield,
-          monsterHp: monster.hp,
-          isCrit: false,
-          isBlocked: false,
-          heal: 0,
-          skillId: actor.pendingSkill.id,
-          kind: 'castStart',
-          castEndsAt,
-        }),
-      )
-      beginPendingBattleCast(actor)
+    if (upcoming.kind === 'dotTick') {
+      resolveActiveBattleDotTick({
+        simulation: args,
+        character,
+        monster,
+        dots,
+        dotIndex: upcoming.dotIndex,
+        at: upcoming.at,
+        events,
+      })
       endedAt = upcoming.at
       continue
     }
 
-    if (upcoming.attacker === 'character') {
-      const pendingSkill = character.pendingSkill
-      const outgoing =
-        pendingSkill === null
-          ? args.rollCharacterAutoDamage(character.combatant)
-          : args.rollCharacterSkillDamage(
-              character.combatant,
-              pendingSkill,
-              calculateActorSkillBaseDamage(character, pendingSkill),
-            )
+    const actor = upcoming.kind === 'character' ? character : monster
 
-      const incoming = args.applyHitToMonster({
-        rawDamage: outgoing.damage,
-        hp: monster.hp,
-        monster: monster.combatant,
+    if (actor.pendingPhase === 'castStart' && actor.pendingSkill) {
+      resolveBattleCastStart({
+        actor,
+        attacker: upcoming.kind,
+        character,
+        monster,
+        at: upcoming.at,
+        battleIndex: args.battleIndex,
+        events,
+        globalCooldownMs: args.globalCooldownMs,
       })
+      endedAt = upcoming.at
+      continue
+    }
 
-      monster.hp = incoming.hp
-      if (character.pendingSkill === null) {
-        character.nextAutoAttackAt += character.combatant.atkIntervalMs
-      }
-
-      const bloodsuck = applyBloodsuckHeal({
-        hp: character.hp,
-        maxHp: character.combatant.maxHp,
-        damageDealt: incoming.damage,
-        bloodsuck: character.combatant.bloodsuck,
+    if (actor.pendingSkill?.skillType === 'dot') {
+      applyPendingBattleDot({
+        source: upcoming.kind,
+        actor,
+        character,
+        monster,
+        skill: actor.pendingSkill,
+        at: upcoming.at,
+        battleIndex: args.battleIndex,
+        dots,
+        events,
+        globalCooldownMs: args.globalCooldownMs,
       })
-      character.hp = bloodsuck.hp
+      scheduleActor({
+        simulation: args,
+        actor,
+        source: upcoming.kind,
+        nowMs: upcoming.at,
+        dots,
+      })
+      endedAt = upcoming.at
+      continue
+    }
 
-      events.push(
-        createBattlePlaybackEvent({
-          at: upcoming.at,
-          battleIndex: args.battleIndex,
-          attacker: 'character',
-          damage: incoming.damage,
-          characterHp: character.hp,
-          characterMaxHp: character.combatant.maxHp,
-          characterShield: character.shield,
-          monsterHp: monster.hp,
-          isCrit: outgoing.isCrit,
-          isBlocked: incoming.isBlocked,
-          heal: bloodsuck.heal,
-          skillId: pendingSkill?.id,
-          kind: 'hit',
-        }),
-      )
+    resolveBattleActorHit({
+      simulation: args,
+      attacker: upcoming.kind,
+      character,
+      monster,
+      at: upcoming.at,
+      events,
+    })
 
-      if (monster.hp <= 0) {
-        clearBattleActorPendingAction(monster)
-      } else {
-        scheduleNextCombatAction({
-          actor: character,
-          nowMs: upcoming.at,
-          skillsById: args.skillsById,
-          globalCooldownMs: args.globalCooldownMs,
-        })
-      }
+    if (monster.hp <= 0) {
+      clearBattleActorPendingAction(monster)
+      dots.length = 0
+    } else if (character.hp <= 0) {
+      clearBattleActorPendingAction(character)
+      dots.length = 0
     } else {
-      const pendingSkill = monster.pendingSkill
-      const rawDamage =
-        pendingSkill === null
-          ? args.rollMonsterAutoDamage(monster.combatant)
-          : args.rollMonsterSkillDamage(
-              monster.combatant,
-              pendingSkill,
-              calculateActorSkillBaseDamage(monster, pendingSkill),
-            )
-
-      const incoming = args.applyHitToCharacter({
-        rawDamage,
-        hp: character.hp,
-        shield: character.shield,
-        character: character.combatant,
+      scheduleActor({
+        simulation: args,
+        actor,
+        source: upcoming.kind,
+        nowMs: upcoming.at,
+        dots,
       })
-
-      character.hp = incoming.hp
-      character.shield = incoming.shield
-      if (monster.pendingSkill === null) {
-        monster.nextAutoAttackAt += monster.combatant.atkIntervalMs
-      }
-
-      events.push(
-        createBattlePlaybackEvent({
-          at: upcoming.at,
-          battleIndex: args.battleIndex,
-          attacker: 'monster',
-          damage: incoming.damage,
-          characterHp: character.hp,
-          characterMaxHp: character.combatant.maxHp,
-          characterShield: character.shield,
-          monsterHp: monster.hp,
-          isCrit: false,
-          isBlocked: incoming.isBlocked,
-          heal: 0,
-          skillId: pendingSkill?.id,
-          kind: 'hit',
-        }),
-      )
-
-      if (character.hp <= 0) {
-        clearBattleActorPendingAction(character)
-      } else {
-        scheduleNextCombatAction({
-          actor: monster,
-          nowMs: upcoming.at,
-          skillsById: args.skillsById,
-          globalCooldownMs: args.globalCooldownMs,
-        })
-      }
     }
 
     endedAt = upcoming.at

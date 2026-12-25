@@ -1,7 +1,7 @@
 # Combat skill definitions.
 # Icons: public/assets/skills/<icon>.png
 #
-# globalCooldownMs: wait after an instant physical-attack before any other skill can start.
+# globalCooldownMs: wait after an instant physical-attack or DoT apply before any other skill can start.
 globalCooldownMs: 1000
 
 # All skills: id, name, icon, skillType, cooldown (ms), duration (ms).

@@ -1,4 +1,5 @@
 import { defaultSkillsById, defaultSkillsConfig } from '@/config/default/loaders/skills'
+import { getActiveBattleDotsFromEvents } from '@/lib/battle/getActiveBattleDotsFromEvents'
 import { getBattleViewState } from '@/lib/battle/getBattleViewState'
 import { getCharacterShieldAtEventTime } from '@/lib/battle/getCharacterShieldAtEventTime'
 import { getCharacterSkillRuntimeStateFromEvents } from '@/lib/battle/getCharacterSkillRuntimeStateFromEvents'
@@ -112,6 +113,15 @@ export function resumeBattleTaskSimulation(args: ResumeBattleTaskArgs): BattleTa
       globalCooldownMs: defaultSkillsConfig.globalCooldownMs,
     })
 
+  let resumeActiveDots = view.isBetweenBattles
+    ? undefined
+    : getActiveBattleDotsFromEvents({
+        events: prefixEvents,
+        nowMs: args.nowMs,
+        battleIndex,
+        skillsById: defaultSkillsById,
+      })
+
   while (fightsLeft > 0 && character.hp > 0) {
     const battle = simulateBattle({
       character,
@@ -123,7 +133,9 @@ export function resumeBattleTaskSimulation(args: ResumeBattleTaskArgs): BattleTa
       battleIndex,
       nextRandom: args.nextRandom,
       characterSkillState,
+      activeDots: resumeActiveDots,
     })
+    resumeActiveDots = undefined
     characterSkillState = battle.characterSkillState
 
     events.push(...battle.events)

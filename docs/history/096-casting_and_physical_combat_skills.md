@@ -1,6 +1,6 @@
 # 096 — Casting and physical combat skills
 
-**Commit:** · Fri Dec 25, 2026 · *Add combat skills simulation, battle HUD, and cooldown carry-over.*
+**Commit:** `efa0cf8` · Fri Dec 25, 2026 · *Add combat skills simulation, battle HUD, and cooldown carry-over.*
 
 ## What was done
 

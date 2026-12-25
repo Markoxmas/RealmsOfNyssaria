@@ -2,11 +2,12 @@ import { isUsableBattleSkill } from '@/lib/skills/isUsableBattleSkill'
 import type { Skill } from '@/types/skills/skill'
 import type { SkillLoadout } from '@/types/skills/skillLoadout'
 
-/** Earliest cooldown expiry among usable loadout skills, or null when none exist. */
+/** Earliest cooldown or DoT expiry among usable loadout skills, or null when none exist. */
 export function getEarliestBattleSkillReadyAt(args: {
   loadout: SkillLoadout
   skillsById: Record<string, Skill>
   skillReadyAtById: Record<string, number>
+  activeDotExpiresAtBySkillId?: Record<string, number>
 }): number | null {
   let earliest: number | null = null
 
@@ -20,7 +21,10 @@ export function getEarliestBattleSkillReadyAt(args: {
       continue
     }
 
-    const readyAt = args.skillReadyAtById[skill.id] ?? 0
+    const cooldownReadyAt = args.skillReadyAtById[skill.id] ?? 0
+    const dotExpiresAt =
+      skill.skillType === 'dot' ? (args.activeDotExpiresAtBySkillId?.[skill.id] ?? 0) : 0
+    const readyAt = Math.max(cooldownReadyAt, dotExpiresAt)
     if (earliest === null || readyAt < earliest) {
       earliest = readyAt
     }

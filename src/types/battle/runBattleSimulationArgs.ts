@@ -1,3 +1,4 @@
+import type { ActiveBattleDot } from '@/types/battle/activeBattleDot'
 import type { BattleCombatant } from '@/types/battle/battleCombatant'
 import type { BattleOutgoingHit } from '@/types/battle/battleOutgoingHit'
 import type { BattleSkillRuntimeState } from '@/types/battle/battleSkillRuntimeState'
@@ -10,6 +11,8 @@ export type RunBattleSimulationArgs = {
   startedAt: number
   battleIndex: number
   characterSkillState?: BattleSkillRuntimeState
+  /** DoTs still ticking when a fight is resumed mid-combat. */
+  activeDots?: ActiveBattleDot[]
   skillsById: Record<string, Skill>
   globalCooldownMs: number
   rollCharacterAutoDamage: (character: BattleCombatant) => BattleOutgoingHit

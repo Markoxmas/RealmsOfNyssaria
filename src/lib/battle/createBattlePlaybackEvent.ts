@@ -1,7 +1,8 @@
 import type { BattleAttacker } from '@/types/battle/battleAttacker'
 import type { BattleEvent } from '@/types/battle/battleEvent'
+import type { BattleEventKind } from '@/types/battle/battleEventKind'
 
-/** Builds a timed battle event, including optional skill/cast playback fields. */
+/** Builds a timed battle event, including optional skill/cast/DoT playback fields. */
 export function createBattlePlaybackEvent(args: {
   at: number
   battleIndex: number
@@ -15,8 +16,9 @@ export function createBattlePlaybackEvent(args: {
   isBlocked: boolean
   heal: number
   skillId?: string
-  kind?: 'hit' | 'castStart'
+  kind?: BattleEventKind
   castEndsAt?: number
+  dotExpiresAt?: number
 }): BattleEvent {
   return {
     at: args.at,
@@ -33,5 +35,6 @@ export function createBattlePlaybackEvent(args: {
     ...(args.skillId ? { skillId: args.skillId } : {}),
     ...(args.kind ? { kind: args.kind } : {}),
     ...(args.castEndsAt !== undefined ? { castEndsAt: args.castEndsAt } : {}),
+    ...(args.dotExpiresAt !== undefined ? { dotExpiresAt: args.dotExpiresAt } : {}),
   }
 }

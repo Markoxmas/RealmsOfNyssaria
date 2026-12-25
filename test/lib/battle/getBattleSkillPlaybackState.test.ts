@@ -72,4 +72,26 @@ describe('getBattleSkillPlaybackState', () => {
     expect(playback.casting).toBeNull()
     expect(playback.slots[1]?.cooldownRemainingMs).toBe(4_500)
   })
+
+  it('shows remaining DoT duration on the matching loadout slot', () => {
+    const playback = getBattleSkillPlaybackState({
+      events: [
+        minimalBattleEvent({
+          at: 0,
+          kind: 'dotApply',
+          skillId: 'ignite',
+          damage: 0,
+          dotExpiresAt: 12_000,
+        }),
+      ],
+      nowMs: 3_000,
+      battleIndex: 0,
+      loadout: ['ignite', null, null, null, null],
+      skillsById: defaultSkillsById,
+      isComplete: false,
+      isBetweenBattles: false,
+    })
+
+    expect(playback.slots[0]?.cooldownRemainingMs).toBe(9_000)
+  })
 })

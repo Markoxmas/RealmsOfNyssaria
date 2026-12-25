@@ -1,4 +1,5 @@
 import type { BattleAttacker } from '@/types/battle/battleAttacker'
+import type { BattleEventKind } from '@/types/battle/battleEventKind'
 
 /** A single timed combat change produced by the battle simulator. */
 export type BattleEvent = {
@@ -18,8 +19,15 @@ export type BattleEvent = {
   heal: number
   /** Skill used for this event, when the combatant is on a skill rotation. */
   skillId?: string
-  /** `castStart` marks the beginning of a cast; omitted events are hits or bookkeeping. */
-  kind?: 'hit' | 'castStart'
+  /**
+   * `castStart` marks the beginning of a cast.
+   * `dotApply` marks a DoT landing with no immediate damage.
+   * `dotTick` is one DoT damage pulse.
+   * Omitted events are hits or bookkeeping.
+   */
+  kind?: BattleEventKind
   /** When the matching cast will land, present on `castStart` events. */
   castEndsAt?: number
+  /** When the applied DoT expires, present on `dotApply` and `dotTick` events. */
+  dotExpiresAt?: number
 }

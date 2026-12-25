@@ -1,6 +1,9 @@
+import { getActiveDotExpiresAtBySkillId } from '@/lib/battle/getActiveDotExpiresAtBySkillId'
 import { getEarliestBattleSkillReadyAt } from '@/lib/battle/getEarliestBattleSkillReadyAt'
 import { selectPriorityBattleSkill } from '@/lib/battle/selectPriorityBattleSkill'
+import type { ActiveBattleDot } from '@/types/battle/activeBattleDot'
 import type { BattleActorRuntime } from '@/types/battle/battleActorRuntime'
+import type { BattleAttacker } from '@/types/battle/battleAttacker'
 import type { Skill } from '@/types/skills/skill'
 
 /**
@@ -12,6 +15,8 @@ export function scheduleNextCombatAction(args: {
   nowMs: number
   skillsById: Record<string, Skill>
   globalCooldownMs: number
+  activeDots?: ActiveBattleDot[]
+  source?: BattleAttacker
 }): void {
   const { actor } = args
 
@@ -32,11 +37,20 @@ export function scheduleNextCombatAction(args: {
   }
 
   let actionAt = Math.max(args.nowMs, actor.busyUntil, actor.gcdReadyAt)
+  const activeDotExpiresAtBySkillId =
+    args.activeDots && args.source
+      ? getActiveDotExpiresAtBySkillId({
+          dots: args.activeDots,
+          source: args.source,
+          nowMs: actionAt,
+        })
+      : undefined
   let skill = selectPriorityBattleSkill({
     loadout: actor.combatant.skillLoadout,
     skillsById: args.skillsById,
     skillReadyAtById: actor.skillReadyAtById,
     nowMs: actionAt,
+    activeDotExpiresAtBySkillId,
   })
 
   if (!skill) {
@@ -44,6 +58,7 @@ export function scheduleNextCombatAction(args: {
       loadout: actor.combatant.skillLoadout,
       skillsById: args.skillsById,
       skillReadyAtById: actor.skillReadyAtById,
+      activeDotExpiresAtBySkillId,
     })
 
     if (earliestReadyAt === null) {
@@ -55,11 +70,20 @@ export function scheduleNextCombatAction(args: {
     }
 
     actionAt = Math.max(actionAt, earliestReadyAt)
+    const readyDotExpiresAtBySkillId =
+      args.activeDots && args.source
+        ? getActiveDotExpiresAtBySkillId({
+            dots: args.activeDots,
+            source: args.source,
+            nowMs: actionAt,
+          })
+        : undefined
     skill = selectPriorityBattleSkill({
       loadout: actor.combatant.skillLoadout,
       skillsById: args.skillsById,
       skillReadyAtById: actor.skillReadyAtById,
       nowMs: actionAt,
+      activeDotExpiresAtBySkillId: readyDotExpiresAtBySkillId,
     })
   }
 
@@ -71,19 +95,15 @@ export function scheduleNextCombatAction(args: {
     return
   }
 
-  actor.skillReadyAtById[skill.id] = actionAt + skill.cooldown
   actor.pendingSkill = skill
   actor.pendingSkillStartedAt = actionAt
 
-  if (skill.skillType === 'physical-attack') {
-    actor.busyUntil = actionAt
-    actor.gcdReadyAt = actionAt + args.globalCooldownMs
+  if (skill.skillType === 'physical-attack' || skill.skillType === 'dot') {
     actor.pendingPhase = 'hit'
     actor.pendingDamageAt = actionAt
     return
   }
 
-  actor.busyUntil = actionAt + skill.duration
   actor.pendingPhase = 'castStart'
   actor.pendingDamageAt = actionAt
 }

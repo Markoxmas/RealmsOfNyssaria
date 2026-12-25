@@ -35,4 +35,16 @@ describe('selectPriorityBattleSkill', () => {
 
     expect(skill?.id).toBe('arcane-bolt')
   })
+
+  it('skips a DoT that is still active on the target', () => {
+    const skill = selectPriorityBattleSkill({
+      loadout: ['ignite', 'arcane-bolt', null, null, null],
+      skillsById: defaultSkillsById,
+      skillReadyAtById: {},
+      nowMs: 1_000,
+      activeDotExpiresAtBySkillId: { ignite: 12_000 },
+    })
+
+    expect(skill?.id).toBe('arcane-bolt')
+  })
 })

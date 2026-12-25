@@ -6,6 +6,7 @@ import { calculateOutgoingAttackDamage } from '@/lib/battle/calculateOutgoingAtt
 import { rollCriticalHit } from '@/lib/battle/rollCriticalHit'
 import { rollSkillVarianceDamage } from '@/lib/battle/rollSkillVarianceDamage'
 import { runBattleSimulation } from '@/lib/battle/runBattleSimulation'
+import type { ActiveBattleDot } from '@/types/battle/activeBattleDot'
 import type { BattleCombatant } from '@/types/battle/battleCombatant'
 import type { BattleResult } from '@/types/battle/battleResult'
 import type { BattleSkillRuntimeState } from '@/types/battle/battleSkillRuntimeState'
@@ -17,6 +18,7 @@ export function simulateBattle(args: {
   battleIndex: number
   nextRandom: () => number
   characterSkillState?: BattleSkillRuntimeState
+  activeDots?: ActiveBattleDot[]
 }): BattleResult {
   return runBattleSimulation({
     character: args.character,
@@ -24,6 +26,7 @@ export function simulateBattle(args: {
     startedAt: args.startedAt,
     battleIndex: args.battleIndex,
     characterSkillState: args.characterSkillState,
+    activeDots: args.activeDots,
     skillsById: defaultSkillsById,
     globalCooldownMs: defaultSkillsConfig.globalCooldownMs,
     rollCharacterAutoDamage: (character) =>
