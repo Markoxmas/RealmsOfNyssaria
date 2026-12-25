@@ -1,9 +1,13 @@
 import { characterToBattleCharacter } from '@/lib/battle/characterToBattleCharacter'
 import type { Character } from '@/types/character/character'
+import type { SkillLoadout } from '@/types/skills/skillLoadout'
 
-/** Stable string for detecting battle-relevant character changes. */
-export function getBattleCombatProfileFingerprint(character: Character): string {
-  const battle = characterToBattleCharacter(character)
+/** Stable string for detecting battle-relevant character and loadout changes. */
+export function getBattleCombatProfileFingerprint(
+  character: Character,
+  skillLoadout: SkillLoadout,
+): string {
+  const battle = characterToBattleCharacter(character, skillLoadout)
 
   return JSON.stringify({
     level: battle.level,
@@ -18,5 +22,9 @@ export function getBattleCombatProfileFingerprint(character: Character): string 
     absorb: battle.absorb,
     bloodsuck: battle.bloodsuck,
     atkIntervalMs: battle.atkIntervalMs,
+    scalingStr: battle.scalingStr,
+    scalingDex: battle.scalingDex,
+    scalingInt: battle.scalingInt,
+    skillLoadout: battle.skillLoadout,
   })
 }

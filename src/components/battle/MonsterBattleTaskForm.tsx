@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
 import { MonsterAmountRow } from '@/components/battle/MonsterAmountRow'
 import { selectCharacter, selectCharacterMapLocation } from '@/features/character/characterSlice'
+import { selectSkillLoadout } from '@/features/skills/skillsSlice'
 import { battleQueued } from '@/features/tasks/tasksSlice'
 import { createTaskQueueTravelContext } from '@/lib/tasks/createTaskQueueTravelContext'
 import type { PlaceActivityContext } from '@/types/map/placeActivityContext'
@@ -20,6 +21,7 @@ export function MonsterBattleTaskForm({ monsters, place }: MonsterBattleTaskForm
   const navigate = useNavigate()
   const character = useAppSelector(selectCharacter)
   const characterMapLocation = useAppSelector(selectCharacterMapLocation)
+  const skillLoadout = useAppSelector(selectSkillLoadout)
   const [amounts, setAmounts] = useState<Record<string, number>>(() =>
     Object.fromEntries(monsters.map((monster) => [monster.id, 0])),
   )
@@ -41,8 +43,9 @@ export function MonsterBattleTaskForm({ monsters, place }: MonsterBattleTaskForm
         ),
         characterName: character.name,
         characterTotalHp: character.totalHp,
-        character: characterToBattleCharacter(character),
+        character: characterToBattleCharacter(character, skillLoadout),
         estimationCharacter: character,
+        skillLoadout,
         monsters: monsters.flatMap((monster) => {
           const amount = amounts[monster.id] ?? 0
           if (amount <= 0) {

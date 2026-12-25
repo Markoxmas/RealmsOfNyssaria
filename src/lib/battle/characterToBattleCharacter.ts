@@ -2,11 +2,16 @@ import { defaultItemsById } from '@/config/default/loaders/items'
 import { calculateAttackIntervalMs } from '@/lib/character/calculateAttackIntervalMs'
 import { getClassDamageType } from '@/lib/character/getClassDamageType'
 import { getEquipmentAttributeBonuses } from '@/lib/character/getEquipmentAttributeBonuses'
+import { createEmptySkillLoadout } from '@/lib/skills/createEmptySkillLoadout'
 import type { BattleCharacter } from '@/types/battle/battleCharacter'
 import type { Character } from '@/types/character/character'
+import type { SkillLoadout } from '@/types/skills/skillLoadout'
 
 /** Snapshots character combat and leveling stats for battle simulation. */
-export function characterToBattleCharacter(character: Character): BattleCharacter {
+export function characterToBattleCharacter(
+  character: Character,
+  skillLoadout: SkillLoadout = createEmptySkillLoadout(),
+): BattleCharacter {
   const equipmentBonuses = getEquipmentAttributeBonuses(character.equipment, defaultItemsById)
 
   return {
@@ -45,5 +50,15 @@ export function characterToBattleCharacter(character: Character): BattleCharacte
     absorb: character.absorb,
     shield: character.shield,
     bloodsuck: character.bloodsuck,
+    scalingStr: character.str + equipmentBonuses.str,
+    scalingDex: character.dex + equipmentBonuses.dex,
+    scalingInt: character.int + equipmentBonuses.int,
+    skillLoadout: [
+      skillLoadout[0],
+      skillLoadout[1],
+      skillLoadout[2],
+      skillLoadout[3],
+      skillLoadout[4],
+    ],
   }
 }

@@ -1,11 +1,13 @@
+import { defaultSkillsById, defaultSkillsConfig } from '@/config/default/loaders/skills'
 import { getDungeonBattleViewState } from '@/lib/battle/getDungeonBattleViewState'
 import { getCharacterShieldAtEventTime } from '@/lib/battle/getCharacterShieldAtEventTime'
+import { getCharacterSkillRuntimeStateFromEvents } from '@/lib/battle/getCharacterSkillRuntimeStateFromEvents'
 import { monsterToBattleCombatant } from '@/lib/battle/monsterToBattleCombatant'
 import { rollGoldDrop } from '@/lib/battle/rollGoldDrop'
 import { rollMonsterItemDrops } from '@/lib/battle/rollMonsterItemDrops'
 import { scaleBattleCharacterHpToNewMax } from '@/lib/battle/scaleBattleCharacterHpToNewMax'
 import { simulateBattle } from '@/lib/battle/simulateBattle'
-import { applyExpGain } from '@/lib/character/applyExpGain'
+import { applyBattleCharacterExpGain } from '@/lib/battle/applyBattleCharacterExpGain'
 import { getDungeonFightAtIndex } from '@/lib/dungeons/getDungeonFightAtIndex'
 import { getDungeonTotalFights } from '@/lib/dungeons/getDungeonTotalFights'
 import { getDungeonTaskProgress } from '@/lib/tasks/getDungeonTaskProgress'
@@ -13,6 +15,7 @@ import { getCombatDeferredRewardsForKills } from '@/lib/tasks/getCombatDeferredR
 import type { BattleCharacter } from '@/types/battle/battleCharacter'
 import type { BattleEvent } from '@/types/battle/battleEvent'
 import type { BattleOutcome } from '@/types/battle/battleOutcome'
+import type { BattleSkillRuntimeState } from '@/types/battle/battleSkillRuntimeState'
 import type { DungeonTaskSimulation } from '@/types/battle/dungeonTaskSimulation'
 import type { Monster } from '@/types/monsters/monster'
 import type { BattleItemDrop } from '@/types/tasks/battleItemDrop'
@@ -51,6 +54,13 @@ export function resumeDungeonTaskSimulation(args: {
   let monsterHp = view.isBetweenBattles
     ? getDungeonFightAtIndex(args.task, battleIndex)?.monsterMaxHp ?? 0
     : view.monsterHp
+  let characterSkillState: BattleSkillRuntimeState | undefined =
+    getCharacterSkillRuntimeStateFromEvents({
+      events: prefixEvents,
+      nowMs: args.nowMs,
+      skillsById: defaultSkillsById,
+      globalCooldownMs: defaultSkillsConfig.globalCooldownMs,
+    })
 
   for (let killIndex = completedKills; killIndex < totalFights; killIndex += 1) {
     if (character.hp <= 0) {
@@ -77,7 +87,9 @@ export function resumeDungeonTaskSimulation(args: {
       startedAt: cursor,
       battleIndex: currentBattleIndex,
       nextRandom: args.nextRandom,
+      characterSkillState,
     })
+    characterSkillState = battle.characterSkillState
 
     events.push(...battle.events)
     character = {
@@ -94,7 +106,7 @@ export function resumeDungeonTaskSimulation(args: {
     }
 
     battlesCompleted += 1
-    character = applyExpGain(character, monsterDef.exp)
+    character = applyBattleCharacterExpGain(character, monsterDef.exp)
 
     events.push({
       at: cursor,

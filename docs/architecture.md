@@ -120,7 +120,7 @@ Domain-grouped pure functions (mirror subfolders under `src/types/`).
 
 | Area | Examples |
 | --- | --- |
-| `battle/` | `simulateBattle`, damage, drops, battle view state |
+| `battle/` | `simulateBattle`, skill timing/priority, damage, drops, battle view state |
 | `character/` | Stat formulas, leveling, equip rules |
 | `tasks/` | Build tasks, progress, queue timing |
 | `inventory/` | Add/remove items, stack rules; `items/instantiateItemFromTemplate` clones config into runtime slot objects |

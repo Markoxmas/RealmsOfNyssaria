@@ -3,11 +3,12 @@ import { rollGoldDrop } from '@/lib/battle/rollGoldDrop'
 import { rollMonsterItemDrops } from '@/lib/battle/rollMonsterItemDrops'
 import { simulateBattle } from '@/lib/battle/simulateBattle'
 import { splitBattleItemDrops } from '@/lib/battle/splitBattleItemDrops'
-import { applyExpGain } from '@/lib/character/applyExpGain'
+import { applyBattleCharacterExpGain } from '@/lib/battle/applyBattleCharacterExpGain'
 import type { BattleCharacter } from '@/types/battle/battleCharacter'
 import type { BattleCombatant } from '@/types/battle/battleCombatant'
 import type { BattleEvent } from '@/types/battle/battleEvent'
 import type { BattleOutcome } from '@/types/battle/battleOutcome'
+import type { BattleSkillRuntimeState } from '@/types/battle/battleSkillRuntimeState'
 import type { BattleTaskSimulation } from '@/types/battle/battleTaskSimulation'
 import type { MonsterItemDrop } from '@/types/monsters/monsterItemDrop'
 import type { BattleItemDrop } from '@/types/tasks/battleItemDrop'
@@ -41,6 +42,7 @@ export function simulateBattleTask(args: {
   const dropsByKill: BattleKillDrops[] = []
   let outcome: BattleOutcome = 'characterWon'
   let collectedTarget = 0
+  let characterSkillState: BattleSkillRuntimeState | undefined
 
   const collectDropRate =
     args.collectUntil === undefined
@@ -71,7 +73,9 @@ export function simulateBattleTask(args: {
       startedAt: cursor,
       battleIndex,
       nextRandom: args.nextRandom,
+      characterSkillState,
     })
+    characterSkillState = battle.characterSkillState
 
     events.push(...battle.events)
     character = {
@@ -87,7 +91,7 @@ export function simulateBattleTask(args: {
     }
 
     battlesCompleted += 1
-    character = applyExpGain(character, args.monsterExp)
+    character = applyBattleCharacterExpGain(character, args.monsterExp)
 
     // Record post-kill stats so level-ups (max HP / HP gain) are visible before the next fight.
     events.push({

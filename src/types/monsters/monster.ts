@@ -25,4 +25,9 @@ export type Monster = {
   respawn?: number
   /** Optional item drop table rolled independently per kill. */
   drops?: MonsterItemDrop[]
+  /**
+   * Optional priority skill ids (slot 1 first, max 5).
+   * When omitted or empty, the monster uses timed auto-attacks from `speed`.
+   */
+  skills?: string[]
 }

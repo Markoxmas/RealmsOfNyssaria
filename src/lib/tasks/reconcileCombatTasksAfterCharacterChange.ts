@@ -2,11 +2,13 @@ import { findFirstUnfinishedCombatTaskIndex } from '@/lib/tasks/findFirstUnfinis
 import { rescheduleQueueFromIndex } from '@/lib/tasks/rescheduleQueueFromIndex'
 import type { BattleTask } from '@/types/tasks/battleTask'
 import type { Character } from '@/types/character/character'
+import type { SkillLoadout } from '@/types/skills/skillLoadout'
 import type { TaskItem } from '@/types/tasks/taskItem'
 
 type ReconcileCombatTasksArgs = {
   items: TaskItem[]
   character: Character
+  skillLoadout: SkillLoadout
   nowMs: number
   nextRandom?: () => number
   getCollectCollectedAmount?: (task: BattleTask) => number | undefined
@@ -21,6 +23,7 @@ type ReconcileCombatTasksArgs = {
 export function reconcileCombatTasksAfterCharacterChange({
   items,
   character,
+  skillLoadout,
   nowMs,
   nextRandom,
   getCollectCollectedAmount,
@@ -39,6 +42,7 @@ export function reconcileCombatTasksAfterCharacterChange({
     fromIndex,
     queueResumeAt: nowMs,
     character,
+    skillLoadout,
     nowMs,
     nextRandom,
     getCollectCollectedAmount,

@@ -3,10 +3,11 @@ import { rollGoldDrop } from '@/lib/battle/rollGoldDrop'
 import { rollMonsterItemDrops } from '@/lib/battle/rollMonsterItemDrops'
 import { simulateBattle } from '@/lib/battle/simulateBattle'
 import { splitBattleItemDrops } from '@/lib/battle/splitBattleItemDrops'
-import { applyExpGain } from '@/lib/character/applyExpGain'
+import { applyBattleCharacterExpGain } from '@/lib/battle/applyBattleCharacterExpGain'
 import type { BattleCharacter } from '@/types/battle/battleCharacter'
 import type { BattleEvent } from '@/types/battle/battleEvent'
 import type { BattleOutcome } from '@/types/battle/battleOutcome'
+import type { BattleSkillRuntimeState } from '@/types/battle/battleSkillRuntimeState'
 import type { DungeonTaskSimulation } from '@/types/battle/dungeonTaskSimulation'
 import type { Monster } from '@/types/monsters/monster'
 import type { BattleItemDrop } from '@/types/tasks/battleItemDrop'
@@ -40,6 +41,7 @@ export function simulateDungeonTask(args: {
   let outcome: BattleOutcome = 'characterWon'
   let battleIndex = 0
   let stopped = false
+  let characterSkillState: BattleSkillRuntimeState | undefined
 
   for (let run = 0; run < args.amount && !stopped; run += 1) {
     for (const monster of args.sequence) {
@@ -56,7 +58,9 @@ export function simulateDungeonTask(args: {
         startedAt: cursor,
         battleIndex: currentBattleIndex,
         nextRandom: args.nextRandom,
+        characterSkillState,
       })
+      characterSkillState = battle.characterSkillState
 
       events.push(...battle.events)
       character = {
@@ -74,7 +78,7 @@ export function simulateDungeonTask(args: {
       }
 
       battlesCompleted += 1
-      character = applyExpGain(character, monster.exp)
+      character = applyBattleCharacterExpGain(character, monster.exp)
 
       events.push({
         at: cursor,

@@ -5,6 +5,7 @@
 # exp: experience granted to the character per kill.
 # drops: item ids from the items pack with dropRate in [0, 1] rolled independently per kill.
 # respawn: optional seconds until the monster can be fought again after a kill (bosses).
+# skills: optional priority skill ids from skills.yaml (slot 1 first, max 5).
 monsters:
   - id: monkey
     name: Monkey
@@ -17,6 +18,8 @@ monsters:
     lowGold: 1
     highGold: 3
     exp: 30
+    skills:
+      - crushing-blow
     drops:
       - id: monkey-token
         dropRate: 1

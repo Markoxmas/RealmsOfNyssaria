@@ -21,6 +21,7 @@ import { getBattleCombatProfileFingerprint } from '@/lib/battle/getBattleCombatP
 import { syncCombatTaskEstimateEpoch } from '@/lib/tasks/syncCombatTaskEstimateEpoch'
 import type { BattleCharacter } from '@/types/battle/battleCharacter'
 import type { Character } from '@/types/character/character'
+import type { SkillLoadout } from '@/types/skills/skillLoadout'
 import type { BattleCombatant } from '@/types/battle/battleCombatant'
 import type { BattleTask } from '@/types/tasks/battleTask'
 import type { BossTask } from '@/types/tasks/bossTask'
@@ -70,6 +71,7 @@ type BattleQueuedPayload = {
   characterTotalHp: number
   character: BattleCharacter
   estimationCharacter: Character
+  skillLoadout: SkillLoadout
   monsters: BattleQueueMonster[]
   queuedAt: number
   travel?: TaskQueueTravelContext
@@ -87,6 +89,7 @@ type DungeonQueuedPayload = {
   characterTotalHp: number
   character: BattleCharacter
   estimationCharacter: Character
+  skillLoadout: SkillLoadout
   dungeons: DungeonQueueEntry[]
   queuedAt: number
   travel?: TaskQueueTravelContext
@@ -97,6 +100,7 @@ type BossQueuedPayload = {
   characterTotalHp: number
   character: BattleCharacter
   estimationCharacter: Character
+  skillLoadout: SkillLoadout
   monsterId: string
   monsterName: string
   monster: BattleCombatant
@@ -232,6 +236,7 @@ const tasksSlice = createSlice({
         syncCombatTaskEstimateEpoch({
           task: battleTask,
           character: action.payload.estimationCharacter,
+          skillLoadout: action.payload.skillLoadout,
           nowMs: action.payload.queuedAt,
           collectCollectedAmount: 0,
         })
@@ -243,6 +248,7 @@ const tasksSlice = createSlice({
 
       state.combatProfileFingerprint = getBattleCombatProfileFingerprint(
         action.payload.estimationCharacter,
+        action.payload.skillLoadout,
       )
     },
     dungeonQueued(state, action: PayloadAction<DungeonQueuedPayload>) {
@@ -305,6 +311,7 @@ const tasksSlice = createSlice({
         syncCombatTaskEstimateEpoch({
           task: dungeonTask,
           character: action.payload.estimationCharacter,
+          skillLoadout: action.payload.skillLoadout,
           nowMs: action.payload.queuedAt,
         })
 
@@ -315,6 +322,7 @@ const tasksSlice = createSlice({
 
       state.combatProfileFingerprint = getBattleCombatProfileFingerprint(
         action.payload.estimationCharacter,
+        action.payload.skillLoadout,
       )
     },
     bossQueued(state, action: PayloadAction<BossQueuedPayload>) {
@@ -386,6 +394,7 @@ const tasksSlice = createSlice({
       syncCombatTaskEstimateEpoch({
         task: bossTask,
         character: action.payload.estimationCharacter,
+        skillLoadout: action.payload.skillLoadout,
         nowMs: action.payload.queuedAt,
       })
 
@@ -393,6 +402,7 @@ const tasksSlice = createSlice({
 
       state.combatProfileFingerprint = getBattleCombatProfileFingerprint(
         action.payload.estimationCharacter,
+        action.payload.skillLoadout,
       )
     },
     completedTaskDismissed(state, action: PayloadAction<{ taskId: string }>) {
@@ -453,6 +463,7 @@ const tasksSlice = createSlice({
         fromIndex: action.payload.rescheduleFromIndex,
         queueResumeAt: action.payload.cancelledAt,
         character: action.payload.character,
+        skillLoadout: action.payload.skillLoadout,
         nowMs: action.payload.cancelledAt,
       })
     })

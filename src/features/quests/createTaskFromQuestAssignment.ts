@@ -5,6 +5,7 @@ import { defaultMonstersById, defaultMonstersConfig } from '@/config/default/loa
 import { defaultProfessionsById, defaultProfessionsConfig } from '@/config/default/loaders/professions'
 import { defaultQuestsById } from '@/config/default/loaders/quests'
 import { selectCharacter } from '@/features/character/characterSlice'
+import { selectSkillLoadout } from '@/features/skills/skillsSlice'
 import { selectQuestEntry } from '@/features/quests/questsSlice'
 import { selectProfessionLevel } from '@/features/professions/professionsSlice'
 import { queueCraftFromInventory } from '@/features/professions/queueCraftFromInventory'
@@ -48,6 +49,7 @@ export function createTaskFromQuestAssignment(
     }
 
     const character = selectCharacter(state)
+    const skillLoadout = selectSkillLoadout(state)
     const queuedAt = Date.now()
 
     switch (assignment.type) {
@@ -62,8 +64,9 @@ export function createTaskFromQuestAssignment(
             queuedAt,
             characterName: character.name,
             characterTotalHp: character.totalHp,
-            character: characterToBattleCharacter(character),
+            character: characterToBattleCharacter(character, skillLoadout),
             estimationCharacter: character,
+            skillLoadout,
             monsters: [
               {
                 monsterId: monster.id,
@@ -156,8 +159,9 @@ export function createTaskFromQuestAssignment(
             queuedAt,
             characterName: character.name,
             characterTotalHp: character.totalHp,
-            character: characterToBattleCharacter(character),
+            character: characterToBattleCharacter(character, skillLoadout),
             estimationCharacter: character,
+            skillLoadout,
             monsters: [
               {
                 monsterId: monster.id,

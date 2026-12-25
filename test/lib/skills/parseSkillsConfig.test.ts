@@ -40,6 +40,7 @@ describe('parseSkillsConfig', () => {
   it('parses all skill types with normalized scaling stats', () => {
     const config = parseSkillsConfig(fullExampleYaml)
 
+    expect(config.globalCooldownMs).toBe(1000)
     expect(config.skills).toHaveLength(3)
     const bolt = config.skills[0]
     const rend = config.skills[1]

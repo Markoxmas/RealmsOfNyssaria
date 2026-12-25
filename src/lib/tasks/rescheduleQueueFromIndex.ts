@@ -12,6 +12,7 @@ import { syncCombatTaskEstimateEpoch } from '@/lib/tasks/syncCombatTaskEstimateE
 import type { BattleCharacter } from '@/types/battle/battleCharacter'
 import type { Character } from '@/types/character/character'
 import type { DungeonTaskSimulation } from '@/types/battle/dungeonTaskSimulation'
+import type { SkillLoadout } from '@/types/skills/skillLoadout'
 import type { BattleTask } from '@/types/tasks/battleTask'
 import type { TaskItem } from '@/types/tasks/taskItem'
 
@@ -20,6 +21,7 @@ type RescheduleQueueFromIndexArgs = {
   fromIndex: number
   queueResumeAt: number
   character: Character
+  skillLoadout: SkillLoadout
   nowMs: number
   nextRandom?: () => number
   getCollectCollectedAmount?: (task: BattleTask) => number | undefined
@@ -53,6 +55,7 @@ function applyDungeonTaskSimulation(
 function refreshCombatTaskEstimate(
   task: Extract<TaskItem, { kind: 'battle' | 'dungeon' | 'boss' }>,
   character: Character,
+  skillLoadout: SkillLoadout,
   nowMs: number,
   getCollectCollectedAmount: ((task: BattleTask) => number | undefined) | undefined,
   resetElapsedEpoch: boolean,
@@ -63,6 +66,7 @@ function refreshCombatTaskEstimate(
   syncCombatTaskEstimateEpoch({
     task,
     character,
+    skillLoadout,
     nowMs,
     collectCollectedAmount,
     resetElapsedEpoch: resetElapsedEpoch,
@@ -102,6 +106,7 @@ export function rescheduleQueueFromIndex({
   fromIndex,
   queueResumeAt,
   character,
+  skillLoadout,
   nowMs,
   nextRandom: nextRandomArg,
   getCollectCollectedAmount,
@@ -121,6 +126,7 @@ export function rescheduleQueueFromIndex({
     refreshCombatTaskEstimate(
       task,
       character,
+      skillLoadout,
       nowMs,
       getCollectCollectedAmount,
       resetCombatEstimateEpoch,
@@ -131,6 +137,7 @@ export function rescheduleQueueFromIndex({
   let battleCharacter = getBattleCharacterChainStart({
     items,
     character,
+    skillLoadout,
     nowMs,
     fromIndex,
   })

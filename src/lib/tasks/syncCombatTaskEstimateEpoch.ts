@@ -8,6 +8,7 @@ import { getDungeonBattleViewState } from '@/lib/battle/getDungeonBattleViewStat
 import { monsterToBattleCombatant } from '@/lib/battle/monsterToBattleCombatant'
 import { getDungeonTotalFights } from '@/lib/dungeons/getDungeonTotalFights'
 import type { Character } from '@/types/character/character'
+import type { SkillLoadout } from '@/types/skills/skillLoadout'
 import type { BattleTask } from '@/types/tasks/battleTask'
 import type { BossTask } from '@/types/tasks/bossTask'
 import type { CombatTaskTimeEstimate } from '@/types/tasks/combatTaskTimeEstimate'
@@ -18,6 +19,7 @@ type CombatTimingTask = (BattleTask | BossTask | DungeonTask) & CombatTaskTimeEs
 export function syncCombatTaskEstimateEpoch(args: {
   task: CombatTimingTask
   character: Character
+  skillLoadout: SkillLoadout
   nowMs: number
   collectCollectedAmount?: number
   /** When false, keeps `estimateStartedAt` and only updates `estimateTotalMs`. */
@@ -47,6 +49,7 @@ function syncBattleEstimate(
   args: {
     task: (BattleTask | BossTask) & CombatTaskTimeEstimate
     character: Character
+    skillLoadout: SkillLoadout
     nowMs: number
     collectCollectedAmount?: number
   },
@@ -60,7 +63,7 @@ function syncBattleEstimate(
     return
   }
 
-  const base = characterToBattleCharacter(args.character)
+  const base = characterToBattleCharacter(args.character, args.skillLoadout)
   const view = inProgress ? getBattleViewState(args.task, args.nowMs) : null
   const battleCharacter = view
     ? { ...base, hp: view.characterHp, maxHp: view.characterMaxHp, shield: view.characterShield }
@@ -97,6 +100,7 @@ function syncDungeonEstimate(
   args: {
     task: DungeonTask & CombatTaskTimeEstimate
     character: Character
+    skillLoadout: SkillLoadout
     nowMs: number
   },
   defeated: number,
@@ -112,7 +116,7 @@ function syncDungeonEstimate(
     return
   }
 
-  const base = characterToBattleCharacter(args.character)
+  const base = characterToBattleCharacter(args.character, args.skillLoadout)
   const view = inProgress ? getDungeonBattleViewState(args.task, args.nowMs) : null
   const battleCharacter = view
     ? { ...base, hp: view.characterHp, maxHp: view.characterMaxHp, shield: view.characterShield }

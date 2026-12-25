@@ -1,6 +1,6 @@
 # 095 — Shop buying, stack amounts, and starter gold
 
-**Commit:** · Fri Dec 25, 2026 · *Add shop buying, stack amounts, gold icons, and starter gold.*
+**Commit:** `3c1db6c` · Fri Dec 25, 2026 · *Add shop buying, stack amounts, gold icons, and starter gold.*
 
 ## What was done
 

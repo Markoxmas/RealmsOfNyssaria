@@ -5,6 +5,7 @@ import { getLiveCharacterCombatState } from '@/lib/battle/getLiveCharacterCombat
 import { scaleBattleCharacterHpToNewMax } from '@/lib/battle/scaleBattleCharacterHpToNewMax'
 import type { BattleCharacter } from '@/types/battle/battleCharacter'
 import type { Character } from '@/types/character/character'
+import type { SkillLoadout } from '@/types/skills/skillLoadout'
 import type { TaskItem } from '@/types/tasks/taskItem'
 
 function advancePastCompletedCombatTask(
@@ -28,10 +29,11 @@ function advancePastCompletedCombatTask(
 export function getBattleCharacterChainStart(args: {
   items: TaskItem[]
   character: Character
+  skillLoadout: SkillLoadout
   nowMs: number
   fromIndex: number
 }): BattleCharacter {
-  let battleCharacter = characterToBattleCharacter(args.character)
+  let battleCharacter = characterToBattleCharacter(args.character, args.skillLoadout)
   const live = getLiveCharacterCombatState(args.items, args.nowMs)
 
   if (live) {

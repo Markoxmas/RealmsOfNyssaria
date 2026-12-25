@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { defaultMonstersById } from '@/config/default/loaders/monsters'
 import { characterToBattleCharacter } from '@/lib/battle/characterToBattleCharacter'
 import { createInitialCharacter } from '@/lib/character/createInitialCharacter'
+import { createEmptySkillLoadout } from '@/lib/skills/createEmptySkillLoadout'
 import { recalculateCharacterCombatStats } from '@/lib/character/recalculateCharacterCombatStats'
 import { monsterToBattleCombatant } from '@/lib/battle/monsterToBattleCombatant'
 import { simulateBattleTask } from '@/lib/battle/simulateBattleTask'
@@ -57,6 +58,7 @@ describe('reconcileCombatTasksAfterCharacterChange', () => {
     const [nextTask] = reconcileCombatTasksAfterCharacterChange({
       items: [battleTask],
       character: strongCharacter,
+      skillLoadout: createEmptySkillLoadout(),
       nowMs: 0,
       nextRandom: () => 0.5,
     }) as [BattleTask]
@@ -115,6 +117,7 @@ describe('reconcileCombatTasksAfterCharacterChange', () => {
         baseAtk: 2_000,
         baseSpeed: 2_000,
       }),
+      skillLoadout: createEmptySkillLoadout(),
       nowMs,
       nextRandom: () => 0.5,
     }) as [BattleTask]

@@ -75,6 +75,7 @@ export function cancelQueuedTask(taskId: string): AppThunk<CancelQueuedTaskResul
           ...character,
           mapLocation: cancellation.characterMapLocation,
         },
+        skillLoadout: getState().skills.loadout,
         rescheduleFromIndex: cancellation.rescheduleFromIndex,
       }),
     )

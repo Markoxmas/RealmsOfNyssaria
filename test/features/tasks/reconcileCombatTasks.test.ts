@@ -4,6 +4,7 @@ import { reconcileCombatTasks } from '@/features/tasks/reconcileCombatTasks'
 import tasksReducer from '@/features/tasks/tasksSlice'
 import characterReducer from '@/features/character/characterSlice'
 import inventoryReducer from '@/features/inventory/inventorySlice'
+import skillsReducer from '@/features/skills/skillsSlice'
 import { createInitialCharacter } from '@/lib/character/createInitialCharacter'
 import type { BattleTask } from '@/types/tasks/battleTask'
 
@@ -13,6 +14,7 @@ function makeStore(task: BattleTask) {
       tasks: tasksReducer,
       character: characterReducer,
       inventory: inventoryReducer,
+      skills: skillsReducer,
     },
     preloadedState: {
       tasks: {

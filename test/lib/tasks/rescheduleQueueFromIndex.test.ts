@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { defaultMonstersById } from '@/config/default/loaders/monsters'
 import { createInitialCharacter } from '@/lib/character/createInitialCharacter'
+import { createEmptySkillLoadout } from '@/lib/skills/createEmptySkillLoadout'
 import { monsterToBattleCombatant } from '@/lib/battle/monsterToBattleCombatant'
 import { simulateBattleTask } from '@/lib/battle/simulateBattleTask'
 import { rescheduleQueueFromIndex } from '@/lib/tasks/rescheduleQueueFromIndex'
@@ -52,6 +53,7 @@ describe('rescheduleQueueFromIndex', () => {
       fromIndex: 0,
       queueResumeAt: 500,
       character: createInitialCharacter(),
+      skillLoadout: createEmptySkillLoadout(),
       nowMs: 500,
       nextRandom: () => 0.5,
     })
@@ -88,6 +90,7 @@ describe('rescheduleQueueFromIndex', () => {
       fromIndex: 0,
       queueResumeAt: 100,
       character: createInitialCharacter(),
+      skillLoadout: createEmptySkillLoadout(),
       nowMs: 100,
       nextRandom: () => 0.01,
     })

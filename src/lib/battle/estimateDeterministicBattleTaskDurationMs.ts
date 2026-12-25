@@ -1,8 +1,9 @@
 import { deterministicKillsForDropGoal } from '@/lib/battle/deterministicKillsForDropGoal'
 import { simulateBattleDeterministic } from '@/lib/battle/simulateBattleDeterministic'
-import { applyExpGain } from '@/lib/character/applyExpGain'
+import { applyBattleCharacterExpGain } from '@/lib/battle/applyBattleCharacterExpGain'
 import type { BattleCharacter } from '@/types/battle/battleCharacter'
 import type { BattleCombatant } from '@/types/battle/battleCombatant'
+import type { BattleSkillRuntimeState } from '@/types/battle/battleSkillRuntimeState'
 import type { MonsterItemDrop } from '@/types/monsters/monsterItemDrop'
 
 export type EstimateDeterministicBattleTaskDurationMsArgs = {
@@ -37,6 +38,7 @@ export function estimateDeterministicBattleTaskDurationMs(
 
   let cursor = args.startedAt
   let character: BattleCharacter = { ...args.character }
+  let characterSkillState: BattleSkillRuntimeState | undefined
 
   for (let battleIndex = 0; battleIndex < killTarget; battleIndex += 1) {
     if (character.hp <= 0) {
@@ -48,7 +50,9 @@ export function estimateDeterministicBattleTaskDurationMs(
       monster: args.monster,
       startedAt: cursor,
       battleIndex,
+      characterSkillState,
     })
+    characterSkillState = battle.characterSkillState
 
     character = {
       ...character,
@@ -61,7 +65,7 @@ export function estimateDeterministicBattleTaskDurationMs(
       break
     }
 
-    character = applyExpGain(character, args.monsterExp)
+    character = applyBattleCharacterExpGain(character, args.monsterExp)
   }
 
   return Math.max(0, cursor - args.startedAt)

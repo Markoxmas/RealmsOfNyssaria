@@ -1,3 +1,4 @@
+import { skillLoadoutFromSkillIds } from '@/lib/skills/skillLoadoutFromSkillIds'
 import type { BattleCombatant } from '@/types/battle/battleCombatant'
 import type { Monster } from '@/types/monsters/monster'
 
@@ -17,5 +18,9 @@ export function monsterToBattleCombatant(monster: Monster): BattleCombatant {
     absorb: 0,
     shield: 0,
     bloodsuck: 0,
+    scalingStr: monster.atk,
+    scalingDex: monster.atk,
+    scalingInt: monster.atk,
+    skillLoadout: skillLoadoutFromSkillIds(monster.skills),
   }
 }

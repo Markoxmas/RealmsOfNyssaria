@@ -4,6 +4,7 @@ import { useAppDispatch, useAppSelector } from '@/app/hooks'
 import { DungeonAmountRow } from '@/components/dungeons/DungeonAmountRow'
 import { defaultMonstersById } from '@/config/default/loaders/monsters'
 import { selectCharacter, selectCharacterMapLocation } from '@/features/character/characterSlice'
+import { selectSkillLoadout } from '@/features/skills/skillsSlice'
 import { dungeonQueued } from '@/features/tasks/tasksSlice'
 import { createTaskQueueTravelContext } from '@/lib/tasks/createTaskQueueTravelContext'
 import type { PlaceActivityContext } from '@/types/map/placeActivityContext'
@@ -21,6 +22,7 @@ export function DungeonTaskForm({ dungeons, place }: DungeonTaskFormProps) {
   const navigate = useNavigate()
   const character = useAppSelector(selectCharacter)
   const characterMapLocation = useAppSelector(selectCharacterMapLocation)
+  const skillLoadout = useAppSelector(selectSkillLoadout)
   const [amounts, setAmounts] = useState<Record<string, number>>(() =>
     Object.fromEntries(dungeons.map((dungeon) => [dungeon.id, 0])),
   )
@@ -67,8 +69,9 @@ export function DungeonTaskForm({ dungeons, place }: DungeonTaskFormProps) {
         ),
         characterName: character.name,
         characterTotalHp: character.totalHp,
-        character: characterToBattleCharacter(character),
+        character: characterToBattleCharacter(character, skillLoadout),
         estimationCharacter: character,
+        skillLoadout,
         dungeons: queueEntries,
       }),
     )

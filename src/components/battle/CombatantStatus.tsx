@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { CharacterExpBar } from '@/components/character/CharacterExpBar'
 import { CharacterHpBar } from '@/components/character/CharacterHpBar'
 import type { CombatFloatingTextItem } from '@/types/battle/combatFloatingText'
@@ -13,6 +14,7 @@ type CombatantStatusProps = {
     exp: number
     expToLevel: number
   }
+  children?: ReactNode
 }
 
 export function CombatantStatus({
@@ -22,6 +24,7 @@ export function CombatantStatus({
   detail,
   floatingTexts,
   exp,
+  children,
 }: CombatantStatusProps) {
   return (
     <div className="flex flex-col gap-2 rounded-sm border border-stone-700/70 bg-stone-950/40 px-4 py-4">
@@ -33,6 +36,8 @@ export function CombatantStatus({
       {exp ? (
         <CharacterExpBar level={exp.level} exp={exp.exp} expToLevel={exp.expToLevel} />
       ) : null}
+      {children}
     </div>
   )
 }
+

@@ -20,6 +20,10 @@ describe('monsterToBattleCombatant', () => {
       absorb: 0,
       shield: 0,
       bloodsuck: 0,
+      scalingStr: monkey.atk,
+      scalingDex: monkey.atk,
+      scalingInt: monkey.atk,
+      skillLoadout: ['crushing-blow', null, null, null, null],
     })
   })
 })

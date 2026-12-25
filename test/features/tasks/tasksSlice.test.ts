@@ -19,6 +19,7 @@ import { applyTaskCancellationToQueue } from '@/lib/tasks/applyTaskCancellationT
 import { getDungeonTotalFights } from '@/lib/dungeons/getDungeonTotalFights'
 import { monsterToBattleCombatant } from '@/lib/battle/monsterToBattleCombatant'
 import { createInitialCharacter } from '@/lib/character/createInitialCharacter'
+import { createEmptySkillLoadout } from '@/lib/skills/createEmptySkillLoadout'
 import { createTestBattleCharacter } from '../../helpers/createTestBattleCharacter'
 
 const testCharacter = createInitialCharacter()
@@ -60,6 +61,7 @@ function reduceTaskCancellation(
       items: cancellation.items,
       cancelledAt,
       character: testCharacter,
+      skillLoadout: createEmptySkillLoadout(),
       rescheduleFromIndex: cancellation.rescheduleFromIndex,
     }),
   )
@@ -147,6 +149,7 @@ describe('tasksReducer', () => {
           characterTotalHp: 5000,
           character: createTestBattleCharacter(),
           estimationCharacter: testCharacter,
+          skillLoadout: createEmptySkillLoadout(),
           queuedAt: 0,
           monsters: [
             {
@@ -188,6 +191,7 @@ describe('tasksReducer', () => {
           characterTotalHp: 5000,
           character: createTestBattleCharacter(),
           estimationCharacter: testCharacter,
+          skillLoadout: createEmptySkillLoadout(),
           queuedAt: 1_000,
           travel: {
             characterMapLocation: { partId: 'verdant-marches', row: 2, col: 3 },
@@ -238,6 +242,7 @@ describe('tasksReducer', () => {
           characterTotalHp: 5000,
           character: createTestBattleCharacter(),
           estimationCharacter: testCharacter,
+          skillLoadout: createEmptySkillLoadout(),
           queuedAt: 500,
           dungeons: [
             {
@@ -277,6 +282,7 @@ describe('tasksReducer', () => {
           characterTotalHp: 5000,
           character: createTestBattleCharacter(),
           estimationCharacter: testCharacter,
+          skillLoadout: createEmptySkillLoadout(),
           monsterId: dragon.id,
           monsterName: dragon.name,
           monster: monsterToBattleCombatant(dragon),
@@ -309,6 +315,7 @@ describe('tasksReducer', () => {
         characterTotalHp: 5000,
         character: createTestBattleCharacter(),
         estimationCharacter: testCharacter,
+        skillLoadout: createEmptySkillLoadout(),
         monsterId: dragon.id,
         monsterName: dragon.name,
         monster: monsterToBattleCombatant(dragon),
@@ -375,6 +382,7 @@ describe('tasksReducer', () => {
           characterTotalHp: 5000,
           character: createTestBattleCharacter(),
           estimationCharacter: testCharacter,
+          skillLoadout: createEmptySkillLoadout(),
           queuedAt: 0,
           monsters: [
             {
@@ -581,6 +589,7 @@ describe('tasksReducer', () => {
           characterTotalHp: testCharacter.totalHp,
           character: createTestBattleCharacter(),
           estimationCharacter: testCharacter,
+          skillLoadout: createEmptySkillLoadout(),
           queuedAt: 0,
           monsters: [
             {
@@ -858,6 +867,7 @@ describe('tasksReducer', () => {
           characterTotalHp: 5000,
           character: createTestBattleCharacter(),
           estimationCharacter: testCharacter,
+          skillLoadout: createEmptySkillLoadout(),
           queuedAt: 0,
           monsters: [
             {
@@ -938,6 +948,7 @@ describe('tasksReducer', () => {
           characterTotalHp: 5000,
           character: createTestBattleCharacter(),
           estimationCharacter: testCharacter,
+          skillLoadout: createEmptySkillLoadout(),
           monsterId: dragon.id,
           monsterName: dragon.name,
           monster: monsterToBattleCombatant(dragon),
@@ -980,6 +991,7 @@ describe('tasksReducer', () => {
           characterTotalHp: 5000,
           character: createTestBattleCharacter(),
           estimationCharacter: testCharacter,
+          skillLoadout: createEmptySkillLoadout(),
           queuedAt: 0,
           dungeons: [
             {
@@ -1061,6 +1073,7 @@ describe('tasksReducer', () => {
           characterTotalHp: 5000,
           character: createTestBattleCharacter(),
           estimationCharacter: testCharacter,
+          skillLoadout: createEmptySkillLoadout(),
           queuedAt: 0,
           monsters: [
             {

@@ -1,0 +1,75 @@
+import { describe, expect, it } from 'vitest'
+import { defaultSkillsById } from '@/config/default/loaders/skills'
+import { getBattleSkillPlaybackState } from '@/lib/battle/getBattleSkillPlaybackState'
+import { minimalBattleEvent } from '../../helpers/minimalBattleTask'
+
+const loadout = ['arcane-bolt', 'crushing-blow', null, null, null] as const
+
+describe('getBattleSkillPlaybackState', () => {
+  it('shows cast progress while a cast-start event is still in progress', () => {
+    const playback = getBattleSkillPlaybackState({
+      events: [
+        minimalBattleEvent({
+          at: 1_000,
+          kind: 'castStart',
+          skillId: 'arcane-bolt',
+          castEndsAt: 4_000,
+          damage: 0,
+        }),
+      ],
+      nowMs: 2_500,
+      battleIndex: 0,
+      loadout: [...loadout],
+      skillsById: defaultSkillsById,
+      isComplete: false,
+      isBetweenBattles: false,
+    })
+
+    expect(playback.casting?.skillName).toBe('Arcane Bolt')
+    expect(playback.casting?.progress).toBeCloseTo(0.5)
+    expect(playback.slots[0]?.isCasting).toBe(true)
+  })
+
+  it('counts down physical skill cooldown from the hit time', () => {
+    const playback = getBattleSkillPlaybackState({
+      events: [
+        minimalBattleEvent({
+          at: 1_000,
+          kind: 'hit',
+          skillId: 'crushing-blow',
+          damage: 20,
+        }),
+      ],
+      nowMs: 2_200,
+      battleIndex: 0,
+      loadout: [...loadout],
+      skillsById: defaultSkillsById,
+      isComplete: false,
+      isBetweenBattles: false,
+    })
+
+    expect(playback.slots[1]?.cooldownRemainingMs).toBe(3_800)
+  })
+
+  it('keeps physical skill cooldowns after the current fight ends', () => {
+    const playback = getBattleSkillPlaybackState({
+      events: [
+        minimalBattleEvent({
+          at: 1_000,
+          battleIndex: 0,
+          kind: 'hit',
+          skillId: 'crushing-blow',
+        }),
+      ],
+      nowMs: 1_500,
+      battleIndex: 1,
+      loadout: [...loadout],
+      skillsById: defaultSkillsById,
+      isComplete: false,
+      isBetweenBattles: true,
+    })
+
+    expect(playback.casting).toBeNull()
+    expect(playback.slots[1]?.cooldownRemainingMs).toBe(4_500)
+  })
+})

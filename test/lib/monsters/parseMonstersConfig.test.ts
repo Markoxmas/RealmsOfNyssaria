@@ -33,6 +33,52 @@ describe('parseMonstersConfig', () => {
     ).toThrow('references unknown item id "palm-log"')
   })
 
+  it('parses optional monster skill ids', () => {
+    const yaml = `
+monsters:
+  - id: skilled-monkey
+    name: Skilled Monkey
+    level: 1
+    hp: 10
+    atk: 1
+    speed: 1000
+    lowAtk: 1
+    highAtk: 1
+    lowGold: 0
+    highGold: 0
+    exp: 0
+    skills:
+      - crushing-blow
+`
+    const config = parseMonstersConfig(yaml, {
+      knownSkillIds: new Set(['crushing-blow']),
+    })
+
+    expect(config.monsters[0]?.skills).toEqual(['crushing-blow'])
+  })
+
+  it('throws when a monster references an unknown skill id', () => {
+    const yaml = `
+monsters:
+  - id: skilled-monkey
+    name: Skilled Monkey
+    level: 1
+    hp: 10
+    atk: 1
+    speed: 1000
+    lowAtk: 1
+    highAtk: 1
+    lowGold: 0
+    highGold: 0
+    exp: 0
+    skills:
+      - missing-skill
+`
+    expect(() =>
+      parseMonstersConfig(yaml, { knownSkillIds: new Set(['crushing-blow']) }),
+    ).toThrow('unknown skill id "missing-skill"')
+  })
+
   it('throws when monster ids duplicate', () => {
     const yaml = `
 monsters:

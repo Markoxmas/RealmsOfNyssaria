@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
 import { selectBossRemainingMs } from '@/features/bosses/bossesSlice'
 import { selectCharacter, selectCharacterMapLocation } from '@/features/character/characterSlice'
+import { selectSkillLoadout } from '@/features/skills/skillsSlice'
 import { bossQueued, selectTasks } from '@/features/tasks/tasksSlice'
 import { createTaskQueueTravelContext } from '@/lib/tasks/createTaskQueueTravelContext'
 import type { PlaceActivityContext } from '@/types/map/placeActivityContext'
@@ -21,6 +22,7 @@ export function BossTaskForm({ boss, place }: BossTaskFormProps) {
   const navigate = useNavigate()
   const character = useAppSelector(selectCharacter)
   const characterMapLocation = useAppSelector(selectCharacterMapLocation)
+  const skillLoadout = useAppSelector(selectSkillLoadout)
   const tasks = useAppSelector(selectTasks)
   const [nowMs, setNowMs] = useState(() => Date.now())
   const remainingMs = useAppSelector((state) =>
@@ -61,8 +63,9 @@ export function BossTaskForm({ boss, place }: BossTaskFormProps) {
         ),
         characterName: character.name,
         characterTotalHp: character.totalHp,
-        character: characterToBattleCharacter(character),
+        character: characterToBattleCharacter(character, skillLoadout),
         estimationCharacter: character,
+        skillLoadout,
         monsterId: boss.id,
         monsterName: boss.name,
         monster: monsterToBattleCombatant(boss),

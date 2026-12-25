@@ -1,17 +1,20 @@
+import { defaultSkillsById, defaultSkillsConfig } from '@/config/default/loaders/skills'
 import { getBattleViewState } from '@/lib/battle/getBattleViewState'
 import { getCharacterShieldAtEventTime } from '@/lib/battle/getCharacterShieldAtEventTime'
+import { getCharacterSkillRuntimeStateFromEvents } from '@/lib/battle/getCharacterSkillRuntimeStateFromEvents'
 import { rollGoldDrop } from '@/lib/battle/rollGoldDrop'
 import { rollMonsterItemDrops } from '@/lib/battle/rollMonsterItemDrops'
 import { scaleBattleCharacterHpToNewMax } from '@/lib/battle/scaleBattleCharacterHpToNewMax'
 import { simulateBattle } from '@/lib/battle/simulateBattle'
 import { splitBattleItemDrops } from '@/lib/battle/splitBattleItemDrops'
-import { applyExpGain } from '@/lib/character/applyExpGain'
+import { applyBattleCharacterExpGain } from '@/lib/battle/applyBattleCharacterExpGain'
 import { getBattleTaskProgress } from '@/lib/tasks/getBattleTaskProgress'
 import { getCombatDeferredRewardsForKills } from '@/lib/tasks/getCombatDeferredRewardsForKills'
 import type { BattleCharacter } from '@/types/battle/battleCharacter'
 import type { BattleCombatant } from '@/types/battle/battleCombatant'
 import type { BattleEvent } from '@/types/battle/battleEvent'
 import type { BattleOutcome } from '@/types/battle/battleOutcome'
+import type { BattleSkillRuntimeState } from '@/types/battle/battleSkillRuntimeState'
 import type { BattleTaskSimulation } from '@/types/battle/battleTaskSimulation'
 import type { MonsterItemDrop } from '@/types/monsters/monsterItemDrop'
 import type { BattleItemDrop } from '@/types/tasks/battleItemDrop'
@@ -101,6 +104,13 @@ export function resumeBattleTaskSimulation(args: ResumeBattleTaskArgs): BattleTa
   let fightsLeft = remainingKills
   let battleIndex = view.battleIndex
   let monsterHp = view.isBetweenBattles ? args.monster.hp : view.monsterHp
+  let characterSkillState: BattleSkillRuntimeState | undefined =
+    getCharacterSkillRuntimeStateFromEvents({
+      events: prefixEvents,
+      nowMs: args.nowMs,
+      skillsById: defaultSkillsById,
+      globalCooldownMs: defaultSkillsConfig.globalCooldownMs,
+    })
 
   while (fightsLeft > 0 && character.hp > 0) {
     const battle = simulateBattle({
@@ -112,7 +122,9 @@ export function resumeBattleTaskSimulation(args: ResumeBattleTaskArgs): BattleTa
       startedAt: cursor,
       battleIndex,
       nextRandom: args.nextRandom,
+      characterSkillState,
     })
+    characterSkillState = battle.characterSkillState
 
     events.push(...battle.events)
     character = {
@@ -130,7 +142,7 @@ export function resumeBattleTaskSimulation(args: ResumeBattleTaskArgs): BattleTa
 
     battlesCompleted += 1
     fightsLeft -= 1
-    character = applyExpGain(character, args.monsterExp)
+    character = applyBattleCharacterExpGain(character, args.monsterExp)
 
     events.push({
       at: cursor,

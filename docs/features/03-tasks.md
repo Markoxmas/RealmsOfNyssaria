@@ -47,6 +47,7 @@ Routes: `/tasks`, `/tasks/:taskId/battle` (live battle view for combat tasks).
 ## Battle tasks (monsters)
 
 - Each task fights the **monster type and kill count** the user chose on the location screen (not a random monster from that place).
+- Fight timing uses the character’s **skill loadout** (casting spells and physical attacks, slot priority, cooldowns, and the physical-attack global cooldown). Monkeys use a configured physical skill; monsters without skills still attack on their `speed` interval.
 - User sees kill count progress, **elapsed** time and **Est.** total from a **deterministic** combat estimate (mid damage, expected crit/block, deterministic drop kills for collect goals), and a **time** bar. The **actual** task schedule still comes from a one-time **random** upfront simulation.
 - When battle power changes mid-queue from **gear / gems / enchants / quest rewards**, the fight timeline is **re-simulated with RNG** and the Est. **timer resets** with a fresh deterministic remaining duration.
 - **Level-ups from kill EXP** may re-simulate the committed RNG timeline when stats change, but **do not** refresh or reset the deterministic Est. (that was already computed with level-ups in the kill chain).
@@ -69,6 +70,8 @@ Routes: `/tasks`, `/tasks/:taskId/battle` (live battle view for combat tasks).
 ## Battle view (sub-page)
 
 - User sees **monster and character HP** (and character EXP bar) updating in real time during playback.
+- Under the character, a **cast bar** fills while a casting spell is in progress and shows the skill name.
+- The character’s **five skill slots** sit under the cast bar. A skill on cooldown shows a **countdown in whole seconds** over a darkened icon. Cooldowns keep counting down between kills in the same task.
 - **Floating combat numbers** rise from the center of each HP bar when hits and heals occur: **red** damage values (larger, faster motion with a shake for **critical** strikes) and **green** heal values (e.g. bloodsuck).
 - Dungeons show **which fight** in the chain is active (e.g. 2/5).
 - User can navigate **back to Tasks** from the battle page.

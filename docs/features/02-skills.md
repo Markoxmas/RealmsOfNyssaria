@@ -18,4 +18,13 @@ Route: `/skills`.
 
 ## Combat
 
-- Skills and loadout are **not used in battle** yet.
+- Queued fights use the current loadout. **Slot 1** is tried first, then slot 2, and so on.
+- **Casting spells** wait for their cast time, then deal damage. A cooldown of 0 lets the same spell start again as soon as the cast finishes.
+- **Physical attacks** deal damage immediately and then start that skill’s cooldown.
+- After a physical attack, a **1 second global cooldown** blocks the next skill so several instant attacks cannot fire at once.
+- If the priority skill is on cooldown, the next ready slot is used.
+- Skill cooldowns and the global cooldown carry over to the next kill in the same battle task.
+- Combat currently uses **casting spells** and **physical attacks** from the loadout.
+- If the loadout has no casting spell or physical attack, the character still uses basic attacks on the normal attack interval.
+- Changing the loadout while a fight is queued or running re-simulates unfinished combat with the new skills.
+- The battle page shows the loadout under the character, with a live cast bar and cooldown countdowns on the skill icons.

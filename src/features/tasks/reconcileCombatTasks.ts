@@ -24,8 +24,9 @@ export function reconcileCombatTasks(options: ReconcileCombatTasksOptions): AppT
     const skipCombatEstimateRefresh = options.skipCombatEstimateRefresh === true
     const resetCombatEstimateEpoch = options.resetCombatEstimateEpoch !== false
     const { character } = getState().character
+    const skillLoadout = getState().skills.loadout
     const { items, combatProfileFingerprint } = getState().tasks
-    const fingerprint = getBattleCombatProfileFingerprint(character)
+    const fingerprint = getBattleCombatProfileFingerprint(character, skillLoadout)
 
     if (fingerprint === combatProfileFingerprint) {
       return
@@ -59,6 +60,7 @@ export function reconcileCombatTasks(options: ReconcileCombatTasksOptions): AppT
     const nextItems = reconcileCombatTasksAfterCharacterChange({
       items,
       character,
+      skillLoadout,
       nowMs,
       getCollectCollectedAmount,
       skipCombatEstimateRefresh,

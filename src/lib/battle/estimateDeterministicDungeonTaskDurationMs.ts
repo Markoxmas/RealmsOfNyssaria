@@ -1,7 +1,8 @@
 import { simulateBattleDeterministic } from '@/lib/battle/simulateBattleDeterministic'
-import { applyExpGain } from '@/lib/character/applyExpGain'
+import { applyBattleCharacterExpGain } from '@/lib/battle/applyBattleCharacterExpGain'
 import type { BattleCharacter } from '@/types/battle/battleCharacter'
 import type { BattleCombatant } from '@/types/battle/battleCombatant'
+import type { BattleSkillRuntimeState } from '@/types/battle/battleSkillRuntimeState'
 
 export function estimateDeterministicDungeonTaskDurationMs(args: {
   character: BattleCharacter
@@ -25,6 +26,7 @@ export function estimateDeterministicDungeonTaskDurationMs(args: {
   let cursor = args.startedAt
   let character: BattleCharacter = { ...args.character }
   let fightIndex = args.defeatedFights
+  let characterSkillState: BattleSkillRuntimeState | undefined
 
   for (let remaining = remainingFights; remaining > 0; remaining -= 1) {
     if (character.hp <= 0) {
@@ -40,7 +42,9 @@ export function estimateDeterministicDungeonTaskDurationMs(args: {
       monster,
       startedAt: cursor,
       battleIndex: fightIndex,
+      characterSkillState,
     })
+    characterSkillState = battle.characterSkillState
 
     character = {
       ...character,
@@ -54,7 +58,7 @@ export function estimateDeterministicDungeonTaskDurationMs(args: {
       break
     }
 
-    character = applyExpGain(character, exp)
+    character = applyBattleCharacterExpGain(character, exp)
   }
 
   return Math.max(0, cursor - args.startedAt)

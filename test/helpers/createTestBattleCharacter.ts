@@ -1,3 +1,4 @@
+import { createEmptySkillLoadout } from '@/lib/skills/createEmptySkillLoadout'
 import type { BattleCharacter } from '@/types/battle/battleCharacter'
 
 /** Strong character snapshot so battle simulations finish quickly in tests. */
@@ -38,6 +39,10 @@ export function createTestBattleCharacter(overrides?: Partial<BattleCharacter>):
     absorb: 0,
     shield: 0,
     bloodsuck: 0,
+    scalingStr: 40,
+    scalingDex: 10,
+    scalingInt: 10,
+    skillLoadout: createEmptySkillLoadout(),
     ...overrides,
   }
 }

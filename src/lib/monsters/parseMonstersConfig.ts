@@ -24,6 +24,15 @@ function isMonsterItemDrop(value: unknown): value is MonsterItemDrop {
   )
 }
 
+function isMonsterSkillIds(value: unknown): value is string[] {
+  if (!Array.isArray(value) || value.length === 0 || value.length > 5) {
+    return false
+  }
+
+  const ids = value.filter((entry): entry is string => typeof entry === 'string' && entry.length > 0)
+  return ids.length === value.length && new Set(ids).size === ids.length
+}
+
 function isMonster(value: unknown): value is Monster {
   if (typeof value !== 'object' || value === null) {
     return false
@@ -38,6 +47,7 @@ function isMonster(value: unknown): value is Monster {
     (typeof monster.respawn === 'number' &&
       Number.isInteger(monster.respawn) &&
       monster.respawn > 0)
+  const hasValidSkills = monster.skills === undefined || isMonsterSkillIds(monster.skills)
 
   return (
     typeof monster.id === 'string' &&
@@ -73,13 +83,14 @@ function isMonster(value: unknown): value is Monster {
     Number.isInteger(monster.exp) &&
     monster.exp >= 0 &&
     hasValidDrops &&
-    hasValidRespawn
+    hasValidRespawn &&
+    hasValidSkills
   )
 }
 
 export function parseMonstersConfig(
   yamlText: string,
-  options?: { knownItemIds?: ReadonlySet<string> },
+  options?: { knownItemIds?: ReadonlySet<string>; knownSkillIds?: ReadonlySet<string> },
 ): MonstersConfig {
   const raw = parse(yamlText) as RawMonstersConfig
 
@@ -98,6 +109,18 @@ export function parseMonstersConfig(
         if (!options.knownItemIds.has(drop.id)) {
           throw new Error(
             `Monsters config monster "${monster.id}" references unknown item id "${drop.id}".`,
+          )
+        }
+      }
+    }
+  }
+
+  if (options?.knownSkillIds) {
+    for (const monster of raw.monsters) {
+      for (const skillId of monster.skills ?? []) {
+        if (!options.knownSkillIds.has(skillId)) {
+          throw new Error(
+            `Monsters config monster "${monster.id}" references unknown skill id "${skillId}".`,
           )
         }
       }

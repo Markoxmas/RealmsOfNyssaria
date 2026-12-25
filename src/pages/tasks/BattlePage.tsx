@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { useAppSelector } from '@/app/hooks'
+import { CharacterBattleSkillHud } from '@/components/battle/CharacterBattleSkillHud'
 import { CombatantStatus } from '@/components/battle/CombatantStatus'
 import { selectCharacter } from '@/features/character/characterSlice'
+import { selectSkillLoadout } from '@/features/skills/skillsSlice'
 import { useBattleCombatFloatingTexts } from '@/hooks/useBattleCombatFloatingTexts'
 import { getBattleViewState } from '@/lib/battle/getBattleViewState'
 import { getDungeonBattleViewState } from '@/lib/battle/getDungeonBattleViewState'
@@ -16,6 +18,7 @@ export function BattlePage() {
     taskId ? state.tasks.items.find((item) => item.id === taskId) : undefined,
   )
   const character = useAppSelector(selectCharacter)
+  const skillLoadout = useAppSelector(selectSkillLoadout)
   const [nowMs, setNowMs] = useState(() => Date.now())
 
   useEffect(() => {
@@ -107,7 +110,16 @@ export function BattlePage() {
             exp: character.exp,
             expToLevel,
           }}
-        />
+        >
+          <CharacterBattleSkillHud
+            events={task.events}
+            nowMs={nowMs}
+            battleIndex={view.battleIndex}
+            loadout={skillLoadout}
+            isComplete={view.isComplete}
+            isBetweenBattles={view.isBetweenBattles}
+          />
+        </CombatantStatus>
       </section>
     )
   }
@@ -154,7 +166,16 @@ export function BattlePage() {
           exp: character.exp,
           expToLevel,
         }}
-      />
+      >
+        <CharacterBattleSkillHud
+          events={task.events}
+          nowMs={nowMs}
+          battleIndex={view.battleIndex}
+          loadout={skillLoadout}
+          isComplete={view.isComplete}
+          isBetweenBattles={view.isBetweenBattles}
+        />
+      </CombatantStatus>
     </section>
   )
 }

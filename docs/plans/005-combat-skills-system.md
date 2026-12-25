@@ -1,12 +1,12 @@
 # 005 — Combat skills system
 
-**Status:** Planned (not implemented)
+**Status:** Partially implemented (casting spells and physical attacks)
 
 ## Problem (today)
 
-- **v1** calls for **class-appropriate combat abilities** ([v1-plans.md](../v1-plans.md)); only a one-line mention today—no skill definitions, UI, or simulation behavior.
-- Combat is **auto-attack only**: `simulateBattle` alternates attacks using ATK, block, crit, and **bloodsuck** on combatants. Events are **`BattleEvent`** timestamps (damage, HP, shield, heal)—no skills, cooldowns, cast times, channels, or buff/debuff state.
-- Monsters do not expose a skill kit in config beyond stat blocks and drops.
+- **v1** calls for **class-appropriate combat abilities** ([v1-plans.md](../v1-plans.md)). Skills YAML, the Skills page, and a five-slot loadout exist.
+- Combat now resolves **casting-spell** and **physical-attack** skills with slot priority, cooldowns, cast time, and a 1s global cooldown after instant physical attacks. Empty loadouts still fall back to basic attacks.
+- DoT, channel, and buff skills are defined in config but skipped in simulation.
 - Book of Knowledge documents monster stats and drops, not abilities.
 
 Without a shared **skill system**, classes (warrior, mage, ranger) cannot diverge in combat, and future content (dungeons, bosses, PvE tuning) stays stuck on plain attacks.

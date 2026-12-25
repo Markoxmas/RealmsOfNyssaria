@@ -1,9 +1,11 @@
+import type { SkillLoadout } from '@/types/skills/skillLoadout'
+
 /** Stats needed to resolve combat rounds. */
 export type BattleCombatant = {
   atk: number
   lowAtk: number
   highAtk: number
-  /** Effective milliseconds between attacks. */
+  /** Effective milliseconds between attacks when the combatant has no usable skills. */
   atkIntervalMs: number
   hp: number
   /** Maximum HP (caps bloodsuck healing). */
@@ -22,4 +24,12 @@ export type BattleCombatant = {
   shield: number
   /** Fraction of dealt damage healed (0-1). */
   bloodsuck: number
+  /** STR used for skill damage scaling. */
+  scalingStr: number
+  /** DEX used for skill damage scaling. */
+  scalingDex: number
+  /** INT used for skill damage scaling. */
+  scalingInt: number
+  /** Priority skill slots (index 0 is highest priority). */
+  skillLoadout: SkillLoadout
 }

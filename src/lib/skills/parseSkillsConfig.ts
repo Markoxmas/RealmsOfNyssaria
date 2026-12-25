@@ -8,8 +8,11 @@ import type { SkillAffectedStat } from '@/types/skills/skillAffectedStat'
 import type { SkillsConfig } from '@/types/skills/skillsConfig'
 
 type RawSkillsConfig = {
+  globalCooldownMs?: unknown
   skills?: unknown
 }
+
+const defaultGlobalCooldownMs = 1000
 
 function isNonNegativeMs(value: unknown): value is number {
   return typeof value === 'number' && Number.isFinite(value) && value >= 0
@@ -190,6 +193,13 @@ function parseSkill(value: unknown): Skill | null {
 export function parseSkillsConfig(yamlText: string): SkillsConfig {
   const raw = parse(yamlText) as RawSkillsConfig
 
+  const globalCooldownMs =
+    raw.globalCooldownMs === undefined ? defaultGlobalCooldownMs : raw.globalCooldownMs
+
+  if (!isNonNegativeMs(globalCooldownMs)) {
+    throw new Error('Skills config "globalCooldownMs" must be a non-negative number.')
+  }
+
   if (!Array.isArray(raw.skills)) {
     throw new Error('Skills config "skills" must be an array.')
   }
@@ -208,5 +218,5 @@ export function parseSkillsConfig(yamlText: string): SkillsConfig {
     throw new Error('Skills config skill ids must be unique.')
   }
 
-  return { skills }
+  return { globalCooldownMs, skills }
 }

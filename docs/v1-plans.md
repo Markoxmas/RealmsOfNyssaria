@@ -30,7 +30,7 @@ The game is driven by a shared **engine** that accepts a **world config**. Rules
 
 - Characters have a **level** (maximum level decided later).
 - **Classes** for v1: **warrior**, **mage**, **ranger**.
-- **Combat skills** (class-appropriate): defined in config with **cooldowns**; **instant**, **cast**, and **channeled** skills; **buffs** and **debuffs** on character and monsters. Unattended fights use a configured **rotation / priority** so queued battles match playback. *(Not implemented yet—see [plans/005-combat-skills-system.md](plans/005-combat-skills-system.md).)*
+- **Combat skills** (class-appropriate): defined in config with **cooldowns**; **instant**, **cast**, and **channeled** skills; **buffs** and **debuffs** on character and monsters. Unattended fights use loadout **slot priority** so queued battles match playback. Casting spells and physical attacks are in combat now; channels, DoTs, and buffs remain in [plans/005-combat-skills-system.md](plans/005-combat-skills-system.md).
 - **Gear** can be equipped; gemming and upgrading are part of the gear progression direction for v1.
 - **Inventory** holds items, materials, quest items, and unequipped gear.
 
@@ -49,7 +49,7 @@ Combat is resolved by the engine into a calculated sequence of events, then opti
 - Skills are **data-driven** (YAML), shared by classes and eventually monsters.
 - Effects include damage, healing, shields, and applying timed **buffs/debuffs** (stat changes, DoT, control—exact set TBD).
 - **Cooldowns** and cast/channel **time** affect when the next action can occur and how long fights take.
-- **Today:** combat is **basic attacks** only (no skill system). Implementation tracked in [plans/005-combat-skills-system.md](plans/005-combat-skills-system.md).
+- **Today:** fights resolve **casting spells** and **physical attacks** from the five-slot loadout (and monster skill lists). Empty loadouts still use basic attacks. Channels, DoTs, and buffs are tracked in [plans/005-combat-skills-system.md](plans/005-combat-skills-system.md).
 
 ### Resolution and playback
 
