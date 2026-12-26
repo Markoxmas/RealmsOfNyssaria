@@ -191,6 +191,8 @@ export function resolveBattleSimulationStep(args: {
     character: args.character,
     monster: args.monster,
     at: args.upcoming.at,
+    dots: args.dots,
+    buffs: args.buffs,
     events: args.events,
   })
 

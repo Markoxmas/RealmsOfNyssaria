@@ -21,6 +21,10 @@ globalCooldownMs: 1000
 # buff skills:
 #   affected (self | enemy), affectedStats: [{ stat, amount }]
 #   amount: |value| > 1 flat +/- stat; (0,1) or (0,-1) percent change; sign = buff/debuff.
+#
+# casting-spell and physical-attack only:
+#   onUseTriggers: [{ chance: 0-1, skillId: <dot or buff id>, target: self | enemy }]
+#   Proc skills are instant (no cast/channel); DoT procs use target: enemy; buff/debuff target must match affected.
 skills:
   - id: arcane-bolt
     name: Arcane Bolt
@@ -31,6 +35,10 @@ skills:
     baseDmg: 12
     coefficient: 1.4
     scalingStat: INT
+    onUseTriggers:
+      - chance: 0.5
+        skillId: ignite
+        target: enemy
 
   - id: crushing-blow
     name: Crushing Blow
@@ -41,6 +49,10 @@ skills:
     baseDmg: 18
     coefficient: 0.9
     scalingStat: STR
+    onUseTriggers:
+      - chance: 0.5
+        skillId: curse-of-weakness
+        target: enemy
 
   - id: venom-cut
     name: Venom Cut

@@ -34,4 +34,6 @@ export type BattleEvent = {
   dotExpiresAt?: number
   /** When the applied buff expires, present on `buffApply` events. */
   buffExpiresAt?: number
+  /** Primary skill that proc'd this dot or buff apply, when applicable. */
+  triggeredBySkillId?: string
 }

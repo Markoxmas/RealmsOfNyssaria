@@ -87,7 +87,7 @@ On load, merge with professions defined in config (add missing ids at level 1, d
 When these ship, add them to the same save snapshot (or nested under `character` / `skills`):
 
 - **Skill trees** (plan 002) — unspent points, spent nodes per tree, unlocked skills catalog vs loadout.
-- **Mana** (plan 001) — if stored on character, persist with character slice.
+- **Combat resources** (plan 006) — if stored on character, persist with character slice.
 - **Book of Knowledge unlocks** — if gating is added later.
 
 ## Related docs

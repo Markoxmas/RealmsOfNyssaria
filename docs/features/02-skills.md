@@ -6,7 +6,7 @@ Route: `/skills`.
 
 - User can open **Skills** from the main menu (sidebar and bottom nav).
 - The page shows a **five-slot loadout** at the top and an **icon grid** of every skill from **`skills.yaml`**.
-- Hovering a skill icon shows a **tooltip** with type, timing, damage scaling, ticks, or buff stats.
+- Hovering a skill icon shows a **tooltip** with type, timing, damage scaling, ticks, buff stats, and any **on-use proc** lines (chance to apply another skill).
 
 ## Loadout
 
@@ -21,6 +21,7 @@ Route: `/skills`.
 - Queued fights use the current loadout. **Slot 1** is tried first, then slot 2, and so on.
 - **Casting spells** wait for their cast time, then deal damage. A cooldown of 0 lets the same spell start again as soon as the cast finishes.
 - **Physical attacks** deal damage immediately and then start that skill’s cooldown.
+- **Casting spells** and **physical attacks** may define **`onUseTriggers`** in config: each trigger has a **chance**, a **skill id** (DoT or buff/debuff only), and **target** (`self` or `enemy`). On each use, after the hit lands, the sim rolls each trigger; successes apply the referenced skill instantly (no extra cast time, loadout cooldown, or GCD). Procced DoTs and debuffs follow the same stacking rules as loadout applies. Tooltips show proc chances on the primary skill.
 - After a physical attack, a DoT apply, or a buff apply, a **1 second global cooldown** blocks the next skill so several instant skills cannot fire at once.
 - If the priority skill is on cooldown, the next ready slot is used.
 - Skill cooldowns and the global cooldown carry over to the next kill in the same battle task.

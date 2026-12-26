@@ -147,9 +147,8 @@ skillTrees:
 
 ## Related docs
 
-- [001-combat-skills-improvements.md](001-combat-skills-improvements.md) — procs (complements trees, not a substitute)
 - [006-class-combat-resources.md](006-class-combat-resources.md) — per-class MP/rage and skill costs
-- [02-skills.md](../features/02-skills.md) — current loadout behavior
+- [02-skills.md](../features/02-skills.md) — loadout, procs, combat behavior (see history ~102–104)
 - [01-character.md](../features/01-character.md) — class and stats
 - [architecture.md](../architecture.md) — config → `lib/` → Redux → UI
 

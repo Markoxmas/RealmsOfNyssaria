@@ -20,6 +20,7 @@ export function createBattlePlaybackEvent(args: {
   castEndsAt?: number
   dotExpiresAt?: number
   buffExpiresAt?: number
+  triggeredBySkillId?: string
 }): BattleEvent {
   return {
     at: args.at,
@@ -38,5 +39,6 @@ export function createBattlePlaybackEvent(args: {
     ...(args.castEndsAt !== undefined ? { castEndsAt: args.castEndsAt } : {}),
     ...(args.dotExpiresAt !== undefined ? { dotExpiresAt: args.dotExpiresAt } : {}),
     ...(args.buffExpiresAt !== undefined ? { buffExpiresAt: args.buffExpiresAt } : {}),
+    ...(args.triggeredBySkillId ? { triggeredBySkillId: args.triggeredBySkillId } : {}),
   }
 }

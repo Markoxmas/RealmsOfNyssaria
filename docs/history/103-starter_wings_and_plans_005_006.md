@@ -1,6 +1,6 @@
 # 103 — Starter wings and plans 005/006
 
-**Commit:** · · *Equip Rapid Angel Wings on fresh character; add full-save and class-resource plans.*
+**Commit:** `a656d96` · Sat Dec 26, 2026 · *Add starter Rapid Angel Wings and persistence/resource plans.*
 
 ## What was done
 

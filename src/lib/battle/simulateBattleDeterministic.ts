@@ -102,5 +102,6 @@ export function simulateBattleDeterministic(args: {
         absorb: character.absorb,
         blockRate: character.blockRate,
       }),
+    rollProcChance: () => 0.5,
   })
 }

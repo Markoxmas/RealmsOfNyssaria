@@ -100,5 +100,6 @@ export function simulateBattle(args: {
         blockRate: character.blockRate,
         blockRandom: args.nextRandom(),
       }),
+    rollProcChance: () => args.nextRandom(),
   })
 }

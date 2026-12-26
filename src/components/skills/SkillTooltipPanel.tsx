@@ -1,4 +1,6 @@
+import { defaultSkillsById } from '@/config/default/loaders/skills'
 import { formatSkillAffectedStatAmount } from '@/lib/skills/formatSkillAffectedStatAmount'
+import { formatSkillOnUseTriggerLines } from '@/lib/skills/formatSkillOnUseTriggerSummary'
 import { formatSkillScalingStatLabel } from '@/lib/skills/formatSkillScalingStatLabel'
 import { formatSkillTimingSummary } from '@/lib/skills/formatSkillTimingSummary'
 import { formatSkillTypeLabel } from '@/lib/skills/formatSkillTypeLabel'
@@ -9,6 +11,8 @@ type SkillTooltipPanelProps = {
 }
 
 export function SkillTooltipPanel({ skill }: SkillTooltipPanelProps) {
+  const procLines = formatSkillOnUseTriggerLines(skill, defaultSkillsById)
+
   return (
     <div className="flex flex-col gap-1.5">
       <p className="font-serif text-base text-amber-50">{skill.name}</p>
@@ -45,6 +49,14 @@ export function SkillTooltipPanel({ skill }: SkillTooltipPanelProps) {
           ) : null}
         </div>
       )}
+
+      {procLines.length > 0 ? (
+        <ul className="text-sm text-violet-200/90">
+          {procLines.map((line) => (
+            <li key={line}>{line}</li>
+          ))}
+        </ul>
+      ) : null}
     </div>
   )
 }

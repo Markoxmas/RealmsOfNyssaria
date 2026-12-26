@@ -40,4 +40,5 @@ export type RunBattleSimulationArgs = {
     shield: number
     character: BattleCombatant
   }) => IncomingDamageResult
+  rollProcChance: () => number
 }

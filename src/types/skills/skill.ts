@@ -1,7 +1,12 @@
 import type { SkillAffectedStat } from '@/types/skills/skillAffectedStat'
 import type { SkillAffectedTarget } from '@/types/skills/skillAffectedTarget'
+import type { SkillOnUseTrigger } from '@/types/skills/skillOnUseTrigger'
 import type { SkillScalingStat } from '@/types/skills/skillScalingStat'
 import type { SkillType } from '@/types/skills/skillType'
+
+type SkillOnUseTriggerFields = {
+  onUseTriggers?: SkillOnUseTrigger[]
+}
 
 type SkillCommon = {
   id: string
@@ -21,11 +26,13 @@ type SkillDamageFields = {
 
 export type CastingSpellSkill = SkillCommon & {
   skillType: 'casting-spell'
-} & SkillDamageFields
+} & SkillDamageFields &
+  SkillOnUseTriggerFields
 
 export type PhysicalAttackSkill = SkillCommon & {
   skillType: 'physical-attack'
-} & SkillDamageFields
+} & SkillDamageFields &
+  SkillOnUseTriggerFields
 
 export type DotSkill = SkillCommon & {
   skillType: 'dot'

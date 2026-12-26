@@ -1,7 +1,10 @@
+import { applyBattleSkillOnUseTriggers } from '@/lib/battle/applyBattleSkillOnUseTriggers'
 import { applyBloodsuckHeal } from '@/lib/battle/applyBloodsuckHeal'
 import { calculateActorSkillBaseDamage } from '@/lib/battle/calculateActorSkillBaseDamage'
 import { commitBattleSkillUse } from '@/lib/battle/commitBattleSkillUse'
 import { createBattlePlaybackEvent } from '@/lib/battle/createBattlePlaybackEvent'
+import type { ActiveBattleBuff } from '@/types/battle/activeBattleBuff'
+import type { ActiveBattleDot } from '@/types/battle/activeBattleDot'
 import type { BattleActorRuntime } from '@/types/battle/battleActorRuntime'
 import type { BattleAttacker } from '@/types/battle/battleAttacker'
 import type { BattleEvent } from '@/types/battle/battleEvent'
@@ -14,6 +17,8 @@ export function resolveBattleActorHit(args: {
   character: BattleActorRuntime
   monster: BattleActorRuntime
   at: number
+  dots: ActiveBattleDot[]
+  buffs: ActiveBattleBuff[]
   events: BattleEvent[]
 }): void {
   if (args.attacker === 'character') {
@@ -71,6 +76,22 @@ export function resolveBattleActorHit(args: {
         kind: 'hit',
       }),
     )
+
+    if (pendingSkill) {
+      applyBattleSkillOnUseTriggers({
+        source: 'character',
+        usedSkill: pendingSkill,
+        character: args.character,
+        monster: args.monster,
+        at: args.at,
+        battleIndex: args.simulation.battleIndex,
+        dots: args.dots,
+        buffs: args.buffs,
+        events: args.events,
+        skillsById: args.simulation.skillsById,
+        rollProcChance: args.simulation.rollProcChance,
+      })
+    }
     return
   }
 
@@ -122,4 +143,20 @@ export function resolveBattleActorHit(args: {
       kind: 'hit',
     }),
   )
+
+  if (pendingSkill) {
+    applyBattleSkillOnUseTriggers({
+      source: 'monster',
+      usedSkill: pendingSkill,
+      character: args.character,
+      monster: args.monster,
+      at: args.at,
+      battleIndex: args.simulation.battleIndex,
+      dots: args.dots,
+      buffs: args.buffs,
+      events: args.events,
+      skillsById: args.simulation.skillsById,
+      rollProcChance: args.simulation.rollProcChance,
+    })
+  }
 }

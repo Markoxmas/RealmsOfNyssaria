@@ -2,7 +2,9 @@ import { parse } from 'yaml'
 import { isCharacterBonusStatId } from '@/lib/character/isCharacterBonusStatId'
 import { isSkillAffectedTarget } from '@/lib/skills/isSkillAffectedTarget'
 import { isSkillType } from '@/lib/skills/isSkillType'
+import { parseSkillOnUseTriggers } from '@/lib/skills/parseSkillOnUseTriggers'
 import { parseSkillScalingStat } from '@/lib/skills/parseSkillScalingStat'
+import { validateSkillOnUseTriggers } from '@/lib/skills/validateSkillOnUseTriggers'
 import type { Skill } from '@/types/skills/skill'
 import type { SkillAffectedStat } from '@/types/skills/skillAffectedStat'
 import type { SkillsConfig } from '@/types/skills/skillsConfig'
@@ -167,10 +169,16 @@ function parseSkill(value: unknown): Skill | null {
       return null
     }
 
+    const onUseTriggers = parseSkillOnUseTriggers(record.onUseTriggers)
+    if (onUseTriggers === null) {
+      return null
+    }
+
     return {
       ...base,
       skillType: base.skillType,
       ...damage,
+      ...(onUseTriggers.length > 0 ? { onUseTriggers } : {}),
     }
   }
 
@@ -217,6 +225,8 @@ export function parseSkillsConfig(yamlText: string): SkillsConfig {
   if (new Set(ids).size !== ids.length) {
     throw new Error('Skills config skill ids must be unique.')
   }
+
+  validateSkillOnUseTriggers(skills)
 
   return { globalCooldownMs, skills }
 }

@@ -53,11 +53,10 @@ A class lists **one or more** active resources (e.g. mage: `mana` only; warrior:
 
 ### Scope boundaries (first slice)
 
-Pick **one** class resource to prove the pipeline end-to-end (e.g. **mana** on mage + **rage** on warrior), then generalize. Do not block **proc triggers** (plan 001) on this work — procs can ship without resource costs.
+Pick **one** class resource to prove the pipeline end-to-end (e.g. **mana** on mage + **rage** on warrior), then generalize.
 
 ## Related docs
 
-- [001-combat-skills-improvements.md](001-combat-skills-improvements.md) — proc triggers (orthogonal to resources)
 - [002-skill-trees.md](002-skill-trees.md) — class/subclass; stat nodes may touch pools
 - [005-full-save-persistence.md](005-full-save-persistence.md) — save shape for resource fields
 - [02-skills.md](../features/02-skills.md), [03-tasks.md](../features/03-tasks.md) — combat behavior today
