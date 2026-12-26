@@ -1,8 +1,14 @@
+import { starterWingsEquipped } from '@/app/starterWingsEquipped'
+import { defaultItemsById } from '@/config/default/loaders/items'
 import { defaultCharacterMapLocation } from '@/lib/character/defaultCharacterMapLocation'
+import { applyCharacterWornEquipmentItem } from '@/lib/character/applyCharacterWornEquipmentItem'
 import { createEmptyEquipment } from '@/lib/character/createEmptyEquipment'
 import { createStartingAttributes } from '@/lib/character/createStartingAttributes'
+import { equipmentWingsSlotId } from '@/lib/character/equipmentSlotIds'
 import { recalculateCharacterCombatStats } from '@/lib/character/recalculateCharacterCombatStats'
+import { instantiateItemFromTemplate } from '@/lib/items/instantiateItemFromTemplate'
 import type { Character } from '@/types/character/character'
+import type { EquipmentItem } from '@/types/items/item'
 
 /** Hardcoded starter character used until character config exists. */
 export function createInitialCharacter(): Character {
@@ -50,8 +56,25 @@ export function createInitialCharacter(): Character {
     mapLocation: { ...defaultCharacterMapLocation },
   })
 
-  return {
+  let withFullHp: Character = {
     ...character,
     hp: character.totalHp,
   }
+
+  if (starterWingsEquipped) {
+    const wings = instantiateItemFromTemplate('rapid-angel-wings', defaultItemsById)
+    if (wings?.type === 'equipment' && wings.subtype === 'wings') {
+      withFullHp = applyCharacterWornEquipmentItem(
+        withFullHp,
+        equipmentWingsSlotId,
+        wings as EquipmentItem,
+      )
+      withFullHp = {
+        ...withFullHp,
+        hp: withFullHp.totalHp,
+      }
+    }
+  }
+
+  return withFullHp
 }

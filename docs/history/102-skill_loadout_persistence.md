@@ -1,6 +1,6 @@
 # 102 — Skill loadout persistence
 
-**Commit:** · · *Persist five-slot skill loadout with other game save data.*
+**Commit:** `e1ecb13` · Sat Dec 26, 2026 · *Persist skill loadout in localStorage saves and refresh plan 001.*
 
 ## What was done
 

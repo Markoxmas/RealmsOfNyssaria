@@ -174,7 +174,10 @@ describe('characterReducer', () => {
     it('equips wings into the wings slot and increases travel speed', () => {
       const store = createCharacterTestStore()
       store.dispatch(inventoryItemsAdded({ itemId: 'angel-wings', amount: 1 }))
-      expect(store.getState().character.character.travelSpeed).toBe(10)
+      expect(store.getState().character.character.equipment.wings?.item.id).toBe(
+        'rapid-angel-wings',
+      )
+      expect(store.getState().character.character.travelSpeed).toBe(3610)
 
       runAppThunk(
         store,
