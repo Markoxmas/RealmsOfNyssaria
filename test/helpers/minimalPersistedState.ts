@@ -1,3 +1,4 @@
+import { createEmptySkillLoadout } from '@/lib/skills/createEmptySkillLoadout'
 import type { PersistedState } from '@/types/persist/persistedState'
 import { minimalBattleTask } from './minimalBattleTask'
 
@@ -10,6 +11,7 @@ export function minimalPersistedState(
     quests: { byId: {} },
     bosses: { availableAtById: {} },
     shops: { byInstanceId: {} },
+    skills: { loadout: createEmptySkillLoadout() },
     ...overrides,
   }
 }

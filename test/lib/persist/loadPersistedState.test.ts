@@ -49,6 +49,30 @@ describe('loadPersistedState', () => {
     })
   })
 
+  it('defaults skills when older saves omit skills', () => {
+    const { skills: _skills, ...legacy } = minimalPersistedStateWithBattleTask()
+    storage.set(persistedStateStorageKey, JSON.stringify(legacy))
+
+    expect(loadPersistedState()?.skills.loadout).toEqual([null, null, null, null, null])
+  })
+
+  it('sanitizes a persisted loadout on load', () => {
+    const state = minimalPersistedState({
+      skills: {
+        loadout: ['arcane-bolt', 'arcane-bolt', 'missing-skill', null, 'ignite'],
+      },
+    })
+    storage.set(persistedStateStorageKey, JSON.stringify(state))
+
+    expect(loadPersistedState()?.skills.loadout).toEqual([
+      'arcane-bolt',
+      null,
+      null,
+      null,
+      'ignite',
+    ])
+  })
+
   it('returns undefined for invalid JSON', () => {
     storage.set(persistedStateStorageKey, '{not-json')
 

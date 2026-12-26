@@ -24,6 +24,20 @@ describe('isPersistedState', () => {
     expect(isPersistedState(withoutShops)).toBe(true)
   })
 
+  it('returns true when skills is omitted for older saves', () => {
+    const { skills: _skills, ...withoutSkills } = minimalPersistedStateWithBattleTask()
+    expect(isPersistedState(withoutSkills)).toBe(true)
+  })
+
+  it('returns false when skills loadout has an invalid entry', () => {
+    expect(
+      isPersistedState({
+        ...minimalPersistedState(),
+        skills: { loadout: ['arcane-bolt', '', null, null, null] },
+      }),
+    ).toBe(false)
+  })
+
   it('returns false for non-objects', () => {
     expect(isPersistedState(null)).toBe(false)
     expect(isPersistedState('state')).toBe(false)

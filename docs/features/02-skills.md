@@ -14,7 +14,7 @@ Route: `/skills`.
 - New skills from the catalog fill the **leftmost empty slot** when dropped on the bar.
 - A skill appears only **once** in the loadout; placing it again moves it to the new slot.
 - User can **drag between slots** to reorder: dropping on an empty slot moves the skill; dropping on a filled slot **swaps** the two skills.
-- Loadout choices are stored in Redux for this session (not persisted across reload yet).
+- Loadout choices live in Redux and are **saved to `localStorage`** with map, tasks, quests, and other slices when **`persistEnabled`** is `true` in `src/app/persistEnabled.ts`. Unknown or removed skill ids are dropped on load; duplicates keep the first slot only.
 
 ## Combat
 

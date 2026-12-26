@@ -1,3 +1,5 @@
+import type { SkillLoadout } from '@/types/skills/skillLoadout'
+import { skillLoadoutSlotCount } from '@/types/skills/skillLoadoutSlotCount'
 import type { PersistedState } from '@/types/persist/persistedState'
 import type { BattleEvent } from '@/types/battle/battleEvent'
 import type { CraftStack } from '@/types/professions/craftStack'
@@ -466,6 +468,27 @@ function isShopsState(value: unknown): value is PersistedState['shops'] {
   return Object.values(byInstanceId as Record<string, unknown>).every(isShopInstanceState)
 }
 
+function isSkillLoadoutEntry(value: unknown): value is string | null {
+  return value === null || (typeof value === 'string' && value.length > 0)
+}
+
+function isPersistedSkillLoadout(value: unknown): value is SkillLoadout {
+  if (!Array.isArray(value) || value.length !== skillLoadoutSlotCount) {
+    return false
+  }
+
+  return value.every(isSkillLoadoutEntry)
+}
+
+function isSkillsState(value: unknown): value is PersistedState['skills'] {
+  if (typeof value !== 'object' || value === null) {
+    return false
+  }
+
+  const skills = value as Record<string, unknown>
+  return isPersistedSkillLoadout(skills.loadout)
+}
+
 function isBossesState(value: unknown): value is PersistedState['bosses'] {
   if (typeof value !== 'object' || value === null) {
     return false
@@ -494,6 +517,7 @@ export function isPersistedState(value: unknown): value is PersistedState {
   const quests = state.quests
   const bosses = state.bosses
   const shops = state.shops
+  const skills = state.skills
 
   if (typeof map !== 'object' || map === null) {
     return false
@@ -514,6 +538,11 @@ export function isPersistedState(value: unknown): value is PersistedState {
 
   // Older saves may omit shops; treat missing as empty in loadPersistedState.
   if (shops !== undefined && !isShopsState(shops)) {
+    return false
+  }
+
+  // Older saves may omit skills; treat missing as empty in loadPersistedState.
+  if (skills !== undefined && !isSkillsState(skills)) {
     return false
   }
 

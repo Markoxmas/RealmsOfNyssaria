@@ -11,6 +11,7 @@ type TestRootState = {
   quests: { byId: Record<string, unknown> }
   bosses: { availableAtById: Record<string, number> }
   shops: { byInstanceId: Record<string, unknown> }
+  skills: { loadout: (string | null)[] }
   character: { name: string }
 }
 
@@ -25,13 +26,14 @@ describe('createPersistMiddleware', () => {
     vi.unstubAllGlobals()
   })
 
-  it('saves map, tasks, quests, bosses, and shops after each action', () => {
+  it('saves map, tasks, quests, bosses, shops, and skills after each action', () => {
     const preloaded: TestRootState = {
       map: { row: 2, col: 3 },
       tasks: { items: [] },
       quests: { byId: { 'pirate-trouble': { status: 'ongoing', killsByTargetId: {} } } },
       bosses: { availableAtById: { dragon: 99_000 } },
       shops: { byInstanceId: {} },
+      skills: { loadout: ['arcane-bolt', null, null, null, null] },
       character: { name: 'Nyssario' },
     }
 
@@ -42,6 +44,7 @@ describe('createPersistMiddleware', () => {
         quests: (state = preloaded.quests) => state,
         bosses: (state = preloaded.bosses) => state,
         shops: (state = preloaded.shops) => state,
+        skills: (state = preloaded.skills) => state,
         character: (state = preloaded.character) => state,
       },
       middleware: (getDefaultMiddleware) =>
@@ -60,6 +63,7 @@ describe('createPersistMiddleware', () => {
       quests: preloaded.quests,
       bosses: preloaded.bosses,
       shops: preloaded.shops,
+      skills: preloaded.skills,
     })
     expect(saved).not.toHaveProperty('character')
   })

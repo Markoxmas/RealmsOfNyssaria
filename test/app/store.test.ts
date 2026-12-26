@@ -3,6 +3,7 @@ import { store } from '@/app/store'
 import { inventoryItemsAdded } from '@/features/inventory/inventorySlice'
 import { questAccepted } from '@/features/quests/questAccepted'
 import { partEntered } from '@/features/map/mapSlice'
+import { skillLoadoutDropped } from '@/features/skills/skillsSlice'
 import { persistedStateStorageKey } from '@/lib/persist/persistedStateStorageKey'
 import { mockWindowLocalStorage } from '../helpers/mockLocalStorage'
 import { minimalPersistedState } from '../helpers/minimalPersistedState'
@@ -70,5 +71,46 @@ describe('store when persistEnabled is true', () => {
     expect(persistedStore.getState().map).toEqual({ row: 4, col: 7 })
     expect(persistedStore.getState().quests.byId['pirate-trouble']?.killsByTargetId.pirate).toBe(1)
     expect(persistedStore.getState().character.character.name).toBeTruthy()
+  })
+
+  it('hydrates skill loadout from localStorage on creation', async () => {
+    vi.doMock('@/app/persistEnabled', () => ({ persistEnabled: true }))
+    const { storage } = mockWindowLocalStorage()
+    const persisted = {
+      ...minimalPersistedState(),
+      skills: {
+        loadout: ['ignite', 'arcane-bolt', null, null, null],
+      },
+    }
+    storage.set(persistedStateStorageKey, JSON.stringify(persisted))
+
+    const { store: persistedStore } = await import('@/app/store')
+
+    expect(persistedStore.getState().skills.loadout).toEqual([
+      'ignite',
+      'arcane-bolt',
+      null,
+      null,
+      null,
+    ])
+  })
+
+  it('persists skill loadout when persistence is enabled', async () => {
+    vi.doMock('@/app/persistEnabled', () => ({ persistEnabled: true }))
+    const { storage } = mockWindowLocalStorage()
+    storage.set(persistedStateStorageKey, JSON.stringify(minimalPersistedState()))
+
+    const { store: persistedStore } = await import('@/app/store')
+    persistedStore.dispatch(
+      skillLoadoutDropped({
+        drag: { source: 'catalog', skillId: 'arcane-bolt' },
+        target: { kind: 'slot', slotIndex: 0 },
+      }),
+    )
+
+    const raw = storage.get(persistedStateStorageKey)
+    expect(raw).toBeDefined()
+    const saved = JSON.parse(raw!) as { skills: { loadout: (string | null)[] } }
+    expect(saved.skills.loadout[0]).toBe('arcane-bolt')
   })
 })

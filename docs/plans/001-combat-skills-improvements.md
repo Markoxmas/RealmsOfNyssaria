@@ -1,30 +1,24 @@
 # 001 — Combat skills improvements
 
-**Status:** Not implemented
+**Status:** Partial — loadout persistence shipped; mana and procs not started
 
 ## Problem (today)
 
 - **Combat skills work** — YAML definitions, five-slot loadout, battle sim (`casting-spell`, `physical-attack`, `dot`, `channeling-spell`, `buff`), queue/reconcile, and battle HUD shipped (see [history/](../history/) from ~096–100).
 - **Gaps for a complete skill loop:**
-  - **Book of Knowledge** has no **Skills** tab; players cannot browse skill details alongside monsters, items, and professions.
-  - **Loadout** lives only in Redux for the session; a reload resets slots to defaults ([02-skills.md](../features/02-skills.md)).
+  - **Loadout** is persisted with other save data when `persistEnabled` is on (see [02-skills.md](../features/02-skills.md)).
   - Skills are **cooldown-only** — no **mana** (or other resource) cost or regen during fights.
   - Effects are **explicit** per skill (e.g. a DoT skill applies a DoT). There is no **chance-on-use** to apply a secondary effect (bleed, poison DoT, weaken debuff) when a cast or physical skill lands.
 
+Class skills will be earned through **skill trees** ([002-skill-trees.md](002-skill-trees.md)); a separate Book of Knowledge catalog tab for skills is **not** planned here.
+
 ## Direction (target)
 
-Build on the existing skill engine with **persistence**, **resources**, **discovery UI**, and **proc triggers** — still config-driven (YAML), still idle rotation for queued fights.
+Build on the existing skill engine with **resources** and **proc triggers** — still config-driven (YAML), still idle rotation for queued fights.
 
-### Book of Knowledge — Skills tab
+### Persist loadout across reload — done
 
-- Add a **Skills** tab to the Book of Knowledge (list + detail, same patterns as Monsters / Items).
-- Entries sourced from **`skills.yaml`** (via existing loaders), showing name, icon, type, timing, damage/buff details, and class restrictions when present.
-- Cross-links where useful (e.g. monsters that reference a skill in `monsters.yaml`, quests if added later).
-- Unlock rules (**to be decided**): all skills visible in v1 vs gated by class/level/knowledge flags.
-
-### Persist loadout across reload
-
-- Save the character’s **five-slot skill loadout** with other persisted game state (same mechanism as inventory / character — Redux persist + migrate if needed).
+- Save the character’s **five-slot skill loadout** with other persisted game state (Redux persist middleware + `localStorage` when `persistEnabled` is true).
 - Validate on load: drop unknown skill ids, dedupe, pad to five slots with empties.
 - Combat tasks already re-simulate when the loadout changes; persistence should not fight in-progress tasks beyond existing reconcile rules.
 
@@ -56,26 +50,26 @@ Build on the existing skill engine with **persistence**, **resources**, **discov
 ## Related docs
 
 - [02-skills.md](../features/02-skills.md) — loadout, combat behavior today
-- [09-book-of-knowledge.md](../features/09-book-of-knowledge.md) — tab patterns
 - [03-tasks.md](../features/03-tasks.md) — queue, battle view, cancel/reconcile
+- [002-skill-trees.md](002-skill-trees.md) — class skills and subclasses
 - [architecture.md](../architecture.md) — layers (`yaml` → `lib/` → Redux → UI)
 
 ## Suggested implementation order
 
-1. **Loadout persistence** — small, unblocks players immediately.
-2. **Book of Knowledge Skills tab** — mostly UI + read-only config.
-3. **Mana** — character stat + sim gate + YAML field + optional HUD.
-4. **Proc triggers** — schema, sim, tests, then content (bleed/debuff skills in YAML).
+1. ~~**Loadout persistence**~~ — shipped.
+2. **Mana** — character stat + sim gate + YAML field + optional HUD.
+3. **Proc triggers** — schema, sim, tests, then content (bleed/debuff skills in YAML).
 
 ## Out of scope (this plan)
 
+- Book of Knowledge skills tab (class skills come from skill trees).
 - Player input mode in battle (still idle rotation).
-- PvP, skill trees, hundreds of nodes.
+- Full skill trees (see plan 002).
 - Full CC suite (stun/silence) unless folded into proc-applied buff ids.
 - Replacing the shipped five skill types or rewriting the core sim from scratch.
 
 ## Why change
 
-- **BoK + persistence** make skills feel like part of the long-term character, not a dev session toy.
+- **Persistence** makes the loadout part of the long-term character, not a dev session toy.
 - **Mana** adds rotation depth beyond cooldowns and GCD.
 - **Procs** let casters and warriors apply bleeds/debuffs without dedicating a loadout slot to every rider effect.

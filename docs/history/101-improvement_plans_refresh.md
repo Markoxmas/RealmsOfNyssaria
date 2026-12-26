@@ -1,6 +1,6 @@
 # 101 — Improvement plans refresh
 
-**Commit:** · Sat Dec 26, 2026 · *Refresh docs improvement plans for skills, maps, and quests.*
+**Commit:** `b736e1c` · Sat Dec 26, 2026 · *Refresh docs improvement plans for skills, maps, and quests.*
 
 ## What was done
 

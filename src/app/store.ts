@@ -32,6 +32,7 @@ const preloadedState = loadedState
       quests: loadedState.quests,
       bosses: loadedState.bosses,
       shops: loadedState.shops,
+      skills: loadedState.skills,
     }
   : undefined
 
