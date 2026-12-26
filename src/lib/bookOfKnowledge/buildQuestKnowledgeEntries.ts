@@ -1,4 +1,5 @@
 import { getQuestAssignmentBookTab } from '@/lib/bookOfKnowledge/getQuestAssignmentBookTab'
+import { collectQuestLorePlainText } from '@/lib/quests/collectQuestLorePlainText'
 import type { QuestKnowledgeEntry } from '@/types/bookOfKnowledge/questKnowledge'
 import type { Craft } from '@/types/professions/craft'
 import type { Item } from '@/types/items/item'
@@ -51,6 +52,7 @@ function buildSearchText(entry: Omit<QuestKnowledgeEntry, 'searchText'>): string
     entry.title,
     entry.id,
     ...entry.description,
+    ...entry.loreText,
     ...entry.assignments.map((a) => `${a.description} ${a.targetLabel}`),
     ...entry.rewards.map((r) => r.itemName),
   ].join('\n')
@@ -87,10 +89,13 @@ export function buildQuestKnowledgeEntries(args: BuildQuestKnowledgeEntriesArgs)
         }
       })
 
+      const loreText = collectQuestLorePlainText(quest)
+
       const withoutSearch: Omit<QuestKnowledgeEntry, 'searchText'> = {
         id: quest.id,
         title: quest.title,
         description: quest.description,
+        loreText,
         assignments,
         rewards,
         exp: quest.exp,

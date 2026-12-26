@@ -22,6 +22,8 @@ export type QuestKnowledgeEntry = {
   id: string
   title: string
   description: string[]
+  /** Plain-text lines from quest lore pages (search indexing). */
+  loreText: string[]
   assignments: QuestKnowledgeAssignment[]
   rewards: QuestKnowledgeReward[]
   exp: number

@@ -24,6 +24,30 @@ describe('parseQuestsConfig', () => {
     expect(config.quests[0]?.assignments[0]?.type).toBe('kill')
   })
 
+  it('parses optional lore pages', () => {
+    const yaml = `
+quests:
+  - id: lore-quest
+    title: Lore
+    lore:
+      - - text: Page one
+      - - text: Page two
+    description:
+      - Briefing
+    assignments:
+      - type: kill
+        description: Kill pirates
+        targetId: pirate
+        amount: 1
+    rewards: []
+    exp: 0
+`
+
+    const quest = parseQuestsConfig(yaml).quests[0]
+    expect(quest?.lore).toHaveLength(2)
+    expect(quest?.lore?.[0]).toEqual([{ text: 'Page one' }])
+  })
+
   it('validates assignment targets when lookup maps are provided', () => {
     expect(() =>
       parseQuestsConfig(validYaml, {

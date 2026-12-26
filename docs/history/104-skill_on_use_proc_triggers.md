@@ -1,6 +1,6 @@
 # 104 — Skill on-use proc triggers
 
-**Commit:** · · *Chance-based procs from casting spells and physical attacks.*
+**Commit:** `26b7b1b` · *Chance-based procs from casting spells and physical attacks.*
 
 ## What was done
 

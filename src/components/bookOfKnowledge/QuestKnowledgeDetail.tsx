@@ -15,9 +15,11 @@ export function QuestKnowledgeDetail({ entry }: QuestKnowledgeDetailProps) {
   return (
     <>
       <div className="flex flex-col gap-2 text-stone-300">
-        {entry.description.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
-        ))}
+        {entry.loreText.length > 0
+          ? entry.loreText.map((paragraph, index) => (
+              <p key={`lore-${index}`}>{paragraph}</p>
+            ))
+          : entry.description.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
       </div>
 
       <BookOfKnowledgeSectionHeading title="Objectives">

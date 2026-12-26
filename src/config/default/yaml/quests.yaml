@@ -1,5 +1,7 @@
 # Quest definitions.
-# description: array of paragraphs shown on the quest detail page.
+# description: paragraphs on the objectives / rewards page (after lore).
+# lore: array of pages; each page is an array of blocks with "text" and/or "image"
+#       (image filename without extension, resolved under public/assets/quests/).
 # assignments:
 #   type: kill | gather | craft | collect
 #     kill    → defeat monsters (targetId = monster id)
@@ -13,6 +15,11 @@
 quests:
   - id: pirate-trouble
     title: Pirate Trouble
+    lore:
+      - - text: Smoke hangs over Palm Beach where pirates dragged rowboats through the shallows last night.
+        - text: Families have stopped gathering driftwood; the harbormaster asked any capable traveler to intervene.
+      - - text: He pressed a rough map into your hand, marking the coves where the raiders make camp between raids.
+        - text: The reward is modest, but clearing the beach means trade can move again.
     description:
       - Pirates have been raiding the palm-lined shores, and the locals are afraid to gather wood.
       - Clear out a few of them so travelers can move safely along Palm Beach again.
@@ -28,6 +35,12 @@ quests:
 
   - id: timber-for-the-jetty
     title: Timber for the Jetty
+    lore:
+      - - text: Morning tide pulled planks loose from the old fishing jetty, leaving gaps wide enough for a child to slip through.
+        - image: questPalmLog
+        - text: The head carpenter swears the pilings will hold one more storm if they get fresh palm logs today.
+      - - text: Palm logs are heavy but float well in the salt shallows when tied into rafts.
+        - text: Gather enough stock and the workers will gift you spare timber from their reserve.
     description:
       - The fishing jetty is rotting through after the last storm.
       - Bring back sturdy palm logs so the carpenters can shore it up before the next tide.
@@ -43,6 +56,11 @@ quests:
 
   - id: forge-the-bars
     title: Forge the Bars
+    lore:
+      - - text: The forge bell rang twice before dawn—an impatient smith pacing between an empty crucible and a backlog of orders.
+        - text: Apprentices have been melting sand ore badly; the master wants clean bars to reset their standards.
+      - - text: Five sand bars are enough to run a full tempering lesson and still leave metal for the town gate hinges.
+        - text: Deliver the stock and you may keep a couple of bars from the practice batch.
     description:
       - The smith needs practice stock before taking on larger commissions.
       - Smelt sand ore into bars and deliver them to the forge.
@@ -58,6 +76,11 @@ quests:
 
   - id: monkey-tokens
     title: Monkey Tokens
+    lore:
+      - - text: A traveling merchant in a bright scarf studies beach monkeys through a spyglass, muttering about carved tokens on their belts.
+        - text: She claims the charms once belonged to a shrine farther inland and will trade ore for a handful.
+      - - text: The monkeys scatter when you approach, but defeated leaders sometimes drop the tokens in the sand.
+        - text: Collect enough and the merchant promises a fair pouch of sand ore by sunset.
     description:
       - A curious merchant will trade favors for tokens carried by the beach monkeys.
       - Collect a handful of monkey tokens from defeated monkeys and bring them back.

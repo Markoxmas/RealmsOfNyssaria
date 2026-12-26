@@ -11,4 +11,4 @@ Route: `/book-of-knowledge` (optional `?tab=` and `?entry=`).
 - **Equipment** — Rarity, tier, slot, stats, class/level reqs, **monster drops** (rate) and **quest rewards**.
 - **Items** — Profession and quest items; gather stats when applicable; sources: gather places, monster drops, crafts, quest rewards (all cross-linked).
 - **Professions** — Kind, leveling curve, gather item list or **recipes** (materials, outputs, time, exp).
-- **Quests** — Story paragraphs, objectives with links to monsters/items/professions/recipes, rewards, link to live quest page.
+- **Quests** — Lore story text (when configured), objectives with links to monsters/items/professions/recipes, rewards, link to live quest page.

@@ -13,12 +13,19 @@ Routes: `/quests`, `/quests/:questId`.
 
 ## Quest detail
 
-- User sees **title**, **story/description** text, **assignments**, **rewards** (items and quest EXP).
-- User can navigate **back to the quest list**.
+- User sees **title**, optional **paged lore** (story), then **description** (objectives blurb), **assignments**, and **rewards** (items and quest EXP).
+- When a quest defines **`lore`** in config, the detail view is split into pages:
+  - **Lore pages** — ordered **text** paragraphs and optional **images** per page.
+  - **Objectives page** — same as before: `description` paragraphs, assignments, rewards, and actions (Accept / Complete).
+- A **pager** at the top shows **Back**, **Next**, and **Page X of Y** when there is more than one page.
+- **Available** quests default to **lore page 1** (or the objectives page if there is no lore).
+- **Ongoing** and **completed** quests default to the **objectives page**.
+- On an ongoing or completed quest, **Read story** returns to lore page 1.
+- User can navigate **back to the quest list** from any page.
 
 ## Accept and complete
 
-- On an **available** quest, user can **Accept** to start tracking it (moves to Ongoing).
+- On an **available** quest, user steps through lore (if any), then uses **Next** to reach the objectives page and **Accept** to start tracking (moves to Ongoing).
 - On an **ongoing** quest, user can **Complete** when **all assignments** are satisfied (button disabled until then).
 - Completing applies **rewards** and marks the quest completed.
 
@@ -38,5 +45,5 @@ Routes: `/quests`, `/quests/:questId`.
 
 ## Completed quests
 
-- User can open **completed** quests from the list and read title, description, assignments, and rewards.
+- User can open **completed** quests from the list and read lore (via pager or **Read story**), objectives, assignments, and rewards.
 - User sees **Completed** status on the quest detail page.

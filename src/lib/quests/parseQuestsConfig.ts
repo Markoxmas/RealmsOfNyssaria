@@ -1,5 +1,6 @@
 import { parse } from 'yaml'
 import { isQuestAssignmentType } from '@/lib/quests/isQuestAssignmentType'
+import { parseQuestLore } from '@/lib/quests/parseQuestLore'
 import type { Craft } from '@/types/professions/craft'
 import type { Item } from '@/types/items/item'
 import type { Monster } from '@/types/monsters/monster'
@@ -55,7 +56,7 @@ function isQuestAssignment(value: unknown): value is QuestAssignment {
   )
 }
 
-function isQuest(value: unknown): value is Quest {
+function isQuestBase(value: unknown): value is Omit<Quest, 'lore'> & { lore?: unknown } {
   if (typeof value !== 'object' || value === null) {
     return false
   }
@@ -78,6 +79,25 @@ function isQuest(value: unknown): value is Quest {
     quest.rewards.every(isQuestReward) &&
     isNonNegativeInteger(quest.exp)
   )
+}
+
+function parseQuest(value: unknown): Quest {
+  if (!isQuestBase(value)) {
+    throw new Error('Invalid quest entry in quests config.')
+  }
+
+  const raw = value as Record<string, unknown>
+  const lore = parseQuestLore(raw.lore, String(raw.id))
+
+  return {
+    id: String(raw.id),
+    title: String(raw.title),
+    description: raw.description as string[],
+    lore,
+    assignments: raw.assignments as Quest['assignments'],
+    rewards: raw.rewards as Quest['rewards'],
+    exp: raw.exp as number,
+  }
 }
 
 function validateAssignmentTargets(
@@ -118,16 +138,23 @@ export function parseQuestsConfig(
 ): QuestsConfig {
   const raw = parse(yamlText) as RawQuestsConfig
 
-  if (!Array.isArray(raw.quests) || !raw.quests.every(isQuest)) {
+  if (!Array.isArray(raw.quests)) {
     throw new Error('Quests config "quests" must be an array of quests.')
   }
 
-  const ids = raw.quests.map((quest) => quest.id)
+  let quests: Quest[]
+  try {
+    quests = raw.quests.map(parseQuest)
+  } catch {
+    throw new Error('Quests config "quests" must be an array of quests.')
+  }
+
+  const ids = quests.map((quest) => quest.id)
   if (new Set(ids).size !== ids.length) {
     throw new Error('Quests config quest ids must be unique.')
   }
 
-  for (const quest of raw.quests) {
+  for (const quest of quests) {
     validateAssignmentTargets(quest, options)
 
     if (options.itemsById) {
@@ -140,6 +167,6 @@ export function parseQuestsConfig(
   }
 
   return {
-    quests: raw.quests,
+    quests,
   }
 }
