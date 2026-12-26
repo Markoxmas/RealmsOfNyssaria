@@ -1,6 +1,6 @@
 # 100 — Battle HUD polish
 
-**Commit:** · Sat Dec 26, 2026 · *Polish battle HUD cast bar, effects row, and skill tooltips.*
+**Commit:** `189657e` · Sat Dec 26, 2026 · *Polish battle HUD cast bar, effects row, and skill tooltips.*
 
 ## What was done
 
