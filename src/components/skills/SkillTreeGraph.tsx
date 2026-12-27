@@ -2,6 +2,7 @@ import { SkillTreeConnectors } from '@/components/skills/SkillTreeConnectors'
 import { SkillTreeNodeButton } from '@/components/skills/SkillTreeNodeButton'
 import { defaultSkillsById } from '@/config/default/loaders/skills'
 import { canLearnSkillTreeNode } from '@/lib/skills/canLearnSkillTreeNode'
+import { getSkillTreeNodeDisplaySkillId } from '@/lib/skills/getSkillTreeNodeDisplaySkillId'
 import { getSkillTreeNodeRank } from '@/lib/skills/getSkillTreeNodeRank'
 import { getUnmetSkillTreeRequirementLabels } from '@/lib/skills/getUnmetSkillTreeRequirementLabels'
 import {
@@ -27,7 +28,7 @@ export function SkillTreeGraph({
   const metrics = getSkillTreeGridMetrics(tree)
   const skillNameByNodeId: Record<string, string> = {}
   for (const node of tree.nodes) {
-    const skill = defaultSkillsById[node.skillId]
+    const skill = defaultSkillsById[getSkillTreeNodeDisplaySkillId(node)]
     if (skill) {
       skillNameByNodeId[node.id] = skill.name
     }
@@ -46,7 +47,7 @@ export function SkillTreeGraph({
           heightPx={metrics.heightPx}
         />
         {tree.nodes.map((node) => {
-          const skill = defaultSkillsById[node.skillId]
+          const skill = defaultSkillsById[getSkillTreeNodeDisplaySkillId(node)]
           if (!skill) {
             return null
           }
@@ -76,6 +77,7 @@ export function SkillTreeGraph({
                 learned={learned}
                 available={available}
                 requirementText={requirementText}
+                upgradeDescription={node.type === 'upgrade-skill' ? node.description : undefined}
                 onLearn={() => onLearnNode(node.id)}
               />
             </div>

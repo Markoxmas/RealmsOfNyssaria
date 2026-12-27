@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { parseSkillTreesConfig } from '@/lib/skills/parseSkillTreesConfig'
 
-const knownSkillIds = new Set(['crushing-blow', 'venom-cut', 'arcane-bolt'])
+const knownSkillIds = new Set(['crushing-blow', 'venom-cut', 'arcane-bolt', 'arcane-bolt-ignite'])
 
 const validYaml = `
 skillTrees:
@@ -51,6 +51,43 @@ describe('parseSkillTreesConfig', () => {
     expect(() => parseSkillTreesConfig(yaml, { knownSkillIds })).toThrow(
       'Skill trees config entry at index 0 is invalid.',
     )
+  })
+
+  it('parses an upgrade-skill node that replaces a known skill', () => {
+    const yaml = `
+skillTrees:
+  - id: warrior
+    classId: warrior
+    name: Warrior
+    description: Example tree
+    nodes:
+      - id: warrior-arcane-bolt
+        row: 1
+        column: 1
+        maxRanks: 1
+        type: learn-skill
+        skillId: arcane-bolt
+      - id: warrior-arcane-bolt-ignite
+        row: 2
+        column: 1
+        maxRanks: 1
+        type: upgrade-skill
+        replacesSkillId: arcane-bolt
+        grantsSkillId: arcane-bolt-ignite
+        description: Arcane Bolt has a 50% chance to Ignite the enemy.
+        requires:
+          - nodeId: warrior-arcane-bolt
+            points: 1
+`
+
+    const config = parseSkillTreesConfig(yaml, { knownSkillIds })
+    const upgrade = config.skillTrees[0]?.nodes[1]
+
+    expect(upgrade).toMatchObject({
+      type: 'upgrade-skill',
+      replacesSkillId: 'arcane-bolt',
+      grantsSkillId: 'arcane-bolt-ignite',
+    })
   })
 
   it('throws when two nodes share the same row and column', () => {

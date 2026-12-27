@@ -12,6 +12,7 @@ Route: `/character` (default home).
 - User sees a **HP bar** (current HP vs max HP).
 - User sees an **EXP bar** with **level**, current EXP, and EXP needed for the next level.
 - Each character **level** grants one **skill point**, including level 1. Points are spent on the Skills page skill tree.
+- With **`starterSkillPointsEnabled`** (default `true`), a fresh character starts with **20 skill points** for testing. Level-ups still add one more point.
 
 ## Equipment
 

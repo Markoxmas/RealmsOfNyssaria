@@ -69,6 +69,48 @@ describe('skillsSlice', () => {
     expect(state.skillTreeRanks['warrior-venom-cut']).toBeUndefined()
   })
 
+  it('replaces the equipped base skill when an upgrade node is learned', () => {
+    const withBase = skillsReducer(
+      undefined,
+      skillTreeNodeLearned({
+        nodeId: 'warrior-crushing-blow',
+        characterLevel: 2,
+      }),
+    )
+    const withArcane = skillsReducer(
+      withBase,
+      skillTreeNodeLearned({
+        nodeId: 'warrior-arcane-bolt',
+        characterLevel: 2,
+      }),
+    )
+    const withBlizzard = skillsReducer(
+      withArcane,
+      skillTreeNodeLearned({
+        nodeId: 'warrior-blizzard',
+        characterLevel: 3,
+      }),
+    )
+    const equipped = skillsReducer(
+      withBlizzard,
+      skillLoadoutDropped({
+        drag: { source: 'catalog', skillId: 'arcane-bolt' },
+        target: { kind: 'bar' },
+      }),
+    )
+
+    const state = skillsReducer(
+      equipped,
+      skillTreeNodeLearned({
+        nodeId: 'warrior-arcane-bolt-ignite',
+        characterLevel: 4,
+      }),
+    )
+
+    expect(state.skillTreeRanks['warrior-arcane-bolt-ignite']).toBe(1)
+    expect(state.loadout[0]).toBe('arcane-bolt-ignite')
+  })
+
   it('rejects learning when no skill points remain', () => {
     const learned = skillsReducer(
       undefined,

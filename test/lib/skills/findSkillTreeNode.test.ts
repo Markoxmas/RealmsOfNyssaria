@@ -4,9 +4,9 @@ import { findSkillTreeNode } from '@/lib/skills/findSkillTreeNode'
 
 describe('findSkillTreeNode', () => {
   it('returns the node with the given id', () => {
-    expect(
-      findSkillTreeNode(defaultSkillTreesConfig.skillTrees, 'warrior-crushing-blow')?.skillId,
-    ).toBe('crushing-blow')
+    const node = findSkillTreeNode(defaultSkillTreesConfig.skillTrees, 'warrior-crushing-blow')
+    expect(node?.type).toBe('learn-skill')
+    expect(node?.type === 'learn-skill' ? node.skillId : undefined).toBe('crushing-blow')
   })
 
   it('returns undefined when the node id is unknown', () => {

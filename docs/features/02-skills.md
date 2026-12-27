@@ -13,8 +13,11 @@ Route: `/skills`.
 - The **Skill tree** tab shows the class tree from **`skillTrees.yaml`**. The starter warrior tree includes every skill currently in **`skills.yaml`**.
 - Nodes are skill icons linked by arrows. Unlearned nodes stay dark. A learned node lights up and shows its current rank in the bottom-right corner.
 - Hovering a node that still needs a parent shows **Requires** plus that parent skill name in red.
+- An **upgrade** node uses the same icon as the skill it upgrades. Its tooltip describes the upgrade. Learning it replaces the base skill with the upgraded skill in the known catalog and in any loadout slot that held the base skill.
+- Arcane Bolt starts as a cast with no proc. After Blizzard, the Arcane Bolt upgrade gives it a **50% chance to Ignite**.
 - The character has **one skill point per level**, including level 1. Unspent points are shown on the tree.
-- Clicking an available node spends one point and learns that skill. Locked nodes cannot be clicked.
+- With **`starterSkillPointsEnabled`** (`src/app/starterSkillPointsEnabled.ts`, default `true`), a fresh character starts with **20 skill points**. Level-ups still add one more point. Set the flag to `false` for a normal start.
+- Clicking an available node spends one point and learns that skill or upgrade. Locked nodes cannot be clicked.
 - Leveling up grants another skill point, which can unlock the next skills in the tree.
 
 ## Skills tab

@@ -29,7 +29,7 @@ function createSkillMonster(): BattleCombatant {
 
 describe('simulateBattle skill procs', () => {
   it('can apply a DoT proc when arcane bolt finishes casting', () => {
-    const arcaneBolt = defaultSkillsById['arcane-bolt']
+    const arcaneBolt = defaultSkillsById['arcane-bolt-ignite']
     expect(arcaneBolt?.skillType).toBe('casting-spell')
     if (arcaneBolt?.skillType !== 'casting-spell') {
       return
@@ -38,7 +38,7 @@ describe('simulateBattle skill procs', () => {
 
     const result = simulateBattle({
       character: createTestBattleCharacter({
-        skillLoadout: ['arcane-bolt', null, null, null, null],
+        skillLoadout: ['arcane-bolt-ignite', null, null, null, null],
         lowAtk: 1,
         highAtk: 1,
         critRate: 0,
@@ -53,7 +53,7 @@ describe('simulateBattle skill procs', () => {
       (event) => event.kind === 'dotApply' && event.skillId === 'ignite',
     )
     expect(procDot).toBeDefined()
-    expect(procDot?.triggeredBySkillId).toBe('arcane-bolt')
+    expect(procDot?.triggeredBySkillId).toBe('arcane-bolt-ignite')
     expect(procDot?.attacker).toBe('character')
   })
 

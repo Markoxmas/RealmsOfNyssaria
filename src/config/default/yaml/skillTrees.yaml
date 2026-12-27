@@ -1,6 +1,7 @@
-# Skill trees. First delivery: learn-skill nodes only.
+# Skill trees.
 # row 1 is the top of the tree. column is left-to-right within a row.
 # requires lists parent node ids that must already have the given ranks.
+# learn-skill unlocks skillId. upgrade-skill replaces replacesSkillId with grantsSkillId.
 skillTrees:
   - id: warrior
     classId: warrior
@@ -102,4 +103,16 @@ skillTrees:
         skillId: curse-of-weakness
         requires:
           - nodeId: warrior-ignite
+            points: 1
+
+      - id: warrior-arcane-bolt-ignite
+        row: 4
+        column: 4
+        maxRanks: 1
+        type: upgrade-skill
+        replacesSkillId: arcane-bolt
+        grantsSkillId: arcane-bolt-ignite
+        description: Arcane Bolt has a 50% chance to Ignite the enemy.
+        requires:
+          - nodeId: warrior-blizzard
             points: 1

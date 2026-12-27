@@ -58,6 +58,7 @@ Global shell, not feature gameplay.
 | `router.tsx` | Route definitions |
 | `persistEnabled.ts` | Enable/disable `localStorage` persistence |
 | `devFeaturesEnabled.ts` | Enable/disable dev-only routes (Map Builder) |
+| `starterSkillPointsEnabled.ts` | Dev default of 20 starting skill points |
 
 Entry: `src/main.tsx` → `App.tsx` (router). Main menu labels/routes: `src/lib/mainNavItems.ts`.
 

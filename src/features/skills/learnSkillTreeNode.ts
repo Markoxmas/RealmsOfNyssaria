@@ -1,5 +1,6 @@
 import type { AppThunk } from '@/app/store'
 import { defaultSkillTreesConfig } from '@/config/default/loaders/skillTrees'
+import { getStarterSkillPointBonus } from '@/features/skills/getStarterSkillPointBonus'
 import { skillTreeNodeLearned } from '@/features/skills/skillsSlice'
 import { canLearnSkillTreeNode } from '@/lib/skills/canLearnSkillTreeNode'
 import { findSkillTreeNode } from '@/lib/skills/findSkillTreeNode'
@@ -21,7 +22,8 @@ export function learnSkillTreeNode(nodeId: string): AppThunk {
     }
 
     const ranks = state.skills.skillTreeRanks
-    const unspentPoints = getSkillPointsUnspent(character.level, ranks)
+    const bonusSkillPoints = getStarterSkillPointBonus()
+    const unspentPoints = getSkillPointsUnspent(character.level, ranks, bonusSkillPoints)
     if (!canLearnSkillTreeNode({ node, ranks, unspentPoints })) {
       return
     }
@@ -30,6 +32,7 @@ export function learnSkillTreeNode(nodeId: string): AppThunk {
       skillTreeNodeLearned({
         nodeId,
         characterLevel: character.level,
+        bonusSkillPoints,
       }),
     )
   }

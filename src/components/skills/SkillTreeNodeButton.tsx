@@ -8,6 +8,7 @@ type SkillTreeNodeButtonProps = {
   learned: boolean
   available: boolean
   requirementText?: string
+  upgradeDescription?: string
   onLearn: () => void
 }
 
@@ -17,14 +18,21 @@ export function SkillTreeNodeButton({
   learned,
   available,
   requirementText,
+  upgradeDescription,
   onLearn,
 }: SkillTreeNodeButtonProps) {
   const stateClass = learned
     ? 'border-amber-500/80 bg-stone-900 ring-1 ring-amber-600/50'
     : 'border-stone-700/70 bg-stone-950/70 opacity-45 grayscale'
+  const actionLabel = upgradeDescription ? 'Upgrade' : 'Learn'
 
   return (
-    <SkillHoverTooltip skill={skill} className="inline-flex" requirementText={requirementText}>
+    <SkillHoverTooltip
+      skill={skill}
+      className="inline-flex"
+      requirementText={requirementText}
+      upgradeDescription={upgradeDescription}
+    >
       <div className="relative size-14">
         <button
           type="button"
@@ -32,9 +40,9 @@ export function SkillTreeNodeButton({
           disabled={!available}
           aria-label={
             learned
-              ? `${skill.name} learned`
+              ? `${skill.name} ${upgradeDescription ? 'upgraded' : 'learned'}`
               : available
-                ? `Learn ${skill.name}`
+                ? `${actionLabel} ${skill.name}`
                 : `${skill.name} locked`
           }
           className={`flex size-14 items-center justify-center rounded-sm border transition-colors ${stateClass} ${

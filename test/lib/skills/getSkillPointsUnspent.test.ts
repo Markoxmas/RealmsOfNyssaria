@@ -13,4 +13,8 @@ describe('getSkillPointsUnspent', () => {
   it('never returns a negative unspent count', () => {
     expect(getSkillPointsUnspent(1, { 'warrior-crushing-blow': 1, 'warrior-venom-cut': 1 })).toBe(0)
   })
+
+  it('adds bonus points on top of character level', () => {
+    expect(getSkillPointsUnspent(1, {}, 19)).toBe(20)
+  })
 })

@@ -35,6 +35,16 @@ skills:
     baseDmg: 12
     coefficient: 1.4
     scalingStat: INT
+
+  - id: arcane-bolt-ignite
+    name: Arcane Bolt
+    icon: arcaneBolt
+    skillType: casting-spell
+    cooldown: 0
+    duration: 3000
+    baseDmg: 12
+    coefficient: 1.4
+    scalingStat: INT
     onUseTriggers:
       - chance: 0.5
         skillId: ignite

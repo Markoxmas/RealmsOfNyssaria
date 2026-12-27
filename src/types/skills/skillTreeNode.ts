@@ -1,4 +1,4 @@
 import type { SkillTreeLearnSkillNode } from '@/types/skills/skillTreeLearnSkillNode'
+import type { SkillTreeUpgradeSkillNode } from '@/types/skills/skillTreeUpgradeSkillNode'
 
-/** First delivery only models learn-skill nodes; upgrade and stat nodes come later. */
-export type SkillTreeNode = SkillTreeLearnSkillNode
+export type SkillTreeNode = SkillTreeLearnSkillNode | SkillTreeUpgradeSkillNode

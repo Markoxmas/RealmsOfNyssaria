@@ -8,6 +8,7 @@ import { findSkillTreeNode } from '@/lib/skills/findSkillTreeNode'
 import { getKnownSkillIdsFromSkillTrees } from '@/lib/skills/getKnownSkillIdsFromSkillTrees'
 import { getSkillPointsUnspent } from '@/lib/skills/getSkillPointsUnspent'
 import { getSkillTreeNodeRank } from '@/lib/skills/getSkillTreeNodeRank'
+import { replaceSkillIdInLoadout } from '@/lib/skills/replaceSkillIdInLoadout'
 import type { SkillDragPayload } from '@/types/skills/skillDragPayload'
 import type { SkillLoadout } from '@/types/skills/skillLoadout'
 import type { SkillTreeRanks } from '@/types/skills/skillTreeRanks'
@@ -30,6 +31,7 @@ type SkillLoadoutDropPayload = {
 type SkillTreeNodeLearnedPayload = {
   nodeId: string
   characterLevel: number
+  bonusSkillPoints?: number
 }
 
 const skillsSlice = createSlice({
@@ -67,6 +69,7 @@ const skillsSlice = createSlice({
       const unspentPoints = getSkillPointsUnspent(
         action.payload.characterLevel,
         state.skillTreeRanks,
+        action.payload.bonusSkillPoints ?? 0,
       )
       if (
         !canLearnSkillTreeNode({
@@ -79,6 +82,14 @@ const skillsSlice = createSlice({
       }
 
       state.skillTreeRanks[node.id] = getSkillTreeNodeRank(state.skillTreeRanks, node.id) + 1
+
+      if (node.type === 'upgrade-skill') {
+        state.loadout = replaceSkillIdInLoadout(
+          state.loadout,
+          node.replacesSkillId,
+          node.grantsSkillId,
+        )
+      }
     },
   },
 })

@@ -7,7 +7,11 @@ describe('defaultSkillTreesConfig', () => {
     const tree = defaultSkillTreesConfig.skillTrees.find((entry) => entry.id === 'warrior')
     expect(tree).toBeDefined()
 
-    const treeSkillIds = new Set(tree!.nodes.map((node) => node.skillId))
+    const treeSkillIds = new Set(
+      tree!.nodes.flatMap((node) =>
+        node.type === 'learn-skill' ? [node.skillId] : [node.grantsSkillId],
+      ),
+    )
     for (const skill of defaultSkillsConfig.skills) {
       expect(treeSkillIds.has(skill.id)).toBe(true)
     }

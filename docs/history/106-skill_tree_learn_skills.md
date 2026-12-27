@@ -1,6 +1,6 @@
 # 106 — Skill tree learn skills
 
-**Commit:** · Sun Dec 27, 2026 · *Add a warrior skill tree that unlocks combat skills with level points.*
+**Commit:** `ca0ff06` · Sun Dec 27, 2026 · *Add a warrior skill tree that unlocks combat skills with level points.*
 
 ## What was done
 

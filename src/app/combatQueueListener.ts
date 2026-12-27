@@ -8,7 +8,11 @@ import { equipmentEnchantmentExtracted } from '@/features/inventory/equipmentEnc
 import { equipmentGemExtracted } from '@/features/inventory/equipmentGemExtracted'
 import { equipmentGemInserted } from '@/features/inventory/equipmentGemInserted'
 import { questCompleted } from '@/features/quests/questCompleted'
-import { skillLoadoutCleared, skillLoadoutDropped } from '@/features/skills/skillsSlice'
+import {
+  skillLoadoutCleared,
+  skillLoadoutDropped,
+  skillTreeNodeLearned,
+} from '@/features/skills/skillsSlice'
 import { battleKillsCompleted } from '@/features/tasks/battleKillsCompleted'
 import { flushTaskProgressToNow } from '@/features/tasks/flushTaskProgressToNow'
 import { reconcileCombatTasks } from '@/features/tasks/reconcileCombatTasks'
@@ -27,6 +31,7 @@ combatQueueListener.startListening({
     battleKillsCompleted,
     skillLoadoutDropped,
     skillLoadoutCleared,
+    skillTreeNodeLearned,
   ),
   effect: async (action, listenerApi) => {
     await listenerApi.delay(0)

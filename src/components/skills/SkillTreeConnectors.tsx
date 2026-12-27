@@ -1,8 +1,5 @@
+import { getSkillTreeConnectorPath } from '@/lib/skills/getSkillTreeConnectorPath'
 import { getSkillTreeConnectors } from '@/lib/skills/getSkillTreeConnectors'
-import {
-  getSkillTreeNodeCenter,
-  skillTreeNodeSizePx,
-} from '@/lib/skills/skillTreeLayout'
 import type { SkillTree } from '@/types/skills/skillTree'
 
 type SkillTreeConnectorsProps = {
@@ -35,16 +32,10 @@ export function SkillTreeConnectors({
           return null
         }
 
-        const from = getSkillTreeNodeCenter(fromNode, minColumn)
-        const to = getSkillTreeNodeCenter(toNode, minColumn)
-        const startY = from.y + skillTreeNodeSizePx / 2
-        const endY = to.y - skillTreeNodeSizePx / 2
-        const midY = (startY + endY) / 2
-
         return (
           <path
             key={`${connector.fromNodeId}-${connector.toNodeId}`}
-            d={`M ${from.x} ${startY} L ${from.x} ${midY} L ${to.x} ${midY} L ${to.x} ${endY}`}
+            d={getSkillTreeConnectorPath(fromNode, toNode, minColumn)}
             fill="none"
             stroke="rgb(180 140 70 / 0.75)"
             strokeWidth="2"

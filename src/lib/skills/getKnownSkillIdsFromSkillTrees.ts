@@ -10,9 +10,24 @@ export function getKnownSkillIdsFromSkillTrees(
 
   for (const tree of trees) {
     for (const node of tree.nodes) {
-      if (getSkillTreeNodeRank(ranks, node.id) >= 1) {
+      if (getSkillTreeNodeRank(ranks, node.id) < 1) {
+        continue
+      }
+
+      if (node.type === 'learn-skill') {
         known.add(node.skillId)
       }
+    }
+  }
+
+  for (const tree of trees) {
+    for (const node of tree.nodes) {
+      if (node.type !== 'upgrade-skill' || getSkillTreeNodeRank(ranks, node.id) < 1) {
+        continue
+      }
+
+      known.delete(node.replacesSkillId)
+      known.add(node.grantsSkillId)
     }
   }
 
