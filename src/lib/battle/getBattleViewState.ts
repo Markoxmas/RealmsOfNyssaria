@@ -13,6 +13,7 @@ export function getBattleViewState(
       monsterHp: task.monsterMaxHp,
       characterHp: task.characterHpAtStart,
       characterMaxHp: task.characterTotalHp,
+      characterShield: 0,
       isComplete: false,
       isBetweenBattles: false,
     }
@@ -32,6 +33,7 @@ export function getBattleViewState(
       monsterHp: task.monsterMaxHp,
       characterHp: task.characterHpAtStart,
       characterMaxHp: task.characterTotalHp,
+      characterShield: 0,
       isComplete: false,
       isBetweenBattles: false,
     }
@@ -46,6 +48,7 @@ export function getBattleViewState(
       monsterHp: task.monsterMaxHp,
       characterHp: lastEvent.characterHp,
       characterMaxHp: lastEvent.characterMaxHp,
+      characterShield: lastEvent.characterShield,
       isComplete: false,
       isBetweenBattles: true,
     }
@@ -56,6 +59,7 @@ export function getBattleViewState(
     monsterHp: lastEvent.monsterHp,
     characterHp: lastEvent.characterHp,
     characterMaxHp: lastEvent.characterMaxHp,
+    characterShield: lastEvent.characterShield,
     isComplete,
     isBetweenBattles: false,
   }

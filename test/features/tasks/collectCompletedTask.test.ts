@@ -31,7 +31,7 @@ describe('collectCompletedTask', () => {
         inventory: inventoryReducer,
       },
       preloadedState: {
-        tasks: { items: [gatherTask] },
+        tasks: { items: [gatherTask], combatProfileFingerprint: '' },
       },
     })
 

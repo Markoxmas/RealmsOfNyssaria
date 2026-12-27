@@ -1,4 +1,4 @@
-import type { AppThunk } from '@/app/store'
+import type { AppThunk } from '@/app/appThunk'
 import { getBattleCombatProfileFingerprint } from '@/lib/battle/getBattleCombatProfileFingerprint'
 import { findFirstUnfinishedCombatTaskIndex } from '@/lib/tasks/findFirstUnfinishedCombatTaskIndex'
 import { reconcileCombatTasksAfterCharacterChange } from '@/lib/tasks/reconcileCombatTasksAfterCharacterChange'

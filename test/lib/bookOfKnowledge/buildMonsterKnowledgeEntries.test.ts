@@ -39,11 +39,12 @@ describe('buildMonsterKnowledgeEntries', () => {
           name: 'Ring',
           icon: 'ring',
           type: 'equipment',
-          subtype: 'neck',
+          subtype: 'necklace',
           rarity: 'common',
           tier: 0,
           gemSlots: 0,
           gems: [],
+          bonuses: [],
         },
       },
       mapConfig: {

@@ -1,6 +1,6 @@
 # 105 — Quest lore and story pages
 
-**Commit:** · · *Paged quest lore before objectives; read story on accepted quests.*
+**Commit:** `e8f52bb` · Sat Dec 26, 2026 · *Paged quest lore before objectives; read story on accepted quests.*
 
 ## What was done
 

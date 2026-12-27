@@ -6,7 +6,9 @@ import { createAppTestStore, runAppThunkOnStore } from '../../helpers/createAppT
 describe('queueCraftFromInventory', () => {
   beforeEach(() => {
     vi.spyOn(Date, 'now').mockReturnValue(50_000)
-    vi.spyOn(crypto, 'randomUUID').mockReturnValue('craft-task-1')
+    vi.spyOn(crypto, 'randomUUID').mockReturnValue(
+      'craft-task-1' as ReturnType<Crypto['randomUUID']>,
+    )
   })
 
   it('returns true and queues a craft task when materials and level are sufficient', () => {

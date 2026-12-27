@@ -80,6 +80,10 @@ describe('store when persistEnabled is true', () => {
       ...minimalPersistedState(),
       skills: {
         loadout: ['ignite', 'arcane-bolt', null, null, null],
+        skillTreeRanks: {
+          'warrior-ignite': 1,
+          'warrior-arcane-bolt': 1,
+        },
       },
     }
     storage.set(persistedStateStorageKey, JSON.stringify(persisted))
@@ -101,6 +105,19 @@ describe('store when persistEnabled is true', () => {
     storage.set(persistedStateStorageKey, JSON.stringify(minimalPersistedState()))
 
     const { store: persistedStore } = await import('@/app/store')
+    const { skillTreeNodeLearned } = await import('@/features/skills/skillsSlice')
+    persistedStore.dispatch(
+      skillTreeNodeLearned({
+        nodeId: 'warrior-crushing-blow',
+        characterLevel: 1,
+      }),
+    )
+    persistedStore.dispatch(
+      skillTreeNodeLearned({
+        nodeId: 'warrior-arcane-bolt',
+        characterLevel: 2,
+      }),
+    )
     persistedStore.dispatch(
       skillLoadoutDropped({
         drag: { source: 'catalog', skillId: 'arcane-bolt' },

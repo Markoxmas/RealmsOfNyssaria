@@ -1,4 +1,5 @@
 import type { CraftStack } from '@/types/professions/craftStack'
+import type { TaskActivityLocation } from '@/types/tasks/taskActivityLocation'
 
 export type CraftTask = {
   kind: 'craft'
@@ -20,4 +21,5 @@ export type CraftTask = {
   endsAt: number
   /** How many completed crafts have already granted outputs/exp/materials. */
   grantedAmount: number
+  activityLocation?: TaskActivityLocation
 }

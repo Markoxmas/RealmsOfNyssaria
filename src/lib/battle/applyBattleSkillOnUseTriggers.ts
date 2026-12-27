@@ -9,7 +9,6 @@ import type { BattleActorRuntime } from '@/types/battle/battleActorRuntime'
 import type { BattleAttacker } from '@/types/battle/battleAttacker'
 import type { BattleEvent } from '@/types/battle/battleEvent'
 import type { CastingSpellSkill, PhysicalAttackSkill, Skill } from '@/types/skills/skill'
-import type { SkillOnUseTrigger } from '@/types/skills/skillOnUseTrigger'
 
 type PrimarySkill = CastingSpellSkill | PhysicalAttackSkill
 

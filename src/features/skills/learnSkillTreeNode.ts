@@ -1,0 +1,36 @@
+import type { AppThunk } from '@/app/store'
+import { defaultSkillTreesConfig } from '@/config/default/loaders/skillTrees'
+import { skillTreeNodeLearned } from '@/features/skills/skillsSlice'
+import { canLearnSkillTreeNode } from '@/lib/skills/canLearnSkillTreeNode'
+import { findSkillTreeNode } from '@/lib/skills/findSkillTreeNode'
+import { getSkillPointsUnspent } from '@/lib/skills/getSkillPointsUnspent'
+import { getSkillTreesForClass } from '@/lib/skills/getSkillTreesForClass'
+
+/** Spends one skill point to learn a tree node when prerequisites and points allow. */
+export function learnSkillTreeNode(nodeId: string): AppThunk {
+  return (dispatch, getState) => {
+    const state = getState()
+    const character = state.character.character
+    const classTrees = getSkillTreesForClass(
+      defaultSkillTreesConfig.skillTrees,
+      character.classId,
+    )
+    const node = findSkillTreeNode(classTrees, nodeId)
+    if (!node) {
+      return
+    }
+
+    const ranks = state.skills.skillTreeRanks
+    const unspentPoints = getSkillPointsUnspent(character.level, ranks)
+    if (!canLearnSkillTreeNode({ node, ranks, unspentPoints })) {
+      return
+    }
+
+    dispatch(
+      skillTreeNodeLearned({
+        nodeId,
+        characterLevel: character.level,
+      }),
+    )
+  }
+}

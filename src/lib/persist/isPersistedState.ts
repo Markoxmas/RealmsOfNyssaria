@@ -480,13 +480,33 @@ function isPersistedSkillLoadout(value: unknown): value is SkillLoadout {
   return value.every(isSkillLoadoutEntry)
 }
 
+function isSkillTreeRanks(value: unknown): boolean {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) {
+    return false
+  }
+
+  return Object.entries(value as Record<string, unknown>).every(
+    ([nodeId, rank]) =>
+      nodeId.length > 0 && typeof rank === 'number' && Number.isInteger(rank) && rank >= 0,
+  )
+}
+
 function isSkillsState(value: unknown): value is PersistedState['skills'] {
   if (typeof value !== 'object' || value === null) {
     return false
   }
 
   const skills = value as Record<string, unknown>
-  return isPersistedSkillLoadout(skills.loadout)
+  if (!isPersistedSkillLoadout(skills.loadout)) {
+    return false
+  }
+
+  // Older saves may omit skillTreeRanks; treat missing as empty in loadPersistedState.
+  if (skills.skillTreeRanks !== undefined && !isSkillTreeRanks(skills.skillTreeRanks)) {
+    return false
+  }
+
+  return true
 }
 
 function isBossesState(value: unknown): value is PersistedState['bosses'] {

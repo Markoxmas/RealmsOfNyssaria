@@ -10,7 +10,9 @@ describe('createTaskFromQuestAssignment', () => {
   beforeEach(() => {
     uuidCounter = 0
     vi.spyOn(Date, 'now').mockReturnValue(1000)
-    vi.spyOn(crypto, 'randomUUID').mockImplementation(() => `quest-task-${++uuidCounter}`)
+    vi.spyOn(crypto, 'randomUUID').mockImplementation(
+      () => `quest-task-${++uuidCounter}` as ReturnType<Crypto['randomUUID']>,
+    )
     vi.spyOn(Math, 'random').mockReturnValue(0.5)
   })
 

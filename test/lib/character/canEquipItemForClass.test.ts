@@ -4,16 +4,23 @@ import { canEquipItemForClass } from '@/lib/character/canEquipItemForClass'
 
 describe('canEquipItemForClass', () => {
   it('allows items without a class restriction', () => {
-    const unrestricted = {
-      ...defaultItemsById.helmet,
-      classId: undefined,
+    const helmet = defaultItemsById.helmet
+    expect(helmet?.type).toBe('equipment')
+    if (!helmet || helmet.type !== 'equipment') {
+      return
     }
 
-    expect(canEquipItemForClass(unrestricted, 'mage')).toBe(true)
+    expect(canEquipItemForClass({ ...helmet, classId: undefined }, 'mage')).toBe(true)
   })
 
   it('rejects items for the wrong class', () => {
-    expect(canEquipItemForClass(defaultItemsById.helmet, 'mage')).toBe(false)
-    expect(canEquipItemForClass(defaultItemsById.helmet, 'warrior')).toBe(true)
+    const helmet = defaultItemsById.helmet
+    expect(helmet?.type).toBe('equipment')
+    if (!helmet || helmet.type !== 'equipment') {
+      return
+    }
+
+    expect(canEquipItemForClass(helmet, 'mage')).toBe(false)
+    expect(canEquipItemForClass(helmet, 'warrior')).toBe(true)
   })
 })

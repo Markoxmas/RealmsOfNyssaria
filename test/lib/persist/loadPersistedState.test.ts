@@ -54,12 +54,17 @@ describe('loadPersistedState', () => {
     storage.set(persistedStateStorageKey, JSON.stringify(legacy))
 
     expect(loadPersistedState()?.skills.loadout).toEqual([null, null, null, null, null])
+    expect(loadPersistedState()?.skills.skillTreeRanks).toEqual({})
   })
 
   it('sanitizes a persisted loadout on load', () => {
     const state = minimalPersistedState({
       skills: {
         loadout: ['arcane-bolt', 'arcane-bolt', 'missing-skill', null, 'ignite'],
+        skillTreeRanks: {
+          'warrior-arcane-bolt': 1,
+          'warrior-ignite': 1,
+        },
       },
     })
     storage.set(persistedStateStorageKey, JSON.stringify(state))
@@ -71,6 +76,18 @@ describe('loadPersistedState', () => {
       null,
       'ignite',
     ])
+  })
+
+  it('drops persisted loadout skills that are not learned in the skill tree', () => {
+    const state = minimalPersistedState({
+      skills: {
+        loadout: ['arcane-bolt', null, null, null, null],
+        skillTreeRanks: {},
+      },
+    })
+    storage.set(persistedStateStorageKey, JSON.stringify(state))
+
+    expect(loadPersistedState()?.skills.loadout).toEqual([null, null, null, null, null])
   })
 
   it('returns undefined for invalid JSON', () => {

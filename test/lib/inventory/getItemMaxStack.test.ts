@@ -15,6 +15,7 @@ describe('getItemMaxStack', () => {
       tier: 0,
       gemSlots: 0,
       gems: [],
+      bonuses: [],
     }
 
     expect(getItemMaxStack(helmet)).toBe(1)

@@ -38,6 +38,7 @@ describe('isGatherProfessionItem', () => {
         tier: 0,
         gemSlots: 0,
         gems: [],
+        bonuses: [],
       }),
     ).toBe(false)
   })

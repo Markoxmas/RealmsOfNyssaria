@@ -1,0 +1,35 @@
+import { combineReducers, createSlice } from '@reduxjs/toolkit'
+import mapBuilderReducer from '@/dev/features/mapBuilder/mapBuilderSlice'
+import bossesReducer from '@/features/bosses/bossesSlice'
+import characterReducer from '@/features/character/characterSlice'
+import inventoryReducer from '@/features/inventory/inventorySlice'
+import mapReducer from '@/features/map/mapSlice'
+import professionsReducer from '@/features/professions/professionsSlice'
+import questsReducer from '@/features/quests/questsSlice'
+import shopsReducer from '@/features/shops/shopsSlice'
+import skillsReducer from '@/features/skills/skillsSlice'
+import tasksReducer from '@/features/tasks/tasksSlice'
+import upgradeReducer from '@/features/upgrade/upgradeSlice'
+
+const appSlice = createSlice({
+  name: 'app',
+  initialState: {},
+  reducers: {},
+})
+
+export const rootReducer = combineReducers({
+  app: appSlice.reducer,
+  bosses: bossesReducer,
+  character: characterReducer,
+  inventory: inventoryReducer,
+  map: mapReducer,
+  mapBuilder: mapBuilderReducer,
+  professions: professionsReducer,
+  quests: questsReducer,
+  shops: shopsReducer,
+  skills: skillsReducer,
+  tasks: tasksReducer,
+  upgrade: upgradeReducer,
+})
+
+export type RootState = ReturnType<typeof rootReducer>

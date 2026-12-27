@@ -13,7 +13,7 @@ Persistence is **opt-in** via `persistEnabled` in `src/app/persistEnabled.ts`. W
 | `quests` | Yes | Per-quest status and kill/collect progress |
 | `bosses` | Yes | Respawn / availability timestamps |
 | `shops` | Yes | Rolled stock + `lastRefreshedOn` per shop instance |
-| `skills` | Yes | Five-slot combat loadout (sanitized on load) |
+| `skills` | Yes | Five-slot combat loadout and skill-tree ranks (sanitized on load) |
 | **`character`** | **No** | Level, EXP, stats, **worn equipment** (runtime clones), combat HP/shield, **`mapLocation`** |
 | **`inventory`** | **No** | Slots, stacks, **gold**, runtime item copies (gems, enchantments on gear) |
 | **`professions`** | **No** | Per-profession level / EXP (`progressById`) |
@@ -86,7 +86,7 @@ On load, merge with professions defined in config (add missing ids at level 1, d
 
 When these ship, add them to the same save snapshot (or nested under `character` / `skills`):
 
-- **Skill trees** (plan 002) — unspent points, spent nodes per tree, unlocked skills catalog vs loadout.
+- **Skill trees** (plan 002) — learn-skill ranks already persist with `skills`; later upgrade/stat nodes should follow the same snapshot.
 - **Combat resources** (plan 006) — if stored on character, persist with character slice.
 - **Book of Knowledge unlocks** — if gating is added later.
 
@@ -95,7 +95,7 @@ When these ship, add them to the same save snapshot (or nested under `character`
 - [architecture.md](../architecture.md) — `src/lib/persist/`, feature slices
 - [01-character.md](../features/01-character.md), [05-inventory.md](../features/05-inventory.md), [06-professions.md](../features/06-professions.md) — player-visible state
 - [03-tasks.md](../features/03-tasks.md) — queue + reconcile when combat profile changes
-- [02-skills.md](../features/02-skills.md) — loadout already persisted
+- [02-skills.md](../features/02-skills.md) — loadout and skill-tree ranks already persisted
 - History: `016` (first persist), `066` (persist tests), `102` (skill loadout)
 
 ## Suggested implementation order

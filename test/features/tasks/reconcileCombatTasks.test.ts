@@ -26,6 +26,7 @@ function makeStore(task: BattleTask) {
       },
       inventory: {
         slots: [],
+        gold: 0,
       },
     },
   })
@@ -58,7 +59,7 @@ describe('reconcileCombatTasks', () => {
     const store = makeStore(task)
     const eventsBefore = store.getState().tasks.items[0]
 
-    store.dispatch(reconcileCombatTasks({ nowMs: 1_000 }))
+    store.dispatch(reconcileCombatTasks({ nowMs: 1_000 }) as never)
 
     const { tasks } = store.getState()
     expect(tasks.combatProfileFingerprint).not.toBe('')

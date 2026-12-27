@@ -104,7 +104,9 @@ describe('applyTaskCancellationToQueue', () => {
       },
     ]
 
-    vi.spyOn(crypto, 'randomUUID').mockReturnValue('new-travel-id')
+    vi.spyOn(crypto, 'randomUUID').mockReturnValue(
+      'new-travel-id' as ReturnType<Crypto['randomUUID']>,
+    )
 
     const nowMs = msPerSquare * 5
     const result = applyTaskCancellationToQueue({

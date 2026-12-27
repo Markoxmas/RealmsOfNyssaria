@@ -13,6 +13,7 @@ function makeEquipment(gems: string[]): EquipmentItem {
     tier: 0,
     gemSlots: 3,
     gems,
+    bonuses: [],
   }
 }
 

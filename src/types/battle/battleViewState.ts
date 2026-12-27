@@ -3,6 +3,7 @@ export type BattleViewState = {
   monsterHp: number
   characterHp: number
   characterMaxHp: number
+  characterShield: number
   isComplete: boolean
   isBetweenBattles: boolean
 }

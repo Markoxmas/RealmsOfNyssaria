@@ -17,11 +17,12 @@ const itemsById = {
     name: 'Ring',
     icon: 'ring',
     type: 'equipment' as const,
-    subtype: 'neck' as const,
+    subtype: 'necklace' as const,
     rarity: 'uncommon' as const,
     tier: 0,
     gemSlots: 0,
     gems: [],
+    bonuses: [],
   },
 }
 

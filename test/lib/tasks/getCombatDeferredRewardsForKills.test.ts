@@ -9,6 +9,7 @@ function makeBattleTask(): BattleTask {
     monsterId: 'monkey',
     monsterName: 'Monkey',
     amount: 2,
+    monsterMaxHp: 50,
     expPerKill: 5,
     grantedKills: 1,
     characterName: 'Hero',

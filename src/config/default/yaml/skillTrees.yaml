@@ -1,0 +1,105 @@
+# Skill trees. First delivery: learn-skill nodes only.
+# row 1 is the top of the tree. column is left-to-right within a row.
+# requires lists parent node ids that must already have the given ranks.
+skillTrees:
+  - id: warrior
+    classId: warrior
+    name: Warrior
+    description: Spend skill points to unlock combat skills. Child skills need their parent unlocked first.
+    nodes:
+      - id: warrior-crushing-blow
+        row: 1
+        column: 2
+        maxRanks: 1
+        type: learn-skill
+        skillId: crushing-blow
+
+      - id: warrior-venom-cut
+        row: 2
+        column: 1
+        maxRanks: 1
+        type: learn-skill
+        skillId: venom-cut
+        requires:
+          - nodeId: warrior-crushing-blow
+            points: 1
+
+      - id: warrior-arcane-bolt
+        row: 2
+        column: 3
+        maxRanks: 1
+        type: learn-skill
+        skillId: arcane-bolt
+        requires:
+          - nodeId: warrior-crushing-blow
+            points: 1
+
+      - id: warrior-rend
+        row: 3
+        column: 1
+        maxRanks: 1
+        type: learn-skill
+        skillId: rend
+        requires:
+          - nodeId: warrior-venom-cut
+            points: 1
+
+      - id: warrior-whirlwind-channel
+        row: 3
+        column: 2
+        maxRanks: 1
+        type: learn-skill
+        skillId: whirlwind-channel
+        requires:
+          - nodeId: warrior-venom-cut
+            points: 1
+
+      - id: warrior-ignite
+        row: 3
+        column: 3
+        maxRanks: 1
+        type: learn-skill
+        skillId: ignite
+        requires:
+          - nodeId: warrior-arcane-bolt
+            points: 1
+
+      - id: warrior-blizzard
+        row: 3
+        column: 4
+        maxRanks: 1
+        type: learn-skill
+        skillId: blizzard
+        requires:
+          - nodeId: warrior-arcane-bolt
+            points: 1
+
+      - id: warrior-battle-shout
+        row: 4
+        column: 1
+        maxRanks: 1
+        type: learn-skill
+        skillId: battle-shout
+        requires:
+          - nodeId: warrior-rend
+            points: 1
+
+      - id: warrior-marksmans-focus
+        row: 4
+        column: 2
+        maxRanks: 1
+        type: learn-skill
+        skillId: marksmans-focus
+        requires:
+          - nodeId: warrior-whirlwind-channel
+            points: 1
+
+      - id: warrior-curse-of-weakness
+        row: 4
+        column: 3
+        maxRanks: 1
+        type: learn-skill
+        skillId: curse-of-weakness
+        requires:
+          - nodeId: warrior-ignite
+            points: 1

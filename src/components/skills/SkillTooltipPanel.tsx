@@ -8,9 +8,10 @@ import type { Skill } from '@/types/skills/skill'
 
 type SkillTooltipPanelProps = {
   skill: Skill
+  requirementText?: string
 }
 
-export function SkillTooltipPanel({ skill }: SkillTooltipPanelProps) {
+export function SkillTooltipPanel({ skill, requirementText }: SkillTooltipPanelProps) {
   const procLines = formatSkillOnUseTriggerLines(skill, defaultSkillsById)
 
   return (
@@ -57,6 +58,8 @@ export function SkillTooltipPanel({ skill }: SkillTooltipPanelProps) {
           ))}
         </ul>
       ) : null}
+
+      {requirementText ? <p className="text-sm text-red-400">{requirementText}</p> : null}
     </div>
   )
 }

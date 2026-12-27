@@ -1,4 +1,6 @@
 import { createListenerMiddleware, isAnyOf } from '@reduxjs/toolkit'
+import type { AppDispatch } from '@/app/appThunk'
+import type { RootState } from '@/app/rootReducer'
 import { equipmentEquipped } from '@/features/character/equipmentEquipped'
 import { equipmentUnequipped } from '@/features/character/equipmentUnequipped'
 import { equipmentEnchanted } from '@/features/inventory/equipmentEnchanted'
@@ -11,7 +13,7 @@ import { battleKillsCompleted } from '@/features/tasks/battleKillsCompleted'
 import { flushTaskProgressToNow } from '@/features/tasks/flushTaskProgressToNow'
 import { reconcileCombatTasks } from '@/features/tasks/reconcileCombatTasks'
 
-export const combatQueueListener = createListenerMiddleware()
+export const combatQueueListener = createListenerMiddleware<RootState, AppDispatch>()
 
 combatQueueListener.startListening({
   matcher: isAnyOf(

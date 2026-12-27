@@ -5,16 +5,30 @@ Route: `/skills`.
 ## Overview
 
 - User can open **Skills** from the main menu (sidebar and bottom nav).
-- The page shows a **five-slot loadout** at the top and an **icon grid** of every skill from **`skills.yaml`**.
+- The page has two tabs: **Skill tree** and **Skills**.
 - Hovering a skill icon shows a **tooltip** with type, timing, damage scaling, ticks, buff stats, and any **on-use proc** lines (chance to apply another skill).
+
+## Skill tree
+
+- The **Skill tree** tab shows the class tree from **`skillTrees.yaml`**. The starter warrior tree includes every skill currently in **`skills.yaml`**.
+- Nodes are skill icons linked by arrows. Unlearned nodes stay dark. A learned node lights up and shows its current rank in the bottom-right corner.
+- Hovering a node that still needs a parent shows **Requires** plus that parent skill name in red.
+- The character has **one skill point per level**, including level 1. Unspent points are shown on the tree.
+- Clicking an available node spends one point and learns that skill. Locked nodes cannot be clicked.
+- Leveling up grants another skill point, which can unlock the next skills in the tree.
+
+## Skills tab
+
+- The **Skills** tab shows the **five-slot loadout** and an icon grid of **learned** skills only.
+- Skills that have not been unlocked in the tree do not appear in the catalog and cannot be placed in the loadout.
 
 ## Loadout
 
-- User can **drag** a skill from the catalog into the loadout bar or onto a specific slot.
+- User can **drag** a learned skill from the catalog into the loadout bar or onto a specific slot.
 - New skills from the catalog fill the **leftmost empty slot** when dropped on the bar.
 - A skill appears only **once** in the loadout; placing it again moves it to the new slot.
 - User can **drag between slots** to reorder: dropping on an empty slot moves the skill; dropping on a filled slot **swaps** the two skills.
-- Loadout choices live in Redux and are **saved to `localStorage`** with map, tasks, quests, and other slices when **`persistEnabled`** is `true` in `src/app/persistEnabled.ts`. Unknown or removed skill ids are dropped on load; duplicates keep the first slot only.
+- Loadout choices and skill-tree ranks live in Redux and are **saved to `localStorage`** with map, tasks, quests, and other slices when **`persistEnabled`** is `true` in `src/app/persistEnabled.ts`. Unknown or unlearned skill ids are dropped on load; duplicates keep the first slot only.
 
 ## Combat
 

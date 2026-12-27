@@ -14,6 +14,7 @@ type SkillHoverTooltipProps = {
   skill: Skill
   children: ReactNode
   className?: string
+  requirementText?: string
 }
 
 type TooltipState = {
@@ -21,7 +22,12 @@ type TooltipState = {
   cursorY: number
 }
 
-export function SkillHoverTooltip({ skill, children, className }: SkillHoverTooltipProps) {
+export function SkillHoverTooltip({
+  skill,
+  children,
+  className,
+  requirementText,
+}: SkillHoverTooltipProps) {
   const [tooltip, setTooltip] = useState<TooltipState | null>(null)
   const [position, setPosition] = useState({ left: 0, top: 0 })
   const tooltipRef = useRef<HTMLDivElement>(null)
@@ -75,7 +81,7 @@ export function SkillHoverTooltip({ skill, children, className }: SkillHoverTool
               className="pointer-events-none fixed z-[100] w-56 rounded-sm border border-amber-800/50 bg-stone-950/95 px-3 py-2 shadow-lg"
               style={{ left: position.left, top: position.top }}
             >
-              <SkillTooltipPanel skill={skill} />
+              <SkillTooltipPanel skill={skill} requirementText={requirementText} />
             </div>,
             document.body,
           )

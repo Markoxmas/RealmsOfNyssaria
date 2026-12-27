@@ -1,6 +1,6 @@
 # 002 — Skill trees (talent-style)
 
-**Status:** Not implemented
+**Status:** Partially implemented — learn-skill nodes, skill points per level, and the Skills page Skill tree / Skills tabs. Upgrade nodes, stat-bonus nodes, subclasses, and respec are still open.
 
 ## Problem (today)
 

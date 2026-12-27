@@ -11,7 +11,7 @@ export function minimalPersistedState(
     quests: { byId: {} },
     bosses: { availableAtById: {} },
     shops: { byInstanceId: {} },
-    skills: { loadout: createEmptySkillLoadout() },
+    skills: { loadout: createEmptySkillLoadout(), skillTreeRanks: {} },
     ...overrides,
   }
 }

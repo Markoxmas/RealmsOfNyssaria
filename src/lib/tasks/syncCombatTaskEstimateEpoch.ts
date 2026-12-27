@@ -38,11 +38,34 @@ export function syncCombatTaskEstimateEpoch(args: {
   const startedAtForSim = inProgress ? args.nowMs : args.task.startedAt
 
   if (args.task.kind === 'dungeon') {
-    syncDungeonEstimate(args, defeated, inProgress, epochStartedAt, startedAtForSim)
+    syncDungeonEstimate(
+      {
+        task: args.task,
+        character: args.character,
+        skillLoadout: args.skillLoadout,
+        nowMs: args.nowMs,
+      },
+      defeated,
+      inProgress,
+      epochStartedAt,
+      startedAtForSim,
+    )
     return
   }
 
-  syncBattleEstimate(args, defeated, inProgress, epochStartedAt, startedAtForSim)
+  syncBattleEstimate(
+    {
+      task: args.task,
+      character: args.character,
+      skillLoadout: args.skillLoadout,
+      nowMs: args.nowMs,
+      collectCollectedAmount: args.collectCollectedAmount,
+    },
+    defeated,
+    inProgress,
+    epochStartedAt,
+    startedAtForSim,
+  )
 }
 
 function syncBattleEstimate(

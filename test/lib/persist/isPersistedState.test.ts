@@ -29,6 +29,15 @@ describe('isPersistedState', () => {
     expect(isPersistedState(withoutSkills)).toBe(true)
   })
 
+  it('returns true when skill tree ranks are omitted for older saves', () => {
+    expect(
+      isPersistedState({
+        ...minimalPersistedState(),
+        skills: { loadout: [null, null, null, null, null] },
+      }),
+    ).toBe(true)
+  })
+
   it('returns false when skills loadout has an invalid entry', () => {
     expect(
       isPersistedState({

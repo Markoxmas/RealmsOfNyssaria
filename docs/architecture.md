@@ -72,6 +72,7 @@ default/
     crafting.yaml
     monsters.yaml
     skills.yaml
+    skillTrees.yaml
     shops.yaml
     dungeons.yaml
     professions.yaml
@@ -85,6 +86,7 @@ default/
     items.ts            # merges items/*.yaml
     monsters.ts
     skills.ts
+    skillTrees.ts
     shops.ts
     dungeons.ts
     professions.ts
@@ -110,7 +112,7 @@ Redux slices and closely related orchestration (one domain per folder).
 | `upgrade/` | Equipment chosen on the Upgrade screen (socketing/enchanting flow) |
 | `professions/` | Profession XP; craft queue helpers |
 | `quests/` | Accept, progress, complete |
-| `skills/` | Five-slot combat skill loadout (drag from catalog) |
+| `skills/` | Five-slot combat skill loadout and skill-tree ranks |
 | `shops/` | Merchant stock, last refresh date, and bought slots per map place |
 | `bosses/` | Boss defeat and respawn timers |
 
@@ -126,6 +128,7 @@ Domain-grouped pure functions (mirror subfolders under `src/types/`).
 | `inventory/` | Add/remove items, stack rules; `items/instantiateItemFromTemplate` clones config into runtime slot objects |
 | `map/` | Parse map YAML, grid navigation |
 | `shops/` | Parse shop YAML, roll slot stock, decide refresh dates, look up slot gold cost |
+| `skills/` | Parse skills and skill trees, loadout drops, known-skill unlocks, tree layout |
 | `monsters/`, `dungeons/`, `quests/`, `professions/`, `items/`, `currency/` | Config parsing and domain rules |
 | `persist/` | Load/save/validate persisted snapshot |
 
@@ -150,6 +153,7 @@ pages/
   professions/ProfessionsPage.tsx
   quests/QuestsPage.tsx
   quests/QuestPage.tsx
+  skills/SkillsPage.tsx
 ```
 
 ## `src/components/`
@@ -169,6 +173,7 @@ Presentational UI by gameplay domain. Shared chrome at `components/` root: `AppS
 | `bosses/`, `dungeons/` | Boss/dungeon task forms |
 | `bookOfKnowledge/` | Book tabs, map region guide panels |
 | `items/` | Tooltips, tier badges, loot cells |
+| `skills/` | Skill tree graph, learned catalog, loadout bar, tooltips |
 | `upgrade/` | Upgrade screen equipment slot and picker modal |
 
 ## `src/dev/`
@@ -180,7 +185,7 @@ Developer-only tools (same internal layout: `components/`, `features/`, `pages/`
 Matches `mainNavItems` routes:
 
 1. **Character** — attributes, combat stats, HP/EXP, equipment  
-2. **Skills** — combat abilities and loadouts (placeholder page; `/skills`)  
+2. **Skills** — skill tree unlocks, learned catalog, and five-slot loadout (`/skills`)  
 3. **Tasks** — action queue and offline catch-up via timestamps  
 4. **Map** — multi-part world; places open task selection  
 5. **Inventory** — items and gold  

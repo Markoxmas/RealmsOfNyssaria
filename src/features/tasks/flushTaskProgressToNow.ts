@@ -1,4 +1,4 @@
-import type { AppThunk } from '@/app/store'
+import type { AppThunk } from '@/app/appThunk'
 import { bossDefeated } from '@/features/bosses/bossDefeated'
 import { characterMapLocationUpdated } from '@/features/character/characterMapLocationUpdated'
 import { characterCombatSynced } from '@/features/character/characterCombatSynced'

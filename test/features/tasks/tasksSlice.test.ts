@@ -24,13 +24,18 @@ import { createTestBattleCharacter } from '../../helpers/createTestBattleCharact
 
 const testCharacter = createInitialCharacter()
 
-const emptyTasksState = { items: [] as ReturnType<typeof selectTasks> }
+const emptyTasksState = {
+  items: [] as ReturnType<typeof selectTasks>,
+  combatProfileFingerprint: '',
+}
 
 let uuidCounter = 0
 
 beforeEach(() => {
   uuidCounter = 0
-  vi.spyOn(crypto, 'randomUUID').mockImplementation(() => `task-id-${++uuidCounter}`)
+  vi.spyOn(crypto, 'randomUUID').mockImplementation(
+    () => `task-id-${++uuidCounter}` as ReturnType<Crypto['randomUUID']>,
+  )
   vi.spyOn(Math, 'random').mockReturnValue(0.5)
 })
 
@@ -160,7 +165,7 @@ describe('tasksReducer', () => {
               monsterExp: monkey.exp,
               lowGold: monkey.lowGold,
               highGold: monkey.highGold,
-              itemDrops: monkey.drops,
+              itemDrops: monkey.drops ?? [],
             },
           ],
         }),
@@ -212,7 +217,7 @@ describe('tasksReducer', () => {
               monsterExp: monkey.exp,
               lowGold: monkey.lowGold,
               highGold: monkey.highGold,
-              itemDrops: monkey.drops,
+              itemDrops: monkey.drops ?? [],
             },
           ],
         }),
@@ -289,7 +294,7 @@ describe('tasksReducer', () => {
           monsterExp: dragon.exp,
           lowGold: dragon.lowGold,
           highGold: dragon.highGold,
-          itemDrops: dragon.drops,
+          itemDrops: dragon.drops ?? [],
           respawnSeconds: dragon.respawn ?? 30,
           queuedAt: 0,
         }),
@@ -322,7 +327,7 @@ describe('tasksReducer', () => {
         monsterExp: dragon.exp,
         lowGold: dragon.lowGold,
         highGold: dragon.highGold,
-        itemDrops: dragon.drops,
+        itemDrops: dragon.drops ?? [],
         respawnSeconds: 30,
         queuedAt: 0,
       }
@@ -393,7 +398,7 @@ describe('tasksReducer', () => {
               monsterExp: monkey.exp,
               lowGold: monkey.lowGold,
               highGold: monkey.highGold,
-              itemDrops: monkey.drops,
+              itemDrops: monkey.drops ?? [],
             },
           ],
         }),
@@ -878,7 +883,7 @@ describe('tasksReducer', () => {
               monsterExp: monkey.exp,
               lowGold: monkey.lowGold,
               highGold: monkey.highGold,
-              itemDrops: monkey.drops,
+              itemDrops: monkey.drops ?? [],
             },
           ],
         }),
@@ -955,7 +960,7 @@ describe('tasksReducer', () => {
           monsterExp: dragon.exp,
           lowGold: dragon.lowGold,
           highGold: dragon.highGold,
-          itemDrops: dragon.drops,
+          itemDrops: dragon.drops ?? [],
           respawnSeconds: 30,
           queuedAt: 0,
         }),
@@ -1084,7 +1089,7 @@ describe('tasksReducer', () => {
               monsterExp: monkey.exp,
               lowGold: monkey.lowGold,
               highGold: monkey.highGold,
-              itemDrops: monkey.drops,
+              itemDrops: monkey.drops ?? [],
             },
           ],
         }),
