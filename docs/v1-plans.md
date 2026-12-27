@@ -17,6 +17,7 @@ The game is driven by a shared **engine** that accepts a **world config**. Rules
 - Each action takes time to complete.
 - The game continues while you are away; on return, progress is applied from saved state and elapsed time.
 - State lives primarily in `localStorage`.
+- **Goal-based queueing** (stop when you have enough of an item, reach a level, hit a gold target, or complete a travel-and-shop buy) is planned in [plans/008-goal-based-queue-tasks.md](plans/008-goal-based-queue-tasks.md); today most tasks use a fixed kill or gather count (quest battles already support collect-until for quest items).
 
 ## Map
 
@@ -32,7 +33,7 @@ The game is driven by a shared **engine** that accepts a **world config**. Rules
 - **Classes** for v1: **warrior**, **mage**, **ranger**.
 - **Combat skills** (class-appropriate): defined in config with **cooldowns**; **instant**, **cast**, and **channeled** skills; **buffs** and **debuffs** on character and monsters. Unattended fights use loadout **slot priority** so queued battles match playback. Casting spells, physical attacks, DoTs, channeling spells, and buffs are in combat now.
 - **Gear** can be equipped; gemming and upgrading are part of the gear progression direction for v1.
-- **Inventory** holds items, materials, quest items, and unequipped gear.
+- **Inventory** holds items, materials, quest items, and unequipped gear. **Category tabs** (equipment, materials, upgrade, quest, consumables) are planned in [plans/010-inventory-categories-and-tabs.md](plans/010-inventory-categories-and-tabs.md); today `/inventory` lists all slot types together with page navigation only.
 
 ## Battle
 
@@ -49,7 +50,7 @@ Combat is resolved by the engine into a calculated sequence of events, then opti
 - Skills are **data-driven** (YAML), shared by classes and eventually monsters.
 - Effects include damage, healing, shields, and applying timed **buffs/debuffs** (stat changes, DoT, control—exact set TBD).
 - **Cooldowns** and cast/channel **time** affect when the next action can occur and how long fights take.
-- **Today:** fights resolve **casting spells**, **physical attacks**, **DoTs**, **channeling spells**, and **buffs** from the five-slot loadout (and monster skill lists). **Loadout** persists when saves are enabled; **casting spells** and **physical attacks** support **on-use proc** triggers (`onUseTriggers` in YAML). Per-class **resource costs** (mana, rage, etc.) are planned in [plans/006-class-combat-resources.md](plans/006-class-combat-resources.md). **Skill trees** currently unlock learn-skill nodes, one Arcane Bolt upgrade, and a Critical Power stat-bonus node from [`skillTrees.yaml`](../src/config/default/yaml/skillTrees.yaml); further upgrades, subclasses, and respec remain in [plans/002-skill-trees.md](plans/002-skill-trees.md).
+- **Today:** fights resolve **casting spells**, **physical attacks**, **DoTs**, **channeling spells**, and **buffs** from the five-slot loadout (and monster skill lists). **Loadout** persists when saves are enabled; **casting spells** and **physical attacks** support **on-use proc** triggers (`onUseTriggers` in YAML). Per-class **resource costs** (mana, rage, etc.) are planned in [plans/006-class-combat-resources.md](plans/006-class-combat-resources.md). **Food / potion battle slots**, auto-use at HP and resource thresholds, and **death / resurrection** are in [plans/009-combat-consumables-and-death.md](plans/009-combat-consumables-and-death.md) (after 006). **Skill trees** (learn / upgrade / stat-bonus nodes, skill points, Skills page) are in [`skillTrees.yaml`](../src/config/default/yaml/skillTrees.yaml); **subclasses and multiple trees per class** are in [plans/002-skill-trees.md](plans/002-skill-trees.md); **config-owned classes** are in [plans/007-config-driven-classes-and-subclasses.md](plans/007-config-driven-classes-and-subclasses.md).
 
 ### Resolution and playback
 

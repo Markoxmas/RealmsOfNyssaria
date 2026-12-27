@@ -1,165 +1,96 @@
-# 002 — Skill trees (talent-style)
+# 002 — Skill tree subclasses (multiple trees per class)
 
-**Status:** Partially implemented — learn-skill nodes, one upgrade-skill node (Arcane Bolt → Ignite proc), one stat-bonus node (Critical Power: 5 ranks of crit rate and crit damage), skill points per level, and the Skills page Skill tree / Skills tabs. Further upgrades, subclasses, and respec are still open.
+**Status:** Not implemented — core talent trees (YAML nodes, skill points, learn / upgrade / stat-bonus, Skills page, combat recalc) are shipped; **subclasses and multiple trees per class** are not.
 
 ## Problem (today)
 
-- Players have a **five-slot combat loadout** and a full **skill catalog** on `/skills`, but no **progression** that gates or improves skills over levels.
-- **Class** exists on the character (`classId`, e.g. warrior) but there is no **subclass**, no **talent points**, and no graph of unlocks.
-- All configured skills are visible in the catalog regardless of level or choices; upgrades are not modeled (each “rank” would be a separate skill id in YAML — not wired to trees).
+- `skillTrees.yaml` can list many trees, but each tree only has **`classId`**. There is no **`subclassId`** on trees or on the character.
+- `getSkillTreesForClass` returns **every tree** for the player’s class. There is no way to model Arms vs Fury (or similar) as separate graphs with separate fantasy.
+- The Skills page shows **one combined view** for the class; it cannot switch between subclass trees or reflect a player’s chosen spec.
 
 ## Direction (target)
 
-Add **WoW-style talent trees**: earn **skill points** on level-up, spend them on **nodes** in a directed graph (start at the top, prerequisites toward the bottom). Multiple **trees per class** (e.g. one tree per subclass or spec). UI lives on the **Skills** page under a **Skill tree** tab alongside the existing **Loadout** tab (catalog + slot bar).
+Add **subclasses** so a **class** can own **multiple skill trees** (typically one tree per subclass). Players have a **subclass** (or active spec) that determines **which tree(s)** they use on the Skill tree tab, while reusing the existing node types, spend rules, and combat integration.
 
-### Skill points
+### Data model
 
-- Character gains **+1 skill point** per level (or a configurable curve — **to be decided**) starting from level 2 or first delivery rule in config.
-- **Unspent** points are stored on the character (persisted save).
-- **Spent** points are tracked per node (rank count).
-- **Respec** (reset tree for a gold cost or free in dev) — **to be decided**.
+- Extend **`SkillTree`** config and parser with optional or required **`subclassId`** (string id, unique within `classId`).
+- Extend **character** state with **`subclassId`** (or equivalent “active spec” id). Persist with other character fields when saves are on.
+- **Tree lookup:** resolve visible trees from `classId` + `subclassId` (and/or “all trees for this subclass” if one subclass ever maps to more than one tree — **to be decided**).
+- **Spent ranks** stay in global **`skillTreeRanks`** by node id; validate that spent nodes belong to trees the character is allowed to use (or grandfather points when switching spec — **to be decided**).
 
-### Node types (three kinds)
-
-| Type | YAML intent | Runtime effect |
-| --- | --- | --- |
-| **learn-skill** | `skillId` — must exist in `skills.yaml` | Skill becomes **available** for the loadout / combat (hidden from catalog until learned, or shown locked — **to be decided**). Typically **1 rank max**. |
-| **upgrade-skill** | `replacesSkillId` + `grantsSkillId` | Spending the node **swaps** access: remove the old skill id from the player’s known set and add the upgraded skill id (both are separate rows in `skills.yaml`). Loadout auto-replaces slot if the old id was equipped — **to be decided**. |
-| **stat-bonus** | `statBonuses[]` (same shape as equipment bonuses or a dedicated list) | **Permanent** character stat increases. **Multiple ranks** allowed: `maxRanks` > 1, each rank adds the same or scaled bonus. |
-
-Nodes that do **not** grant a new skill id are the ones players can **invest multiple points** into (usually stat-bonus nodes with `maxRanks` > 1).
-
-### Graph layout and prerequisites
-
-- Trees are **DAGs** (no cycles). Player starts at **tier 1 / root** nodes (no prerequisites).
-- To unlock a node, requirements must all be met:
-  - **Parent links** — one or more **required node ids** with minimum **points spent** in each (usually 1).
-  - **Tree points** — optional “≥ N points spent in this tree” before deeper tiers (**to be decided**).
-- **Position** for UI: each node has **`row`** (tier, 1 = top) and **`column`** (sibling order) so the Skills page can draw columns and connector lines top → bottom.
-
-Illustrative node (conceptual):
-
-```yaml
-nodes:
-  - id: warrior-arms-2-crushing-mastery
-    row: 2
-    column: 1
-    maxRanks: 3
-    type: stat-bonus
-    requires:
-      - nodeId: warrior-arms-1-base
-        points: 1
-    statBonuses:
-      - stat: atk
-        value: 2
-```
-
-```yaml
-  - id: warrior-arms-3-mortal-strike
-    row: 3
-    column: 2
-    maxRanks: 1
-    type: learn-skill
-    requires:
-      - nodeId: warrior-arms-2-crushing-mastery
-        points: 1
-    skillId: mortal-strike
-```
-
-```yaml
-  - id: warrior-arms-4-improved-mortal-strike
-    row: 4
-    column: 2
-    maxRanks: 1
-    type: upgrade-skill
-    requires:
-      - nodeId: warrior-arms-3-mortal-strike
-        points: 1
-    replacesSkillId: mortal-strike
-    grantsSkillId: mortal-strike-r2
-```
-
-### YAML packaging
-
-- New file(s) under **`src/config/default/yaml/`**, e.g. **`skillTrees.yaml`**, loaded like other packs (not hardcoded in React).
-- Top-level structure (**to be refined in parser**):
+Example packaging (conceptual):
 
 ```yaml
 skillTrees:
   - id: warrior-arms
     classId: warrior
-    subclassId: arms          # optional; multiple trees per class
+    subclassId: arms
     name: Arms
+    description: …
+    nodes: [ … ]
+
+  - id: warrior-fury
+    classId: warrior
+    subclassId: fury
+    name: Fury
     description: …
     nodes: [ … ]
 ```
 
-- Validate at load time:
-  - All `skillId` / `replacesSkillId` / `grantsSkillId` reference `skills.yaml`.
-  - `requires` references exist in the same tree.
-  - `row` / `column` unique per tree or stable ids for layout.
-  - `maxRanks` ≥ 1; learn/upgrade nodes typically `maxRanks: 1`.
+### Subclass selection
 
-### Classes and subclasses
+| Topic | Options |
+| --- | --- |
+| **When** | At character creation, first visit to trainer, or any time before spending points — **to be decided** |
+| **Visibility** | **A:** One active subclass; only that tree is shown. **B:** All class trees visible; points shared (hybrid) — **to be decided** |
+| **Switching** | Free in dev; gold or quest gate in production — **to be decided**. Clear or freeze ranks on other trees when switching — **to be decided** |
 
-- Each **class** can define **multiple trees** (subclass / spec). Character stores **`classId`** today; extend with **`subclassId`** or “active tree loadout” — **to be decided**:
-  - **Option A:** Pick one subclass; only that class’s trees are visible.
-  - **Option B:** All class trees visible; points shared across trees (WoW MoP+ style hybrid).
-- First delivery can ship **one tree per class** and add subclasses later.
+First delivery can ship **two warrior subclasses in YAML** plus a simple **picker** on the Skills page (or Character), without full quest lines.
 
 ### Skills page UI
 
-- **Tabs** (or segmented control):
-  1. **Loadout** — current loadout bar + draggable catalog (only **known** skills, or full catalog with locked state — **to be decided**).
-  2. **Skill tree** — visual grid per active tree: icons for learn/upgrade nodes, stat labels for passives, rank pips, disabled state when prerequisites unmet, **Spend point** / **+** on valid nodes.
-- Show **unspent skill points** in the header.
-- Connector lines between nodes from `requires` + row/column layout.
+- **Skill tree** tab: show the **active subclass** tree (or a **subclass switcher** + one tree per selection).
+- Header still shows **unspent skill points**; spending behavior unchanged.
+- If multiple trees are visible under one class, make it obvious which tree a node belongs to (tabs, labels, or separate graphs).
 
-### Simulation and combat
+### Content & validation
 
-- Battle sim and loadout use **known skills** = base class kit + tree unlocks − replaced ids + granted upgrade ids.
-- Stat-bonus nodes apply in **`lib/`** when computing character combat stats (same pipeline as equipment).
-- Changing spent points while a fight is queued: re-sim unfinished combat if stats or known skills changed (**same policy as loadout change**).
+- Load-time checks: every tree’s `classId` is valid for the current class system; `subclassId` is consistent within a class; node ids remain unique **per tree** (or globally — match existing parser rules).
+- Add a **second warrior tree** in config as a proof point (nodes can be minimal stubs).
 
-### Persistence
+### Out of scope for this plan
 
-- Store on character (or dedicated slice): **`skillPointsUnspent`**, **`skillTreeRanks`**: `Record<nodeId, ranksSpent>`.
-- Migrate safely when YAML nodes are removed or renamed.
+- Moving **class / subclass definitions** out of TypeScript into YAML — see [007-config-driven-classes-and-subclasses.md](007-config-driven-classes-and-subclasses.md).
+- **Respec** (reset ranks for a cost).
+- Subclass **quests**, trainers on the map, or dual-spec at an inn.
+- Monster talent trees.
+
+## Suggested implementation order
+
+1. Types + parser: `subclassId` on `SkillTree`; validation rules.
+2. Character: `subclassId` field, default for existing saves (e.g. match sole tree or first subclass).
+3. `lib/`: filter trees by class + subclass; guard spend/learn on allowed trees.
+4. Skills UI: subclass switcher + render the right tree(s).
+5. YAML: split or add a second warrior subclass tree for testing.
 
 ## Design decisions still needed
 
 | Topic | Notes |
 | --- | --- |
-| Points per level | 1 per level vs every N levels |
-| Known vs visible skills | Hide unknown skills in catalog vs show locked |
-| Subclass selection | When and how player picks Arms vs Fury |
-| Cross-tree requirements | Allow requires across trees? |
-| PvE respec cost | Gold sink vs free |
-| Monster/boss trees | Out of scope for player trees v1 |
-
-## Suggested implementation order
-
-1. YAML schema + parser + types in `src/lib/`.
-2. Character state: points, ranks, apply stat bonuses + known skill set.
-3. Skills page **Loadout** tab filter (known skills only).
-4. **Skill tree** tab UI (read-only graph, then spend interaction).
-5. Subclass / multi-tree content in YAML.
+| Shared vs isolated points | One pool for all class trees vs per-subclass pool |
+| Ranks when changing subclass | Wipe, keep but inactive, or block switch if any points spent |
+| `subclassId` optional | Single-tree classes omit subclass vs require a default id |
+| Cross-tree `requires` | Prerequisites across two subclass trees — likely no for v1 |
 
 ## Related docs
 
-- [006-class-combat-resources.md](006-class-combat-resources.md) — per-class MP/rage and skill costs
-- [02-skills.md](../features/02-skills.md) — loadout, procs, combat behavior (see history ~102–104)
-- [01-character.md](../features/01-character.md) — class and stats
+- [02-skills.md](../features/02-skills.md) — shipped skill tree and loadout behavior
+- [007-config-driven-classes-and-subclasses.md](007-config-driven-classes-and-subclasses.md) — config-owned class list and metadata
+- [006-class-combat-resources.md](006-class-combat-resources.md) — per-class resources (may later reference subclass)
 - [architecture.md](../architecture.md) — config → `lib/` → Redux → UI
-
-## Out of scope (first delivery of this plan)
-
-- Full subclass quest lines or dual-spec respec at inn.
-- Procedural infinite trees.
-- Monster talent trees (use `monsters.yaml` skills list for now).
 
 ## Why change
 
-- Delivers **long-term class fantasy** and meaningful level-ups beyond raw stats.
-- **Config-authored trees** match YAML skills and upgrade-by-new-id pattern already used in design.
-- Separates **what you can use** (tree) from **what you bring to fight** (five-slot loadout).
+- **Spec fantasy** without duplicating classes in code: Arms and Fury share warrior gear and base class but diverge in talents.
+- Keeps **tree authoring in YAML** while the runtime knows which graph applies to the current character.

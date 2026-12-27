@@ -11,7 +11,7 @@
 
 ## Direction (target)
 
-Introduce a **config-driven combat resource system** where each **class** (and eventually subclass from plan 002) declares **which resources** exist and how they behave in fights; skills declare **costs** against those resources; the battle sim enforces costs with the same deterministic RNG as today.
+Introduce a **config-driven combat resource system** where each **class** (and optionally subclass) declares **which resources** exist and how they behave in fights; skills declare **costs** against those resources; the battle sim enforces costs with the same deterministic RNG as today. Class ids should align with [007-config-driven-classes-and-subclasses.md](007-config-driven-classes-and-subclasses.md); subclasses with [002-skill-trees.md](002-skill-trees.md).
 
 ### Resource definitions (YAML)
 
@@ -57,7 +57,8 @@ Pick **one** class resource to prove the pipeline end-to-end (e.g. **mana** on m
 
 ## Related docs
 
-- [002-skill-trees.md](002-skill-trees.md) — class/subclass; stat nodes may touch pools
+- [002-skill-trees.md](002-skill-trees.md) — subclass trees; stat nodes may touch pools
+- [007-config-driven-classes-and-subclasses.md](007-config-driven-classes-and-subclasses.md) — class catalog for resource bindings
 - [005-full-save-persistence.md](005-full-save-persistence.md) — save shape for resource fields
 - [02-skills.md](../features/02-skills.md), [03-tasks.md](../features/03-tasks.md) — combat behavior today
 - [architecture.md](../architecture.md) — `yaml` → `lib/battle` → Redux → UI
@@ -77,6 +78,7 @@ Pick **one** class resource to prove the pipeline end-to-end (e.g. **mana** on m
 - PvP-specific resource rules.
 - Full WoW-style dual resources on every class day one.
 - Replacing cooldown/GCD systems.
+- **Combat consumables** (food, MP potions, auto-use, death) — [009-combat-consumables-and-death.md](009-combat-consumables-and-death.md) builds on this plan.
 
 ## Why change
 
