@@ -1,7 +1,9 @@
 import { SkillTreeConnectors } from '@/components/skills/SkillTreeConnectors'
 import { SkillTreeNodeButton } from '@/components/skills/SkillTreeNodeButton'
+import { SkillTreeStatBonusNodeButton } from '@/components/skills/SkillTreeStatBonusNodeButton'
 import { defaultSkillsById } from '@/config/default/loaders/skills'
 import { canLearnSkillTreeNode } from '@/lib/skills/canLearnSkillTreeNode'
+import { getSkillTreeNodeDisplayName } from '@/lib/skills/getSkillTreeNodeDisplayName'
 import { getSkillTreeNodeDisplaySkillId } from '@/lib/skills/getSkillTreeNodeDisplaySkillId'
 import { getSkillTreeNodeRank } from '@/lib/skills/getSkillTreeNodeRank'
 import { getUnmetSkillTreeRequirementLabels } from '@/lib/skills/getUnmetSkillTreeRequirementLabels'
@@ -28,10 +30,7 @@ export function SkillTreeGraph({
   const metrics = getSkillTreeGridMetrics(tree)
   const skillNameByNodeId: Record<string, string> = {}
   for (const node of tree.nodes) {
-    const skill = defaultSkillsById[getSkillTreeNodeDisplaySkillId(node)]
-    if (skill) {
-      skillNameByNodeId[node.id] = skill.name
-    }
+    skillNameByNodeId[node.id] = getSkillTreeNodeDisplayName(node, defaultSkillsById)
   }
 
   return (
@@ -47,11 +46,6 @@ export function SkillTreeGraph({
           heightPx={metrics.heightPx}
         />
         {tree.nodes.map((node) => {
-          const skill = defaultSkillsById[getSkillTreeNodeDisplaySkillId(node)]
-          if (!skill) {
-            return null
-          }
-
           const offset = getSkillTreeNodeOffset(node, metrics.minColumn)
           const rank = getSkillTreeNodeRank(ranks, node.id)
           const learned = rank >= 1
@@ -64,6 +58,35 @@ export function SkillTreeGraph({
           })
           const requirementText =
             unmetLabels.length > 0 ? `Requires ${unmetLabels.join(', ')}` : undefined
+
+          if (node.type === 'stat-bonus') {
+            return (
+              <div
+                key={node.id}
+                className="absolute"
+                style={{ left: offset.left, top: offset.top }}
+              >
+                <SkillTreeStatBonusNodeButton
+                  name={node.name}
+                  icon={node.icon}
+                  description={node.description}
+                  rank={rank}
+                  maxRanks={node.maxRanks}
+                  learned={learned}
+                  available={available}
+                  statBonuses={node.statBonuses}
+                  requirementText={requirementText}
+                  onLearn={() => onLearnNode(node.id)}
+                />
+              </div>
+            )
+          }
+
+          const displaySkillId = getSkillTreeNodeDisplaySkillId(node)
+          const skill = displaySkillId ? defaultSkillsById[displaySkillId] : undefined
+          if (!skill) {
+            return null
+          }
 
           return (
             <div

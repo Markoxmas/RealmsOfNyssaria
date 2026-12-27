@@ -14,9 +14,10 @@ describe('sanitizeSkillTreeRanks', () => {
           'warrior-crushing-blow': 4,
           'missing-node': 1,
           'warrior-venom-cut': 0,
+          'warrior-critical-power': 9,
         },
         defaultSkillTreesConfig.skillTrees,
       ),
-    ).toEqual({ 'warrior-crushing-blow': 1 })
+    ).toEqual({ 'warrior-crushing-blow': 1, 'warrior-critical-power': 5 })
   })
 })

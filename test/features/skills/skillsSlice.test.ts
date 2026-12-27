@@ -111,6 +111,54 @@ describe('skillsSlice', () => {
     expect(state.loadout[0]).toBe('arcane-bolt-ignite')
   })
 
+  it('spends additional points on a multi-rank stat-bonus node', () => {
+    const withRoot = skillsReducer(
+      undefined,
+      skillTreeNodeLearned({
+        nodeId: 'warrior-crushing-blow',
+        characterLevel: 6,
+      }),
+    )
+    const withFirstRank = skillsReducer(
+      withRoot,
+      skillTreeNodeLearned({
+        nodeId: 'warrior-critical-power',
+        characterLevel: 6,
+      }),
+    )
+    const state = skillsReducer(
+      withFirstRank,
+      skillTreeNodeLearned({
+        nodeId: 'warrior-critical-power',
+        characterLevel: 6,
+      }),
+    )
+
+    expect(state.skillTreeRanks['warrior-critical-power']).toBe(2)
+  })
+
+  it('rejects a sixth rank on the five-rank stat-bonus node', () => {
+    let state = skillsReducer(
+      undefined,
+      skillTreeNodeLearned({
+        nodeId: 'warrior-crushing-blow',
+        characterLevel: 10,
+      }),
+    )
+
+    for (let rank = 0; rank < 6; rank += 1) {
+      state = skillsReducer(
+        state,
+        skillTreeNodeLearned({
+          nodeId: 'warrior-critical-power',
+          characterLevel: 10,
+        }),
+      )
+    }
+
+    expect(state.skillTreeRanks['warrior-critical-power']).toBe(5)
+  })
+
   it('rejects learning when no skill points remain', () => {
     const learned = skillsReducer(
       undefined,

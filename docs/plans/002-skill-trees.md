@@ -1,6 +1,6 @@
 # 002 — Skill trees (talent-style)
 
-**Status:** Partially implemented — learn-skill nodes, one upgrade-skill node (Arcane Bolt → Ignite proc), skill points per level, and the Skills page Skill tree / Skills tabs. Further upgrades, stat-bonus nodes, subclasses, and respec are still open.
+**Status:** Partially implemented — learn-skill nodes, one upgrade-skill node (Arcane Bolt → Ignite proc), one stat-bonus node (Critical Power: 5 ranks of crit rate and crit damage), skill points per level, and the Skills page Skill tree / Skills tabs. Further upgrades, subclasses, and respec are still open.
 
 ## Problem (today)
 

@@ -1,14 +1,21 @@
 import { defaultItemsById } from '@/config/default/loaders/items'
+import { addCharacterBonusStatTotals } from '@/lib/character/addCharacterBonusStatTotals'
 import { calculateCharacterAtk } from '@/lib/character/calculateCharacterAtk'
 import { calculateCharacterDef } from '@/lib/character/calculateCharacterDef'
 import { calculateCharacterTotalHp } from '@/lib/character/calculateCharacterTotalHp'
+import { createEmptyCharacterBonusStatTotals } from '@/lib/character/createEmptyCharacterBonusStatTotals'
 import { getEffectiveAttributes } from '@/lib/character/getEffectiveAttributes'
 import { getEquipmentStatBonuses } from '@/lib/character/getEquipmentStatBonuses'
 import type { Character } from '@/types/character/character'
+import type { CharacterBonusStatTotals } from '@/types/character/characterBonusStatTotals'
 
-/** Recomputes combat stats from level, bases, attributes, equipment, and socketed gems. */
-export function recalculateCharacterCombatStats<T extends Character>(character: T): T {
+/** Recomputes combat stats from level, bases, attributes, equipment, gems, and extra bonuses. */
+export function recalculateCharacterCombatStats<T extends Character>(
+  character: T,
+  extraBonuses: CharacterBonusStatTotals = createEmptyCharacterBonusStatTotals(),
+): T {
   const bonuses = getEquipmentStatBonuses(character.equipment, defaultItemsById)
+  addCharacterBonusStatTotals(bonuses, extraBonuses)
   const effective = getEffectiveAttributes({
     str: character.str,
     sta: character.sta,

@@ -3,6 +3,7 @@ import characterReducer, {
   selectCharacter,
   selectCharacterEquipment,
 } from '@/features/character/characterSlice'
+import { characterCombatStatsRecalculated } from '@/features/character/characterCombatStatsRecalculated'
 import { characterCombatSynced } from '@/features/character/characterCombatSynced'
 import { equipmentEquipped } from '@/features/character/equipmentEquipped'
 import { equipmentUnequipped } from '@/features/character/equipmentUnequipped'
@@ -11,6 +12,7 @@ import { equipmentGemInserted } from '@/features/inventory/equipmentGemInserted'
 import { questCompleted } from '@/features/quests/questCompleted'
 import { battleKillsCompleted } from '@/features/tasks/battleKillsCompleted'
 import { equipItemFromInventory } from '@/features/character/equipItemFromInventory'
+import { createEmptyCharacterBonusStatTotals } from '@/lib/character/createEmptyCharacterBonusStatTotals'
 import { createInitialCharacter } from '@/lib/character/createInitialCharacter'
 import { equipmentSlotIds } from '@/lib/character/equipmentSlotIds'
 import { expRequiredForLevel } from '@/lib/character/expRequiredForLevel'
@@ -392,6 +394,23 @@ describe('characterReducer', () => {
       expect(next.character.level).toBe(2)
       expect(next.character.exp).toBe(0)
       expect(next.character.hp).toBe(next.character.totalHp)
+    })
+  })
+
+  describe('characterCombatStatsRecalculated', () => {
+    it('applies extra bonuses to crit rate and crit damage', () => {
+      const state = characterState()
+      const extraBonuses = createEmptyCharacterBonusStatTotals()
+      extraBonuses.critRate = 0.5
+      extraBonuses.critDamage = 1
+
+      const next = characterReducer(
+        state,
+        characterCombatStatsRecalculated({ extraBonuses }),
+      )
+
+      expect(next.character.critRate).toBeCloseTo(state.character.baseCritRate + 0.5)
+      expect(next.character.critDamage).toBeCloseTo(state.character.baseCritDamage + 1)
     })
   })
 

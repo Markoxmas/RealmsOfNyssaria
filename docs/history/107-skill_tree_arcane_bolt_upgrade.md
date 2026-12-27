@@ -1,6 +1,6 @@
 # 107 — Skill tree Arcane Bolt upgrade
 
-**Commit:** · Sun Dec 27, 2026 · *Add an Arcane Bolt skill-tree upgrade and 20 starter skill points.*
+**Commit:** `b8515cb` · Sun Dec 27, 2026 · *Add an Arcane Bolt skill-tree upgrade and 20 starter skill points.*
 
 ## What was done
 

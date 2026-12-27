@@ -129,7 +129,7 @@ Domain-grouped pure functions (mirror subfolders under `src/types/`).
 | `inventory/` | Add/remove items, stack rules; `items/instantiateItemFromTemplate` clones config into runtime slot objects |
 | `map/` | Parse map YAML, grid navigation |
 | `shops/` | Parse shop YAML, roll slot stock, decide refresh dates, look up slot gold cost |
-| `skills/` | Parse skills and skill trees, loadout drops, known-skill unlocks, tree layout |
+| `skills/` | Parse skills and skill trees, loadout drops, known-skill unlocks, tree stat bonuses, tree layout |
 | `monsters/`, `dungeons/`, `quests/`, `professions/`, `items/`, `currency/` | Config parsing and domain rules |
 | `persist/` | Load/save/validate persisted snapshot |
 

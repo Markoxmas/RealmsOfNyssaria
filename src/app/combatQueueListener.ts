@@ -3,6 +3,7 @@ import type { AppDispatch } from '@/app/appThunk'
 import type { RootState } from '@/app/rootReducer'
 import { equipmentEquipped } from '@/features/character/equipmentEquipped'
 import { equipmentUnequipped } from '@/features/character/equipmentUnequipped'
+import { recalculateCharacterCombatStatsFromStore } from '@/features/character/recalculateCharacterCombatStatsFromStore'
 import { equipmentEnchanted } from '@/features/inventory/equipmentEnchanted'
 import { equipmentEnchantmentExtracted } from '@/features/inventory/equipmentEnchantmentExtracted'
 import { equipmentGemExtracted } from '@/features/inventory/equipmentGemExtracted'
@@ -39,6 +40,7 @@ combatQueueListener.startListening({
     const fromKillExp = battleKillsCompleted.match(action)
 
     listenerApi.dispatch(flushTaskProgressToNow(nowMs))
+    listenerApi.dispatch(recalculateCharacterCombatStatsFromStore())
 
     listenerApi.dispatch(
       reconcileCombatTasks({

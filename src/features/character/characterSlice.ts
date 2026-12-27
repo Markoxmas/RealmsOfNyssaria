@@ -1,5 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit'
 import { defaultItemsById } from '@/config/default/loaders/items'
+import { characterCombatStatsRecalculated } from '@/features/character/characterCombatStatsRecalculated'
 import { characterCombatSynced } from '@/features/character/characterCombatSynced'
 import { equipmentEquipped } from '@/features/character/equipmentEquipped'
 import { equipmentUnequipped } from '@/features/character/equipmentUnequipped'
@@ -169,6 +170,21 @@ const characterSlice = createSlice({
       }
 
       state.character = applyCharacterExpGain(state.character, action.payload.exp)
+    })
+    builder.addCase(characterCombatStatsRecalculated, (state, action) => {
+      const previousTotalHp = state.character.totalHp
+      state.character = recalculateCharacterCombatStats(
+        state.character,
+        action.payload.extraBonuses,
+      )
+
+      const hpGain = state.character.totalHp - previousTotalHp
+      if (hpGain > 0) {
+        state.character.hp = Math.min(
+          state.character.totalHp,
+          state.character.hp + hpGain,
+        )
+      }
     })
     builder.addCase(characterCombatSynced, (state, action) => {
       state.character.totalHp = action.payload.totalHp

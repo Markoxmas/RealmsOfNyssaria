@@ -4,6 +4,7 @@ import { rootReducer } from '@/app/rootReducer'
 import type { AppThunk } from '@/app/appThunk'
 import type { RootState } from '@/app/rootReducer'
 import { combatQueueListener } from '@/app/combatQueueListener'
+import { recalculateCharacterCombatStatsFromStore } from '@/features/character/recalculateCharacterCombatStatsFromStore'
 import { createPersistMiddleware } from '@/lib/persist/createPersistMiddleware'
 import { loadPersistedState } from '@/lib/persist/loadPersistedState'
 
@@ -38,6 +39,8 @@ export const store = configureStore({
     return middleware.concat(createPersistMiddleware())
   },
 })
+
+store.dispatch(recalculateCharacterCombatStatsFromStore())
 
 export type { AppThunk, RootState }
 export type AppDispatch = typeof store.dispatch

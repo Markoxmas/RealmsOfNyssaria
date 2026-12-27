@@ -54,4 +54,15 @@ describe('canLearnSkillTreeNode', () => {
       }),
     ).toBe(false)
   })
+
+  it('allows another rank when the node is below max ranks', () => {
+    expect(
+      canLearnSkillTreeNode({
+        node: { ...rootNode, maxRanks: 5 },
+        ranks: { 'warrior-crushing-blow': 4 },
+        unspentPoints: 1,
+      }),
+    ).toBe(true)
+  })
 })
+

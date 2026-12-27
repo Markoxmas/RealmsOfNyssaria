@@ -15,9 +15,11 @@ Route: `/skills`.
 - Hovering a node that still needs a parent shows **Requires** plus that parent skill name in red.
 - An **upgrade** node uses the same icon as the skill it upgrades. Its tooltip describes the upgrade. Learning it replaces the base skill with the upgraded skill in the known catalog and in any loadout slot that held the base skill.
 - Arcane Bolt starts as a cast with no proc. After Blizzard, the Arcane Bolt upgrade gives it a **50% chance to Ignite**.
+- A **stat-bonus** node can take several points. Each click spends one point and raises the rank. The Critical Power node uses the `powerUp` icon, accepts **5** points, and each point adds **+10% crit rate** and **+20% crit damage**.
 - The character has **one skill point per level**, including level 1. Unspent points are shown on the tree.
 - With **`starterSkillPointsEnabled`** (`src/app/starterSkillPointsEnabled.ts`, default `true`), a fresh character starts with **20 skill points**. Level-ups still add one more point. Set the flag to `false` for a normal start.
-- Clicking an available node spends one point and learns that skill or upgrade. Locked nodes cannot be clicked.
+- Clicking an available node spends one point. Multi-rank nodes stay clickable until they reach max rank. Locked nodes cannot be clicked.
+- Spending a skill-tree point recalculates character combat stats and re-simulates unfinished fighting tasks, the same way equipping gear does.
 - Leveling up grants another skill point, which can unlock the next skills in the tree.
 
 ## Skills tab

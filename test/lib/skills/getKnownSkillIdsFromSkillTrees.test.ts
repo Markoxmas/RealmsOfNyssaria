@@ -27,4 +27,13 @@ describe('getKnownSkillIdsFromSkillTrees', () => {
     expect(known.has('arcane-bolt')).toBe(false)
     expect(known.has('arcane-bolt-ignite')).toBe(true)
   })
+
+  it('does not grant a skill id for a learned stat-bonus node', () => {
+    const known = getKnownSkillIdsFromSkillTrees(defaultSkillTreesConfig.skillTrees, {
+      'warrior-crushing-blow': 1,
+      'warrior-critical-power': 3,
+    })
+
+    expect([...known]).toEqual(['crushing-blow'])
+  })
 })

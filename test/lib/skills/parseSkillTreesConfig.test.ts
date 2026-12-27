@@ -90,6 +90,79 @@ skillTrees:
     })
   })
 
+  it('parses a stat-bonus node with per-rank bonuses', () => {
+    const yaml = `
+skillTrees:
+  - id: warrior
+    classId: warrior
+    name: Warrior
+    description: Example tree
+    nodes:
+      - id: warrior-crushing-blow
+        row: 1
+        column: 1
+        maxRanks: 1
+        type: learn-skill
+        skillId: crushing-blow
+      - id: warrior-critical-power
+        row: 2
+        column: 1
+        maxRanks: 5
+        type: stat-bonus
+        name: Critical Power
+        icon: powerUp
+        description: Each point increases crit rate by 10% and crit damage by 20%.
+        requires:
+          - nodeId: warrior-crushing-blow
+            points: 1
+        statBonuses:
+          - stat: critRate
+            value: 0.1
+          - stat: critDamage
+            value: 0.2
+`
+
+    const config = parseSkillTreesConfig(yaml, { knownSkillIds })
+    const statNode = config.skillTrees[0]?.nodes[1]
+
+    expect(statNode).toMatchObject({
+      type: 'stat-bonus',
+      maxRanks: 5,
+      name: 'Critical Power',
+      icon: 'powerUp',
+      statBonuses: [
+        { stat: 'critRate', value: 0.1 },
+        { stat: 'critDamage', value: 0.2 },
+      ],
+    })
+  })
+
+  it('throws when a stat-bonus node has an unknown stat id', () => {
+    const yaml = `
+skillTrees:
+  - id: warrior
+    classId: warrior
+    name: Warrior
+    description: Example tree
+    nodes:
+      - id: warrior-critical-power
+        row: 1
+        column: 1
+        maxRanks: 5
+        type: stat-bonus
+        name: Critical Power
+        icon: powerUp
+        description: Each point increases crit rate.
+        statBonuses:
+          - stat: notAStat
+            value: 0.1
+`
+
+    expect(() => parseSkillTreesConfig(yaml, { knownSkillIds })).toThrow(
+      'Skill trees config entry at index 0 is invalid.',
+    )
+  })
+
   it('throws when two nodes share the same row and column', () => {
     const yaml = `
 skillTrees:

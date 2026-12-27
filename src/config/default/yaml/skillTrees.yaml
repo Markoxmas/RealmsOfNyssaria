@@ -2,6 +2,7 @@
 # row 1 is the top of the tree. column is left-to-right within a row.
 # requires lists parent node ids that must already have the given ranks.
 # learn-skill unlocks skillId. upgrade-skill replaces replacesSkillId with grantsSkillId.
+# stat-bonus adds statBonuses once per rank, up to maxRanks.
 skillTrees:
   - id: warrior
     classId: warrior
@@ -24,6 +25,23 @@ skillTrees:
         requires:
           - nodeId: warrior-crushing-blow
             points: 1
+
+      - id: warrior-critical-power
+        row: 2
+        column: 2
+        maxRanks: 5
+        type: stat-bonus
+        name: Critical Power
+        icon: powerUp
+        description: Each point increases crit rate by 10% and crit damage by 20%.
+        requires:
+          - nodeId: warrior-crushing-blow
+            points: 1
+        statBonuses:
+          - stat: critRate
+            value: 0.1
+          - stat: critDamage
+            value: 0.2
 
       - id: warrior-arcane-bolt
         row: 2

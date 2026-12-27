@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { createEmptyCharacterBonusStatTotals } from '@/lib/character/createEmptyCharacterBonusStatTotals'
 import { createEmptyEquipment } from '@/lib/character/createEmptyEquipment'
 import { createInitialCharacter } from '@/lib/character/createInitialCharacter'
 import { recalculateCharacterCombatStats } from '@/lib/character/recalculateCharacterCombatStats'
@@ -44,5 +45,17 @@ describe('recalculateCharacterCombatStats', () => {
 
     expect(equipped.atk).toBeGreaterThan(character.atk + 5)
     expect(equipped.critRate).toBeCloseTo(character.baseCritRate + 0.03)
+  })
+
+  it('applies extra skill-tree bonuses on top of equipment bonuses', () => {
+    const character = createInitialCharacter()
+    const extraBonuses = createEmptyCharacterBonusStatTotals()
+    extraBonuses.critRate = 0.2
+    extraBonuses.critDamage = 0.4
+
+    const next = recalculateCharacterCombatStats(character, extraBonuses)
+
+    expect(next.critRate).toBeCloseTo(character.baseCritRate + 0.2)
+    expect(next.critDamage).toBeCloseTo(character.baseCritDamage + 0.4)
   })
 })
