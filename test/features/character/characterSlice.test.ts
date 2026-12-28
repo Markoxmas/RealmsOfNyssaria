@@ -461,11 +461,15 @@ describe('characterReducer', () => {
         characterCombatSynced({
           hp: 80,
           totalHp: 200,
+          resource: 50,
+          totalResource: 120,
         }),
       )
 
       expect(next.character.hp).toBe(80)
       expect(next.character.totalHp).toBe(200)
+      expect(next.character.resource).toBe(50)
+      expect(next.character.totalResource).toBe(120)
     })
 
     it('caps current HP at max HP when sync payload HP is above max', () => {
@@ -476,11 +480,15 @@ describe('characterReducer', () => {
         characterCombatSynced({
           hp: 250,
           totalHp: 200,
+          resource: 150,
+          totalResource: 120,
         }),
       )
 
       expect(next.character.totalHp).toBe(200)
       expect(next.character.hp).toBe(200)
+      expect(next.character.totalResource).toBe(120)
+      expect(next.character.resource).toBe(120)
     })
   })
 })

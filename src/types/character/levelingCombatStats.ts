@@ -18,6 +18,7 @@ export type LevelingCombatStats = {
   equipmentDex: number
   baseHp: number
   hpConst: number
+  resourceConst: number
   baseAtk: number
   atkConst: number
   baseDef: number
@@ -26,6 +27,8 @@ export type LevelingCombatStats = {
   atkSpeed: number
   hp: number
   maxHp: number
+  resource: number
+  maxResource: number
   atk: number
   def: number
   atkIntervalMs: number

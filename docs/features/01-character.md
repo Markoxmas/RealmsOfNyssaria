@@ -10,7 +10,9 @@ Route: `/character` (default home).
 ## Health and progression
 
 - User sees a **HP bar** (current HP vs max HP).
-- User sees an **EXP bar** with **level**, current EXP, and EXP needed for the next level.
+- User sees a **class combat resource bar** under HP (e.g. **MP**, **Rage**, **Energy**) with name, current/max, and a **configurable bar color** from `classes.yaml`.
+- User sees an **EXP bar** (yellow fill) with **level**, current EXP, and EXP needed for the next level.
+- **Level-up** refills HP and the class resource pool to their new maximums.
 - Each character **level** grants one **skill point**, including level 1. Points are spent on the Skills page skill tree.
 - With **`starterSkillPointsEnabled`** (default `true`), a fresh character starts with **20 skill points** for testing. Level-ups still add one more point.
 

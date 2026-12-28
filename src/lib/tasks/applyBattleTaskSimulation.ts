@@ -10,9 +10,13 @@ export function applyBattleTaskSimulation(
   simulation: BattleTaskSimulation,
   characterHpAtStart: number,
   characterTotalHp: number,
+  characterResourceAtStart: number,
+  characterTotalResource: number,
 ): void {
   task.characterHpAtStart = characterHpAtStart
   task.characterTotalHp = characterTotalHp
+  task.characterResourceAtStart = characterResourceAtStart
+  task.characterTotalResource = characterTotalResource
   task.startedAt = simulation.startedAt
   task.endsAt = simulation.endedAt
   task.events = simulation.events

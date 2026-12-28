@@ -169,6 +169,7 @@ export function runBattleSimulation(args: RunBattleSimulationArgs): BattleResult
     startedAt: args.startedAt,
     endedAt,
     characterHp: character.hp,
+    characterResource: character.resource,
     characterShield: character.shield,
     monsterHp: monster.hp,
     outcome,

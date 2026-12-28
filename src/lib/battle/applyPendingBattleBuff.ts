@@ -1,6 +1,10 @@
 import { commitBattleSkillUse } from '@/lib/battle/commitBattleSkillUse'
+import { spendBattleSkillResource } from '@/lib/battle/spendBattleSkillResource'
 import { createActiveBattleBuff } from '@/lib/battle/createActiveBattleBuff'
-import { createBattlePlaybackEvent } from '@/lib/battle/createBattlePlaybackEvent'
+import {
+  battlePlaybackCharacterResourceFields,
+  createBattlePlaybackEvent,
+} from '@/lib/battle/createBattlePlaybackEvent'
 import { refreshBattleBuffedCombatants } from '@/lib/battle/refreshBattleBuffedCombatants'
 import type { ActiveBattleBuff } from '@/types/battle/activeBattleBuff'
 import type { BattleActorRuntime } from '@/types/battle/battleActorRuntime'
@@ -36,6 +40,8 @@ export function applyPendingBattleBuff(args: {
     globalCooldownMs: args.globalCooldownMs,
   })
 
+  spendBattleSkillResource(args.actor, args.skill)
+
   const nextBuff = createActiveBattleBuff({
     skill: args.skill,
     source: args.source,
@@ -62,6 +68,7 @@ export function applyPendingBattleBuff(args: {
       damage: 0,
       characterHp: args.character.hp,
       characterMaxHp: args.character.combatant.maxHp,
+      ...battlePlaybackCharacterResourceFields(args.character),
       characterShield: args.character.shield,
       monsterHp: args.monster.hp,
       isCrit: false,

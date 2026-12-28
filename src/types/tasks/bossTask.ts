@@ -22,6 +22,8 @@ export type BossTask = {
   characterName: string
   characterTotalHp: number
   characterHpAtStart: number
+  characterTotalResource: number
+  characterResourceAtStart: number
   startedAt: number
   endsAt: number
   events: BattleEvent[]

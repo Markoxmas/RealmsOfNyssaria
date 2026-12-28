@@ -63,6 +63,7 @@ export function BossTaskForm({ boss, place }: BossTaskFormProps) {
         ),
         characterName: character.name,
         characterTotalHp: character.totalHp,
+        characterTotalResource: character.totalResource,
         character: characterToBattleCharacter(character, skillLoadout),
         estimationCharacter: character,
         skillLoadout,

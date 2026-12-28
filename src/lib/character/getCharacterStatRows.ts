@@ -2,6 +2,7 @@ import { defaultItemsById } from '@/config/default/loaders/items'
 import { calculateAttackIntervalMs } from '@/lib/character/calculateAttackIntervalMs'
 import { characterClassLabel } from '@/lib/character/characterClassLabel'
 import { characterSubclassLabel } from '@/lib/character/characterSubclassLabel'
+import { getGameClass } from '@/lib/character/getGameClass'
 import { formatPercentStat } from '@/lib/character/formatPercentStat'
 import { getEquipmentAttributeBonuses } from '@/lib/character/getEquipmentAttributeBonuses'
 import type { Character } from '@/types/character/character'
@@ -19,6 +20,7 @@ function formatAttributeWithBonus(base: number, bonus: number): string {
 export function getCharacterStatRows(character: Character): CharacterStatRow[] {
   const attackIntervalMs = calculateAttackIntervalMs(character.baseSpeed, character.atkSpeed)
   const bonuses = getEquipmentAttributeBonuses(character.equipment, defaultItemsById)
+  const resourceName = getGameClass(character.classId).combatResource.name
 
   return [
     { label: 'Class', value: characterClassLabel(character.classId) },
@@ -33,6 +35,7 @@ export function getCharacterStatRows(character: Character): CharacterStatRow[] {
     { label: 'ATK', value: String(character.atk) },
     { label: 'DEF', value: String(character.def) },
     { label: 'Max HP', value: String(character.totalHp) },
+    { label: `Max ${resourceName}`, value: String(character.totalResource) },
     { label: 'Base speed', value: `${character.baseSpeed} ms` },
     { label: 'Atk speed', value: formatPercentStat(character.atkSpeed) },
     { label: 'Attack interval', value: `${Math.round(attackIntervalMs)} ms` },

@@ -15,7 +15,7 @@ Add **config-defined consumable items**, **player-assigned battle slots** (food,
 
 ### Prerequisite
 
-Ship **006** first: resource ids per class, current/max in fight, regen/generation, skill costs, battle events, and HUD bars. Consumables that restore **`mana`** (or whatever id the mage uses) reference those ids in config — aligned with [007-config-driven-classes-and-subclasses.md](007-config-driven-classes-and-subclasses.md) when class catalog lands.
+Ship **006** first: resource ids per class, current/max in fight, regen/generation, skill costs, battle events, and HUD bars. Consumables that restore **`mp`** (or whatever id the class uses) reference those ids in `classes.yaml` `combatResource.id`.
 
 ### Consumable kinds (config)
 

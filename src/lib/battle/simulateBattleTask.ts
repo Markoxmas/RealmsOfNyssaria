@@ -81,6 +81,7 @@ export function simulateBattleTask(args: {
     character = {
       ...character,
       hp: battle.characterHp,
+      resource: battle.characterResource,
       shield: battle.characterShield,
     }
     cursor = battle.endedAt
@@ -101,6 +102,8 @@ export function simulateBattleTask(args: {
       damage: 0,
       characterHp: character.hp,
       characterMaxHp: character.maxHp,
+      characterResource: character.resource ?? 0,
+      characterMaxResource: character.maxResource ?? 0,
       characterShield: character.shield,
       monsterHp: 0,
       isCrit: false,

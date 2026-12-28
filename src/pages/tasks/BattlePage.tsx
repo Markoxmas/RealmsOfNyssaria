@@ -15,6 +15,7 @@ import { getDungeonBattleViewState } from '@/lib/battle/getDungeonBattleViewStat
 import { getDungeonFightAtIndex } from '@/lib/dungeons/getDungeonFightAtIndex'
 import { getDungeonTotalFights } from '@/lib/dungeons/getDungeonTotalFights'
 import { expRequiredForLevel } from '@/lib/character/expRequiredForLevel'
+import { getGameClass } from '@/lib/character/getGameClass'
 
 export function BattlePage() {
   const { taskId } = useParams()
@@ -70,6 +71,7 @@ export function BattlePage() {
   }
 
   const expToLevel = expRequiredForLevel(character.baseExp, character.expConst, character.level)
+  const combatResource = getGameClass(character.classId).combatResource
 
   if (task.kind === 'dungeon') {
     const view = getDungeonBattleViewState(task, nowMs)
@@ -127,6 +129,12 @@ export function BattlePage() {
           hp={view.characterHp}
           totalHp={view.characterMaxHp}
           floatingTexts={characterFloats}
+          resource={{
+            label: combatResource.name,
+            resource: view.characterResource,
+            totalResource: view.characterMaxResource,
+            barColor: combatResource.barColor,
+          }}
           exp={{
             level: character.level,
             exp: character.exp,
@@ -202,6 +210,12 @@ export function BattlePage() {
         hp={view.characterHp}
         totalHp={view.characterMaxHp}
         floatingTexts={characterFloats}
+        resource={{
+          label: combatResource.name,
+          resource: view.characterResource,
+          totalResource: view.characterMaxResource,
+          barColor: combatResource.barColor,
+        }}
         exp={{
           level: character.level,
           exp: character.exp,

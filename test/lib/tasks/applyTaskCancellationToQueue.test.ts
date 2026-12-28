@@ -66,6 +66,8 @@ describe('applyTaskCancellationToQueue', () => {
         characterName: 'Hero',
         characterTotalHp: 100,
         characterHpAtStart: 100,
+        characterTotalResource: 100,
+        characterResourceAtStart: 100,
         startedAt: msPerSquare * 12,
         endsAt: msPerSquare * 13,
         events: [],

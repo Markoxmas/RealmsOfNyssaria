@@ -43,6 +43,7 @@ export function MonsterBattleTaskForm({ monsters, place }: MonsterBattleTaskForm
         ),
         characterName: character.name,
         characterTotalHp: character.totalHp,
+        characterTotalResource: character.totalResource,
         character: characterToBattleCharacter(character, skillLoadout),
         estimationCharacter: character,
         skillLoadout,

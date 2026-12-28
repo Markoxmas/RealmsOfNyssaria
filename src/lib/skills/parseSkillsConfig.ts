@@ -66,6 +66,8 @@ function parseAffectedStats(value: unknown): SkillAffectedStat[] | null {
   return stats
 }
 
+const defaultSkillResourceCost = 1
+
 function parseSkillBase(record: Record<string, unknown>): {
   id: string
   name: string
@@ -73,6 +75,7 @@ function parseSkillBase(record: Record<string, unknown>): {
   skillType: Skill['skillType']
   cooldown: number
   duration: number
+  resourceCost: number
 } | null {
   if (
     typeof record.id !== 'string' ||
@@ -88,6 +91,12 @@ function parseSkillBase(record: Record<string, unknown>): {
     return null
   }
 
+  const resourceCost =
+    record.resourceCost === undefined ? defaultSkillResourceCost : record.resourceCost
+  if (!isNonNegativeNumber(resourceCost)) {
+    return null
+  }
+
   return {
     id: record.id,
     name: record.name,
@@ -95,6 +104,7 @@ function parseSkillBase(record: Record<string, unknown>): {
     skillType: record.skillType,
     cooldown: record.cooldown,
     duration: record.duration,
+    resourceCost,
   }
 }
 

@@ -31,6 +31,9 @@ export function createInitialCharacter(): Character {
     hpConst: 1.05,
     hp: 100,
     totalHp: 100,
+    resourceConst: 1.05,
+    resource: 100,
+    totalResource: 100,
     baseAtk: 10,
     atkConst: 1.05,
     atk: 10,
@@ -61,6 +64,7 @@ export function createInitialCharacter(): Character {
   let withFullHp: Character = {
     ...character,
     hp: character.totalHp,
+    resource: character.totalResource,
   }
 
   if (starterWingsEquipped) {
@@ -74,6 +78,7 @@ export function createInitialCharacter(): Character {
       withFullHp = {
         ...withFullHp,
         hp: withFullHp.totalHp,
+        resource: withFullHp.totalResource,
       }
     }
   }

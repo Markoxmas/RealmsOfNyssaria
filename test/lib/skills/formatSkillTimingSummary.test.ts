@@ -15,6 +15,7 @@ describe('formatSkillTimingSummary', () => {
       baseDmg: 1,
       coefficient: 1,
       scalingStat: 'int',
+      resourceCost: 1,
     }
 
     expect(formatSkillTimingSummary(dot)).toBe('CD 0s · DoT 12s')
@@ -31,6 +32,7 @@ describe('formatSkillTimingSummary', () => {
       baseDmg: 1,
       coefficient: 1,
       scalingStat: 'int',
+      resourceCost: 1,
     }
 
     expect(formatSkillTimingSummary(spell)).toBe('CD 0s · Cast 3s')

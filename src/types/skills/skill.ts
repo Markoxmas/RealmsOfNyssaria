@@ -16,6 +16,8 @@ type SkillCommon = {
   skillType: SkillType
   cooldown: number
   duration: number
+  /** Class combat resource spent when the skill begins (default 1 in config). */
+  resourceCost: number
 }
 
 type SkillDamageFields = {

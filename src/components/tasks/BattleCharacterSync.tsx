@@ -101,11 +101,18 @@ export function BattleCharacterSync() {
       const liveCombat = getLiveCharacterCombatState(tasks, nowMs)
       if (liveCombat) {
         const character = store.getState().character.character
-        if (character.hp !== liveCombat.hp || character.totalHp !== liveCombat.totalHp) {
+        if (
+          character.hp !== liveCombat.hp ||
+          character.totalHp !== liveCombat.totalHp ||
+          character.resource !== liveCombat.resource ||
+          character.totalResource !== liveCombat.totalResource
+        ) {
           dispatch(
             characterCombatSynced({
               hp: liveCombat.hp,
               totalHp: liveCombat.totalHp,
+              resource: liveCombat.resource,
+              totalResource: liveCombat.totalResource,
             }),
           )
         }

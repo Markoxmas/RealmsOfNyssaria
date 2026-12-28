@@ -1,6 +1,6 @@
 # 112 — Mage starter equipment
 
-**Commit:** · Mon Dec 28, 2026 · *Align starter inventory equipment with the default mage test character.*
+**Commit:** `fc818ef` · Mon Dec 28, 2026 · *Align starter inventory equipment with the default mage test character.*
 
 ## What was done
 

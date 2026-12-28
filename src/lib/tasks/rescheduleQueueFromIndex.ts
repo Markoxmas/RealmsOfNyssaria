@@ -40,9 +40,13 @@ function applyDungeonTaskSimulation(
   simulation: DungeonTaskSimulation,
   characterHpAtStart: number,
   characterTotalHp: number,
+  characterResourceAtStart: number,
+  characterTotalResource: number,
 ): void {
   task.characterHpAtStart = characterHpAtStart
   task.characterTotalHp = characterTotalHp
+  task.characterResourceAtStart = characterResourceAtStart
+  task.characterTotalResource = characterTotalResource
   task.startedAt = simulation.startedAt
   task.endsAt = simulation.endedAt
   task.events = simulation.events
@@ -94,6 +98,8 @@ function advanceBattleCharacterFromInProgressView(
     ...battleCharacter,
     hp: view.characterHp,
     maxHp: view.characterMaxHp,
+    resource: view.characterResource,
+    maxResource: view.characterMaxResource,
   }
 }
 
@@ -170,6 +176,8 @@ export function rescheduleQueueFromIndex({
 
       const characterHpAtStart = battleCharacter.hp
       const characterTotalHp = battleCharacter.maxHp
+      const characterResourceAtStart = battleCharacter.resource ?? 0
+      const characterTotalResource = battleCharacter.maxResource ?? 0
       const collectUntil =
         task.kind === 'battle' && task.collectGoal
           ? {
@@ -192,7 +200,14 @@ export function rescheduleQueueFromIndex({
         })
 
         task.monsterMaxHp = monster.hp
-        applyBattleTaskSimulation(task, simulation, characterHpAtStart, characterTotalHp)
+        applyBattleTaskSimulation(
+          task,
+          simulation,
+          characterHpAtStart,
+          characterTotalHp,
+          characterResourceAtStart,
+          characterTotalResource,
+        )
         maybeRefreshEstimate(task)
         battleCharacter = simulation.characterAtEnd
         cursor = task.endsAt
@@ -222,7 +237,14 @@ export function rescheduleQueueFromIndex({
       })
 
       if (simulation.battlesCompleted <= 0) {
-        applyBattleTaskSimulation(task, simulation, characterHpAtStart, characterTotalHp)
+        applyBattleTaskSimulation(
+          task,
+          simulation,
+          characterHpAtStart,
+          characterTotalHp,
+          characterResourceAtStart,
+          characterTotalResource,
+        )
         maybeRefreshEstimate(task)
         battleCharacter = simulation.characterAtEnd
         cursor = simulation.endedAt
@@ -231,7 +253,14 @@ export function rescheduleQueueFromIndex({
 
       task.monsterMaxHp = monster.hp
       task.startedAt = cursor
-      applyBattleTaskSimulation(task, simulation, characterHpAtStart, characterTotalHp)
+      applyBattleTaskSimulation(
+        task,
+        simulation,
+        characterHpAtStart,
+        characterTotalHp,
+        characterResourceAtStart,
+        characterTotalResource,
+      )
       maybeRefreshEstimate(task)
       battleCharacter = simulation.characterAtEnd
         cursor = simulation.endedAt
@@ -250,6 +279,8 @@ export function rescheduleQueueFromIndex({
 
       const characterHpAtStart = battleCharacter.hp
       const characterTotalHp = battleCharacter.maxHp
+      const characterResourceAtStart = battleCharacter.resource ?? 0
+      const characterTotalResource = battleCharacter.maxResource ?? 0
 
       if (isCombatInProgress(task, nowMs)) {
         const simulation = resumeDungeonTaskSimulation({
@@ -260,7 +291,14 @@ export function rescheduleQueueFromIndex({
           nextRandom,
         })
 
-        applyDungeonTaskSimulation(task, simulation, characterHpAtStart, characterTotalHp)
+        applyDungeonTaskSimulation(
+          task,
+          simulation,
+          characterHpAtStart,
+          characterTotalHp,
+          characterResourceAtStart,
+          characterTotalResource,
+        )
         maybeRefreshEstimate(task)
         battleCharacter = simulation.characterAtEnd
         cursor = task.endsAt
@@ -285,14 +323,28 @@ export function rescheduleQueueFromIndex({
       })
 
       if (simulation.battlesCompleted <= 0) {
-        applyDungeonTaskSimulation(task, simulation, characterHpAtStart, characterTotalHp)
+        applyDungeonTaskSimulation(
+          task,
+          simulation,
+          characterHpAtStart,
+          characterTotalHp,
+          characterResourceAtStart,
+          characterTotalResource,
+        )
         maybeRefreshEstimate(task)
         battleCharacter = simulation.characterAtEnd
         cursor = simulation.endedAt
         continue
       }
 
-      applyDungeonTaskSimulation(task, simulation, characterHpAtStart, characterTotalHp)
+      applyDungeonTaskSimulation(
+          task,
+          simulation,
+          characterHpAtStart,
+          characterTotalHp,
+          characterResourceAtStart,
+          characterTotalResource,
+        )
       maybeRefreshEstimate(task)
       battleCharacter = simulation.characterAtEnd
       cursor = simulation.endedAt

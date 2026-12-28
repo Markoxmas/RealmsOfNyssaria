@@ -23,7 +23,7 @@ export function CharacterExpBar({ level, exp, expToLevel }: CharacterExpBarProps
         aria-valuemax={expToLevel}
         aria-valuenow={exp}
       >
-        <div className="h-full bg-sky-700/85" style={{ width: `${percent}%` }} />
+        <div className="h-full bg-yellow-500/90" style={{ width: `${percent}%` }} />
       </div>
     </div>
   )

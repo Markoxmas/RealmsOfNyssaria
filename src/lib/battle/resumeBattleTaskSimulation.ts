@@ -183,6 +183,8 @@ export function resumeBattleTaskSimulation(args: ResumeBattleTaskArgs): BattleTa
       damage: 0,
       characterHp: character.hp,
       characterMaxHp: character.maxHp,
+      characterResource: character.resource ?? 0,
+      characterMaxResource: character.maxResource ?? 0,
       characterShield: character.shield,
       monsterHp: 0,
       isCrit: false,

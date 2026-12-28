@@ -11,6 +11,8 @@ describe('getBattleViewState', () => {
       monsterHp: 50,
       characterHp: 100,
       characterMaxHp: 100,
+      characterResource: 100,
+      characterMaxResource: 100,
       characterShield: 0,
       isComplete: false,
       isBetweenBattles: false,

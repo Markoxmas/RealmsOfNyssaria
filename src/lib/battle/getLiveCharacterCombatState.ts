@@ -5,6 +5,8 @@ import type { TaskItem } from '@/types/tasks/taskItem'
 export type LiveCharacterCombatState = {
   hp: number
   totalHp: number
+  resource: number
+  totalResource: number
 }
 
 /**
@@ -39,6 +41,8 @@ export function getLiveCharacterCombatState(
       return {
         hp: view.characterHp,
         totalHp: view.characterMaxHp,
+        resource: view.characterResource,
+        totalResource: view.characterMaxResource,
       }
     }
   }
@@ -57,5 +61,7 @@ export function getLiveCharacterCombatState(
   return {
     hp: view.characterHp,
     totalHp: view.characterMaxHp,
+    resource: view.characterResource,
+    totalResource: view.characterMaxResource,
   }
 }

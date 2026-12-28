@@ -152,6 +152,7 @@ describe('tasksReducer', () => {
         battleQueued({
           characterName: 'Hero',
           characterTotalHp: 5000,
+        characterTotalResource: 5000,
           character: createTestBattleCharacter(),
           estimationCharacter: testCharacter,
           skillLoadout: createEmptySkillLoadout(),
@@ -194,6 +195,7 @@ describe('tasksReducer', () => {
         battleQueued({
           characterName: 'Hero',
           characterTotalHp: 5000,
+        characterTotalResource: 5000,
           character: createTestBattleCharacter(),
           estimationCharacter: testCharacter,
           skillLoadout: createEmptySkillLoadout(),
@@ -245,6 +247,7 @@ describe('tasksReducer', () => {
         dungeonQueued({
           characterName: 'Hero',
           characterTotalHp: 5000,
+        characterTotalResource: 5000,
           character: createTestBattleCharacter(),
           estimationCharacter: testCharacter,
           skillLoadout: createEmptySkillLoadout(),
@@ -285,6 +288,7 @@ describe('tasksReducer', () => {
         bossQueued({
           characterName: 'Hero',
           characterTotalHp: 5000,
+        characterTotalResource: 5000,
           character: createTestBattleCharacter(),
           estimationCharacter: testCharacter,
           skillLoadout: createEmptySkillLoadout(),
@@ -318,6 +322,7 @@ describe('tasksReducer', () => {
       const payload = {
         characterName: 'Hero',
         characterTotalHp: 5000,
+        characterTotalResource: 5000,
         character: createTestBattleCharacter(),
         estimationCharacter: testCharacter,
         skillLoadout: createEmptySkillLoadout(),
@@ -385,6 +390,7 @@ describe('tasksReducer', () => {
         battleQueued({
           characterName: 'Hero',
           characterTotalHp: 5000,
+        characterTotalResource: 5000,
           character: createTestBattleCharacter(),
           estimationCharacter: testCharacter,
           skillLoadout: createEmptySkillLoadout(),
@@ -592,6 +598,7 @@ describe('tasksReducer', () => {
         battleQueued({
           characterName: 'Hero',
           characterTotalHp: testCharacter.totalHp,
+          characterTotalResource: testCharacter.totalResource,
           character: createTestBattleCharacter(),
           estimationCharacter: testCharacter,
           skillLoadout: createEmptySkillLoadout(),
@@ -870,6 +877,7 @@ describe('tasksReducer', () => {
         battleQueued({
           characterName: 'Hero',
           characterTotalHp: 5000,
+        characterTotalResource: 5000,
           character: createTestBattleCharacter(),
           estimationCharacter: testCharacter,
           skillLoadout: createEmptySkillLoadout(),
@@ -951,6 +959,7 @@ describe('tasksReducer', () => {
         bossQueued({
           characterName: 'Hero',
           characterTotalHp: 5000,
+        characterTotalResource: 5000,
           character: createTestBattleCharacter(),
           estimationCharacter: testCharacter,
           skillLoadout: createEmptySkillLoadout(),
@@ -994,6 +1003,7 @@ describe('tasksReducer', () => {
         dungeonQueued({
           characterName: 'Hero',
           characterTotalHp: 5000,
+        characterTotalResource: 5000,
           character: createTestBattleCharacter(),
           estimationCharacter: testCharacter,
           skillLoadout: createEmptySkillLoadout(),
@@ -1076,6 +1086,7 @@ describe('tasksReducer', () => {
         battleQueued({
           characterName: 'Hero',
           characterTotalHp: 5000,
+        characterTotalResource: 5000,
           character: createTestBattleCharacter(),
           estimationCharacter: testCharacter,
           skillLoadout: createEmptySkillLoadout(),

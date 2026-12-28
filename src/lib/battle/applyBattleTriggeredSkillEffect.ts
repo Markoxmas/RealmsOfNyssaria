@@ -1,6 +1,9 @@
 import { createActiveBattleBuff } from '@/lib/battle/createActiveBattleBuff'
 import { createActiveBattleDot } from '@/lib/battle/createActiveBattleDot'
-import { createBattlePlaybackEvent } from '@/lib/battle/createBattlePlaybackEvent'
+import {
+  battlePlaybackCharacterResourceFields,
+  createBattlePlaybackEvent,
+} from '@/lib/battle/createBattlePlaybackEvent'
 import { getActiveDotExpiresAtBySkillId } from '@/lib/battle/getActiveDotExpiresAtBySkillId'
 import { refreshBattleBuffedCombatants } from '@/lib/battle/refreshBattleBuffedCombatants'
 import type { ActiveBattleBuff } from '@/types/battle/activeBattleBuff'
@@ -52,6 +55,7 @@ export function applyBattleTriggeredSkillEffect(args: {
         damage: 0,
         characterHp: args.character.hp,
         characterMaxHp: args.character.combatant.maxHp,
+        ...battlePlaybackCharacterResourceFields(args.character),
         characterShield: args.character.shield,
         monsterHp: args.monster.hp,
         isCrit: false,
@@ -106,6 +110,7 @@ export function applyBattleTriggeredSkillEffect(args: {
       damage: 0,
       characterHp: args.character.hp,
       characterMaxHp: args.character.combatant.maxHp,
+      ...battlePlaybackCharacterResourceFields(args.character),
       characterShield: args.character.shield,
       monsterHp: args.monster.hp,
       isCrit: false,

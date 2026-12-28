@@ -3,6 +3,7 @@ import { addCharacterBonusStatTotals } from '@/lib/character/addCharacterBonusSt
 import { calculateCharacterAtk } from '@/lib/character/calculateCharacterAtk'
 import { calculateCharacterDef } from '@/lib/character/calculateCharacterDef'
 import { calculateCharacterTotalHp } from '@/lib/character/calculateCharacterTotalHp'
+import { calculateCharacterTotalResource } from '@/lib/character/calculateCharacterTotalResource'
 import { createEmptyCharacterBonusStatTotals } from '@/lib/character/createEmptyCharacterBonusStatTotals'
 import { getEffectiveAttributes } from '@/lib/character/getEffectiveAttributes'
 import { getEquipmentStatBonuses } from '@/lib/character/getEquipmentStatBonuses'
@@ -35,6 +36,15 @@ export function recalculateCharacterCombatStats<T extends Character>(
     level: character.level,
     sta: effective.sta,
   })
+  const totalResource = calculateCharacterTotalResource({
+    classId: character.classId,
+    resourceConst: character.resourceConst,
+    level: character.level,
+    str: effective.str,
+    sta: effective.sta,
+    int: effective.int,
+    dex: effective.dex,
+  })
   const atk =
     calculateCharacterAtk({
       classId: character.classId,
@@ -54,11 +64,14 @@ export function recalculateCharacterCombatStats<T extends Character>(
       sta: effective.sta,
     }) + bonuses.def
   const hp = Math.min(character.hp, totalHp)
+  const resource = Math.min(character.resource, totalResource)
 
   return {
     ...character,
     totalHp,
     hp,
+    totalResource,
+    resource,
     atk,
     def,
     atkSpeed: character.baseAtkSpeed + bonuses.atkSpeed,

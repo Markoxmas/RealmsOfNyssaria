@@ -11,6 +11,8 @@ export type BattleEvent = {
   damage: number
   characterHp: number
   characterMaxHp: number
+  characterResource?: number
+  characterMaxResource?: number
   characterShield: number
   monsterHp: number
   isCrit: boolean

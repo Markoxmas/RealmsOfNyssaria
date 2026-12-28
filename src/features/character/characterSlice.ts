@@ -51,6 +51,7 @@ const characterSlice = createSlice({
     })
     builder.addCase(equipmentEquipped, (state, action) => {
       const previousTotalHp = state.character.totalHp
+      const previousTotalResource = state.character.totalResource
 
       state.character.equipment[action.payload.slotId] = {
         item: cloneItem(action.payload.equipmentItem) as typeof action.payload.equipmentItem,
@@ -63,6 +64,14 @@ const characterSlice = createSlice({
         state.character.hp = Math.min(
           state.character.totalHp,
           state.character.hp + hpGain,
+        )
+      }
+
+      const resourceGain = state.character.totalResource - previousTotalResource
+      if (resourceGain > 0) {
+        state.character.resource = Math.min(
+          state.character.totalResource,
+          state.character.resource + resourceGain,
         )
       }
     })
@@ -186,6 +195,7 @@ const characterSlice = createSlice({
     })
     builder.addCase(characterCombatStatsRecalculated, (state, action) => {
       const previousTotalHp = state.character.totalHp
+      const previousTotalResource = state.character.totalResource
       state.character = recalculateCharacterCombatStats(
         state.character,
         action.payload.extraBonuses,
@@ -198,10 +208,20 @@ const characterSlice = createSlice({
           state.character.hp + hpGain,
         )
       }
+
+      const resourceGain = state.character.totalResource - previousTotalResource
+      if (resourceGain > 0) {
+        state.character.resource = Math.min(
+          state.character.totalResource,
+          state.character.resource + resourceGain,
+        )
+      }
     })
     builder.addCase(characterCombatSynced, (state, action) => {
       state.character.totalHp = action.payload.totalHp
       state.character.hp = Math.min(action.payload.hp, action.payload.totalHp)
+      state.character.totalResource = action.payload.totalResource
+      state.character.resource = Math.min(action.payload.resource, action.payload.totalResource)
     })
     builder.addCase(travelArrived, (state, action) => {
       state.character.mapLocation = action.payload.mapLocation

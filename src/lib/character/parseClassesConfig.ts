@@ -1,7 +1,9 @@
 import { parse } from 'yaml'
 import { isCharacterAttributeId } from '@/lib/character/isCharacterAttributeId'
+import { isHexColor } from '@/lib/character/isHexColor'
 import type { ClassesConfig } from '@/types/character/classesConfig'
 import type { GameClass } from '@/types/character/gameClass'
+import type { GameClassCombatResource } from '@/types/character/gameClassCombatResource'
 import type { GameSubclass } from '@/types/character/gameSubclass'
 
 type RawClassesConfig = {
@@ -32,6 +34,33 @@ function parseGameSubclass(value: unknown): GameSubclass | null {
   }
 }
 
+function parseGameClassCombatResource(value: unknown): GameClassCombatResource | null {
+  if (typeof value !== 'object' || value === null) {
+    return null
+  }
+
+  const record = value as Record<string, unknown>
+  if (
+    typeof record.id !== 'string' ||
+    record.id.trim() === '' ||
+    typeof record.name !== 'string' ||
+    record.name.length === 0 ||
+    !isHexColor(record.barColor) ||
+    typeof record.baseMax !== 'number' ||
+    !Number.isFinite(record.baseMax) ||
+    record.baseMax <= 0
+  ) {
+    return null
+  }
+
+  return {
+    id: record.id,
+    name: record.name,
+    barColor: record.barColor,
+    baseMax: record.baseMax,
+  }
+}
+
 function parseGameClass(value: unknown): GameClass | null {
   if (typeof value !== 'object' || value === null) {
     return null
@@ -48,6 +77,11 @@ function parseGameClass(value: unknown): GameClass | null {
     !Array.isArray(record.subclasses) ||
     record.subclasses.length === 0
   ) {
+    return null
+  }
+
+  const combatResource = parseGameClassCombatResource(record.combatResource)
+  if (!combatResource) {
     return null
   }
 
@@ -70,6 +104,7 @@ function parseGameClass(value: unknown): GameClass | null {
     name: record.name,
     description: record.description,
     primaryAttribute: record.primaryAttribute,
+    combatResource,
     subclasses,
   }
 }

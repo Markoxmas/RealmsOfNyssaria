@@ -1,9 +1,13 @@
 import { applyBloodsuckHeal } from '@/lib/battle/applyBloodsuckHeal'
 import { calculateActorSkillBaseDamage } from '@/lib/battle/calculateActorSkillBaseDamage'
 import { clearBattleActorPendingAction } from '@/lib/battle/clearBattleActorPendingAction'
-import { createBattlePlaybackEvent } from '@/lib/battle/createBattlePlaybackEvent'
+import {
+  battlePlaybackCharacterResourceFields,
+  createBattlePlaybackEvent,
+} from '@/lib/battle/createBattlePlaybackEvent'
 import { getDotTickAtMs } from '@/lib/battle/getDotTickAtMs'
 import { interruptActiveBattleChannel } from '@/lib/battle/interruptActiveBattleChannel'
+import { spendBattleSkillResource } from '@/lib/battle/spendBattleSkillResource'
 import type { BattleActorRuntime } from '@/types/battle/battleActorRuntime'
 import type { BattleAttacker } from '@/types/battle/battleAttacker'
 import type { BattleEvent } from '@/types/battle/battleEvent'
@@ -49,6 +53,10 @@ export function resolveBattleChannelTick(args: {
     })
     args.character.hp = bloodsuck.hp
 
+    if (tickIndex === 1) {
+      spendBattleSkillResource(args.character, skill)
+    }
+
     args.events.push(
       createBattlePlaybackEvent({
         at: args.at,
@@ -57,6 +65,7 @@ export function resolveBattleChannelTick(args: {
         damage: incoming.damage,
         characterHp: args.character.hp,
         characterMaxHp: args.character.combatant.maxHp,
+        ...battlePlaybackCharacterResourceFields(args.character),
         characterShield: args.character.shield,
         monsterHp: args.monster.hp,
         isCrit: outgoing.isCrit,
@@ -90,6 +99,7 @@ export function resolveBattleChannelTick(args: {
         damage: incoming.damage,
         characterHp: args.character.hp,
         characterMaxHp: args.character.combatant.maxHp,
+        ...battlePlaybackCharacterResourceFields(args.character),
         characterShield: args.character.shield,
         monsterHp: args.monster.hp,
         isCrit: false,

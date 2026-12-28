@@ -1,4 +1,5 @@
 import type { CharacterAttributeId } from '@/types/character/characterAttributeId'
+import type { GameClassCombatResource } from '@/types/character/gameClassCombatResource'
 import type { GameSubclass } from '@/types/character/gameSubclass'
 
 export type GameClass = {
@@ -6,5 +7,6 @@ export type GameClass = {
   name: string
   description: string
   primaryAttribute: CharacterAttributeId
+  combatResource: GameClassCombatResource
   subclasses: GameSubclass[]
 }

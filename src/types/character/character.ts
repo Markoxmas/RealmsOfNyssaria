@@ -35,6 +35,13 @@ export type Character = {
   /** Maximum hit points (scaled base + STA). */
   totalHp: number
 
+  /** Geometric growth constant for max combat resource (mirrors HP growth). */
+  resourceConst: number
+  /** Current class combat resource (MP, rage, energy, etc.). */
+  resource: number
+  /** Maximum combat resource (scaled class base + primary attribute). */
+  totalResource: number
+
   /** Attack at level 1 (before primary-attribute bonus). */
   baseAtk: number
   /** Geometric growth constant for base attack. */

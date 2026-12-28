@@ -105,7 +105,7 @@ describe('getBattleSkillPlaybackState', () => {
     expect(playback.slots[1]?.cooldownRemainingMs).toBe(4_500)
   })
 
-  it('shows remaining DoT duration on the matching loadout slot', () => {
+  it('does not show DoT duration on loadout slots when cooldown is zero', () => {
     const playback = getBattleSkillPlaybackState({
       events: [
         minimalBattleEvent({
@@ -124,10 +124,10 @@ describe('getBattleSkillPlaybackState', () => {
       isBetweenBattles: false,
     })
 
-    expect(playback.slots[0]?.cooldownRemainingMs).toBe(9_000)
+    expect(playback.slots[0]?.cooldownRemainingMs).toBe(0)
   })
 
-  it('shows remaining buff duration on the matching loadout slot', () => {
+  it('does not show buff duration on loadout slots when cooldown is zero', () => {
     const playback = getBattleSkillPlaybackState({
       events: [
         minimalBattleEvent({
@@ -146,6 +146,6 @@ describe('getBattleSkillPlaybackState', () => {
       isBetweenBattles: false,
     })
 
-    expect(playback.slots[0]?.cooldownRemainingMs).toBe(26_000)
+    expect(playback.slots[0]?.cooldownRemainingMs).toBe(0)
   })
 })

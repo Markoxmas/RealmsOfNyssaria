@@ -10,6 +10,8 @@ export function selectPriorityBattleSkill(args: {
   nowMs: number
   activeDotExpiresAtBySkillId?: Record<string, number>
   activeBuffExpiresAtBySkillId?: Record<string, number>
+  resource?: number
+  maxResource?: number
 }): Skill | null {
   for (const skillId of args.loadout) {
     if (skillId === null) {
@@ -33,6 +35,15 @@ export function selectPriorityBattleSkill(args: {
 
     const buffExpiresAt = args.activeBuffExpiresAtBySkillId?.[skill.id] ?? 0
     if (skill.skillType === 'buff' && buffExpiresAt > args.nowMs) {
+      continue
+    }
+
+    if (
+      args.maxResource !== undefined &&
+      args.maxResource > 0 &&
+      args.resource !== undefined &&
+      args.resource < skill.resourceCost
+    ) {
       continue
     }
 

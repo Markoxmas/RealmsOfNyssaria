@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import { parseClassesConfig } from '@/lib/character/parseClassesConfig'
 
+const testCombatResourceYaml = `
+    combatResource:
+      id: mp
+      name: MP
+      barColor: "#3b82f6"
+      baseMax: 100`
+
 const validYaml = `
 defaultClassId: warrior
 
@@ -9,6 +16,11 @@ classes:
     name: Warrior
     description: Test warrior
     primaryAttribute: str
+    combatResource:
+      id: rage
+      name: Rage
+      barColor: "#92400e"
+      baseMax: 100
     subclasses:
       - id: protector
         name: Protector
@@ -20,6 +32,11 @@ classes:
     name: Mage
     description: Test mage
     primaryAttribute: int
+    combatResource:
+      id: mp
+      name: MP
+      barColor: "#3b82f6"
+      baseMax: 100
     subclasses:
       - id: dark-mage
         name: Dark Mage
@@ -48,6 +65,7 @@ classes:
     name: Warrior
     description: Test
     primaryAttribute: str
+${testCombatResourceYaml}
     subclasses:
       - id: protector
         name: Protector
@@ -66,6 +84,7 @@ classes:
     name: One
     description: Test
     primaryAttribute: str
+${testCombatResourceYaml}
     subclasses:
       - id: protector
         name: Protector
@@ -74,6 +93,7 @@ classes:
     name: Two
     description: Test
     primaryAttribute: str
+${testCombatResourceYaml}
     subclasses:
       - id: berserker
         name: Berserker
@@ -124,6 +144,7 @@ classes:
     name: Warrior
     description: Test
     primaryAttribute: str
+${testCombatResourceYaml}
     subclasses:
       - id: protector
         name: Protector
@@ -132,6 +153,7 @@ classes:
     name: Mage
     description: Test
     primaryAttribute: int
+${testCombatResourceYaml}
     subclasses:
       - id: protector
         name: Dark Mage

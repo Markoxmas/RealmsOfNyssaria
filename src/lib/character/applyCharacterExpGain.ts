@@ -25,6 +25,7 @@ export function applyCharacterExpGain(character: Character, gainedExp: number): 
       equipmentDex: equipmentBonuses.dex,
       baseHp: character.baseHp,
       hpConst: character.hpConst,
+      resourceConst: character.resourceConst,
       baseAtk: character.baseAtk,
       atkConst: character.atkConst,
       baseDef: character.baseDef,
@@ -33,6 +34,8 @@ export function applyCharacterExpGain(character: Character, gainedExp: number): 
       atkSpeed: character.atkSpeed,
       hp: character.hp,
       maxHp: character.totalHp,
+      resource: character.resource,
+      maxResource: character.totalResource,
       atk: character.atk,
       def: character.def,
       atkIntervalMs: 0,
@@ -54,5 +57,6 @@ export function applyCharacterExpGain(character: Character, gainedExp: number): 
   return {
     ...recalculated,
     hp: leveledUp ? recalculated.totalHp : recalculated.hp,
+    resource: leveledUp ? recalculated.totalResource : recalculated.resource,
   }
 }

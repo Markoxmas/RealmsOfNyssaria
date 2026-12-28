@@ -69,9 +69,9 @@ Routes: `/tasks`, `/tasks/:taskId/battle` (live battle view for combat tasks).
 
 ## Battle view (sub-page)
 
-- User sees **monster and character HP** (and character EXP bar) updating in real time during playback.
+- User sees **monster and character HP**, the character **class resource bar** (under HP), and the **yellow EXP bar** updating in real time during playback. The resource bar only drops when a skill **lands**; it does not jump back up while a cast bar is filling.
 - Under the character, a **cast bar** fills while a casting spell is in progress and drains from full to empty while a channeling spell is active. The **spell name** sits above the bar (no “Cast” / “Channel” label). It stays **hidden** (but still reserves layout space) when nothing is casting or channeling so the skill row does not jump. Each new cast or channel **instantly** resets the bar (no shrink animation from the previous spell).
-- The character’s **five skill slots** sit under the cast bar. A skill on cooldown shows a **countdown in whole seconds** over a darkened icon. Cooldowns keep counting down between kills in the same task. An active DoT or buff shows its remaining duration on that slot. **Hovering** a loadout slot or an active DoT/buff icon shows the same skill tooltip as on the Skills page.
+- The character’s **five skill slots** sit under the cast bar. A skill with a **reuse cooldown** shows a **countdown in whole seconds** over a darkened icon. Cooldowns keep counting down between kills in the same task. Active DoT and buff **durations** appear only on the effect icons under each combatant, not on loadout slots. **Hovering** a loadout slot or an active DoT/buff icon shows the same skill tooltip as on the Skills page.
 - Active **DoTs** and **buffs** appear as small icons with a remaining-seconds timer on the monster or character they are affecting, in a **single horizontal row** (scrolls horizontally if needed). A self-buff stays visible on the character between kills while it lasts.
 - **Floating combat numbers** rise from the center of each HP bar when hits and heals occur: **red** damage values (larger, faster motion with a shake for **critical** strikes) and **green** heal values (e.g. bloodsuck).
 - Dungeons show **which fight** in the chain is active (e.g. 2/5).

@@ -16,6 +16,7 @@ export function getBattleCombatProfileFingerprint(
     highAtk: battle.highAtk,
     def: battle.def,
     maxHp: battle.maxHp,
+    maxResource: battle.maxResource,
     critRate: battle.critRate,
     critDamage: battle.critDamage,
     blockRate: battle.blockRate,

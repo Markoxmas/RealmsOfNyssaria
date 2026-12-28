@@ -1,6 +1,17 @@
+import type { BattleActorRuntime } from '@/types/battle/battleActorRuntime'
 import type { BattleAttacker } from '@/types/battle/battleAttacker'
 import type { BattleEvent } from '@/types/battle/battleEvent'
 import type { BattleEventKind } from '@/types/battle/battleEventKind'
+
+export function battlePlaybackCharacterResourceFields(character: BattleActorRuntime): {
+  characterResource: number
+  characterMaxResource: number
+} {
+  return {
+    characterResource: character.resource,
+    characterMaxResource: character.maxResource,
+  }
+}
 
 /** Builds a timed battle event, including optional skill/cast/DoT playback fields. */
 export function createBattlePlaybackEvent(args: {
@@ -10,6 +21,8 @@ export function createBattlePlaybackEvent(args: {
   damage: number
   characterHp: number
   characterMaxHp: number
+  characterResource: number
+  characterMaxResource: number
   characterShield: number
   monsterHp: number
   isCrit: boolean
@@ -29,6 +42,8 @@ export function createBattlePlaybackEvent(args: {
     damage: args.damage,
     characterHp: args.characterHp,
     characterMaxHp: args.characterMaxHp,
+    characterResource: args.characterResource,
+    characterMaxResource: args.characterMaxResource,
     characterShield: args.characterShield,
     monsterHp: args.monsterHp,
     isCrit: args.isCrit,

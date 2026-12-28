@@ -10,6 +10,10 @@ export type BattleCombatant = {
   hp: number
   /** Maximum HP (caps bloodsuck healing). */
   maxHp: number
+  /** Current spendable class resource; omitted for monsters. */
+  resource?: number
+  /** Maximum class resource pool; omitted for monsters. */
+  maxResource?: number
   /** Defense used as damageTaken = damage × (100 / (100 + DEF)). */
   def: number
   /** Chance to critically strike (0-1). */

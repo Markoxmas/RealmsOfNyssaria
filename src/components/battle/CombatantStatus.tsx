@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { CharacterExpBar } from '@/components/character/CharacterExpBar'
 import { CharacterHpBar } from '@/components/character/CharacterHpBar'
+import { CharacterResourceBar } from '@/components/character/CharacterResourceBar'
 import type { CombatFloatingTextItem } from '@/types/battle/combatFloatingText'
 
 type CombatantStatusProps = {
@@ -14,6 +15,12 @@ type CombatantStatusProps = {
     exp: number
     expToLevel: number
   }
+  resource?: {
+    label: string
+    resource: number
+    totalResource: number
+    barColor: string
+  }
   children?: ReactNode
 }
 
@@ -24,6 +31,7 @@ export function CombatantStatus({
   detail,
   floatingTexts,
   exp,
+  resource,
   children,
 }: CombatantStatusProps) {
   return (
@@ -33,6 +41,14 @@ export function CombatantStatus({
         {detail ? <span className="text-sm text-stone-400">{detail}</span> : null}
       </div>
       <CharacterHpBar hp={hp} totalHp={totalHp} floatingTexts={floatingTexts} />
+      {resource ? (
+        <CharacterResourceBar
+          label={resource.label}
+          resource={resource.resource}
+          totalResource={resource.totalResource}
+          barColor={resource.barColor}
+        />
+      ) : null}
       {exp ? (
         <CharacterExpBar level={exp.level} exp={exp.exp} expToLevel={exp.expToLevel} />
       ) : null}

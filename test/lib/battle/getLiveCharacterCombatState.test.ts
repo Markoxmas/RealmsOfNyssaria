@@ -19,6 +19,8 @@ describe('getLiveCharacterCombatState', () => {
             damage: 10,
             characterHp: 70,
             characterMaxHp: 100,
+            characterResource: 80,
+            characterMaxResource: 100,
             characterShield: 0,
             monsterHp: 40,
             isCrit: false,
@@ -33,6 +35,8 @@ describe('getLiveCharacterCombatState', () => {
     expect(getLiveCharacterCombatState(tasks, 100)).toEqual({
       hp: 70,
       totalHp: 100,
+      resource: 80,
+      totalResource: 100,
     })
   })
 })

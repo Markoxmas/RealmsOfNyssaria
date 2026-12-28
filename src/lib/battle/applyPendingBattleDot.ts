@@ -1,6 +1,10 @@
 import { commitBattleSkillUse } from '@/lib/battle/commitBattleSkillUse'
+import { spendBattleSkillResource } from '@/lib/battle/spendBattleSkillResource'
 import { createActiveBattleDot } from '@/lib/battle/createActiveBattleDot'
-import { createBattlePlaybackEvent } from '@/lib/battle/createBattlePlaybackEvent'
+import {
+  battlePlaybackCharacterResourceFields,
+  createBattlePlaybackEvent,
+} from '@/lib/battle/createBattlePlaybackEvent'
 import type { ActiveBattleDot } from '@/types/battle/activeBattleDot'
 import type { BattleActorRuntime } from '@/types/battle/battleActorRuntime'
 import type { BattleAttacker } from '@/types/battle/battleAttacker'
@@ -27,6 +31,8 @@ export function applyPendingBattleDot(args: {
     globalCooldownMs: args.globalCooldownMs,
   })
 
+  spendBattleSkillResource(args.actor, args.skill)
+
   const expiresAt = args.at + args.skill.duration
 
   args.events.push(
@@ -37,6 +43,7 @@ export function applyPendingBattleDot(args: {
       damage: 0,
       characterHp: args.character.hp,
       characterMaxHp: args.character.combatant.maxHp,
+      ...battlePlaybackCharacterResourceFields(args.character),
       characterShield: args.character.shield,
       monsterHp: args.monster.hp,
       isCrit: false,

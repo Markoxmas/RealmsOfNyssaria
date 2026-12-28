@@ -32,6 +32,8 @@ function makeBattle(overrides: Partial<BattleTask> = {}): BattleTask {
     characterName: 'Hero',
     characterTotalHp: 100,
     characterHpAtStart: 100,
+    characterTotalResource: 100,
+    characterResourceAtStart: 100,
     startedAt: 10_000,
     endsAt: 50_000,
     events: [],

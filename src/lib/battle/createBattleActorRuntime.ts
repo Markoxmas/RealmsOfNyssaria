@@ -24,6 +24,8 @@ export function createBattleActorRuntime(args: {
     },
     hp: args.combatant.hp,
     shield: args.combatant.shield,
+    resource: args.combatant.resource ?? 0,
+    maxResource: args.combatant.maxResource ?? 0,
     usesSkills: combatantHasUsableBattleSkills(args.combatant.skillLoadout, args.skillsById),
     skillReadyAtById: { ...(args.skillState?.skillReadyAtById ?? {}) },
     gcdReadyAt: args.skillState?.gcdReadyAt ?? args.startedAt,

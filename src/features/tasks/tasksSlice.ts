@@ -69,6 +69,7 @@ export type BattleQueueMonster = {
 type BattleQueuedPayload = {
   characterName: string
   characterTotalHp: number
+  characterTotalResource: number
   character: BattleCharacter
   estimationCharacter: Character
   skillLoadout: SkillLoadout
@@ -87,6 +88,7 @@ type DungeonQueueEntry = {
 type DungeonQueuedPayload = {
   characterName: string
   characterTotalHp: number
+  characterTotalResource: number
   character: BattleCharacter
   estimationCharacter: Character
   skillLoadout: SkillLoadout
@@ -98,6 +100,7 @@ type DungeonQueuedPayload = {
 type BossQueuedPayload = {
   characterName: string
   characterTotalHp: number
+  characterTotalResource: number
   character: BattleCharacter
   estimationCharacter: Character
   skillLoadout: SkillLoadout
@@ -216,6 +219,8 @@ const tasksSlice = createSlice({
           characterName: action.payload.characterName,
           characterTotalHp: action.payload.characterTotalHp,
           characterHpAtStart: character.hp,
+          characterTotalResource: action.payload.characterTotalResource,
+          characterResourceAtStart: character.resource ?? 0,
           startedAt: simulation.startedAt,
           endsAt: simulation.endedAt,
           events: simulation.events,
@@ -299,6 +304,8 @@ const tasksSlice = createSlice({
           characterName: action.payload.characterName,
           characterTotalHp: action.payload.characterTotalHp,
           characterHpAtStart: character.hp,
+          characterTotalResource: action.payload.characterTotalResource,
+          characterResourceAtStart: character.resource ?? 0,
           startedAt: simulation.startedAt,
           endsAt: simulation.endedAt,
           events: simulation.events,
@@ -382,6 +389,8 @@ const tasksSlice = createSlice({
         characterName: action.payload.characterName,
         characterTotalHp: action.payload.characterTotalHp,
         characterHpAtStart: action.payload.character.hp,
+        characterTotalResource: action.payload.characterTotalResource,
+        characterResourceAtStart: action.payload.character.resource ?? 0,
         startedAt: simulation.startedAt,
         endsAt: simulation.endedAt,
         events: simulation.events,

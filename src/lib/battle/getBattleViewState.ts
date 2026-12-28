@@ -1,3 +1,8 @@
+import {
+  getTaskCharacterResourceAtStart,
+  getTaskCharacterTotalResource,
+} from '@/lib/battle/getTaskCharacterResourceFields'
+import { resolveCharacterResourceFromEvents } from '@/lib/battle/resolveCharacterResourceFromEvents'
 import type { BattleViewState } from '@/types/battle/battleViewState'
 import type { BattleTask } from '@/types/tasks/battleTask'
 import type { BossTask } from '@/types/tasks/bossTask'
@@ -13,6 +18,8 @@ export function getBattleViewState(
       monsterHp: task.monsterMaxHp,
       characterHp: task.characterHpAtStart,
       characterMaxHp: task.characterTotalHp,
+      characterResource: getTaskCharacterResourceAtStart(task),
+      characterMaxResource: getTaskCharacterTotalResource(task),
       characterShield: 0,
       isComplete: false,
       isBetweenBattles: false,
@@ -33,6 +40,8 @@ export function getBattleViewState(
       monsterHp: task.monsterMaxHp,
       characterHp: task.characterHpAtStart,
       characterMaxHp: task.characterTotalHp,
+      characterResource: getTaskCharacterResourceAtStart(task),
+      characterMaxResource: getTaskCharacterTotalResource(task),
       characterShield: 0,
       isComplete: false,
       isBetweenBattles: false,
@@ -40,6 +49,11 @@ export function getBattleViewState(
   }
 
   const lastEvent = task.events[lastEventIndex]
+  const resourceView = resolveCharacterResourceFromEvents({
+    events: task.events,
+    upToIndex: lastEventIndex,
+    task,
+  })
   const isComplete = nowMs >= task.endsAt || lastEvent.characterHp <= 0
 
   if (lastEvent.monsterHp <= 0 && lastEvent.battleIndex + 1 < task.amount && !isComplete) {
@@ -48,6 +62,8 @@ export function getBattleViewState(
       monsterHp: task.monsterMaxHp,
       characterHp: lastEvent.characterHp,
       characterMaxHp: lastEvent.characterMaxHp,
+      characterResource: resourceView.characterResource,
+      characterMaxResource: resourceView.characterMaxResource,
       characterShield: lastEvent.characterShield,
       isComplete: false,
       isBetweenBattles: true,
@@ -59,6 +75,8 @@ export function getBattleViewState(
     monsterHp: lastEvent.monsterHp,
     characterHp: lastEvent.characterHp,
     characterMaxHp: lastEvent.characterMaxHp,
+    characterResource: resourceView.characterResource,
+    characterMaxResource: resourceView.characterMaxResource,
     characterShield: lastEvent.characterShield,
     isComplete,
     isBetweenBattles: false,

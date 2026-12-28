@@ -7,6 +7,11 @@ classes:
     name: Warrior
     description: Front-line fighter; strength drives attack scaling.
     primaryAttribute: str
+    combatResource:
+      id: rage
+      name: Rage
+      barColor: "#92400e"
+      baseMax: 100
     subclasses:
       - id: protector
         name: Protector
@@ -19,6 +24,11 @@ classes:
     name: Mage
     description: Arcane caster; intellect drives attack scaling.
     primaryAttribute: int
+    combatResource:
+      id: mp
+      name: MP
+      barColor: "#3b82f6"
+      baseMax: 100
     subclasses:
       - id: dark-mage
         name: Dark Mage
@@ -31,6 +41,11 @@ classes:
     name: Ranger
     description: Agile hunter; dexterity drives attack scaling.
     primaryAttribute: dex
+    combatResource:
+      id: energy
+      name: Energy
+      barColor: "#f97316"
+      baseMax: 100
     subclasses:
       - id: bowmaster
         name: Bowmaster

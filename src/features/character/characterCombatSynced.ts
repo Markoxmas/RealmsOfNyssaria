@@ -4,4 +4,6 @@ import { createAction } from '@reduxjs/toolkit'
 export const characterCombatSynced = createAction<{
   hp: number
   totalHp: number
+  resource: number
+  totalResource: number
 }>('character/characterCombatSynced')

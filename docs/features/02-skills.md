@@ -7,6 +7,7 @@ Route: `/skills`.
 - User can open **Skills** from the main menu (sidebar and bottom nav).
 - The page has two tabs: **Skill tree** and **Skills**.
 - Hovering a skill icon shows a **tooltip** with type, timing, damage scaling, ticks, buff stats, and any **on-use proc** lines (chance to apply another skill).
+- Combat skills spend **class resource** when the effect **lands** (cast finish, hit, DoT/buff apply, or first channel tick), not when the cast bar starts. The sim still requires enough resource before it begins the cast.
 
 ## Skill tree
 
@@ -54,5 +55,5 @@ Route: `/skills`.
 - A buff is not reapplied while it is still active. After it expires, the loadout can apply it again. A self-buff stays on the character for the next kill in the same task. An enemy buff or debuff ends when that monster dies and must be applied again on the next monster.
 - If the loadout has no casting spell, physical attack, DoT, channeling spell, or buff, the character still uses basic attacks on the normal attack interval.
 - Changing the loadout while a fight is queued or running re-simulates unfinished combat with the new skills.
-- The battle page shows the loadout under the character, with a live cast bar (spell name above the bar), cooldown countdowns on the skill icons, and the same hover tooltips as the Skills catalog on loadout slots and active effect icons. The cast bar is hidden when idle but keeps its space so the layout stays stable. Casting spells fill the bar; channeling spells drain it from full to empty. DoTs and buffs on each combatant share one icon row. An active DoT or buff also shows its remaining seconds on the matching slot.
+- The battle page shows the loadout under the character, with a live cast bar (spell name above the bar), reuse-cooldown countdowns on skills that have a cooldown, and the same hover tooltips as the Skills catalog on loadout slots and active effect icons. The cast bar is hidden when idle but keeps its space so the layout stays stable. Casting spells fill the bar; channeling spells drain it from full to empty. DoTs and buffs on each combatant share one icon row with remaining duration shown there only.
 - Active DoTs and buffs appear as small icons with a remaining-seconds timer on the afflicted combatant.

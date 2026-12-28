@@ -166,11 +166,18 @@ export function flushTaskProgressToNow(nowMs: number): AppThunk {
     const liveCombat = getLiveCharacterCombatState(refreshedTasks, nowMs)
     if (liveCombat) {
       const character = getState().character.character
-      if (character.hp !== liveCombat.hp || character.totalHp !== liveCombat.totalHp) {
+      if (
+        character.hp !== liveCombat.hp ||
+        character.totalHp !== liveCombat.totalHp ||
+        character.resource !== liveCombat.resource ||
+        character.totalResource !== liveCombat.totalResource
+      ) {
         dispatch(
           characterCombatSynced({
             hp: liveCombat.hp,
             totalHp: liveCombat.totalHp,
+            resource: liveCombat.resource,
+            totalResource: liveCombat.totalResource,
           }),
         )
       }

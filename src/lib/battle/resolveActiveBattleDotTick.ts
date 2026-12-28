@@ -2,7 +2,10 @@ import { applyBloodsuckHeal } from '@/lib/battle/applyBloodsuckHeal'
 import { calculateActorSkillBaseDamage } from '@/lib/battle/calculateActorSkillBaseDamage'
 import { clearBattleActorPendingAction } from '@/lib/battle/clearBattleActorPendingAction'
 import { interruptActiveBattleChannel } from '@/lib/battle/interruptActiveBattleChannel'
-import { createBattlePlaybackEvent } from '@/lib/battle/createBattlePlaybackEvent'
+import {
+  battlePlaybackCharacterResourceFields,
+  createBattlePlaybackEvent,
+} from '@/lib/battle/createBattlePlaybackEvent'
 import type { ActiveBattleDot } from '@/types/battle/activeBattleDot'
 import type { BattleActorRuntime } from '@/types/battle/battleActorRuntime'
 import type { BattleEvent } from '@/types/battle/battleEvent'
@@ -59,6 +62,7 @@ export function resolveActiveBattleDotTick(args: {
         damage: incoming.damage,
         characterHp: args.character.hp,
         characterMaxHp: args.character.combatant.maxHp,
+        ...battlePlaybackCharacterResourceFields(args.character),
         characterShield: args.character.shield,
         monsterHp: args.monster.hp,
         isCrit: outgoing.isCrit,
@@ -93,6 +97,7 @@ export function resolveActiveBattleDotTick(args: {
         damage: incoming.damage,
         characterHp: args.character.hp,
         characterMaxHp: args.character.combatant.maxHp,
+        ...battlePlaybackCharacterResourceFields(args.character),
         characterShield: args.character.shield,
         monsterHp: args.monster.hp,
         isCrit: false,

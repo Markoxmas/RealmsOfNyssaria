@@ -8,6 +8,10 @@ export type BattleActorRuntime = {
   combatant: BattleCombatant
   hp: number
   shield: number
+  /** Current class combat resource during the fight. */
+  resource: number
+  /** Max class combat resource for this fight (updates on level-up between kills). */
+  maxResource: number
   usesSkills: boolean
   skillReadyAtById: Record<string, number>
   gcdReadyAt: number

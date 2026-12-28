@@ -2,7 +2,11 @@ import { applyBattleSkillOnUseTriggers } from '@/lib/battle/applyBattleSkillOnUs
 import { applyBloodsuckHeal } from '@/lib/battle/applyBloodsuckHeal'
 import { calculateActorSkillBaseDamage } from '@/lib/battle/calculateActorSkillBaseDamage'
 import { commitBattleSkillUse } from '@/lib/battle/commitBattleSkillUse'
-import { createBattlePlaybackEvent } from '@/lib/battle/createBattlePlaybackEvent'
+import { spendBattleSkillResource } from '@/lib/battle/spendBattleSkillResource'
+import {
+  battlePlaybackCharacterResourceFields,
+  createBattlePlaybackEvent,
+} from '@/lib/battle/createBattlePlaybackEvent'
 import type { ActiveBattleBuff } from '@/types/battle/activeBattleBuff'
 import type { ActiveBattleDot } from '@/types/battle/activeBattleDot'
 import type { BattleActorRuntime } from '@/types/battle/battleActorRuntime'
@@ -59,6 +63,14 @@ export function resolveBattleActorHit(args: {
     })
     args.character.hp = bloodsuck.hp
 
+    if (
+      pendingSkill &&
+      (pendingSkill.skillType === 'physical-attack' ||
+        pendingSkill.skillType === 'casting-spell')
+    ) {
+      spendBattleSkillResource(args.character, pendingSkill)
+    }
+
     args.events.push(
       createBattlePlaybackEvent({
         at: args.at,
@@ -67,6 +79,7 @@ export function resolveBattleActorHit(args: {
         damage: incoming.damage,
         characterHp: args.character.hp,
         characterMaxHp: args.character.combatant.maxHp,
+        ...battlePlaybackCharacterResourceFields(args.character),
         characterShield: args.character.shield,
         monsterHp: args.monster.hp,
         isCrit: outgoing.isCrit,
@@ -134,6 +147,7 @@ export function resolveBattleActorHit(args: {
       damage: incoming.damage,
       characterHp: args.character.hp,
       characterMaxHp: args.character.combatant.maxHp,
+      ...battlePlaybackCharacterResourceFields(args.character),
       characterShield: args.character.shield,
       monsterHp: args.monster.hp,
       isCrit: false,

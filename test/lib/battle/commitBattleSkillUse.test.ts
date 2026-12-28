@@ -43,6 +43,7 @@ describe('commitBattleSkillUse', () => {
       baseDmg: 8,
       coefficient: 0.5,
       scalingStat: 'int',
+      resourceCost: 1,
     }
 
     commitBattleSkillUse({
@@ -74,5 +75,22 @@ describe('commitBattleSkillUse', () => {
     expect(actor.busyUntil).toBe(500)
     expect(actor.gcdReadyAt).toBe(1_500)
     expect(actor.skillReadyAtById['battle-shout']).toBe(500)
+  })
+
+  it('does not spend combat resource when a cast begins', () => {
+    const actor = createBattleActorRuntime({
+      combatant: createTestBattleCharacter({ resource: 50, maxResource: 100 }),
+      startedAt: 0,
+      skillsById: defaultSkillsById,
+    })
+
+    commitBattleSkillUse({
+      actor,
+      skill: defaultSkillsById.blizzard,
+      at: 0,
+      globalCooldownMs: 1_000,
+    })
+
+    expect(actor.resource).toBe(50)
   })
 })

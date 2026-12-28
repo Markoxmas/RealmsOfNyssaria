@@ -2,6 +2,7 @@ import { calculateAttackIntervalMs } from '@/lib/character/calculateAttackInterv
 import { calculateCharacterAtk } from '@/lib/character/calculateCharacterAtk'
 import { calculateCharacterDef } from '@/lib/character/calculateCharacterDef'
 import { calculateCharacterTotalHp } from '@/lib/character/calculateCharacterTotalHp'
+import { calculateCharacterTotalResource } from '@/lib/character/calculateCharacterTotalResource'
 import { expRequiredForLevel } from '@/lib/character/expRequiredForLevel'
 import { getEffectiveAttributes } from '@/lib/character/getEffectiveAttributes'
 import { growAttributesForLevelUp } from '@/lib/character/growAttributesForLevelUp'
@@ -52,6 +53,15 @@ export function applyExpGain<T extends LevelingCombatStats>(stats: T, gainedExp:
       level,
       sta: effective.sta,
     })
+    const maxResource = calculateCharacterTotalResource({
+      classId: next.classId,
+      resourceConst: next.resourceConst,
+      level,
+      str: effective.str,
+      sta: effective.sta,
+      int: effective.int,
+      dex: effective.dex,
+    })
     const atk = calculateCharacterAtk({
       classId: next.classId,
       str: effective.str,
@@ -77,9 +87,11 @@ export function applyExpGain<T extends LevelingCombatStats>(stats: T, gainedExp:
       int: attributes.int,
       dex: attributes.dex,
       maxHp,
+      maxResource,
       atk,
       def,
       hp: maxHp,
+      resource: maxResource,
       atkIntervalMs: calculateAttackIntervalMs(next.baseSpeed, next.atkSpeed),
     }
   }

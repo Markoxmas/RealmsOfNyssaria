@@ -1,6 +1,7 @@
 import { getActiveBuffExpiresAtBySkillId } from '@/lib/battle/getActiveBuffExpiresAtBySkillId'
 import { getActiveDotExpiresAtBySkillId } from '@/lib/battle/getActiveDotExpiresAtBySkillId'
 import { getEarliestBattleSkillReadyAt } from '@/lib/battle/getEarliestBattleSkillReadyAt'
+import { hasAffordableBattleSkill } from '@/lib/battle/hasAffordableBattleSkill'
 import { selectPriorityBattleSkill } from '@/lib/battle/selectPriorityBattleSkill'
 import type { ActiveBattleBuff } from '@/types/battle/activeBattleBuff'
 import type { ActiveBattleDot } from '@/types/battle/activeBattleDot'
@@ -65,6 +66,8 @@ export function scheduleNextCombatAction(args: {
     nowMs: actionAt,
     activeDotExpiresAtBySkillId,
     activeBuffExpiresAtBySkillId,
+    resource: actor.resource,
+    maxResource: actor.maxResource,
   })
 
   if (!skill) {
@@ -109,7 +112,28 @@ export function scheduleNextCombatAction(args: {
       nowMs: actionAt,
       activeDotExpiresAtBySkillId: readyDotExpiresAtBySkillId,
       activeBuffExpiresAtBySkillId: readyBuffExpiresAtBySkillId,
+      resource: actor.resource,
+      maxResource: actor.maxResource,
     })
+  }
+
+  if (
+    !skill &&
+    actor.usesSkills &&
+    actor.maxResource > 0 &&
+    !hasAffordableBattleSkill({
+      loadout: actor.combatant.skillLoadout,
+      skillsById: args.skillsById,
+      resource: actor.resource,
+      maxResource: actor.maxResource,
+    })
+  ) {
+    actor.pendingSkill = null
+    actor.pendingPhase = 'hit'
+    actor.pendingSkillStartedAt = null
+    actor.pendingChannelTickIndex = null
+    actor.pendingDamageAt = Math.max(actionAt, actor.nextAutoAttackAt)
+    return
   }
 
   if (!skill) {
