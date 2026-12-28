@@ -8,7 +8,7 @@ describe('getEquipmentTooltipContent', () => {
     expect(helmet?.type).toBe('equipment')
 
     const content = getEquipmentTooltipContent(helmet, {
-      classId: 'warrior',
+      classId: 'mage',
       level: 1,
       itemsById: defaultItemsById,
     })
@@ -30,7 +30,7 @@ describe('getEquipmentTooltipContent', () => {
     }
 
     const content = getEquipmentTooltipContent(itemWithGems, {
-      classId: 'warrior',
+      classId: 'mage',
       level: 1,
       itemsById: defaultItemsById,
     })
@@ -43,7 +43,7 @@ describe('getEquipmentTooltipContent', () => {
     expect(sword?.type).toBe('equipment')
 
     const content = getEquipmentTooltipContent(sword, {
-      classId: 'warrior',
+      classId: 'mage',
       level: 1,
       itemsById: defaultItemsById,
     })

@@ -20,7 +20,7 @@ describe('canEquipItemForClass', () => {
       return
     }
 
-    expect(canEquipItemForClass(helmet, 'mage')).toBe(false)
-    expect(canEquipItemForClass(helmet, 'warrior')).toBe(true)
+    expect(canEquipItemForClass(helmet, 'mage')).toBe(true)
+    expect(canEquipItemForClass(helmet, 'warrior')).toBe(false)
   })
 })

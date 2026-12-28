@@ -17,10 +17,10 @@ items:
     subtype: necklace
     rarity: common
     tier: 0
-    classId: warrior
+    classId: mage
     requiredLevel: 1
     icon: necklace
-    str: 5
+    int: 20
     sta: 10
     gemSlots: 1
     gems:
@@ -30,10 +30,10 @@ items:
     subtype: ring
     rarity: uncommon
     tier: 0
-    classId: warrior
+    classId: mage
     requiredLevel: 1
     icon: ring
-    str: 5
+    int: 20
     sta: 10
     gemSlots: 0
   - id: veteran-ring
@@ -41,10 +41,10 @@ items:
     subtype: ring
     rarity: unique
     tier: 3
-    classId: warrior
+    classId: mage
     requiredLevel: 20
     icon: ring
-    str: 20
+    int: 20
     sta: 30
     gemSlots: 2
     gems:
@@ -55,10 +55,10 @@ items:
     subtype: head
     rarity: rare
     tier: 1
-    classId: warrior
+    classId: mage
     requiredLevel: 1
     icon: helmet
-    str: 5
+    int: 20
     sta: 10
     gemSlots: 1
     gems:
@@ -69,10 +69,10 @@ items:
     subtype: shoulder
     rarity: epic
     tier: 2
-    classId: warrior
+    classId: mage
     requiredLevel: 1
     icon: shoulder
-    str: 5
+    int: 20
     sta: 10
     gemSlots: 2
     gems:
@@ -82,10 +82,10 @@ items:
     subtype: chest
     rarity: rare
     tier: 1
-    classId: warrior
+    classId: mage
     requiredLevel: 1
     icon: chest
-    str: 5
+    int: 20
     sta: 10
     gemSlots: 3
     gems:
@@ -98,10 +98,10 @@ items:
     subtype: hands
     rarity: uncommon
     tier: 0
-    classId: warrior
+    classId: mage
     requiredLevel: 1
     icon: gauntlet
-    str: 5
+    int: 20
     sta: 10
     gemSlots: 0
   - id: greaves
@@ -109,10 +109,10 @@ items:
     subtype: legs
     rarity: common
     tier: 0
-    classId: warrior
+    classId: mage
     requiredLevel: 1
     icon: legs
-    str: 5
+    int: 20
     sta: 10
     gemSlots: 1
     gems:
@@ -123,10 +123,10 @@ items:
     subtype: mainHand
     rarity: epic
     tier: 2
-    classId: warrior
+    classId: mage
     requiredLevel: 1
     icon: sword
-    str: 5
+    int: 20
     sta: 10
     gemSlots: 3
     gems:
@@ -141,7 +141,7 @@ items:
     classId: ranger
     requiredLevel: 1
     icon: bow
-    str: 5
+    dex: 20
     sta: 10
     gemSlots: 2
     gems:
@@ -152,10 +152,10 @@ items:
     subtype: cloak
     rarity: uncommon
     tier: 0
-    classId: warrior
+    classId: mage
     requiredLevel: 1
     icon: cloak
-    str: 5
+    int: 20
     sta: 10
     gemSlots: 0
   - id: boots
@@ -163,10 +163,10 @@ items:
     subtype: shoes
     rarity: common
     tier: 0
-    classId: warrior
+    classId: mage
     requiredLevel: 1
     icon: boots
-    str: 5
+    int: 20
     sta: 10
     gemSlots: 1
     gems:
@@ -176,10 +176,10 @@ items:
     subtype: trinket
     rarity: unique
     tier: 3
-    classId: warrior
+    classId: mage
     requiredLevel: 1
     icon: trinket
-    str: 5
+    int: 20
     sta: 10
     gemSlots: 2
     gems:

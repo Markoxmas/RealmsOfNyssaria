@@ -14,7 +14,7 @@ items:
     subtype: necklace
     rarity: common
     tier: 0
-    classId: warrior
+    classId: mage
     requiredLevel: 1
     icon: necklace
     str: 5
@@ -24,7 +24,7 @@ items:
     subtype: ring
     rarity: uncommon
     tier: 0
-    classId: warrior
+    classId: mage
     requiredLevel: 1
     icon: ring
     str: 5
@@ -34,7 +34,7 @@ items:
     subtype: ring
     rarity: unique
     tier: 3
-    classId: warrior
+    classId: mage
     requiredLevel: 20
     icon: ring
     str: 20
@@ -44,7 +44,7 @@ items:
     subtype: head
     rarity: rare
     tier: 1
-    classId: warrior
+    classId: mage
     requiredLevel: 1
     icon: helmet
     str: 5
@@ -54,7 +54,7 @@ items:
     subtype: shoulder
     rarity: epic
     tier: 2
-    classId: warrior
+    classId: mage
     requiredLevel: 1
     icon: shoulder
     str: 5
@@ -64,7 +64,7 @@ items:
     subtype: chest
     rarity: rare
     tier: 1
-    classId: warrior
+    classId: mage
     requiredLevel: 1
     icon: chest
     str: 5
@@ -74,7 +74,7 @@ items:
     subtype: hands
     rarity: uncommon
     tier: 0
-    classId: warrior
+    classId: mage
     requiredLevel: 1
     icon: gauntlet
     str: 5
@@ -84,7 +84,7 @@ items:
     subtype: legs
     rarity: common
     tier: 0
-    classId: warrior
+    classId: mage
     requiredLevel: 1
     icon: legs
     str: 5
@@ -94,7 +94,7 @@ items:
     subtype: mainHand
     rarity: epic
     tier: 2
-    classId: warrior
+    classId: mage
     requiredLevel: 1
     icon: sword
     str: 5
@@ -114,7 +114,7 @@ items:
     subtype: cloak
     rarity: uncommon
     tier: 0
-    classId: warrior
+    classId: mage
     requiredLevel: 1
     icon: cloak
     str: 5
@@ -124,7 +124,7 @@ items:
     subtype: shoes
     rarity: common
     tier: 0
-    classId: warrior
+    classId: mage
     requiredLevel: 1
     icon: boots
     str: 5
@@ -134,7 +134,7 @@ items:
     subtype: trinket
     rarity: unique
     tier: 3
-    classId: warrior
+    classId: mage
     requiredLevel: 1
     icon: trinket
     str: 5

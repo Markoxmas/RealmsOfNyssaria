@@ -1,6 +1,6 @@
 # 111 — Subclass skill trees
 
-**Commit:** · Mon Dec 28, 2026 · *Add class subclasses, subclass skill trees, and a Skills page picker.*
+**Commit:** `a2f7ed0` · Mon Dec 28, 2026 · *Add class subclasses, subclass skill trees, and a Skills page picker.*
 
 ## What was done
 
