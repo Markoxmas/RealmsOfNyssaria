@@ -1,6 +1,6 @@
 # 117 — Map builder terrain paint
 
-**Commit:** · Mon Dec 28, 2026 · *Add terrain paint mode to map builder.*
+**Commit:** `07fee2d` · Mon Dec 28, 2026 · *Add terrain paint mode to map builder.*
 
 ## What was done
 

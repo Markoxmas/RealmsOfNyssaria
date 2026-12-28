@@ -65,8 +65,8 @@ Options (**pick one in implementation**; document in architecture):
 ### Pathfinding (fastest route)
 
 - Graph: **4-directional** grid (N/E/S/W); **8-directional** optional later for diagonals on roads (**to be decided**).
-- **Edge weight** = time to enter tile = `baseMsPerSquare × terrain.movementCost ÷ effectiveSpeed`, where `effectiveSpeed` is character `travelSpeed` (and later mount modifiers).
-- Algorithm: **Dijkstra** (non-negative weights) or **A\*** with admissible heuristic (Manhattan × min cost). Goal: **minimum total time**, not minimum tile count.
+- **Edge weight** = time to enter tile = `baseMsPerSquare × terrain.movementCost ÷ effectiveSpeed`, where `effectiveSpeed` is character `travelSpeed` (and later mount modifiers). Weights are **non-negative**; optimize **minimum total time**, not minimum tile count.
+- **Algorithm: A\*** (weighted grid pathfinding). Priority = `g(n) + h(n)` where `g` is accumulated time along the path so far and `h` is an **admissible** underestimate of remaining time to the goal (e.g. Manhattan distance to B × **minimum** time per step on any passable terrain). Blocked / impassable cells are omitted from the graph (or treated as infinite cost). Same optimality as Dijkstra for a single A → B query, but typically explores fewer cells. Implement in `src/lib/map/` (e.g. `findShortestTimeTravelPath` or `buildAStarTravelPath`) with Vitest fixtures (walls, mixed terrain, unreachable targets).
 - Output: ordered list of `CharacterMapLocation` — same shape as today’s `buildManhattanTravelPath` so **travel tasks**, **partial cancel**, and **map polyline** reuse one path builder.
 - **No path:** if B is unreachable, block queueing the activity and show a clear UI error (**to be decided**: nearest reachable adjacent tile).
 
@@ -110,7 +110,7 @@ YAML: mounts reference `speedModifiers: { road: 1.2, water: 0.5, … }` and `all
 | --- | --- |
 | `terrain.yaml` + loaders | Terrain definitions, tags, costs |
 | `mapParts/*.yaml` | Visual tiles + terrain/footprints per cell |
-| `src/lib/map/` | Parse grid, build nav graph, shortest path, weighted duration |
+| `src/lib/map/` | Parse grid, build nav graph, **A\*** shortest-time path, weighted duration |
 | Tasks / travel slice | Path in travel task or recomputed from from/to + config version |
 | Map UI | Path line, errors for unreachable targets |
 | Map builder (dev) | Terrain paint + `terrainType` in YAML (**done**); blocked footprints, validate places (**stretch**) |
@@ -129,7 +129,7 @@ YAML: mounts reference `speedModifiers: { road: 1.2, water: 0.5, … }` and `all
 
 1. **Terrain config** + parser + validation.
 2. **Navigation grid** for one map part (Verdant Marches) + blocked footprints.
-3. **Dijkstra/A\*** in `lib/map` + tests (known grids with walls).
+3. **A\*** pathfinder in `lib/map` + tests (known grids with walls and terrain costs).
 4. Wire **travel task duration** and **path polyline** to new path.
 5. **Queue projection** / cancel / reschedule regression tests.
 6. Second example map + doc updates in **04-map.md**.
