@@ -5,6 +5,7 @@ import type { BattleCombatant } from '@/types/battle/battleCombatant'
 import type { BattleOutgoingHit } from '@/types/battle/battleOutgoingHit'
 import type { BattleSkillRuntimeState } from '@/types/battle/battleSkillRuntimeState'
 import type { IncomingDamageResult } from '@/types/battle/incomingDamageResult'
+import type { BattleConsumableSimState } from '@/types/battle/battleConsumableSimState'
 import type { Skill } from '@/types/skills/skill'
 
 export type RunBattleSimulationArgs = {
@@ -41,4 +42,5 @@ export type RunBattleSimulationArgs = {
     character: BattleCombatant
   }) => IncomingDamageResult
   rollProcChance: () => number
+  consumables?: BattleConsumableSimState
 }

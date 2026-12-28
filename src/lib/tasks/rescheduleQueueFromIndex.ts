@@ -12,6 +12,9 @@ import { syncCombatTaskEstimateEpoch } from '@/lib/tasks/syncCombatTaskEstimateE
 import type { BattleCharacter } from '@/types/battle/battleCharacter'
 import type { Character } from '@/types/character/character'
 import type { DungeonTaskSimulation } from '@/types/battle/dungeonTaskSimulation'
+import { getBattleConsumableSimContext } from '@/lib/battle/getBattleConsumableSimContext'
+import type { InventorySlot } from '@/types/inventory/inventorySlot'
+import type { ConsumableLoadout } from '@/types/skills/consumableLoadout'
 import type { SkillLoadout } from '@/types/skills/skillLoadout'
 import type { BattleTask } from '@/types/tasks/battleTask'
 import type { TaskItem } from '@/types/tasks/taskItem'
@@ -22,6 +25,10 @@ type RescheduleQueueFromIndexArgs = {
   queueResumeAt: number
   character: Character
   skillLoadout: SkillLoadout
+  consumableLoadout: ConsumableLoadout
+  autoUseHpThresholdPercent: number
+  autoUseResourceThresholdPercent: number
+  inventorySlots: InventorySlot[]
   nowMs: number
   nextRandom?: () => number
   getCollectCollectedAmount?: (task: BattleTask) => number | undefined
@@ -113,6 +120,10 @@ export function rescheduleQueueFromIndex({
   queueResumeAt,
   character,
   skillLoadout,
+  consumableLoadout,
+  autoUseHpThresholdPercent,
+  autoUseResourceThresholdPercent,
+  inventorySlots,
   nowMs,
   nextRandom: nextRandomArg,
   getCollectCollectedAmount,
@@ -146,6 +157,13 @@ export function rescheduleQueueFromIndex({
     skillLoadout,
     nowMs,
     fromIndex,
+  })
+  const consumables = getBattleConsumableSimContext({
+    character,
+    consumableLoadout,
+    inventorySlots,
+    autoUseHpThresholdPercent,
+    autoUseResourceThresholdPercent,
   })
 
   for (let index = fromIndex; index < items.length; index += 1) {
@@ -197,6 +215,7 @@ export function rescheduleQueueFromIndex({
           lowGold: monster.lowGold,
           highGold: monster.highGold,
           itemDrops: monster.drops ?? [],
+          consumables,
         })
 
         task.monsterMaxHp = monster.hp
@@ -234,6 +253,7 @@ export function rescheduleQueueFromIndex({
         startedAt: cursor,
         nextRandom,
         collectUntil,
+        consumables,
       })
 
       if (simulation.battlesCompleted <= 0) {
@@ -289,6 +309,7 @@ export function rescheduleQueueFromIndex({
           character: battleCharacter,
           nowMs,
           nextRandom,
+          consumables,
         })
 
         applyDungeonTaskSimulation(
@@ -320,6 +341,7 @@ export function rescheduleQueueFromIndex({
         character: battleCharacter,
         startedAt: cursor,
         nextRandom,
+        consumables,
       })
 
       if (simulation.battlesCompleted <= 0) {

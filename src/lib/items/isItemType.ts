@@ -6,6 +6,7 @@ const itemTypes: ReadonlySet<string> = new Set<ItemType>([
   'quest',
   'gem',
   'enchantment',
+  'consumable',
 ])
 
 export function isItemType(value: unknown): value is ItemType {

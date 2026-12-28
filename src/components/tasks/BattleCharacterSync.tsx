@@ -1,10 +1,13 @@
 import { useEffect } from 'react'
 import { useStore } from 'react-redux'
 import { useAppDispatch } from '@/app/hooks'
+import type { AppDispatch } from '@/app/appThunk'
 import type { RootState } from '@/app/store'
 import { bossDefeated } from '@/features/bosses/bossDefeated'
 import { characterCombatSynced } from '@/features/character/characterCombatSynced'
 import { battleKillsCompleted } from '@/features/tasks/battleKillsCompleted'
+import { consumableInventorySynced } from '@/features/tasks/consumableInventorySynced'
+import { collectConsumableUsesFromEvents } from '@/lib/tasks/collectConsumableUsesFromEvents'
 import { getLiveCharacterCombatState } from '@/lib/battle/getLiveCharacterCombatState'
 import { getRealtimeBattleItemDrops } from '@/lib/battle/getRealtimeBattleItemDrops'
 import { getDungeonFightAtIndex } from '@/lib/dungeons/getDungeonFightAtIndex'
@@ -29,6 +32,14 @@ export function BattleCharacterSync() {
       const tasks = state.tasks.items
 
       for (const task of tasks) {
+        if (task.kind === 'battle' || task.kind === 'boss' || task.kind === 'dungeon') {
+          syncConsumableInventoryForTask({
+            task,
+            nowMs,
+            dispatch,
+          })
+        }
+
         if (task.kind === 'battle' || task.kind === 'boss') {
           const { defeated } = getBattleTaskProgress(task, nowMs)
           const killCount = defeated - task.grantedKills
@@ -129,6 +140,49 @@ export function BattleCharacterSync() {
   }, [dispatch, store])
 
   return null
+}
+
+function syncConsumableInventoryForTask(args: {
+  task: { id: string; events: BossTask['events']; consumableInventoryEventCursor?: number }
+  nowMs: number
+  dispatch: AppDispatch
+}) {
+  const cursor = args.task.consumableInventoryEventCursor ?? -1
+  let newCursor = cursor
+
+  for (let index = cursor + 1; index < args.task.events.length; index += 1) {
+    const event = args.task.events[index]
+    if (!event || event.at > args.nowMs) {
+      break
+    }
+
+    if (event.kind === 'consumableUse' && event.consumableItemId) {
+      newCursor = index
+    }
+  }
+
+  if (newCursor <= cursor) {
+    return
+  }
+
+  const usesByItemId = collectConsumableUsesFromEvents({
+    events: args.task.events,
+    fromIndex: cursor + 1,
+    toIndex: newCursor,
+    nowMs: args.nowMs,
+  })
+
+  if (Object.keys(usesByItemId).length === 0) {
+    return
+  }
+
+  args.dispatch(
+    consumableInventorySynced({
+      taskId: args.task.id,
+      newEventCursor: newCursor,
+      usesByItemId,
+    }),
+  )
 }
 
 function getBossDefeatedAt(task: BossTask): number {

@@ -3,10 +3,10 @@ import { ItemTierBadge } from '@/components/items/ItemTierBadge'
 import { itemIconUrl } from '@/lib/inventory/itemIconUrl'
 import { getItemRarity } from '@/lib/items/getItemRarity'
 import { itemRarityBorderClassName } from '@/lib/items/itemRarityBorderClassName'
-import type { WornItem } from '@/types/items/wornItem'
+import type { Item } from '@/types/items/item'
 
 type EquipItemCandidateCellProps = {
-  item: WornItem
+  item: Item
   amount: number
   selected: boolean
   onToggle: () => void

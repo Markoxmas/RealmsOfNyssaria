@@ -24,6 +24,7 @@ import type { DungeonTaskSimulation } from '@/types/battle/dungeonTaskSimulation
 import type { Monster } from '@/types/monsters/monster'
 import type { BattleItemDrop } from '@/types/tasks/battleItemDrop'
 import type { BattleKillDrops } from '@/types/tasks/battleKillDrops'
+import type { BattleConsumableSimState } from '@/types/battle/battleConsumableSimState'
 import type { DungeonTask } from '@/types/tasks/dungeonTask'
 
 export function resumeDungeonTaskSimulation(args: {
@@ -32,6 +33,7 @@ export function resumeDungeonTaskSimulation(args: {
   character: BattleCharacter
   nowMs: number
   nextRandom: () => number
+  consumables?: BattleConsumableSimState
 }): DungeonTaskSimulation {
   const view = getDungeonBattleViewState(args.task, args.nowMs)
   const totalFights = getDungeonTotalFights(args.task)
@@ -117,6 +119,7 @@ export function resumeDungeonTaskSimulation(args: {
       activeDots: resumeActiveDots,
       activeChannels: resumeActiveChannels,
       activeBuffs: resumeActiveBuffs,
+      consumables: args.consumables,
     })
     resumeActiveDots = undefined
     resumeActiveChannels = undefined

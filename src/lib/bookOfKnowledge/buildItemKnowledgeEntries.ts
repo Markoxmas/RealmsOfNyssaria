@@ -93,6 +93,13 @@ export function buildItemKnowledgeEntries(args: BuildItemKnowledgeEntriesArgs): 
           enchantmentBonuses: item.bonuses,
           enchantmentEquipment: item.equipment,
         }
+      } else if (item.type === 'consumable') {
+        entry = {
+          ...base,
+          itemType: 'consumable',
+          consumableResourceId: item.resourceId,
+          consumableRestoreAmount: item.restoreAmount,
+        }
       } else {
         entry = {
           ...base,

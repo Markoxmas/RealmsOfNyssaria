@@ -11,6 +11,7 @@ import type { ActiveBattleChannel } from '@/types/battle/activeBattleChannel'
 import type { ActiveBattleDot } from '@/types/battle/activeBattleDot'
 import type { BattleCombatant } from '@/types/battle/battleCombatant'
 import type { BattleResult } from '@/types/battle/battleResult'
+import type { BattleConsumableSimState } from '@/types/battle/battleConsumableSimState'
 import type { BattleSkillRuntimeState } from '@/types/battle/battleSkillRuntimeState'
 
 export function simulateBattle(args: {
@@ -23,6 +24,7 @@ export function simulateBattle(args: {
   activeDots?: ActiveBattleDot[]
   activeChannels?: ActiveBattleChannel[]
   activeBuffs?: ActiveBattleBuff[]
+  consumables?: BattleConsumableSimState
 }): BattleResult {
   return runBattleSimulation({
     character: args.character,
@@ -101,5 +103,6 @@ export function simulateBattle(args: {
         blockRandom: args.nextRandom(),
       }),
     rollProcChance: () => args.nextRandom(),
+    consumables: args.consumables,
   })
 }

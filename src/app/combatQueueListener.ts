@@ -9,7 +9,10 @@ import { equipmentEnchantmentExtracted } from '@/features/inventory/equipmentEnc
 import { equipmentGemExtracted } from '@/features/inventory/equipmentGemExtracted'
 import { equipmentGemInserted } from '@/features/inventory/equipmentGemInserted'
 import { questCompleted } from '@/features/quests/questCompleted'
+import { autoUseThresholdsSaved } from '@/features/settings/settingsSlice'
 import {
+  consumableLoadoutSlotCleared,
+  consumableLoadoutSlotEquipped,
   skillLoadoutCleared,
   skillLoadoutDropped,
   skillTreeNodeLearned,
@@ -33,6 +36,9 @@ combatQueueListener.startListening({
     skillLoadoutDropped,
     skillLoadoutCleared,
     skillTreeNodeLearned,
+    consumableLoadoutSlotEquipped,
+    consumableLoadoutSlotCleared,
+    autoUseThresholdsSaved,
   ),
   effect: async (action, listenerApi) => {
     await listenerApi.delay(0)

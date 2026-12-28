@@ -80,7 +80,7 @@ default/
     professions.yaml
     quests.yaml
     map.yaml
-    items/              # equipment.yaml, profession-items.yaml, quest-items.yaml, …
+    items/              # equipment.yaml, consumables.yaml, profession-items.yaml, quest-items.yaml, …
     mapParts/           # one YAML per part id (e.g. verdant-marches.yaml)
   loaders/
     classes.ts
@@ -188,7 +188,7 @@ Developer-only tools (same internal layout: `components/`, `features/`, `pages/`
 Matches `mainNavItems` routes:
 
 1. **Character** — attributes, combat stats, HP/EXP, equipment  
-2. **Skills** — subclass picker, skill tree unlocks, learned catalog, and five-slot loadout (`/skills`)  
+2. **Skills** — subclass picker, skill tree unlocks, learned catalog, five-slot skill loadout, and three consumable slots (`/skills`)  
 3. **Tasks** — action queue and offline catch-up via timestamps  
 4. **Map** — multi-part world; places open task selection  
 5. **Inventory** — items and gold  
@@ -196,6 +196,7 @@ Matches `mainNavItems` routes:
 7. **Professions** — gathering/crafting levels and recipes  
 8. **Quests** — kill, gather, craft, collect assignments  
 9. **Book of Knowledge** — tabbed config guide (`src/lib/bookOfKnowledge/`, Map tab complete)  
+10. **Settings** — combat consumable auto-use thresholds (`src/features/settings/`, `/settings`)  
 
 With dev flag: **Map Builder**.
 

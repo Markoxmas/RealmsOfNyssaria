@@ -1,4 +1,5 @@
 import type { SkillLoadout } from '@/types/skills/skillLoadout'
+import { consumableLoadoutSlotCount } from '@/types/skills/consumableLoadoutSlotCount'
 import { skillLoadoutSlotCount } from '@/types/skills/skillLoadoutSlotCount'
 import type { PersistedState } from '@/types/persist/persistedState'
 import type { BattleEvent } from '@/types/battle/battleEvent'
@@ -480,6 +481,14 @@ function isPersistedSkillLoadout(value: unknown): value is SkillLoadout {
   return value.every(isSkillLoadoutEntry)
 }
 
+function isPersistedConsumableLoadout(value: unknown): boolean {
+  if (!Array.isArray(value) || value.length !== consumableLoadoutSlotCount) {
+    return false
+  }
+
+  return value.every(isSkillLoadoutEntry)
+}
+
 function isSkillTreeRanks(value: unknown): boolean {
   if (typeof value !== 'object' || value === null || Array.isArray(value)) {
     return false
@@ -498,6 +507,13 @@ function isSkillsState(value: unknown): value is PersistedState['skills'] {
 
   const skills = value as Record<string, unknown>
   if (!isPersistedSkillLoadout(skills.loadout)) {
+    return false
+  }
+
+  if (
+    skills.consumableLoadout !== undefined &&
+    !isPersistedConsumableLoadout(skills.consumableLoadout)
+  ) {
     return false
   }
 

@@ -3,6 +3,7 @@ import { defaultMonstersById } from '@/config/default/loaders/monsters'
 import { characterToBattleCharacter } from '@/lib/battle/characterToBattleCharacter'
 import { createInitialCharacter } from '@/lib/character/createInitialCharacter'
 import { createEmptySkillLoadout } from '@/lib/skills/createEmptySkillLoadout'
+import { defaultBattleQueueConsumableFields } from '../../helpers/defaultBattleQueueConsumableFields'
 import { recalculateCharacterCombatStats } from '@/lib/character/recalculateCharacterCombatStats'
 import { monsterToBattleCombatant } from '@/lib/battle/monsterToBattleCombatant'
 import { simulateBattleTask } from '@/lib/battle/simulateBattleTask'
@@ -61,6 +62,7 @@ describe('reconcileCombatTasksAfterCharacterChange', () => {
       items: [battleTask],
       character: strongCharacter,
       skillLoadout: createEmptySkillLoadout(),
+      ...defaultBattleQueueConsumableFields(),
       nowMs: 0,
       nextRandom: () => 0.5,
     }) as [BattleTask]
@@ -122,6 +124,7 @@ describe('reconcileCombatTasksAfterCharacterChange', () => {
         baseSpeed: 2_000,
       }),
       skillLoadout: createEmptySkillLoadout(),
+      ...defaultBattleQueueConsumableFields(),
       nowMs,
       nextRandom: () => 0.5,
     }) as [BattleTask]

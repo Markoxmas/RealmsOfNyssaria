@@ -1,0 +1,1 @@
+export const consumableLoadoutSlotCount = 3

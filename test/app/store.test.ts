@@ -22,6 +22,7 @@ describe('store', () => {
         'mapBuilder',
         'professions',
         'quests',
+        'settings',
         'shops',
         'skills',
         'tasks',
@@ -80,6 +81,7 @@ describe('store when persistEnabled is true', () => {
       ...minimalPersistedState(),
       skills: {
         loadout: ['ignite', 'arcane-bolt', null, null, null],
+        consumableLoadout: ['food-hearty-meal', 'mana-flask', null],
         skillTreeRanks: {
           'warrior-ignite': 1,
           'warrior-arcane-bolt': 1,

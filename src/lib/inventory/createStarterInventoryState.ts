@@ -4,6 +4,13 @@ import { getItemMaxStack } from '@/lib/inventory/getItemMaxStack'
 import { instantiateItemFromTemplate } from '@/lib/items/instantiateItemFromTemplate'
 import { inventorySlotCount } from '@/lib/inventory/inventorySlotCount'
 import type { InventorySlot } from '@/types/inventory/inventorySlot'
+import type { Item } from '@/types/items/item'
+
+const starterConsumableAmount = 100
+
+function starterAmountForItem(item: Item): number {
+  return item.type === 'consumable' ? starterConsumableAmount : 1
+}
 
 export type InventoryStateShape = {
   slots: InventorySlot[]
@@ -33,7 +40,7 @@ export function createStarterInventoryState(): InventoryStateShape {
     const result = addItemsToSlots({
       slots,
       item,
-      amount: 1,
+      amount: starterAmountForItem(item),
       maxStack: getItemMaxStack(item),
     })
     slots = result.slots

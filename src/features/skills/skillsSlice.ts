@@ -3,23 +3,32 @@ import { defaultSkillTreesConfig } from '@/config/default/loaders/skillTrees'
 import { applySkillLoadoutDrop } from '@/lib/skills/applySkillLoadoutDrop'
 import type { SkillLoadoutDropTarget } from '@/lib/skills/applySkillLoadoutDrop'
 import { canLearnSkillTreeNode } from '@/lib/skills/canLearnSkillTreeNode'
+import { defaultItemsById } from '@/config/default/loaders/items'
+import { createDefaultConsumableLoadout } from '@/lib/skills/createDefaultConsumableLoadout'
 import { createEmptySkillLoadout } from '@/lib/skills/createEmptySkillLoadout'
+import { isConsumableItemId } from '@/lib/skills/isConsumableItemId'
 import { findSkillTreeNode } from '@/lib/skills/findSkillTreeNode'
 import { getKnownSkillIdsFromSkillTrees } from '@/lib/skills/getKnownSkillIdsFromSkillTrees'
 import { getSkillPointsUnspent } from '@/lib/skills/getSkillPointsUnspent'
 import { getSkillTreeNodeRank } from '@/lib/skills/getSkillTreeNodeRank'
 import { replaceSkillIdInLoadout } from '@/lib/skills/replaceSkillIdInLoadout'
 import type { SkillDragPayload } from '@/types/skills/skillDragPayload'
+import type {
+  ConsumableLoadout,
+  ConsumableLoadoutSlotIndex,
+} from '@/types/skills/consumableLoadout'
 import type { SkillLoadout } from '@/types/skills/skillLoadout'
 import type { SkillTreeRanks } from '@/types/skills/skillTreeRanks'
 
 export type SkillsState = {
   loadout: SkillLoadout
+  consumableLoadout: ConsumableLoadout
   skillTreeRanks: SkillTreeRanks
 }
 
 const initialState: SkillsState = {
   loadout: createEmptySkillLoadout(),
+  consumableLoadout: createDefaultConsumableLoadout(),
   skillTreeRanks: {},
 }
 
@@ -32,6 +41,15 @@ type SkillTreeNodeLearnedPayload = {
   nodeId: string
   characterLevel: number
   bonusSkillPoints?: number
+}
+
+type ConsumableLoadoutSlotEquippedPayload = {
+  slotIndex: ConsumableLoadoutSlotIndex
+  itemId: string
+}
+
+type ConsumableLoadoutSlotClearedPayload = {
+  slotIndex: ConsumableLoadoutSlotIndex
 }
 
 const skillsSlice = createSlice({
@@ -59,6 +77,22 @@ const skillsSlice = createSlice({
     },
     skillLoadoutCleared(state) {
       state.loadout = createEmptySkillLoadout()
+    },
+    consumableLoadoutSlotEquipped(
+      state,
+      action: PayloadAction<ConsumableLoadoutSlotEquippedPayload>,
+    ) {
+      if (!isConsumableItemId(action.payload.itemId, defaultItemsById)) {
+        return
+      }
+
+      state.consumableLoadout[action.payload.slotIndex] = action.payload.itemId
+    },
+    consumableLoadoutSlotCleared(
+      state,
+      action: PayloadAction<ConsumableLoadoutSlotClearedPayload>,
+    ) {
+      state.consumableLoadout[action.payload.slotIndex] = null
     },
     skillTreeNodeLearned(state, action: PayloadAction<SkillTreeNodeLearnedPayload>) {
       const node = findSkillTreeNode(defaultSkillTreesConfig.skillTrees, action.payload.nodeId)
@@ -94,10 +128,17 @@ const skillsSlice = createSlice({
   },
 })
 
-export const { skillLoadoutDropped, skillLoadoutCleared, skillTreeNodeLearned } =
-  skillsSlice.actions
+export const {
+  skillLoadoutDropped,
+  skillLoadoutCleared,
+  skillTreeNodeLearned,
+  consumableLoadoutSlotEquipped,
+  consumableLoadoutSlotCleared,
+} = skillsSlice.actions
 
 export const selectSkillLoadout = (state: { skills: SkillsState }) => state.skills.loadout
+export const selectConsumableLoadout = (state: { skills: SkillsState }) =>
+  state.skills.consumableLoadout
 export const selectSkillTreeRanks = (state: { skills: SkillsState }) => state.skills.skillTreeRanks
 
 export default skillsSlice.reducer

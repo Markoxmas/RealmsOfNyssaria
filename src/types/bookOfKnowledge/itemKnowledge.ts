@@ -1,4 +1,5 @@
 import type { CharacterStatBonus } from '@/types/character/characterStatBonus'
+import type { ConsumableResourceId } from '@/types/items/consumableResourceId'
 import type { EquipmentItemSubtype } from '@/types/items/equipmentItemSubtype'
 
 export type ItemSourceMonsterDrop = {
@@ -44,7 +45,7 @@ export type ItemSource =
 export type ItemKnowledgeEntry = {
   id: string
   name: string
-  itemType: 'profession' | 'quest' | 'gem' | 'enchantment'
+  itemType: 'profession' | 'quest' | 'gem' | 'enchantment' | 'consumable'
   icon: string
   maxStack?: number
   professionId?: string
@@ -55,6 +56,8 @@ export type ItemKnowledgeEntry = {
   gemBonus?: CharacterStatBonus
   enchantmentBonuses?: CharacterStatBonus[]
   enchantmentEquipment?: EquipmentItemSubtype[]
+  consumableResourceId?: ConsumableResourceId
+  consumableRestoreAmount?: number
   sources: ItemSource[]
   searchText: string
 }

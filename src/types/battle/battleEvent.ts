@@ -38,4 +38,8 @@ export type BattleEvent = {
   buffExpiresAt?: number
   /** Primary skill that proc'd this dot or buff apply, when applicable. */
   triggeredBySkillId?: string
+  /** Consumable template id used on `consumableUse` events. */
+  consumableItemId?: string
+  /** When the same consumable id can be used again, present on `consumableUse`. */
+  consumableReadyAt?: number
 }

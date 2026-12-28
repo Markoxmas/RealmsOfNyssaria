@@ -21,6 +21,7 @@ import { monsterToBattleCombatant } from '@/lib/battle/monsterToBattleCombatant'
 import { createInitialCharacter } from '@/lib/character/createInitialCharacter'
 import { createEmptySkillLoadout } from '@/lib/skills/createEmptySkillLoadout'
 import { createTestBattleCharacter } from '../../helpers/createTestBattleCharacter'
+import { defaultBattleQueueConsumableFields } from '../../helpers/defaultBattleQueueConsumableFields'
 
 const testCharacter = createInitialCharacter()
 
@@ -67,6 +68,7 @@ function reduceTaskCancellation(
       cancelledAt,
       character: testCharacter,
       skillLoadout: createEmptySkillLoadout(),
+      ...defaultBattleQueueConsumableFields(),
       rescheduleFromIndex: cancellation.rescheduleFromIndex,
     }),
   )
@@ -156,6 +158,7 @@ describe('tasksReducer', () => {
           character: createTestBattleCharacter(),
           estimationCharacter: testCharacter,
           skillLoadout: createEmptySkillLoadout(),
+          ...defaultBattleQueueConsumableFields(),
           queuedAt: 0,
           monsters: [
             {
@@ -199,6 +202,7 @@ describe('tasksReducer', () => {
           character: createTestBattleCharacter(),
           estimationCharacter: testCharacter,
           skillLoadout: createEmptySkillLoadout(),
+          ...defaultBattleQueueConsumableFields(),
           queuedAt: 1_000,
           travel: {
             characterMapLocation: { partId: 'verdant-marches', row: 2, col: 3 },
@@ -251,6 +255,7 @@ describe('tasksReducer', () => {
           character: createTestBattleCharacter(),
           estimationCharacter: testCharacter,
           skillLoadout: createEmptySkillLoadout(),
+          ...defaultBattleQueueConsumableFields(),
           queuedAt: 500,
           dungeons: [
             {
@@ -292,6 +297,7 @@ describe('tasksReducer', () => {
           character: createTestBattleCharacter(),
           estimationCharacter: testCharacter,
           skillLoadout: createEmptySkillLoadout(),
+          ...defaultBattleQueueConsumableFields(),
           monsterId: dragon.id,
           monsterName: dragon.name,
           monster: monsterToBattleCombatant(dragon),
@@ -326,6 +332,7 @@ describe('tasksReducer', () => {
         character: createTestBattleCharacter(),
         estimationCharacter: testCharacter,
         skillLoadout: createEmptySkillLoadout(),
+          ...defaultBattleQueueConsumableFields(),
         monsterId: dragon.id,
         monsterName: dragon.name,
         monster: monsterToBattleCombatant(dragon),
@@ -394,6 +401,7 @@ describe('tasksReducer', () => {
           character: createTestBattleCharacter(),
           estimationCharacter: testCharacter,
           skillLoadout: createEmptySkillLoadout(),
+          ...defaultBattleQueueConsumableFields(),
           queuedAt: 0,
           monsters: [
             {
@@ -602,6 +610,7 @@ describe('tasksReducer', () => {
           character: createTestBattleCharacter(),
           estimationCharacter: testCharacter,
           skillLoadout: createEmptySkillLoadout(),
+          ...defaultBattleQueueConsumableFields(),
           queuedAt: 0,
           monsters: [
             {
@@ -881,6 +890,7 @@ describe('tasksReducer', () => {
           character: createTestBattleCharacter(),
           estimationCharacter: testCharacter,
           skillLoadout: createEmptySkillLoadout(),
+          ...defaultBattleQueueConsumableFields(),
           queuedAt: 0,
           monsters: [
             {
@@ -963,6 +973,7 @@ describe('tasksReducer', () => {
           character: createTestBattleCharacter(),
           estimationCharacter: testCharacter,
           skillLoadout: createEmptySkillLoadout(),
+          ...defaultBattleQueueConsumableFields(),
           monsterId: dragon.id,
           monsterName: dragon.name,
           monster: monsterToBattleCombatant(dragon),
@@ -1007,6 +1018,7 @@ describe('tasksReducer', () => {
           character: createTestBattleCharacter(),
           estimationCharacter: testCharacter,
           skillLoadout: createEmptySkillLoadout(),
+          ...defaultBattleQueueConsumableFields(),
           queuedAt: 0,
           dungeons: [
             {
@@ -1090,6 +1102,7 @@ describe('tasksReducer', () => {
           character: createTestBattleCharacter(),
           estimationCharacter: testCharacter,
           skillLoadout: createEmptySkillLoadout(),
+          ...defaultBattleQueueConsumableFields(),
           queuedAt: 0,
           monsters: [
             {

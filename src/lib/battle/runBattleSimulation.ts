@@ -9,6 +9,7 @@ import { pickNextBattleSimulationStep } from '@/lib/battle/pickNextBattleSimulat
 import { refreshBattleBuffedCombatants } from '@/lib/battle/refreshBattleBuffedCombatants'
 import { resolveBattleSimulationStep } from '@/lib/battle/resolveBattleSimulationStep'
 import { restorePendingBattleChannel } from '@/lib/battle/restorePendingBattleChannel'
+import { refreshBattleConsumableNextCheck } from '@/lib/battle/refreshBattleConsumableNextCheck'
 import { scheduleNextCombatAction } from '@/lib/battle/scheduleNextCombatAction'
 import { snapshotBattleSkillRuntimeState } from '@/lib/battle/snapshotBattleSkillRuntimeState'
 import type { ActiveBattleBuff } from '@/types/battle/activeBattleBuff'
@@ -126,6 +127,14 @@ export function runBattleSimulation(args: RunBattleSimulationArgs): BattleResult
     })
   }
 
+  if (args.consumables) {
+    refreshBattleConsumableNextCheck({
+      sim: args.consumables,
+      character,
+      at: args.startedAt,
+    })
+  }
+
   const events: BattleEvent[] = []
   let endedAt = args.startedAt
 
@@ -135,9 +144,17 @@ export function runBattleSimulation(args: RunBattleSimulationArgs): BattleResult
     events.length < maxBattleEvents &&
     (character.pendingDamageAt !== null ||
       monster.pendingDamageAt !== null ||
-      hasPendingBattleDotTicks(dots))
+      hasPendingBattleDotTicks(dots) ||
+      (args.consumables?.nextCheckAt !== null &&
+        args.consumables?.nextCheckAt !== undefined &&
+        Number.isFinite(args.consumables.nextCheckAt)))
   ) {
-    const upcoming = pickNextBattleSimulationStep({ character, monster, dots })
+    const upcoming = pickNextBattleSimulationStep({
+      character,
+      monster,
+      dots,
+      consumables: args.consumables,
+    })
 
     if (!upcoming || !Number.isFinite(upcoming.at)) {
       break

@@ -12,12 +12,12 @@ Route: `/inventory`.
 
 - User sees a **grid of slots**; empty slots are visibly empty.
 - Filled slots show **item icon**, **stack count** when relevant, **rarity** border styling, and **tier badge** on equipment.
-- User can **hover** an item to see a **tooltip** — equipment shows **gem sockets** when the piece has slots (each socket shows the gem’s **stat bonus** in violet, or `<empty>` in neutral text, under the name/tier), base stats/requirements, then **enchantment stat bonuses** in amber when the piece has an `enchantment` applied; tooltips reflect **socketed gems and enchantments on that inventory stack** (including changes from the Upgrade screen). Standalone **gems** and **enchantment** items show stat bonuses (and valid equipment slots for enchantment items).
+- User can **hover** an item to see a **tooltip** — equipment shows **gem sockets** when the piece has slots (each socket shows the gem’s **stat bonus** in violet, or `<empty>` in neutral text, under the name/tier), base stats/requirements, then **enchantment stat bonuses** in amber when the piece has an `enchantment` applied; tooltips reflect **socketed gems and enchantments on that inventory stack** (including changes from the Upgrade screen). Standalone **gems** and **enchantment** items show stat bonuses (and valid equipment slots for enchantment items). **Consumables** (food and potions in `consumables.yaml`) show how much **HP**, **MP**, **rage**, or **energy** they restore; using them in combat is not implemented yet.
 
 ## Gold
 
 - User sees **total gold** carried in inventory, with a gold marker beside the amount.
-- A new game starts with **10000 gold**. With **`starterInventoryEnabled`** (dev default), the seeded armor and accessories in config are restricted to **mage** so they match the default test character (ranger **Bow** and class-neutral **wings** are the main exceptions).
+- A new game starts with **10000 gold**. With **`starterInventoryEnabled`** (dev default), the bag gets **one** of every config item and **100** of each **consumable**; seeded armor and accessories are restricted to **mage** so they match the default test character (ranger **Bow** and class-neutral **wings** are the main exceptions).
 - Buying a shop offer **subtracts** that slot’s gold cost and adds the offered amount of the item.
 
 ## Pagination

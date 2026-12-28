@@ -23,6 +23,7 @@ import type { BattleTaskSimulation } from '@/types/battle/battleTaskSimulation'
 import type { MonsterItemDrop } from '@/types/monsters/monsterItemDrop'
 import type { BattleItemDrop } from '@/types/tasks/battleItemDrop'
 import type { BattleKillDrops } from '@/types/tasks/battleKillDrops'
+import type { BattleConsumableSimState } from '@/types/battle/battleConsumableSimState'
 import type { BattleTask } from '@/types/tasks/battleTask'
 import type { BossTask } from '@/types/tasks/bossTask'
 
@@ -36,6 +37,7 @@ type ResumeBattleTaskArgs = {
   lowGold: number
   highGold: number
   itemDrops: MonsterItemDrop[]
+  consumables?: BattleConsumableSimState
 }
 
 function appendKillRewards(args: {
@@ -152,6 +154,7 @@ export function resumeBattleTaskSimulation(args: ResumeBattleTaskArgs): BattleTa
       activeDots: resumeActiveDots,
       activeChannels: resumeActiveChannels,
       activeBuffs: resumeActiveBuffs,
+      consumables: args.consumables,
     })
     resumeActiveDots = undefined
     resumeActiveChannels = undefined

@@ -6,6 +6,7 @@ import { equipmentUnequipped } from '@/features/character/equipmentUnequipped'
 import { questCompleted } from '@/features/quests/questCompleted'
 import { shopSlotPurchased } from '@/features/shops/shopsSlice'
 import { battleKillsCompleted } from '@/features/tasks/battleKillsCompleted'
+import { consumableInventorySynced } from '@/features/tasks/consumableInventorySynced'
 import { battleLootCollected } from '@/features/tasks/battleLootCollected'
 import { deferredCombatLootGranted } from '@/features/tasks/deferredCombatLootGranted'
 import { craftUnitsCompleted } from '@/features/tasks/craftUnitsCompleted'
@@ -315,6 +316,22 @@ const inventorySlice = createSlice({
     builder.addCase(battleKillsCompleted, (state, action) => {
       for (const drop of action.payload.questItems) {
         placeItemTemplate(state, drop.itemId, drop.amount)
+      }
+    })
+    builder.addCase(consumableInventorySynced, (state, action) => {
+      for (const [itemId, amount] of Object.entries(action.payload.usesByItemId)) {
+        if (amount <= 0) {
+          continue
+        }
+
+        const nextSlots = removeItemsFromSlots({
+          slots: state.slots,
+          itemId,
+          amount,
+        })
+        if (nextSlots !== null) {
+          state.slots = nextSlots
+        }
       }
     })
     builder.addCase(battleLootCollected, (state, action) => {

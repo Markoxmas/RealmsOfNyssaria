@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { createDefaultConsumableLoadout } from '@/lib/skills/createDefaultConsumableLoadout'
 import { loadPersistedState } from '@/lib/persist/loadPersistedState'
 import { persistedStateStorageKey } from '@/lib/persist/persistedStateStorageKey'
 import { mockWindowLocalStorage } from '../../helpers/mockLocalStorage'
@@ -54,6 +55,11 @@ describe('loadPersistedState', () => {
     storage.set(persistedStateStorageKey, JSON.stringify(legacy))
 
     expect(loadPersistedState()?.skills.loadout).toEqual([null, null, null, null, null])
+    expect(loadPersistedState()?.skills.consumableLoadout).toEqual([
+      'food-hearty-meal',
+      'mana-flask',
+      null,
+    ])
     expect(loadPersistedState()?.skills.skillTreeRanks).toEqual({})
   })
 
@@ -61,6 +67,7 @@ describe('loadPersistedState', () => {
     const state = minimalPersistedState({
       skills: {
         loadout: ['arcane-bolt', 'arcane-bolt', 'missing-skill', null, 'ignite'],
+        consumableLoadout: createDefaultConsumableLoadout(),
         skillTreeRanks: {
           'warrior-arcane-bolt': 1,
           'warrior-ignite': 1,
@@ -82,6 +89,7 @@ describe('loadPersistedState', () => {
     const state = minimalPersistedState({
       skills: {
         loadout: ['arcane-bolt', null, null, null, null],
+        consumableLoadout: createDefaultConsumableLoadout(),
         skillTreeRanks: {},
       },
     })

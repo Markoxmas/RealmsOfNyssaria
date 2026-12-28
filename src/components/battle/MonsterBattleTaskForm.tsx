@@ -4,6 +4,9 @@ import { useAppDispatch, useAppSelector } from '@/app/hooks'
 import { MonsterAmountRow } from '@/components/battle/MonsterAmountRow'
 import { selectCharacter, selectCharacterMapLocation } from '@/features/character/characterSlice'
 import { selectSkillLoadout } from '@/features/skills/skillsSlice'
+import { createBattleQueueConsumableFields } from '@/lib/tasks/createBattleQueueConsumableFields'
+import { useStore } from 'react-redux'
+import type { RootState } from '@/app/rootReducer'
 import { battleQueued } from '@/features/tasks/tasksSlice'
 import { createTaskQueueTravelContext } from '@/lib/tasks/createTaskQueueTravelContext'
 import type { PlaceActivityContext } from '@/types/map/placeActivityContext'
@@ -22,6 +25,7 @@ export function MonsterBattleTaskForm({ monsters, place }: MonsterBattleTaskForm
   const character = useAppSelector(selectCharacter)
   const characterMapLocation = useAppSelector(selectCharacterMapLocation)
   const skillLoadout = useAppSelector(selectSkillLoadout)
+  const store = useStore<RootState>()
   const [amounts, setAmounts] = useState<Record<string, number>>(() =>
     Object.fromEntries(monsters.map((monster) => [monster.id, 0])),
   )
@@ -47,6 +51,7 @@ export function MonsterBattleTaskForm({ monsters, place }: MonsterBattleTaskForm
         character: characterToBattleCharacter(character, skillLoadout),
         estimationCharacter: character,
         skillLoadout,
+        ...createBattleQueueConsumableFields(store.getState()),
         monsters: monsters.flatMap((monster) => {
           const amount = amounts[monster.id] ?? 0
           if (amount <= 0) {

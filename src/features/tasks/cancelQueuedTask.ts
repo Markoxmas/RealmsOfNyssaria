@@ -76,6 +76,10 @@ export function cancelQueuedTask(taskId: string): AppThunk<CancelQueuedTaskResul
           mapLocation: cancellation.characterMapLocation,
         },
         skillLoadout: getState().skills.loadout,
+        consumableLoadout: getState().skills.consumableLoadout,
+        autoUseHpThresholdPercent: getState().settings.autoUseHpThresholdPercent,
+        autoUseResourceThresholdPercent: getState().settings.autoUseResourceThresholdPercent,
+        inventorySlots: getState().inventory.slots,
         rescheduleFromIndex: cancellation.rescheduleFromIndex,
       }),
     )

@@ -8,6 +8,8 @@ import { resolveActiveBattleDotTick } from '@/lib/battle/resolveActiveBattleDotT
 import { resolveBattleActorHit } from '@/lib/battle/resolveBattleActorHit'
 import { resolveBattleCastStart } from '@/lib/battle/resolveBattleCastStart'
 import { resolveBattleChannelTick } from '@/lib/battle/resolveBattleChannelTick'
+import { applyOneBattleConsumableUse } from '@/lib/battle/applyOneBattleConsumableUse'
+import { refreshBattleConsumableNextCheck } from '@/lib/battle/refreshBattleConsumableNextCheck'
 import { scheduleNextCombatAction } from '@/lib/battle/scheduleNextCombatAction'
 import type { ActiveBattleBuff } from '@/types/battle/activeBattleBuff'
 import type { ActiveBattleDot } from '@/types/battle/activeBattleDot'
@@ -79,6 +81,18 @@ export function resolveBattleSimulationStep(args: {
     nowMs: args.upcoming.at,
   })
 
+  if (args.upcoming.kind === 'consumable' && args.simulation.consumables) {
+    applyOneBattleConsumableUse({
+      sim: args.simulation.consumables,
+      character: args.character,
+      at: args.upcoming.at,
+      battleIndex: args.simulation.battleIndex,
+      monsterHp: args.monster.hp,
+      events: args.events,
+    })
+    return
+  }
+
   if (args.upcoming.kind === 'dotTick') {
     resolveActiveBattleDotTick({
       simulation: args.simulation,
@@ -92,15 +106,27 @@ export function resolveBattleSimulationStep(args: {
     if (args.monster.hp <= 0) {
       dropMonsterTargetedBattleBuffs(args.buffs)
     }
+    if (args.simulation.consumables) {
+      refreshBattleConsumableNextCheck({
+        sim: args.simulation.consumables,
+        character: args.character,
+        at: args.upcoming.at,
+      })
+    }
     return
   }
 
-  const actor = args.upcoming.kind === 'character' ? args.character : args.monster
+  if (args.upcoming.kind !== 'character' && args.upcoming.kind !== 'monster') {
+    return
+  }
+
+  const attackerKind = args.upcoming.kind
+  const actor = attackerKind === 'character' ? args.character : args.monster
 
   if (actor.pendingPhase === 'castStart' && actor.pendingSkill) {
     resolveBattleCastStart({
       actor,
-      attacker: args.upcoming.kind,
+      attacker: attackerKind,
       character: args.character,
       monster: args.monster,
       at: args.upcoming.at,
@@ -114,7 +140,7 @@ export function resolveBattleSimulationStep(args: {
   if (actor.pendingPhase === 'channelTick' && actor.pendingSkill) {
     resolveBattleChannelTick({
       simulation: args.simulation,
-      attacker: args.upcoming.kind,
+      attacker: attackerKind,
       character: args.character,
       monster: args.monster,
       at: args.upcoming.at,
@@ -128,7 +154,7 @@ export function resolveBattleSimulationStep(args: {
       scheduleActor({
         simulation: args.simulation,
         actor,
-        source: args.upcoming.kind,
+        source: attackerKind,
         nowMs: args.upcoming.at,
         dots: args.dots,
         buffs: args.buffs,
@@ -139,7 +165,7 @@ export function resolveBattleSimulationStep(args: {
 
   if (actor.pendingSkill?.skillType === 'dot') {
     applyPendingBattleDot({
-      source: args.upcoming.kind,
+      source: attackerKind,
       actor,
       character: args.character,
       monster: args.monster,
@@ -153,7 +179,7 @@ export function resolveBattleSimulationStep(args: {
     scheduleActor({
       simulation: args.simulation,
       actor,
-      source: args.upcoming.kind,
+      source: attackerKind,
       nowMs: args.upcoming.at,
       dots: args.dots,
       buffs: args.buffs,
@@ -163,7 +189,7 @@ export function resolveBattleSimulationStep(args: {
 
   if (actor.pendingSkill?.skillType === 'buff') {
     applyPendingBattleBuff({
-      source: args.upcoming.kind,
+      source: attackerKind,
       actor,
       character: args.character,
       monster: args.monster,
@@ -177,7 +203,7 @@ export function resolveBattleSimulationStep(args: {
     scheduleActor({
       simulation: args.simulation,
       actor,
-      source: args.upcoming.kind,
+      source: attackerKind,
       nowMs: args.upcoming.at,
       dots: args.dots,
       buffs: args.buffs,
@@ -187,7 +213,7 @@ export function resolveBattleSimulationStep(args: {
 
   resolveBattleActorHit({
     simulation: args.simulation,
-    attacker: args.upcoming.kind,
+    attacker: attackerKind,
     character: args.character,
     monster: args.monster,
     at: args.upcoming.at,
@@ -211,9 +237,17 @@ export function resolveBattleSimulationStep(args: {
   scheduleActor({
     simulation: args.simulation,
     actor,
-    source: args.upcoming.kind,
+    source: attackerKind,
     nowMs: args.upcoming.at,
     dots: args.dots,
     buffs: args.buffs,
   })
+
+  if (args.simulation.consumables) {
+    refreshBattleConsumableNextCheck({
+      sim: args.simulation.consumables,
+      character: args.character,
+      at: args.upcoming.at,
+    })
+  }
 }

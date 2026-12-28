@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useAppSelector } from '@/app/hooks'
 import { SkillCatalogGrid } from '@/components/skills/SkillCatalogGrid'
+import { ConsumableLoadoutBar } from '@/components/skills/ConsumableLoadoutBar'
 import { SkillLoadoutBar } from '@/components/skills/SkillLoadoutBar'
 import { SkillsPageTabBar } from '@/components/skills/SkillsPageTabBar'
 import { SkillTreePanel } from '@/components/skills/SkillTreePanel'
@@ -31,6 +32,7 @@ export function SkillsPage() {
         {activeTab === 'skills' ? (
           <div className="flex flex-col gap-6">
             <SkillLoadoutBar />
+            <ConsumableLoadoutBar />
             <SkillCatalogGrid skills={knownSkills} />
           </div>
         ) : null}

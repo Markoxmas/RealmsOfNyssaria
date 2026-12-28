@@ -1,5 +1,6 @@
 import type { CharacterClassId } from '@/types/character/characterClassId'
 import type { CharacterStatBonus } from '@/types/character/characterStatBonus'
+import type { ConsumableResourceId } from '@/types/items/consumableResourceId'
 import type { EquipmentItemSubtype } from '@/types/items/equipmentItemSubtype'
 import type { ItemRarity } from '@/types/items/itemRarity'
 
@@ -67,6 +68,15 @@ export type QuestItem = ItemBase & {
   subtype?: string
 }
 
+/** Food and potions that restore HP or a class combat resource (use logic: plan 009). */
+export type ConsumableItem = ItemBase & {
+  type: 'consumable'
+  resourceId: ConsumableResourceId
+  restoreAmount: number
+  /** Reuse lockout after a battle use (ms). */
+  cooldown: number
+}
+
 /** Socketable gem with a single character stat bonus. */
 export type GemItem = ItemBase & {
   type: 'gem'
@@ -88,3 +98,4 @@ export type Item =
   | QuestItem
   | GemItem
   | EnchantmentItem
+  | ConsumableItem

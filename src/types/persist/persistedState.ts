@@ -1,6 +1,7 @@
 import type { BossesState } from '@/types/bosses/bossesState'
 import type { QuestEntry } from '@/types/quests/questEntry'
 import type { ShopsState } from '@/types/shops/shopsState'
+import type { ConsumableLoadout } from '@/types/skills/consumableLoadout'
 import type { SkillLoadout } from '@/types/skills/skillLoadout'
 import type { SkillTreeRanks } from '@/types/skills/skillTreeRanks'
 import type { TaskItem } from '@/types/tasks/taskItem'
@@ -22,6 +23,11 @@ export type PersistedState = {
   shops: ShopsState
   skills: {
     loadout: SkillLoadout
+    consumableLoadout: ConsumableLoadout
     skillTreeRanks: SkillTreeRanks
+  }
+  settings: {
+    autoUseHpThresholdPercent: number
+    autoUseResourceThresholdPercent: number
   }
 }

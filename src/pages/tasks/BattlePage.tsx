@@ -6,7 +6,10 @@ import { CharacterBattleSkillHud } from '@/components/battle/CharacterBattleSkil
 import { CombatantStatus } from '@/components/battle/CombatantStatus'
 import { defaultSkillsById } from '@/config/default/loaders/skills'
 import { selectCharacter } from '@/features/character/characterSlice'
-import { selectSkillLoadout } from '@/features/skills/skillsSlice'
+import {
+  selectConsumableLoadout,
+  selectSkillLoadout,
+} from '@/features/skills/skillsSlice'
 import { useBattleCombatFloatingTexts } from '@/hooks/useBattleCombatFloatingTexts'
 import { getBattleBuffPlaybackState } from '@/lib/battle/getBattleBuffPlaybackState'
 import { getBattleDotPlaybackState } from '@/lib/battle/getBattleDotPlaybackState'
@@ -24,6 +27,8 @@ export function BattlePage() {
   )
   const character = useAppSelector(selectCharacter)
   const skillLoadout = useAppSelector(selectSkillLoadout)
+  const consumableLoadout = useAppSelector(selectConsumableLoadout)
+  const inventorySlots = useAppSelector((state) => state.inventory.slots)
   const [nowMs, setNowMs] = useState(() => Date.now())
 
   useEffect(() => {
@@ -147,6 +152,9 @@ export function BattlePage() {
             nowMs={nowMs}
             battleIndex={view.battleIndex}
             loadout={skillLoadout}
+            consumableLoadout={consumableLoadout}
+            inventorySlots={inventorySlots}
+            consumableInventoryEventCursor={task.consumableInventoryEventCursor ?? -1}
             isComplete={view.isComplete}
             isBetweenBattles={view.isBetweenBattles}
           />
@@ -228,6 +236,9 @@ export function BattlePage() {
           nowMs={nowMs}
           battleIndex={view.battleIndex}
           loadout={skillLoadout}
+          consumableLoadout={consumableLoadout}
+          inventorySlots={inventorySlots}
+          consumableInventoryEventCursor={task.consumableInventoryEventCursor ?? -1}
           isComplete={view.isComplete}
           isBetweenBattles={view.isBetweenBattles}
         />

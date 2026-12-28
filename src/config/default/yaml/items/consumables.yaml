@@ -1,0 +1,52 @@
+# Consumables (type: consumable) — restore HP or class combat resources when used in combat (auto-use: Settings + Skills loadout).
+# Required: id, name, icon, resourceId (hp | mp | rage | energy), restoreAmount (> 0), cooldown (ms)
+# icon: asset name under public/assets/items/ (always .png).
+# maxStack is optional (default 9999).
+items:
+  - id: food-ration
+    name: Ration
+    icon: consumableFoodSmall
+    type: consumable
+    resourceId: hp
+    restoreAmount: 50
+    cooldown: 3000
+
+  - id: food-hearty-meal
+    name: Hearty Meal
+    icon: consumableFoodMedium
+    type: consumable
+    resourceId: hp
+    restoreAmount: 500
+    cooldown: 3000
+
+  - id: food-grand-feast
+    name: Grand Feast
+    icon: consumableFoodLarge
+    type: consumable
+    resourceId: hp
+    restoreAmount: 5000
+    cooldown: 3000
+
+  - id: mana-draught
+    name: Mana Draught
+    icon: consumableManaSmall
+    type: consumable
+    resourceId: mp
+    restoreAmount: 50
+    cooldown: 3000
+
+  - id: mana-flask
+    name: Mana Flask
+    icon: consumableManaMedium
+    type: consumable
+    resourceId: mp
+    restoreAmount: 500
+    cooldown: 3000
+
+  - id: mana-crystal-vial
+    name: Crystal Mana Vial
+    icon: consumableManaLarge
+    type: consumable
+    resourceId: mp
+    restoreAmount: 5000
+    cooldown: 3000

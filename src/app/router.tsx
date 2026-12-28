@@ -13,6 +13,7 @@ import { PlaceTasksPage } from '@/pages/tasks/PlaceTasksPage'
 import { ProfessionsPage } from '@/pages/professions/ProfessionsPage'
 import { QuestPage } from '@/pages/quests/QuestPage'
 import { QuestsPage } from '@/pages/quests/QuestsPage'
+import { SettingsPage } from '@/pages/SettingsPage'
 import { SkillsPage } from '@/pages/skills/SkillsPage'
 import { TasksPage } from '@/pages/tasks/TasksPage'
 
@@ -35,6 +36,7 @@ export function AppRouter() {
           <Route path="quests" element={<QuestsPage />} />
           <Route path="quests/:questId" element={<QuestPage />} />
           <Route path="book-of-knowledge" element={<BookOfKnowledgePage />} />
+          <Route path="settings" element={<SettingsPage />} />
           {devFeaturesEnabled ? (
             <Route path="dev/map-builder" element={<MapBuilderPage />} />
           ) : null}

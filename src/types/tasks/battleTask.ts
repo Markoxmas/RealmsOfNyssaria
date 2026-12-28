@@ -17,6 +17,8 @@ export type BattleTask = {
   expPerKill: number
   /** How many kills have already granted experience / quest drops. */
   grantedKills: number
+  /** Last event index whose consumable uses were removed from inventory (-1 = none). */
+  consumableInventoryEventCursor?: number
   characterName: string
   characterTotalHp: number
   characterHpAtStart: number

@@ -2,6 +2,7 @@ import { getDotTickAtMs } from '@/lib/battle/getDotTickAtMs'
 import { pendingCombatActionAt } from '@/lib/battle/pendingCombatActionAt'
 import type { ActiveBattleDot } from '@/types/battle/activeBattleDot'
 import type { BattleActorRuntime } from '@/types/battle/battleActorRuntime'
+import type { BattleConsumableSimState } from '@/types/battle/battleConsumableSimState'
 import type { BattleSimulationStep } from '@/types/battle/battleSimulationStep'
 
 function isSoonerStep(
@@ -20,7 +21,7 @@ function isSoonerStep(
     return false
   }
 
-  const rank = { dotTick: 0, character: 1, monster: 2 }
+  const rank = { dotTick: 0, consumable: 1, character: 2, monster: 3 }
   return rank[candidate.kind] < rank[current.kind]
 }
 
@@ -32,12 +33,24 @@ export function pickNextBattleSimulationStep(args: {
   character: BattleActorRuntime
   monster: BattleActorRuntime
   dots: ActiveBattleDot[]
+  consumables?: BattleConsumableSimState
 }): BattleSimulationStep | null {
   let soonest: BattleSimulationStep | null = null
 
+  if (args.consumables?.nextCheckAt !== null && args.consumables?.nextCheckAt !== undefined) {
+    const consumableStep: BattleSimulationStep = {
+      kind: 'consumable',
+      at: args.consumables.nextCheckAt,
+    }
+    soonest = consumableStep
+  }
+
   const characterAt = pendingCombatActionAt(args.character)
   if (Number.isFinite(characterAt)) {
-    soonest = { kind: 'character', at: characterAt }
+    const characterStep: BattleSimulationStep = { kind: 'character', at: characterAt }
+    if (isSoonerStep(characterStep, soonest)) {
+      soonest = characterStep
+    }
   }
 
   const monsterAt = pendingCombatActionAt(args.monster)

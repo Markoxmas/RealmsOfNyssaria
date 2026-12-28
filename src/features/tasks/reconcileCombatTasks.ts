@@ -25,8 +25,14 @@ export function reconcileCombatTasks(options: ReconcileCombatTasksOptions): AppT
     const resetCombatEstimateEpoch = options.resetCombatEstimateEpoch !== false
     const { character } = getState().character
     const skillLoadout = getState().skills.loadout
+    const consumableLoadout = getState().skills.consumableLoadout
+    const { autoUseHpThresholdPercent, autoUseResourceThresholdPercent } = getState().settings
     const { items, combatProfileFingerprint } = getState().tasks
-    const fingerprint = getBattleCombatProfileFingerprint(character, skillLoadout)
+    const fingerprint = getBattleCombatProfileFingerprint(character, skillLoadout, {
+      consumableLoadout,
+      autoUseHpThresholdPercent,
+      autoUseResourceThresholdPercent,
+    })
 
     if (fingerprint === combatProfileFingerprint) {
       return
@@ -61,6 +67,10 @@ export function reconcileCombatTasks(options: ReconcileCombatTasksOptions): AppT
       items,
       character,
       skillLoadout,
+      consumableLoadout,
+      autoUseHpThresholdPercent,
+      autoUseResourceThresholdPercent,
+      inventorySlots: slots,
       nowMs,
       getCollectCollectedAmount,
       skipCombatEstimateRefresh,

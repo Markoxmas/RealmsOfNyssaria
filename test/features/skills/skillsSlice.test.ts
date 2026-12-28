@@ -1,11 +1,43 @@
 import { describe, expect, it } from 'vitest'
 import skillsReducer, {
+  consumableLoadoutSlotCleared,
+  consumableLoadoutSlotEquipped,
   skillLoadoutDropped,
   skillTreeNodeLearned,
 } from '@/features/skills/skillsSlice'
+import { createDefaultConsumableLoadout } from '@/lib/skills/createDefaultConsumableLoadout'
 import { createEmptySkillLoadout } from '@/lib/skills/createEmptySkillLoadout'
 
 describe('skillsSlice', () => {
+  it('starts with default consumable loadout', () => {
+    const state = skillsReducer(undefined, { type: 'init' })
+
+    expect(state.consumableLoadout).toEqual(createDefaultConsumableLoadout())
+  })
+
+  it('equips and clears consumable loadout slots', () => {
+    const equipped = skillsReducer(
+      undefined,
+      consumableLoadoutSlotEquipped({ slotIndex: 2, itemId: 'mana-draught' }),
+    )
+    expect(equipped.consumableLoadout[2]).toBe('mana-draught')
+
+    const cleared = skillsReducer(
+      equipped,
+      consumableLoadoutSlotCleared({ slotIndex: 2 }),
+    )
+    expect(cleared.consumableLoadout[2]).toBe(null)
+  })
+
+  it('ignores equipping non-consumable item ids', () => {
+    const state = skillsReducer(
+      undefined,
+      consumableLoadoutSlotEquipped({ slotIndex: 0, itemId: 'helmet' }),
+    )
+
+    expect(state.consumableLoadout[0]).toBe('food-hearty-meal')
+  })
+
   it('stores loadout changes from drag events for learned skills', () => {
     const learned = skillsReducer(
       undefined,

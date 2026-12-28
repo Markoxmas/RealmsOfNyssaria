@@ -19,6 +19,7 @@ export type BossTask = {
   respawnSeconds: number
   /** How many kills have already granted experience / quest drops (0 or 1). */
   grantedKills: number
+  consumableInventoryEventCursor?: number
   characterName: string
   characterTotalHp: number
   characterHpAtStart: number

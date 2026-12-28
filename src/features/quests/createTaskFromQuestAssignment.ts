@@ -18,6 +18,7 @@ import { isGatherProfessionItem } from '@/lib/items/isGatherProfessionItem'
 import { findMonsterDroppingItem } from '@/lib/monsters/findMonsterDroppingItem'
 import { findProfessionForCraft } from '@/lib/quests/findProfessionForCraft'
 import { getQuestAssignmentProgress } from '@/lib/quests/getQuestAssignmentProgress'
+import { createBattleQueueConsumableFields } from '@/lib/tasks/createBattleQueueConsumableFields'
 
 type CreateTaskFromQuestAssignmentArgs = {
   questId: string
@@ -68,6 +69,7 @@ export function createTaskFromQuestAssignment(
             character: characterToBattleCharacter(character, skillLoadout),
             estimationCharacter: character,
             skillLoadout,
+            ...createBattleQueueConsumableFields(state),
             monsters: [
               {
                 monsterId: monster.id,
@@ -164,6 +166,7 @@ export function createTaskFromQuestAssignment(
             character: characterToBattleCharacter(character, skillLoadout),
             estimationCharacter: character,
             skillLoadout,
+            ...createBattleQueueConsumableFields(state),
             monsters: [
               {
                 monsterId: monster.id,

@@ -5,6 +5,9 @@ import { DungeonAmountRow } from '@/components/dungeons/DungeonAmountRow'
 import { defaultMonstersById } from '@/config/default/loaders/monsters'
 import { selectCharacter, selectCharacterMapLocation } from '@/features/character/characterSlice'
 import { selectSkillLoadout } from '@/features/skills/skillsSlice'
+import { createBattleQueueConsumableFields } from '@/lib/tasks/createBattleQueueConsumableFields'
+import { useStore } from 'react-redux'
+import type { RootState } from '@/app/rootReducer'
 import { dungeonQueued } from '@/features/tasks/tasksSlice'
 import { createTaskQueueTravelContext } from '@/lib/tasks/createTaskQueueTravelContext'
 import type { PlaceActivityContext } from '@/types/map/placeActivityContext'
@@ -23,6 +26,7 @@ export function DungeonTaskForm({ dungeons, place }: DungeonTaskFormProps) {
   const character = useAppSelector(selectCharacter)
   const characterMapLocation = useAppSelector(selectCharacterMapLocation)
   const skillLoadout = useAppSelector(selectSkillLoadout)
+  const store = useStore<RootState>()
   const [amounts, setAmounts] = useState<Record<string, number>>(() =>
     Object.fromEntries(dungeons.map((dungeon) => [dungeon.id, 0])),
   )
@@ -73,6 +77,7 @@ export function DungeonTaskForm({ dungeons, place }: DungeonTaskFormProps) {
         character: characterToBattleCharacter(character, skillLoadout),
         estimationCharacter: character,
         skillLoadout,
+        ...createBattleQueueConsumableFields(store.getState()),
         dungeons: queueEntries,
       }),
     )

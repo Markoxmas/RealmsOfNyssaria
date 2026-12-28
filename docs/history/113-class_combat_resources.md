@@ -1,6 +1,6 @@
 # 113 — Class combat resources
 
-**Commit:** · Mon Dec 28, 2026 · *Add per-class combat resources, skill costs, and battle HUD bars.*
+**Commit:** `0e3fce7` · Mon Dec 28, 2026 · *Add per-class combat resources, skill costs, and battle HUD bars.*
 
 ## What was done
 

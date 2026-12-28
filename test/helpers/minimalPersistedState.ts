@@ -1,3 +1,5 @@
+import { defaultAutoUseThresholdPercent } from '@/features/settings/settingsSlice'
+import { createDefaultConsumableLoadout } from '@/lib/skills/createDefaultConsumableLoadout'
 import { createEmptySkillLoadout } from '@/lib/skills/createEmptySkillLoadout'
 import type { PersistedState } from '@/types/persist/persistedState'
 import { minimalBattleTask } from './minimalBattleTask'
@@ -11,7 +13,15 @@ export function minimalPersistedState(
     quests: { byId: {} },
     bosses: { availableAtById: {} },
     shops: { byInstanceId: {} },
-    skills: { loadout: createEmptySkillLoadout(), skillTreeRanks: {} },
+    skills: {
+      loadout: createEmptySkillLoadout(),
+      consumableLoadout: createDefaultConsumableLoadout(),
+      skillTreeRanks: {},
+    },
+    settings: {
+      autoUseHpThresholdPercent: defaultAutoUseThresholdPercent,
+      autoUseResourceThresholdPercent: defaultAutoUseThresholdPercent,
+    },
     ...overrides,
   }
 }

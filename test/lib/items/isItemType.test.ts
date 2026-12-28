@@ -7,6 +7,7 @@ describe('isItemType', () => {
     expect(isItemType('quest')).toBe(true)
     expect(isItemType('gem')).toBe(true)
     expect(isItemType('enchantment')).toBe(true)
+    expect(isItemType('consumable')).toBe(true)
   })
 
   it('rejects invalid type strings', () => {

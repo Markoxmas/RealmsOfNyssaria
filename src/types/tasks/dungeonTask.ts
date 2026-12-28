@@ -17,6 +17,7 @@ export type DungeonTask = {
   sequence: DungeonFightInfo[]
   /** How many kills have already granted experience / quest drops. */
   grantedKills: number
+  consumableInventoryEventCursor?: number
   characterName: string
   characterTotalHp: number
   characterHpAtStart: number

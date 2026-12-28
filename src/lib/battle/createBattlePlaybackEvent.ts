@@ -34,6 +34,8 @@ export function createBattlePlaybackEvent(args: {
   dotExpiresAt?: number
   buffExpiresAt?: number
   triggeredBySkillId?: string
+  consumableItemId?: string
+  consumableReadyAt?: number
 }): BattleEvent {
   return {
     at: args.at,
@@ -55,5 +57,7 @@ export function createBattlePlaybackEvent(args: {
     ...(args.dotExpiresAt !== undefined ? { dotExpiresAt: args.dotExpiresAt } : {}),
     ...(args.buffExpiresAt !== undefined ? { buffExpiresAt: args.buffExpiresAt } : {}),
     ...(args.triggeredBySkillId ? { triggeredBySkillId: args.triggeredBySkillId } : {}),
+    ...(args.consumableItemId ? { consumableItemId: args.consumableItemId } : {}),
+    ...(args.consumableReadyAt !== undefined ? { consumableReadyAt: args.consumableReadyAt } : {}),
   }
 }

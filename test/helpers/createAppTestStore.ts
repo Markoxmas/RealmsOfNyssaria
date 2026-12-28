@@ -4,6 +4,7 @@ import characterReducer from '@/features/character/characterSlice'
 import inventoryReducer from '@/features/inventory/inventorySlice'
 import professionsReducer from '@/features/professions/professionsSlice'
 import questsReducer from '@/features/quests/questsSlice'
+import settingsReducer from '@/features/settings/settingsSlice'
 import skillsReducer from '@/features/skills/skillsSlice'
 import tasksReducer from '@/features/tasks/tasksSlice'
 import { createEmptyInventoryState } from '@/lib/inventory/createStarterInventoryState'
@@ -15,6 +16,7 @@ export function createAppTestStore() {
       inventory: inventoryReducer,
       professions: professionsReducer,
       quests: questsReducer,
+      settings: settingsReducer,
       skills: skillsReducer,
       tasks: tasksReducer,
     },

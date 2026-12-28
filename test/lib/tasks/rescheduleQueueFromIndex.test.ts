@@ -6,6 +6,7 @@ import { monsterToBattleCombatant } from '@/lib/battle/monsterToBattleCombatant'
 import { simulateBattleTask } from '@/lib/battle/simulateBattleTask'
 import { rescheduleQueueFromIndex } from '@/lib/tasks/rescheduleQueueFromIndex'
 import { createTestBattleCharacter } from '../../helpers/createTestBattleCharacter'
+import { defaultBattleQueueConsumableFields } from '../../helpers/defaultBattleQueueConsumableFields'
 import type { BattleTask } from '@/types/tasks/battleTask'
 import type { TaskItem } from '@/types/tasks/taskItem'
 
@@ -56,6 +57,7 @@ describe('rescheduleQueueFromIndex', () => {
       queueResumeAt: 500,
       character: createInitialCharacter(),
       skillLoadout: createEmptySkillLoadout(),
+      ...defaultBattleQueueConsumableFields(),
       nowMs: 500,
       nextRandom: () => 0.5,
     })
@@ -95,6 +97,7 @@ describe('rescheduleQueueFromIndex', () => {
       queueResumeAt: 100,
       character: createInitialCharacter(),
       skillLoadout: createEmptySkillLoadout(),
+      ...defaultBattleQueueConsumableFields(),
       nowMs: 100,
       nextRandom: () => 0.01,
     })

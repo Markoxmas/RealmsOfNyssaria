@@ -7,6 +7,7 @@ import mapReducer from '@/features/map/mapSlice'
 import professionsReducer from '@/features/professions/professionsSlice'
 import questsReducer from '@/features/quests/questsSlice'
 import shopsReducer from '@/features/shops/shopsSlice'
+import settingsReducer from '@/features/settings/settingsSlice'
 import skillsReducer from '@/features/skills/skillsSlice'
 import tasksReducer from '@/features/tasks/tasksSlice'
 import upgradeReducer from '@/features/upgrade/upgradeSlice'
@@ -27,6 +28,7 @@ export const rootReducer = combineReducers({
   professions: professionsReducer,
   quests: questsReducer,
   shops: shopsReducer,
+  settings: settingsReducer,
   skills: skillsReducer,
   tasks: tasksReducer,
   upgrade: upgradeReducer,

@@ -26,7 +26,7 @@ Route: `/skills`.
 
 ## Skills tab
 
-- The **Skills** tab shows the **five-slot loadout** and an icon grid of **learned** skills only. Skills from other subclass trees do not appear.
+- The **Skills** tab shows the **five-slot loadout**, **three consumable slots** below it, and an icon grid of **learned** skills only. Skills from other subclass trees do not appear.
 - Skills that have not been unlocked in the tree do not appear in the catalog and cannot be placed in the loadout.
 
 ## Loadout
@@ -36,6 +36,13 @@ Route: `/skills`.
 - A skill appears only **once** in the loadout; placing it again moves it to the new slot.
 - User can **drag between slots** to reorder: dropping on an empty slot moves the skill; dropping on a filled slot **swaps** the two skills.
 - Loadout choices and skill-tree ranks live in Redux and are **saved to `localStorage`** with map, tasks, quests, and other slices when **`persistEnabled`** is `true` in `src/app/persistEnabled.ts`. Unknown or unlearned skill ids are dropped on load; duplicates keep the first slot only.
+
+## Consumable slots
+
+- Three slots under the skill loadout hold **which consumable item** (food or potion) you want available in fights. Slots store the item **template id**; inventory is not reduced when you assign them.
+- A fresh game defaults slot 1 to **Hearty Meal** (500 HP) and slot 2 to **Mana Flask** (500 MP); slot 3 is empty.
+- Empty slots show **+**. Filled slots show the item icon and a **count** of how many you have in inventory for that item (summed across stacks). Clicking a slot opens a picker listing **consumables in your inventory** (same pattern as equipment). You can **Equip** a selection or **Unequip** the current choice.
+- Changing consumable slots or **Settings** auto-use thresholds re-simulates unfinished combat in the task queue.
 
 ## Combat
 

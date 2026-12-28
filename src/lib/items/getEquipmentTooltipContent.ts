@@ -4,6 +4,7 @@ import { characterClassLabel } from '@/lib/character/characterClassLabel'
 import { buildEquipmentEnchantmentTooltipLines } from '@/lib/items/buildEquipmentEnchantmentTooltipLines'
 import { buildEquipmentGemSlotTooltipLines } from '@/lib/items/buildEquipmentGemSlotTooltipLines'
 import { formatCharacterStatBonusTooltipLine } from '@/lib/items/formatCharacterStatBonus'
+import { formatConsumableRestoreLine } from '@/lib/items/formatConsumableRestoreLine'
 import { formatItemTierLabel } from '@/lib/items/formatItemTierLabel'
 import type { EquipmentTooltipContent } from '@/types/items/equipmentTooltipContent'
 import type { EquipmentTooltipContext } from '@/types/items/equipmentTooltipContext'
@@ -30,6 +31,15 @@ export function getEquipmentTooltipContent(
       tierLabel: 'Enchantment',
       stats: item.bonuses.map((bonus) => formatCharacterStatBonusTooltipLine(bonus)),
       infoLines: [`Valid on: ${item.equipment.join(', ')}`],
+    }
+  }
+
+  if (item.type === 'consumable') {
+    return {
+      name: item.name,
+      rarity: 'common',
+      tierLabel: 'Consumable',
+      stats: [formatConsumableRestoreLine(item)],
     }
   }
 

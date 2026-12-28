@@ -21,8 +21,10 @@ const preloadedState = loadedState
       shops: loadedState.shops,
       skills: {
         loadout: loadedState.skills.loadout,
+        consumableLoadout: loadedState.skills.consumableLoadout,
         skillTreeRanks: loadedState.skills.skillTreeRanks ?? {},
       },
+      settings: loadedState.settings,
     }
   : undefined
 

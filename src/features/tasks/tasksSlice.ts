@@ -18,10 +18,14 @@ import { buildCraftTasks, type CraftQueueItem } from '@/lib/tasks/buildCraftTask
 import { buildGatherTasks, type GatherQueueItem } from '@/lib/tasks/buildGatherTasks'
 import { getTaskQueueEndsAt } from '@/lib/tasks/getTaskQueueEndsAt'
 import { getBattleCombatProfileFingerprint } from '@/lib/battle/getBattleCombatProfileFingerprint'
+import { getBattleConsumableSimContext } from '@/lib/battle/getBattleConsumableSimContext'
 import { syncCombatTaskEstimateEpoch } from '@/lib/tasks/syncCombatTaskEstimateEpoch'
 import type { BattleCharacter } from '@/types/battle/battleCharacter'
 import type { Character } from '@/types/character/character'
+import type { ConsumableLoadout } from '@/types/skills/consumableLoadout'
 import type { SkillLoadout } from '@/types/skills/skillLoadout'
+import type { InventorySlot } from '@/types/inventory/inventorySlot'
+import { consumableInventorySynced } from '@/features/tasks/consumableInventorySynced'
 import type { BattleCombatant } from '@/types/battle/battleCombatant'
 import type { BattleTask } from '@/types/tasks/battleTask'
 import type { BossTask } from '@/types/tasks/bossTask'
@@ -73,6 +77,10 @@ type BattleQueuedPayload = {
   character: BattleCharacter
   estimationCharacter: Character
   skillLoadout: SkillLoadout
+  consumableLoadout: ConsumableLoadout
+  autoUseHpThresholdPercent: number
+  autoUseResourceThresholdPercent: number
+  inventorySlots: InventorySlot[]
   monsters: BattleQueueMonster[]
   queuedAt: number
   travel?: TaskQueueTravelContext
@@ -92,6 +100,10 @@ type DungeonQueuedPayload = {
   character: BattleCharacter
   estimationCharacter: Character
   skillLoadout: SkillLoadout
+  consumableLoadout: ConsumableLoadout
+  autoUseHpThresholdPercent: number
+  autoUseResourceThresholdPercent: number
+  inventorySlots: InventorySlot[]
   dungeons: DungeonQueueEntry[]
   queuedAt: number
   travel?: TaskQueueTravelContext
@@ -104,6 +116,10 @@ type BossQueuedPayload = {
   character: BattleCharacter
   estimationCharacter: Character
   skillLoadout: SkillLoadout
+  consumableLoadout: ConsumableLoadout
+  autoUseHpThresholdPercent: number
+  autoUseResourceThresholdPercent: number
+  inventorySlots: InventorySlot[]
   monsterId: string
   monsterName: string
   monster: BattleCombatant
@@ -174,6 +190,13 @@ const tasksSlice = createSlice({
       )
       let character: BattleCharacter = { ...action.payload.character }
       const activityLocation = action.payload.travel?.activityLocation
+      const consumables = getBattleConsumableSimContext({
+        character: action.payload.estimationCharacter,
+        consumableLoadout: action.payload.consumableLoadout,
+        inventorySlots: action.payload.inventorySlots,
+        autoUseHpThresholdPercent: action.payload.autoUseHpThresholdPercent,
+        autoUseResourceThresholdPercent: action.payload.autoUseResourceThresholdPercent,
+      })
 
       for (const entry of action.payload.monsters) {
         if (entry.amount <= 0 || character.hp <= 0) {
@@ -199,6 +222,7 @@ const tasksSlice = createSlice({
                 amount: entry.collectUntil.amount,
               }
             : undefined,
+          consumables,
         })
 
         if (simulation.battlesCompleted <= 0) {
@@ -216,6 +240,7 @@ const tasksSlice = createSlice({
           monsterMaxHp: entry.monster.hp,
           expPerKill: entry.monsterExp,
           grantedKills: 0,
+          consumableInventoryEventCursor: -1,
           characterName: action.payload.characterName,
           characterTotalHp: action.payload.characterTotalHp,
           characterHpAtStart: character.hp,
@@ -254,6 +279,11 @@ const tasksSlice = createSlice({
       state.combatProfileFingerprint = getBattleCombatProfileFingerprint(
         action.payload.estimationCharacter,
         action.payload.skillLoadout,
+        {
+          consumableLoadout: action.payload.consumableLoadout,
+          autoUseHpThresholdPercent: action.payload.autoUseHpThresholdPercent,
+          autoUseResourceThresholdPercent: action.payload.autoUseResourceThresholdPercent,
+        },
       )
     },
     dungeonQueued(state, action: PayloadAction<DungeonQueuedPayload>) {
@@ -270,6 +300,13 @@ const tasksSlice = createSlice({
       )
       let character: BattleCharacter = { ...action.payload.character }
       const activityLocation = action.payload.travel?.activityLocation
+      const consumables = getBattleConsumableSimContext({
+        character: action.payload.estimationCharacter,
+        consumableLoadout: action.payload.consumableLoadout,
+        inventorySlots: action.payload.inventorySlots,
+        autoUseHpThresholdPercent: action.payload.autoUseHpThresholdPercent,
+        autoUseResourceThresholdPercent: action.payload.autoUseResourceThresholdPercent,
+      })
 
       for (const entry of action.payload.dungeons) {
         if (entry.amount <= 0 || entry.sequence.length === 0 || character.hp <= 0) {
@@ -285,6 +322,7 @@ const tasksSlice = createSlice({
           character,
           startedAt: cursor,
           nextRandom: () => Math.random(),
+          consumables,
         })
 
         if (simulation.battlesCompleted <= 0) {
@@ -301,6 +339,7 @@ const tasksSlice = createSlice({
           amount: simulation.amount,
           sequence: simulation.sequence,
           grantedKills: 0,
+          consumableInventoryEventCursor: -1,
           characterName: action.payload.characterName,
           characterTotalHp: action.payload.characterTotalHp,
           characterHpAtStart: character.hp,
@@ -330,6 +369,11 @@ const tasksSlice = createSlice({
       state.combatProfileFingerprint = getBattleCombatProfileFingerprint(
         action.payload.estimationCharacter,
         action.payload.skillLoadout,
+        {
+          consumableLoadout: action.payload.consumableLoadout,
+          autoUseHpThresholdPercent: action.payload.autoUseHpThresholdPercent,
+          autoUseResourceThresholdPercent: action.payload.autoUseResourceThresholdPercent,
+        },
       )
     },
     bossQueued(state, action: PayloadAction<BossQueuedPayload>) {
@@ -357,6 +401,14 @@ const tasksSlice = createSlice({
         () => crypto.randomUUID(),
       )
 
+      const consumables = getBattleConsumableSimContext({
+        character: action.payload.estimationCharacter,
+        consumableLoadout: action.payload.consumableLoadout,
+        inventorySlots: action.payload.inventorySlots,
+        autoUseHpThresholdPercent: action.payload.autoUseHpThresholdPercent,
+        autoUseResourceThresholdPercent: action.payload.autoUseResourceThresholdPercent,
+      })
+
       const simulation = simulateBattleTask({
         id: crypto.randomUUID(),
         monsterId: action.payload.monsterId,
@@ -370,6 +422,7 @@ const tasksSlice = createSlice({
         itemDrops: action.payload.itemDrops,
         startedAt,
         nextRandom: () => Math.random(),
+        consumables,
       })
 
       if (simulation.events.length === 0) {
@@ -386,6 +439,7 @@ const tasksSlice = createSlice({
         expPerKill: action.payload.monsterExp,
         respawnSeconds: action.payload.respawnSeconds,
         grantedKills: 0,
+        consumableInventoryEventCursor: -1,
         characterName: action.payload.characterName,
         characterTotalHp: action.payload.characterTotalHp,
         characterHpAtStart: action.payload.character.hp,
@@ -412,6 +466,11 @@ const tasksSlice = createSlice({
       state.combatProfileFingerprint = getBattleCombatProfileFingerprint(
         action.payload.estimationCharacter,
         action.payload.skillLoadout,
+        {
+          consumableLoadout: action.payload.consumableLoadout,
+          autoUseHpThresholdPercent: action.payload.autoUseHpThresholdPercent,
+          autoUseResourceThresholdPercent: action.payload.autoUseResourceThresholdPercent,
+        },
       )
     },
     completedTaskDismissed(state, action: PayloadAction<{ taskId: string }>) {
@@ -465,6 +524,14 @@ const tasksSlice = createSlice({
 
       task.grantedArrival = true
     })
+    builder.addCase(consumableInventorySynced, (state, action) => {
+      const task = state.items.find((item) => item.id === action.payload.taskId)
+      if (!task || (task.kind !== 'battle' && task.kind !== 'boss' && task.kind !== 'dungeon')) {
+        return
+      }
+
+      task.consumableInventoryEventCursor = action.payload.newEventCursor
+    })
     builder.addCase(taskCancellationApplied, (state, action) => {
       state.items = action.payload.items
       rescheduleQueueFromIndex({
@@ -473,6 +540,10 @@ const tasksSlice = createSlice({
         queueResumeAt: action.payload.cancelledAt,
         character: action.payload.character,
         skillLoadout: action.payload.skillLoadout,
+        consumableLoadout: action.payload.consumableLoadout,
+        autoUseHpThresholdPercent: action.payload.autoUseHpThresholdPercent,
+        autoUseResourceThresholdPercent: action.payload.autoUseResourceThresholdPercent,
+        inventorySlots: action.payload.inventorySlots,
         nowMs: action.payload.cancelledAt,
       })
     })

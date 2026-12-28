@@ -36,7 +36,7 @@ Persist enough of `Character` to restore the long-term hero. Minimum:
 - **Base attributes** — `str`, `sta`, `int`, `dex` (and any future permanent bonuses from skill trees — plan 002).
 - **Worn equipment** — full `equipment` slots with **runtime `Item` clones** (same pattern as inventory: gems and `enchantment` live on the item).
 - **Map position** — `mapLocation` (`partId`, `row`, `col`) so travel and “where am I” match post-reload.
-- **Current combat resources** — `hp`, `shield` (and later per-class pools from plan 006 when that ships).
+- **Current combat resources** — `hp`, `shield`, and per-class pools (`resource`, `totalResource`, `resourceConst`).
 
 **Derived stats** (`totalHp`, `atk`, `def`, `critRate`, `travelSpeed`, …) should be **recomputed on load** via `recalculateCharacterCombatStats` (and related helpers) after equipment is applied, so saves stay valid if balance formulas change — persist **sources**, not every cached field, unless migration cost is too high (**to be decided** per field).
 
@@ -87,7 +87,7 @@ On load, merge with professions defined in config (add missing ids at level 1, d
 When these ship, add them to the same save snapshot (or nested under `character` / `skills`):
 
 - **Skill trees** (plan 002) — learn-skill ranks already persist with `skills`; later upgrade/stat nodes should follow the same snapshot.
-- **Combat resources** (plan 006) — if stored on character, persist with character slice.
+- **Combat resource pools** — persist `resource` / `resourceConst` with the character slice when full save ships.
 - **Book of Knowledge unlocks** — if gating is added later.
 
 ## Related docs

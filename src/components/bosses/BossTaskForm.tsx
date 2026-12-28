@@ -4,6 +4,9 @@ import { useAppDispatch, useAppSelector } from '@/app/hooks'
 import { selectBossRemainingMs } from '@/features/bosses/bossesSlice'
 import { selectCharacter, selectCharacterMapLocation } from '@/features/character/characterSlice'
 import { selectSkillLoadout } from '@/features/skills/skillsSlice'
+import { createBattleQueueConsumableFields } from '@/lib/tasks/createBattleQueueConsumableFields'
+import { useStore } from 'react-redux'
+import type { RootState } from '@/app/rootReducer'
 import { bossQueued, selectTasks } from '@/features/tasks/tasksSlice'
 import { createTaskQueueTravelContext } from '@/lib/tasks/createTaskQueueTravelContext'
 import type { PlaceActivityContext } from '@/types/map/placeActivityContext'
@@ -23,6 +26,7 @@ export function BossTaskForm({ boss, place }: BossTaskFormProps) {
   const character = useAppSelector(selectCharacter)
   const characterMapLocation = useAppSelector(selectCharacterMapLocation)
   const skillLoadout = useAppSelector(selectSkillLoadout)
+  const store = useStore<RootState>()
   const tasks = useAppSelector(selectTasks)
   const [nowMs, setNowMs] = useState(() => Date.now())
   const remainingMs = useAppSelector((state) =>
@@ -67,6 +71,7 @@ export function BossTaskForm({ boss, place }: BossTaskFormProps) {
         character: characterToBattleCharacter(character, skillLoadout),
         estimationCharacter: character,
         skillLoadout,
+        ...createBattleQueueConsumableFields(store.getState()),
         monsterId: boss.id,
         monsterName: boss.name,
         monster: monsterToBattleCombatant(boss),

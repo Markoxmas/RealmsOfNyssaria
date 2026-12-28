@@ -10,6 +10,7 @@ const coreRoutes = [
   '/professions',
   '/quests',
   '/book-of-knowledge',
+  '/settings',
 ] as const
 
 describe('mainNavItems', () => {

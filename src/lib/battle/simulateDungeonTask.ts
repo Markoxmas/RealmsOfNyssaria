@@ -12,6 +12,7 @@ import type { DungeonTaskSimulation } from '@/types/battle/dungeonTaskSimulation
 import type { Monster } from '@/types/monsters/monster'
 import type { BattleItemDrop } from '@/types/tasks/battleItemDrop'
 import type { BattleKillDrops } from '@/types/tasks/battleKillDrops'
+import type { BattleConsumableSimState } from '@/types/battle/battleConsumableSimState'
 import type { DungeonFightInfo } from '@/types/tasks/dungeonFightInfo'
 
 export function simulateDungeonTask(args: {
@@ -23,6 +24,7 @@ export function simulateDungeonTask(args: {
   character: BattleCharacter
   startedAt: number
   nextRandom: () => number
+  consumables?: BattleConsumableSimState
 }): DungeonTaskSimulation {
   const sequenceInfo: DungeonFightInfo[] = args.sequence.map((monster) => ({
     monsterId: monster.id,
@@ -59,6 +61,7 @@ export function simulateDungeonTask(args: {
         battleIndex: currentBattleIndex,
         nextRandom: args.nextRandom,
         characterSkillState,
+        consumables: args.consumables,
       })
       characterSkillState = battle.characterSkillState
 

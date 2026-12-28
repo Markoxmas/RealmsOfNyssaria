@@ -14,6 +14,7 @@ User-facing behavior for each **main nav** area (see `src/lib/mainNavItems.ts`).
 | [08-quests.md](08-quests.md) | Quests | `/quests`, `/quests/:questId` |
 | [09-book-of-knowledge.md](09-book-of-knowledge.md) | Book of Knowledge | `/book-of-knowledge` |
 | [10-map-builder.md](10-map-builder.md) | Map Builder (dev) | `/dev/map-builder` |
+| [11-settings.md](11-settings.md) | Settings | `/settings` |
 
 ## Agent rule (required)
 

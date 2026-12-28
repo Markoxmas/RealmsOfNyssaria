@@ -4,7 +4,7 @@
 
 ## Problem (today)
 
-- Items already have a coarse **`ItemType`** in types and YAML: `profession`, `equipment`, `quest`, `gem`, `enchantment` (`src/types/items/itemType.ts`). There is **no** `consumable` / food type yet ([009-combat-consumables-and-death.md](009-combat-consumables-and-death.md) will add consumable profiles).
+- Items already have a coarse **`ItemType`** in types and YAML including **`consumable`** (`src/types/items/itemType.ts`, `consumables.yaml` — see [history/114-combat_consumables.md](../history/114-combat_consumables.md)).
 - The **Inventory** page (`/inventory`) shows **every slot** in a fixed paginated grid — **no tabs or filters**. Finding gear among logs, quest tokens, and gems means paging through the full bag.
 - **Upgrade** (`/upgrade`) already filters **gems** (and enchant flow) inside its own UI, but that logic is **not shared** with the main inventory screen.
 - **Profession** items lump **gatherables**, **craft materials**, and **crafted outputs** under one type; players often think of “materials” as a separate bucket from “equipment” or “quest junk”.
@@ -102,7 +102,7 @@ Single source of truth so Upgrade, Character equip picker, and future consumable
 
 - [05-inventory.md](../features/05-inventory.md) — update when player-visible (required at implementation)
 - [06-upgrade.md](../features/06-upgrade.md) — gem grid pattern
-- [009-combat-consumables-and-death.md](009-combat-consumables-and-death.md) — consumable items tab
+- [history/114-combat_consumables.md](../history/114-combat_consumables.md) — consumable items; [009-combat-consumables-and-death.md](009-combat-consumables-and-death.md) — death only
 - [architecture.md](../architecture.md) — items config layout
 
 ## Out of scope (first delivery)

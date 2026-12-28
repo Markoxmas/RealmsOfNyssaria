@@ -10,6 +10,7 @@ const coreNavItems = [
   { to: '/professions', label: 'Professions', shortLabel: 'Prof' },
   { to: '/quests', label: 'Quests', shortLabel: 'Quests' },
   { to: '/book-of-knowledge', label: 'Book of Knowledge', shortLabel: 'Book' },
+  { to: '/settings', label: 'Settings', shortLabel: 'Set' },
 ] as const
 
 const devNavItems = [

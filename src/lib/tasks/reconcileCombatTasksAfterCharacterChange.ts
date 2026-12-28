@@ -2,6 +2,8 @@ import { findFirstUnfinishedCombatTaskIndex } from '@/lib/tasks/findFirstUnfinis
 import { rescheduleQueueFromIndex } from '@/lib/tasks/rescheduleQueueFromIndex'
 import type { BattleTask } from '@/types/tasks/battleTask'
 import type { Character } from '@/types/character/character'
+import type { InventorySlot } from '@/types/inventory/inventorySlot'
+import type { ConsumableLoadout } from '@/types/skills/consumableLoadout'
 import type { SkillLoadout } from '@/types/skills/skillLoadout'
 import type { TaskItem } from '@/types/tasks/taskItem'
 
@@ -9,6 +11,10 @@ type ReconcileCombatTasksArgs = {
   items: TaskItem[]
   character: Character
   skillLoadout: SkillLoadout
+  consumableLoadout: ConsumableLoadout
+  autoUseHpThresholdPercent: number
+  autoUseResourceThresholdPercent: number
+  inventorySlots: InventorySlot[]
   nowMs: number
   nextRandom?: () => number
   getCollectCollectedAmount?: (task: BattleTask) => number | undefined
@@ -24,6 +30,10 @@ export function reconcileCombatTasksAfterCharacterChange({
   items,
   character,
   skillLoadout,
+  consumableLoadout,
+  autoUseHpThresholdPercent,
+  autoUseResourceThresholdPercent,
+  inventorySlots,
   nowMs,
   nextRandom,
   getCollectCollectedAmount,
@@ -43,6 +53,10 @@ export function reconcileCombatTasksAfterCharacterChange({
     queueResumeAt: nowMs,
     character,
     skillLoadout,
+    consumableLoadout,
+    autoUseHpThresholdPercent,
+    autoUseResourceThresholdPercent,
+    inventorySlots,
     nowMs,
     nextRandom,
     getCollectCollectedAmount,

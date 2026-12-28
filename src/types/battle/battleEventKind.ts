@@ -5,3 +5,4 @@ export type BattleEventKind =
   | 'dotTick'
   | 'channelTick'
   | 'buffApply'
+  | 'consumableUse'

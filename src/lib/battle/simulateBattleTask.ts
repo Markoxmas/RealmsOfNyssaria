@@ -12,6 +12,7 @@ import type { BattleSkillRuntimeState } from '@/types/battle/battleSkillRuntimeS
 import type { BattleTaskSimulation } from '@/types/battle/battleTaskSimulation'
 import type { MonsterItemDrop } from '@/types/monsters/monsterItemDrop'
 import type { BattleItemDrop } from '@/types/tasks/battleItemDrop'
+import type { BattleConsumableSimState } from '@/types/battle/battleConsumableSimState'
 import type { BattleKillDrops } from '@/types/tasks/battleKillDrops'
 
 export function simulateBattleTask(args: {
@@ -32,6 +33,7 @@ export function simulateBattleTask(args: {
     itemId: string
     amount: number
   }
+  consumables?: BattleConsumableSimState
 }): BattleTaskSimulation {
   const events: BattleEvent[] = []
   let cursor = args.startedAt
@@ -74,6 +76,7 @@ export function simulateBattleTask(args: {
       battleIndex,
       nextRandom: args.nextRandom,
       characterSkillState,
+      consumables: args.consumables,
     })
     characterSkillState = battle.characterSkillState
 
