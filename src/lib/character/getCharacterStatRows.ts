@@ -1,6 +1,7 @@
 import { defaultItemsById } from '@/config/default/loaders/items'
 import { calculateAttackIntervalMs } from '@/lib/character/calculateAttackIntervalMs'
 import { characterClassLabel } from '@/lib/character/characterClassLabel'
+import { characterSubclassLabel } from '@/lib/character/characterSubclassLabel'
 import { formatPercentStat } from '@/lib/character/formatPercentStat'
 import { getEquipmentAttributeBonuses } from '@/lib/character/getEquipmentAttributeBonuses'
 import type { Character } from '@/types/character/character'
@@ -21,6 +22,10 @@ export function getCharacterStatRows(character: Character): CharacterStatRow[] {
 
   return [
     { label: 'Class', value: characterClassLabel(character.classId) },
+    {
+      label: 'Subclass',
+      value: character.subclassId ? characterSubclassLabel(character.subclassId) : '—',
+    },
     { label: 'STR', value: formatAttributeWithBonus(character.str, bonuses.str) },
     { label: 'STA', value: formatAttributeWithBonus(character.sta, bonuses.sta) },
     { label: 'INT', value: formatAttributeWithBonus(character.int, bonuses.int) },

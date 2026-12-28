@@ -18,6 +18,7 @@ export function createInitialCharacter(): Character {
   const character = recalculateCharacterCombatStats({
     name: 'Nyssario',
     classId: defaultCharacterClassId,
+    subclassId: null,
     level: 1,
     exp: 0,
     baseExp: 100,

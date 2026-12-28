@@ -36,6 +36,7 @@ const rankedChildNode: SkillTreeLearnSkillNode = {
 const tree: SkillTree = {
   id: 'warrior',
   classId: 'warrior',
+  subclassId: 'protector',
   name: 'Warrior',
   description: 'Test tree',
   nodes: [rootNode, childNode, rankedChildNode],

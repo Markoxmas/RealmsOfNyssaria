@@ -4,8 +4,8 @@ Notes on **intended refactors and follow-ups** that are not yet implemented. The
 
 | # | Plan | Summary |
 | --- | --- | --- |
-| [002](002-skill-trees.md) | Skill tree subclasses | Multiple trees per class via `subclassId`, character spec, and Skills UI (core trees already shipped) |
-| [007](007-config-driven-classes-and-subclasses.md) | Config-driven classes & subclasses | Move class roster, labels, and combat metadata from TS unions to YAML (`classes.yaml`) |
+| [002](002-skill-trees.md) | Skill tree subclasses | Shipped first delivery: subclass picker and one tree per subclass; switching/respec still open |
+| [007](007-config-driven-classes-and-subclasses.md) | Config-driven classes & subclasses | Shipped: `classes.yaml` owns class and subclass roster, labels, and catalog checks |
 | [003](003-map-travel-terrain-and-pathfinding.md) | Map travel terrain & pathfinding | Roads/blocked terrain in YAML, per-tile movement cost, shortest-time paths; room for future mounts (fly/swim/walk) |
 | [005](005-full-save-persistence.md) | Full save persistence | Persist character (incl. mapLocation + gear), inventory (gold + runtime items), professions; validation/migration; keep upgrade/mapBuilder ephemeral |
 | [006](006-class-combat-resources.md) | Class combat resources | Per-class YAML resources (MP, rage, etc.), skill costs, sim + HUD, generation/regen rules |

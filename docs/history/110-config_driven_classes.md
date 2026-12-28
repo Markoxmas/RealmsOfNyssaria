@@ -1,6 +1,6 @@
 # 110 — Config-driven character classes
 
-**Commit:** · Mon Dec 28, 2026 · *Move warrior/mage/ranger into classes.yaml and drop class damage types.*
+**Commit:** `684dfce` · Mon Dec 28, 2026 · *Move warrior/mage/ranger into classes.yaml and drop class damage types.*
 
 ## What was done
 

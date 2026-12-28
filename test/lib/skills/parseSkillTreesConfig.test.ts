@@ -3,15 +3,17 @@ import { parseSkillTreesConfig } from '@/lib/skills/parseSkillTreesConfig'
 
 const knownSkillIds = new Set(['crushing-blow', 'venom-cut', 'arcane-bolt', 'arcane-bolt-ignite'])
 const knownClassIds = new Set(['warrior', 'mage', 'ranger'])
+const knownSubclassKeys = new Set(['warrior:protector', 'mage:dark-mage'])
 
 function parseTrees(yaml: string) {
-  return parseSkillTreesConfig(yaml, { knownSkillIds, knownClassIds })
+  return parseSkillTreesConfig(yaml, { knownSkillIds, knownClassIds, knownSubclassKeys })
 }
 
 const validYaml = `
 skillTrees:
   - id: warrior
     classId: warrior
+    subclassId: protector
     name: Warrior
     description: Example tree
     nodes:
@@ -63,6 +65,7 @@ describe('parseSkillTreesConfig', () => {
 skillTrees:
   - id: warrior
     classId: warrior
+    subclassId: protector
     name: Warrior
     description: Example tree
     nodes:
@@ -100,6 +103,7 @@ skillTrees:
 skillTrees:
   - id: warrior
     classId: warrior
+    subclassId: protector
     name: Warrior
     description: Example tree
     nodes:
@@ -147,6 +151,7 @@ skillTrees:
 skillTrees:
   - id: warrior
     classId: warrior
+    subclassId: protector
     name: Warrior
     description: Example tree
     nodes:
@@ -173,6 +178,7 @@ skillTrees:
 skillTrees:
   - id: warrior
     classId: warrior
+    subclassId: protector
     name: Warrior
     description: Example tree
     nodes:
@@ -189,6 +195,14 @@ skillTrees:
         type: learn-skill
         skillId: venom-cut
 `
+
+    expect(() => parseTrees(yaml)).toThrow(
+      'Skill trees config entry at index 0 is invalid.',
+    )
+  })
+
+  it('throws when subclassId does not belong to the tree class', () => {
+    const yaml = validYaml.replace('subclassId: protector', 'subclassId: dark-mage')
 
     expect(() => parseTrees(yaml)).toThrow(
       'Skill trees config entry at index 0 is invalid.',

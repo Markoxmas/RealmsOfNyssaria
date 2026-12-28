@@ -5,6 +5,7 @@ import characterReducer, {
 } from '@/features/character/characterSlice'
 import { characterCombatStatsRecalculated } from '@/features/character/characterCombatStatsRecalculated'
 import { characterCombatSynced } from '@/features/character/characterCombatSynced'
+import { subclassChosen } from '@/features/character/subclassChosen'
 import { equipmentEquipped } from '@/features/character/equipmentEquipped'
 import { equipmentUnequipped } from '@/features/character/equipmentUnequipped'
 import { equipmentEnchanted } from '@/features/inventory/equipmentEnchanted'
@@ -32,6 +33,33 @@ function characterState() {
 }
 
 describe('characterReducer', () => {
+  describe('subclassChosen', () => {
+    it('stores a subclass that belongs to the character class', () => {
+      const state = characterState()
+
+      const next = characterReducer(state, subclassChosen('dark-mage'))
+
+      expect(next.character.subclassId).toBe('dark-mage')
+    })
+
+    it('ignores a subclass from another class', () => {
+      const state = characterState()
+
+      const next = characterReducer(state, subclassChosen('protector'))
+
+      expect(next.character.subclassId).toBeNull()
+    })
+
+    it('does not change subclass after one is already chosen', () => {
+      const state = characterState()
+      const chosen = characterReducer(state, subclassChosen('dark-mage'))
+
+      const next = characterReducer(chosen, subclassChosen('elemental-mage'))
+
+      expect(next.character.subclassId).toBe('dark-mage')
+    })
+  })
+
   describe('equipmentEquipped', () => {
     it('equips the item, recalculates stats, and stores the item on the slot', () => {
       const state = characterState()

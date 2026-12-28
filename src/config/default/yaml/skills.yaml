@@ -156,3 +156,223 @@ skills:
         amount: -0.15
       - stat: atk
         amount: -3
+
+  - id: shield-bash
+    name: Shield Bash
+    icon: crushingBlow
+    skillType: physical-attack
+    cooldown: 6000
+    duration: 0
+    baseDmg: 12
+    coefficient: 0.8
+    scalingStat: STR
+
+  - id: iron-guard
+    name: Iron Guard
+    icon: battleShout
+    skillType: buff
+    cooldown: 0
+    duration: 20000
+    affected: self
+    affectedStats:
+      - stat: def
+        amount: 0.15
+      - stat: absorb
+        amount: 0.08
+
+  - id: last-stand
+    name: Last Stand
+    icon: powerUp
+    skillType: buff
+    cooldown: 0
+    duration: 18000
+    affected: self
+    affectedStats:
+      - stat: absorb
+        amount: 0.1
+      - stat: sta
+        amount: 4
+
+  - id: guardian-strike
+    name: Guardian Strike
+    icon: rend
+    skillType: physical-attack
+    cooldown: 5000
+    duration: 0
+    baseDmg: 14
+    coefficient: 0.85
+    scalingStat: STR
+
+  - id: reckless-strike
+    name: Reckless Strike
+    icon: crushingBlow
+    skillType: physical-attack
+    cooldown: 4000
+    duration: 0
+    baseDmg: 20
+    coefficient: 1.05
+    scalingStat: STR
+
+  - id: blood-rage
+    name: Blood Rage
+    icon: battleShout
+    skillType: buff
+    cooldown: 0
+    duration: 20000
+    affected: self
+    affectedStats:
+      - stat: atk
+        amount: 0.12
+      - stat: str
+        amount: 5
+
+  - id: cleave
+    name: Cleave
+    icon: whirlwindChannel
+    skillType: physical-attack
+    cooldown: 7000
+    duration: 0
+    baseDmg: 16
+    coefficient: 1
+    scalingStat: STR
+
+  - id: frenzy
+    name: Frenzy
+    icon: rend
+    skillType: channeling-spell
+    cooldown: 0
+    duration: 4000
+    tickCount: 4
+    baseDmg: 5
+    coefficient: 0.7
+    scalingStat: STR
+
+  - id: fireball
+    name: Fireball
+    icon: ignite
+    skillType: casting-spell
+    cooldown: 0
+    duration: 2500
+    baseDmg: 14
+    coefficient: 1.3
+    scalingStat: INT
+
+  - id: frostbolt
+    name: Frostbolt
+    icon: blizzard
+    skillType: casting-spell
+    cooldown: 0
+    duration: 2200
+    baseDmg: 11
+    coefficient: 1.2
+    scalingStat: INT
+
+  - id: lightning-storm
+    name: Lightning Storm
+    icon: arcaneBolt
+    skillType: channeling-spell
+    cooldown: 0
+    duration: 8000
+    tickCount: 4
+    baseDmg: 7
+    coefficient: 0.45
+    scalingStat: INT
+
+  - id: elemental-ward
+    name: Elemental Ward
+    icon: powerUp
+    skillType: buff
+    cooldown: 0
+    duration: 22000
+    affected: self
+    affectedStats:
+      - stat: def
+        amount: 0.1
+      - stat: int
+        amount: 4
+
+  - id: aimed-shot
+    name: Aimed Shot
+    icon: marksmansFocus
+    skillType: physical-attack
+    cooldown: 5500
+    duration: 0
+    baseDmg: 16
+    coefficient: 1.15
+    scalingStat: DEX
+
+  - id: piercing-arrow
+    name: Piercing Arrow
+    icon: venomCut
+    skillType: physical-attack
+    cooldown: 4500
+    duration: 0
+    baseDmg: 12
+    coefficient: 1.05
+    scalingStat: DEX
+
+  - id: hunters-mark
+    name: Hunter's Mark
+    icon: curseOfWeakness
+    skillType: buff
+    cooldown: 0
+    duration: 16000
+    affected: enemy
+    affectedStats:
+      - stat: def
+        amount: -0.12
+
+  - id: rapid-fire
+    name: Rapid Fire
+    icon: whirlwindChannel
+    skillType: channeling-spell
+    cooldown: 0
+    duration: 5000
+    tickCount: 5
+    baseDmg: 4
+    coefficient: 0.55
+    scalingStat: DEX
+
+  - id: dagger-throw
+    name: Dagger Throw
+    icon: venomCut
+    skillType: physical-attack
+    cooldown: 3500
+    duration: 0
+    baseDmg: 11
+    coefficient: 1
+    scalingStat: DEX
+
+  - id: fan-of-knives
+    name: Fan of Knives
+    icon: whirlwindChannel
+    skillType: physical-attack
+    cooldown: 8000
+    duration: 0
+    baseDmg: 13
+    coefficient: 0.95
+    scalingStat: DEX
+
+  - id: poison-blade
+    name: Poison Blade
+    icon: rend
+    skillType: dot
+    cooldown: 0
+    duration: 9000
+    tickCount: 3
+    baseDmg: 4
+    coefficient: 0.5
+    scalingStat: DEX
+
+  - id: shadowstep
+    name: Shadowstep
+    icon: marksmansFocus
+    skillType: buff
+    cooldown: 0
+    duration: 18000
+    affected: self
+    affectedStats:
+      - stat: dex
+        amount: 4
+      - stat: critRate
+        amount: 0.06

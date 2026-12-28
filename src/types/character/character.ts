@@ -1,10 +1,13 @@
 import type { CharacterClassId } from '@/types/character/characterClassId'
 import type { CharacterEquipment } from '@/types/character/characterEquipment'
 import type { CharacterMapLocation } from '@/types/character/characterMapLocation'
+import type { CharacterSubclassId } from '@/types/character/characterSubclassId'
 
 export type Character = {
   name: string
   classId: CharacterClassId
+  /** Chosen specialization; null until the player picks one on the Skills page. */
+  subclassId: CharacterSubclassId | null
   level: number
 
   /** Current experience toward the next level. */

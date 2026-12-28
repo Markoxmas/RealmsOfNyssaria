@@ -1,4 +1,5 @@
 # Character classes referenced by equipment classId, skill trees, and saves.
+# Each class lists subclasses; skill trees are keyed by subclassId.
 defaultClassId: mage
 
 classes:
@@ -6,13 +7,34 @@ classes:
     name: Warrior
     description: Front-line fighter; strength drives attack scaling.
     primaryAttribute: str
+    subclasses:
+      - id: protector
+        name: Protector
+        description: Defensive warrior who holds the line with guards and shields.
+      - id: berserker
+        name: Berserker
+        description: Aggressive warrior who trades caution for heavy attacks.
 
   - id: mage
     name: Mage
     description: Arcane caster; intellect drives attack scaling.
     primaryAttribute: int
+    subclasses:
+      - id: dark-mage
+        name: Dark Mage
+        description: Caster of curses and dark spells, closer to a warlock.
+      - id: elemental-mage
+        name: Elemental Mage
+        description: Caster of fire, frost, and storm spells, closer to a shaman.
 
   - id: ranger
     name: Ranger
     description: Agile hunter; dexterity drives attack scaling.
     primaryAttribute: dex
+    subclasses:
+      - id: bowmaster
+        name: Bowmaster
+        description: Ranged hunter who fights with bows and aimed shots.
+      - id: knifer
+        name: Knifer
+        description: Close hunter who throws knives and fights with daggers.

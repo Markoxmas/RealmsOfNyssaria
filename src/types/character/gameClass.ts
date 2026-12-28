@@ -1,8 +1,10 @@
 import type { CharacterAttributeId } from '@/types/character/characterAttributeId'
+import type { GameSubclass } from '@/types/character/gameSubclass'
 
 export type GameClass = {
   id: string
   name: string
   description: string
   primaryAttribute: CharacterAttributeId
+  subclasses: GameSubclass[]
 }

@@ -108,7 +108,7 @@ Redux slices and closely related orchestration (one domain per folder).
 
 | Folder | State / behavior |
 | --- | --- |
-| `character/` | Stats, HP/EXP, equipment |
+| `character/` | Stats, HP/EXP, equipment, chosen subclass |
 | `map/` | Current map part coordinates |
 | `tasks/` | Timed queue: gather, craft, battle, dungeon, boss |
 | `inventory/` | Slots, stacking, gold |
@@ -176,7 +176,7 @@ Presentational UI by gameplay domain. Shared chrome at `components/` root: `AppS
 | `bosses/`, `dungeons/` | Boss/dungeon task forms |
 | `bookOfKnowledge/` | Book tabs, map region guide panels |
 | `items/` | Tooltips, tier badges, loot cells |
-| `skills/` | Skill tree graph, learned catalog, loadout bar, tooltips |
+| `skills/` | Subclass picker, skill tree graph, learned catalog, loadout bar, tooltips |
 | `upgrade/` | Upgrade screen equipment slot and picker modal |
 
 ## `src/dev/`
@@ -188,7 +188,7 @@ Developer-only tools (same internal layout: `components/`, `features/`, `pages/`
 Matches `mainNavItems` routes:
 
 1. **Character** — attributes, combat stats, HP/EXP, equipment  
-2. **Skills** — skill tree unlocks, learned catalog, and five-slot loadout (`/skills`)  
+2. **Skills** — subclass picker, skill tree unlocks, learned catalog, and five-slot loadout (`/skills`)  
 3. **Tasks** — action queue and offline catch-up via timestamps  
 4. **Map** — multi-part world; places open task selection  
 5. **Inventory** — items and gold  

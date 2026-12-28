@@ -1,6 +1,6 @@
 # 007 — Config-driven classes and subclasses
 
-**Status:** Not implemented
+**Status:** Implemented — classes and subclasses live in `classes.yaml`; equipment validates `classId`; skill trees validate `subclassId`.
 
 ## Problem (today)
 

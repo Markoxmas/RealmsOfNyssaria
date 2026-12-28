@@ -2,6 +2,7 @@ import { createSlice } from '@reduxjs/toolkit'
 import { defaultItemsById } from '@/config/default/loaders/items'
 import { characterCombatStatsRecalculated } from '@/features/character/characterCombatStatsRecalculated'
 import { characterCombatSynced } from '@/features/character/characterCombatSynced'
+import { subclassChosen } from '@/features/character/subclassChosen'
 import { equipmentEquipped } from '@/features/character/equipmentEquipped'
 import { equipmentUnequipped } from '@/features/character/equipmentUnequipped'
 import { equipmentEnchanted } from '@/features/inventory/equipmentEnchanted'
@@ -15,6 +16,7 @@ import { travelArrived } from '@/features/tasks/travelArrived'
 import { applyCharacterExpGain } from '@/lib/character/applyCharacterExpGain'
 import { applyCharacterWornEquipmentItem } from '@/lib/character/applyCharacterWornEquipmentItem'
 import { createInitialCharacter } from '@/lib/character/createInitialCharacter'
+import { isSubclassForClass } from '@/lib/character/isSubclassForClass'
 import { recalculateCharacterCombatStats } from '@/lib/character/recalculateCharacterCombatStats'
 import { cloneItem } from '@/lib/items/cloneItem'
 import { canEnchantEquipmentWith } from '@/lib/upgrade/canEnchantEquipmentWith'
@@ -36,6 +38,17 @@ const characterSlice = createSlice({
   initialState,
   reducers: {},
   extraReducers: (builder) => {
+    builder.addCase(subclassChosen, (state, action) => {
+      if (state.character.subclassId !== null) {
+        return
+      }
+
+      if (!isSubclassForClass(state.character.classId, action.payload)) {
+        return
+      }
+
+      state.character.subclassId = action.payload
+    })
     builder.addCase(equipmentEquipped, (state, action) => {
       const previousTotalHp = state.character.totalHp
 

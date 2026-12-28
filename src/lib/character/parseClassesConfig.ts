@@ -2,10 +2,34 @@ import { parse } from 'yaml'
 import { isCharacterAttributeId } from '@/lib/character/isCharacterAttributeId'
 import type { ClassesConfig } from '@/types/character/classesConfig'
 import type { GameClass } from '@/types/character/gameClass'
+import type { GameSubclass } from '@/types/character/gameSubclass'
 
 type RawClassesConfig = {
   defaultClassId?: unknown
   classes?: unknown
+}
+
+function parseGameSubclass(value: unknown): GameSubclass | null {
+  if (typeof value !== 'object' || value === null) {
+    return null
+  }
+
+  const record = value as Record<string, unknown>
+  if (
+    typeof record.id !== 'string' ||
+    record.id.trim() === '' ||
+    typeof record.name !== 'string' ||
+    record.name.length === 0 ||
+    typeof record.description !== 'string'
+  ) {
+    return null
+  }
+
+  return {
+    id: record.id,
+    name: record.name,
+    description: record.description,
+  }
 }
 
 function parseGameClass(value: unknown): GameClass | null {
@@ -20,8 +44,24 @@ function parseGameClass(value: unknown): GameClass | null {
     typeof record.name !== 'string' ||
     record.name.length === 0 ||
     typeof record.description !== 'string' ||
-    !isCharacterAttributeId(record.primaryAttribute)
+    !isCharacterAttributeId(record.primaryAttribute) ||
+    !Array.isArray(record.subclasses) ||
+    record.subclasses.length === 0
   ) {
+    return null
+  }
+
+  const subclasses: GameSubclass[] = []
+  for (const entry of record.subclasses) {
+    const subclass = parseGameSubclass(entry)
+    if (!subclass) {
+      return null
+    }
+    subclasses.push(subclass)
+  }
+
+  const subclassIds = subclasses.map((subclass) => subclass.id)
+  if (new Set(subclassIds).size !== subclassIds.length) {
     return null
   }
 
@@ -30,6 +70,7 @@ function parseGameClass(value: unknown): GameClass | null {
     name: record.name,
     description: record.description,
     primaryAttribute: record.primaryAttribute,
+    subclasses,
   }
 }
 
@@ -56,6 +97,11 @@ export function parseClassesConfig(yamlText: string): ClassesConfig {
   const ids = classes.map((entry) => entry.id)
   if (new Set(ids).size !== ids.length) {
     throw new Error('Classes config class ids must be unique.')
+  }
+
+  const subclassIds = classes.flatMap((entry) => entry.subclasses.map((subclass) => subclass.id))
+  if (new Set(subclassIds).size !== subclassIds.length) {
+    throw new Error('Classes config subclass ids must be unique.')
   }
 
   if (!ids.includes(raw.defaultClassId)) {

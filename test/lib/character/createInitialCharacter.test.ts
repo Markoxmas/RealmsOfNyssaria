@@ -9,6 +9,7 @@ describe('createInitialCharacter', () => {
 
     expect(character.name).toBe('Nyssario')
     expect(character.classId).toBe('mage')
+    expect(character.subclassId).toBeNull()
     expect(character.level).toBe(1)
     expect(character.str).toBe(startingAttributeValue)
     expect(character.hp).toBe(character.totalHp)

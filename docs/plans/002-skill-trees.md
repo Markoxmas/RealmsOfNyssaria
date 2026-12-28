@@ -1,6 +1,6 @@
 # 002 — Skill tree subclasses (multiple trees per class)
 
-**Status:** Not implemented — core talent trees (YAML nodes, skill points, learn / upgrade / stat-bonus, Skills page, combat recalc) are shipped; **subclasses and multiple trees per class** are not.
+**Status:** First delivery shipped — subclasses in `classes.yaml`, one tree per subclass, Skills page picker, no switching yet. Remaining: respec / subclass switching.
 
 ## Problem (today)
 

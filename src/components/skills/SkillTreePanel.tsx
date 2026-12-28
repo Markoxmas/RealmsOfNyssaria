@@ -1,22 +1,32 @@
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
 import { SkillTreeGraph } from '@/components/skills/SkillTreeGraph'
+import { SubclassPicker } from '@/components/skills/SubclassPicker'
 import { defaultSkillTreesConfig } from '@/config/default/loaders/skillTrees'
 import { learnSkillTreeNode } from '@/features/skills/learnSkillTreeNode'
 import { selectSkillPointsUnspent } from '@/features/skills/selectSkillPointsUnspent'
 import { selectSkillTreeRanks } from '@/features/skills/skillsSlice'
 import { selectCharacter } from '@/features/character/characterSlice'
-import { getSkillTreesForClass } from '@/lib/skills/getSkillTreesForClass'
+import { getSkillTreeForSubclass } from '@/lib/skills/getSkillTreeForSubclass'
 
 export function SkillTreePanel() {
   const dispatch = useAppDispatch()
   const characterClassId = useAppSelector((state) => selectCharacter(state).classId)
+  const characterSubclassId = useAppSelector((state) => selectCharacter(state).subclassId)
   const ranks = useAppSelector(selectSkillTreeRanks)
   const unspentPoints = useAppSelector(selectSkillPointsUnspent)
-  const trees = getSkillTreesForClass(defaultSkillTreesConfig.skillTrees, characterClassId)
-  const tree = trees[0]
+
+  if (!characterSubclassId) {
+    return <SubclassPicker />
+  }
+
+  const tree = getSkillTreeForSubclass(
+    defaultSkillTreesConfig.skillTrees,
+    characterClassId,
+    characterSubclassId,
+  )
 
   if (!tree) {
-    return <p className="text-sm text-stone-400">No skill tree is configured for this class.</p>
+    return <p className="text-sm text-stone-400">No skill tree is configured for this subclass.</p>
   }
 
   return (

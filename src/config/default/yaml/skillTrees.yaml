@@ -1,12 +1,13 @@
-# Skill trees.
+# Skill trees. One tree per subclass.
 # row 1 is the top of the tree. column is left-to-right within a row.
 # requires lists parent node ids that must already have the given ranks.
 # learn-skill unlocks skillId. upgrade-skill replaces replacesSkillId with grantsSkillId.
 # stat-bonus adds statBonuses once per rank, up to maxRanks.
 skillTrees:
-  - id: warrior
+  - id: dark-mage
     classId: mage
-    name: Warrior
+    subclassId: dark-mage
+    name: Dark Mage
     description: Spend skill points to unlock combat skills. Child skills need their parent unlocked first.
     nodes:
       - id: warrior-crushing-blow
@@ -133,4 +134,204 @@ skillTrees:
         description: Arcane Bolt has a 50% chance to Ignite the enemy.
         requires:
           - nodeId: warrior-blizzard
+            points: 1
+
+  - id: elemental-mage
+    classId: mage
+    subclassId: elemental-mage
+    name: Elemental Mage
+    description: Unlock elemental spells. Child skills need their parent unlocked first.
+    nodes:
+      - id: elemental-mage-fireball
+        row: 1
+        column: 1
+        maxRanks: 1
+        type: learn-skill
+        skillId: fireball
+      - id: elemental-mage-frostbolt
+        row: 2
+        column: 1
+        maxRanks: 1
+        type: learn-skill
+        skillId: frostbolt
+        requires:
+          - nodeId: elemental-mage-fireball
+            points: 1
+      - id: elemental-mage-lightning-storm
+        row: 2
+        column: 2
+        maxRanks: 1
+        type: learn-skill
+        skillId: lightning-storm
+        requires:
+          - nodeId: elemental-mage-fireball
+            points: 1
+      - id: elemental-mage-elemental-ward
+        row: 3
+        column: 1
+        maxRanks: 1
+        type: learn-skill
+        skillId: elemental-ward
+        requires:
+          - nodeId: elemental-mage-frostbolt
+            points: 1
+
+  - id: protector
+    classId: warrior
+    subclassId: protector
+    name: Protector
+    description: Unlock defensive warrior skills. Child skills need their parent unlocked first.
+    nodes:
+      - id: protector-shield-bash
+        row: 1
+        column: 1
+        maxRanks: 1
+        type: learn-skill
+        skillId: shield-bash
+      - id: protector-iron-guard
+        row: 2
+        column: 1
+        maxRanks: 1
+        type: learn-skill
+        skillId: iron-guard
+        requires:
+          - nodeId: protector-shield-bash
+            points: 1
+      - id: protector-guardian-strike
+        row: 2
+        column: 2
+        maxRanks: 1
+        type: learn-skill
+        skillId: guardian-strike
+        requires:
+          - nodeId: protector-shield-bash
+            points: 1
+      - id: protector-last-stand
+        row: 3
+        column: 1
+        maxRanks: 1
+        type: learn-skill
+        skillId: last-stand
+        requires:
+          - nodeId: protector-iron-guard
+            points: 1
+
+  - id: berserker
+    classId: warrior
+    subclassId: berserker
+    name: Berserker
+    description: Unlock aggressive warrior skills. Child skills need their parent unlocked first.
+    nodes:
+      - id: berserker-reckless-strike
+        row: 1
+        column: 1
+        maxRanks: 1
+        type: learn-skill
+        skillId: reckless-strike
+      - id: berserker-blood-rage
+        row: 2
+        column: 1
+        maxRanks: 1
+        type: learn-skill
+        skillId: blood-rage
+        requires:
+          - nodeId: berserker-reckless-strike
+            points: 1
+      - id: berserker-cleave
+        row: 2
+        column: 2
+        maxRanks: 1
+        type: learn-skill
+        skillId: cleave
+        requires:
+          - nodeId: berserker-reckless-strike
+            points: 1
+      - id: berserker-frenzy
+        row: 3
+        column: 1
+        maxRanks: 1
+        type: learn-skill
+        skillId: frenzy
+        requires:
+          - nodeId: berserker-blood-rage
+            points: 1
+
+  - id: bowmaster
+    classId: ranger
+    subclassId: bowmaster
+    name: Bowmaster
+    description: Unlock bow attacks. Child skills need their parent unlocked first.
+    nodes:
+      - id: bowmaster-aimed-shot
+        row: 1
+        column: 1
+        maxRanks: 1
+        type: learn-skill
+        skillId: aimed-shot
+      - id: bowmaster-piercing-arrow
+        row: 2
+        column: 1
+        maxRanks: 1
+        type: learn-skill
+        skillId: piercing-arrow
+        requires:
+          - nodeId: bowmaster-aimed-shot
+            points: 1
+      - id: bowmaster-hunters-mark
+        row: 2
+        column: 2
+        maxRanks: 1
+        type: learn-skill
+        skillId: hunters-mark
+        requires:
+          - nodeId: bowmaster-aimed-shot
+            points: 1
+      - id: bowmaster-rapid-fire
+        row: 3
+        column: 1
+        maxRanks: 1
+        type: learn-skill
+        skillId: rapid-fire
+        requires:
+          - nodeId: bowmaster-piercing-arrow
+            points: 1
+
+  - id: knifer
+    classId: ranger
+    subclassId: knifer
+    name: Knifer
+    description: Unlock knife and dagger attacks. Child skills need their parent unlocked first.
+    nodes:
+      - id: knifer-dagger-throw
+        row: 1
+        column: 1
+        maxRanks: 1
+        type: learn-skill
+        skillId: dagger-throw
+      - id: knifer-fan-of-knives
+        row: 2
+        column: 1
+        maxRanks: 1
+        type: learn-skill
+        skillId: fan-of-knives
+        requires:
+          - nodeId: knifer-dagger-throw
+            points: 1
+      - id: knifer-poison-blade
+        row: 2
+        column: 2
+        maxRanks: 1
+        type: learn-skill
+        skillId: poison-blade
+        requires:
+          - nodeId: knifer-dagger-throw
+            points: 1
+      - id: knifer-shadowstep
+        row: 3
+        column: 1
+        maxRanks: 1
+        type: learn-skill
+        skillId: shadowstep
+        requires:
+          - nodeId: knifer-fan-of-knives
             points: 1

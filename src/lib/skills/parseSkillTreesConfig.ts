@@ -1,6 +1,7 @@
 import { parse } from 'yaml'
 import { parseSkillTreeNode } from '@/lib/skills/parseSkillTreeNode'
 import type { CharacterClassId } from '@/types/character/characterClassId'
+import type { CharacterSubclassId } from '@/types/character/characterSubclassId'
 import type { SkillTree } from '@/types/skills/skillTree'
 import type { SkillTreeNode } from '@/types/skills/skillTreeNode'
 import type { SkillTreesConfig } from '@/types/skills/skillTreesConfig'
@@ -8,6 +9,7 @@ import type { SkillTreesConfig } from '@/types/skills/skillTreesConfig'
 type ParseSkillTreesConfigOptions = {
   knownSkillIds: ReadonlySet<string>
   knownClassIds: ReadonlySet<string>
+  knownSubclassKeys: ReadonlySet<string>
 }
 
 function isKnownClassId(
@@ -15,6 +17,10 @@ function isKnownClassId(
   knownClassIds: ReadonlySet<string>,
 ): value is CharacterClassId {
   return typeof value === 'string' && knownClassIds.has(value)
+}
+
+function isKnownSubclassId(value: unknown): value is CharacterSubclassId {
+  return typeof value === 'string' && value.trim() !== ''
 }
 
 function treeHasCycle(tree: SkillTree): boolean {
@@ -51,6 +57,7 @@ function parseSkillTree(
   value: unknown,
   knownSkillIds: ReadonlySet<string>,
   knownClassIds: ReadonlySet<string>,
+  knownSubclassKeys: ReadonlySet<string>,
 ): SkillTree | null {
   if (typeof value !== 'object' || value === null) {
     return null
@@ -58,10 +65,13 @@ function parseSkillTree(
 
   const record = value as Record<string, unknown>
   const classId = record.classId
+  const subclassId = record.subclassId
   if (
     typeof record.id !== 'string' ||
     record.id.length === 0 ||
     !isKnownClassId(classId, knownClassIds) ||
+    !isKnownSubclassId(subclassId) ||
+    !knownSubclassKeys.has(`${classId}:${subclassId}`) ||
     typeof record.name !== 'string' ||
     record.name.length === 0 ||
     typeof record.description !== 'string' ||
@@ -102,6 +112,7 @@ function parseSkillTree(
   const tree: SkillTree = {
     id: record.id,
     classId,
+    subclassId,
     name: record.name,
     description: record.description,
     nodes,
@@ -126,7 +137,12 @@ export function parseSkillTreesConfig(
 
   const skillTrees: SkillTree[] = []
   for (let index = 0; index < raw.skillTrees.length; index += 1) {
-    const tree = parseSkillTree(raw.skillTrees[index], options.knownSkillIds, options.knownClassIds)
+    const tree = parseSkillTree(
+      raw.skillTrees[index],
+      options.knownSkillIds,
+      options.knownClassIds,
+      options.knownSubclassKeys,
+    )
     if (!tree) {
       throw new Error(`Skill trees config entry at index ${index} is invalid.`)
     }
@@ -136,6 +152,16 @@ export function parseSkillTreesConfig(
   const ids = skillTrees.map((tree) => tree.id)
   if (new Set(ids).size !== ids.length) {
     throw new Error('Skill trees config tree ids must be unique.')
+  }
+
+  const subclassKeys = skillTrees.map((tree) => `${tree.classId}:${tree.subclassId}`)
+  if (new Set(subclassKeys).size !== subclassKeys.length) {
+    throw new Error('Skill trees config subclass trees must be unique.')
+  }
+
+  const nodeIds = skillTrees.flatMap((tree) => tree.nodes.map((node) => node.id))
+  if (new Set(nodeIds).size !== nodeIds.length) {
+    throw new Error('Skill trees config node ids must be unique.')
   }
 
   return { skillTrees }

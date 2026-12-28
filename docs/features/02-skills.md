@@ -10,7 +10,8 @@ Route: `/skills`.
 
 ## Skill tree
 
-- The **Skill tree** tab shows the tree for your class from **`skillTrees.yaml`**. The default **mage** character uses the tree whose `classId` matches **`classes.yaml`** `defaultClassId` (that tree currently includes every skill in **`skills.yaml`**).
+- The **Skill tree** tab first asks you to **choose a subclass** for your class. Mage options are **Dark Mage** and **Elemental Mage**. After you pick one, that subclass tree from **`skillTrees.yaml`** is shown. The choice cannot be changed yet.
+- **Dark Mage** keeps the existing testing tree (all of the original combat skills, Critical Power, and the Arcane Bolt upgrade). Other subclasses have a small tree of **four** example skills.
 - Nodes are skill icons linked by arrows. Unlearned nodes stay dark. A learned node lights up and shows its current rank in the bottom-right corner.
 - Hovering a node that still needs a parent shows **Requires** plus that parent skill name in red.
 - An **upgrade** node uses the same icon as the skill it upgrades. Its tooltip describes the upgrade. Learning it replaces the base skill with the upgraded skill in the known catalog and in any loadout slot that held the base skill.
@@ -24,7 +25,7 @@ Route: `/skills`.
 
 ## Skills tab
 
-- The **Skills** tab shows the **five-slot loadout** and an icon grid of **learned** skills only.
+- The **Skills** tab shows the **five-slot loadout** and an icon grid of **learned** skills only. Skills from other subclass trees do not appear.
 - Skills that have not been unlocked in the tree do not appear in the catalog and cannot be placed in the loadout.
 
 ## Loadout
