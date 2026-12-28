@@ -1,7 +1,8 @@
+import type { MapTerrainType } from '@/types/map/mapTerrainType'
 import type { MapTileRotate } from '@/types/map/mapTileRotate'
 
 export type MapTilePlacement = {
-  asset: string
+  asset?: string
   row: number
   col: number
   /** Optional travel location shown as a red marker on this tile. */
@@ -18,4 +19,6 @@ export type MapTilePlacement = {
   boss?: string
   /** Optional shop id from shops.yaml available at this place. */
   shop?: string
+  /** Optional traversal terrain for this grid cell (authoring; travel rules TBD). */
+  terrainType?: MapTerrainType
 }

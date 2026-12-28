@@ -9,6 +9,7 @@ Route: `/dev/map-builder` (side menu when dev features are enabled).
 ## Builder
 
 - User places and edits **tiles** on a builder canvas (palette of map assets).
+- **Terrain paint** — Toggle a terrain type (`road`, `grass`, `desert`, `swamp`, `sea`, `mountain`, `object`); **click** cells to set that square’s terrain, or **drop** an asset while a terrain is active to record both. Click the active terrain button again to turn paint mode off. Painted cells show a saturated semi-transparent overlay (distinct hues e.g. teal swamp vs purple mountain); travel rules do not use this yet.
 - User selects cells to inspect or edit **tile properties** (places, monsters, dungeons, boss, gather items, etc. per builder panels).
-- User can **move**, **remove**, or **clear** tiles (including keyboard delete on a selection).
-- User can **export generated YAML** for map part config to copy into `src/config/default/yaml/mapParts/`.
+- User can **move**, **remove**, or **clear** tiles (including keyboard delete on a selection). Clearing the map also clears painted terrain.
+- User can **export generated YAML** for map part config to copy into `src/config/default/yaml/mapParts/`. Export adds optional **`terrainType`** on each affected cell (asset-only rows include `terrainType` when painted; terrain-only rows omit `asset`).

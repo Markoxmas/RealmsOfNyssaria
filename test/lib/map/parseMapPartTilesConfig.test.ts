@@ -28,6 +28,38 @@ describe('parseMapPartTilesConfig', () => {
     )
   })
 
+  it('parses terrain-only tile entries and terrainType on asset tiles', () => {
+    const yaml = `
+tiles:
+  - row: 0
+    col: 0
+    terrainType: road
+  - asset: castle
+    row: 1
+    col: 1
+    terrainType: object
+`
+
+    const config = parseMapPartTilesConfig(yaml)
+
+    expect(config.tiles[0]?.terrainType).toBe('road')
+    expect(config.tiles[0]?.asset).toBeUndefined()
+    expect(config.tiles[1]?.terrainType).toBe('object')
+  })
+
+  it('rejects invalid terrainType values', () => {
+    const yaml = `
+tiles:
+  - row: 0
+    col: 0
+    terrainType: lava
+`
+
+    expect(() => parseMapPartTilesConfig(yaml)).toThrow(
+      'Map part tiles config "tiles" must be an array of tile placements.',
+    )
+  })
+
   it('rejects invalid rotate values via parse failure', () => {
     const yaml = `
 tiles:

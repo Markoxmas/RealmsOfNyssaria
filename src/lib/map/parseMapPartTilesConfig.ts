@@ -1,3 +1,4 @@
+import { isMapTerrainType } from '@/lib/map/isMapTerrainType'
 import { parse } from 'yaml'
 import type { MapPartTilesConfig } from '@/types/map/mapPartTilesConfig'
 import type { MapTilePlacement } from '@/types/map/mapTilePlacement'
@@ -36,10 +37,19 @@ function isMapTilePlacement(value: unknown): value is MapTilePlacement {
     (Array.isArray(tile.dungeons) && tile.dungeons.every(isNonEmptyString))
   const hasValidBoss = tile.boss === undefined || isNonEmptyString(tile.boss)
   const hasValidShop = tile.shop === undefined || isNonEmptyString(tile.shop)
+  const hasValidAsset =
+    tile.asset === undefined ||
+    (typeof tile.asset === 'string' && tile.asset.length > 0)
+  const hasValidTerrainType =
+    tile.terrainType === undefined || isMapTerrainType(tile.terrainType)
+  const hasAssetOrTerrain =
+    (typeof tile.asset === 'string' && tile.asset.length > 0) ||
+    isMapTerrainType(tile.terrainType)
 
   return (
-    typeof tile.asset === 'string' &&
-    tile.asset.length > 0 &&
+    hasAssetOrTerrain &&
+    hasValidAsset &&
+    hasValidTerrainType &&
     typeof tile.row === 'number' &&
     Number.isInteger(tile.row) &&
     typeof tile.col === 'number' &&

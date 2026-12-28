@@ -1,15 +1,20 @@
 import { MapBuilderCell } from '@/dev/components/mapBuilder/MapBuilderCell'
+import { getMapBuilderCellKey } from '@/dev/lib/mapBuilder/getMapBuilderCellKey'
 import { getTileAtCell } from '@/dev/lib/mapBuilder/getTileAtCell'
 import type { MapBuilderCell as MapBuilderCellCoord } from '@/dev/types/mapBuilder/mapBuilderCell'
 import { getMapAssetUrl } from '@/lib/map/getMapAssetUrl'
+import type { MapTerrainType } from '@/types/map/mapTerrainType'
 import type { MapTilePlacement } from '@/types/map/mapTilePlacement'
 
 type MapBuilderCanvasProps = {
   tileGridSize: number
   backgroundAsset: string
   tiles: MapTilePlacement[]
+  terrainsByCellKey: Record<string, MapTerrainType>
+  activeTerrainTool: MapTerrainType | null
   selectedCell: MapBuilderCellCoord | null
   onSelectCell: (cell: MapBuilderCellCoord | null) => void
+  onPaintTerrain: (row: number, col: number) => void
   onPlaceAsset: (asset: string, row: number, col: number) => void
   onMoveTile: (
     fromRow: number,
@@ -23,8 +28,11 @@ export function MapBuilderCanvas({
   tileGridSize,
   backgroundAsset,
   tiles,
+  terrainsByCellKey,
+  activeTerrainTool,
   selectedCell,
   onSelectCell,
+  onPaintTerrain,
   onPlaceAsset,
   onMoveTile,
 }: MapBuilderCanvasProps) {
@@ -57,12 +65,16 @@ export function MapBuilderCanvas({
             selectedCell.row === row &&
             selectedCell.col === col
 
+          const terrainType = terrainsByCellKey[getMapBuilderCellKey(row, col)]
+
           return (
             <MapBuilderCell
               key={`${row}-${col}`}
               row={row}
               col={col}
               tile={tile}
+              terrainType={terrainType}
+              activeTerrainTool={activeTerrainTool}
               selected={selected}
               onSelect={() => {
                 if (selected) {
@@ -72,6 +84,7 @@ export function MapBuilderCanvas({
 
                 onSelectCell({ row, col })
               }}
+              onPaintTerrain={() => onPaintTerrain(row, col)}
               onPlaceAsset={(asset) => {
                 onPlaceAsset(asset, row, col)
                 onSelectCell({ row, col })

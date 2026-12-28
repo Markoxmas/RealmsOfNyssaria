@@ -10,6 +10,10 @@ export function MapTileSprite({ tile, tileGridSize }: MapTileSpriteProps) {
   const cellPercent = 100 / tileGridSize
   const rotationDegrees = (tile.rotate ?? 0) * 90
 
+  if (!tile.asset) {
+    return null
+  }
+
   return (
     <img
       src={getMapAssetUrl(tile.asset)}

@@ -2,18 +2,26 @@ import { stringify } from 'yaml'
 import type { MapTilePlacement } from '@/types/map/mapTilePlacement'
 
 type YamlTile = {
-  asset: string
+  asset?: string
   row: number
   col: number
   place?: string
   rotate?: number
+  terrainType?: string
 }
 
 function toYamlTile(tile: MapTilePlacement): YamlTile {
   const yamlTile: YamlTile = {
-    asset: tile.asset,
     row: tile.row,
     col: tile.col,
+  }
+
+  if (tile.asset) {
+    yamlTile.asset = tile.asset
+  }
+
+  if (tile.terrainType) {
+    yamlTile.terrainType = tile.terrainType
   }
 
   if (tile.place) {

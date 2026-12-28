@@ -33,13 +33,15 @@ export function MapPartView({
           className="absolute inset-0 h-full w-full object-cover"
         />
 
-        {tiles.map((tile) => (
-          <MapTileSprite
-            key={`${tile.asset}-${tile.row}-${tile.col}`}
-            tile={tile}
-            tileGridSize={tileGridSize}
-          />
-        ))}
+        {tiles.map((tile) =>
+          tile.asset ? (
+            <MapTileSprite
+              key={`${tile.asset}-${tile.row}-${tile.col}`}
+              tile={tile}
+              tileGridSize={tileGridSize}
+            />
+          ) : null,
+        )}
       </div>
 
       {travelPathSegments && travelPathSegments.length > 0 ? (

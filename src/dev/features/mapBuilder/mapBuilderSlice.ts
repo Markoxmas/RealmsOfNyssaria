@@ -1,13 +1,19 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
+import { getMapBuilderCellKey } from '@/dev/lib/mapBuilder/getMapBuilderCellKey'
 import { nextTileRotate } from '@/dev/lib/mapBuilder/nextTileRotate'
+import type { MapTerrainType } from '@/types/map/mapTerrainType'
 import type { MapTilePlacement } from '@/types/map/mapTilePlacement'
 
 type MapBuilderState = {
   tiles: MapTilePlacement[]
+  terrainsByCellKey: Record<string, MapTerrainType>
+  activeTerrainTool: MapTerrainType | null
 }
 
 const initialState: MapBuilderState = {
   tiles: [],
+  terrainsByCellKey: {},
+  activeTerrainTool: null,
 }
 
 const mapBuilderSlice = createSlice({
@@ -113,6 +119,18 @@ const mapBuilderSlice = createSlice({
     },
     tilesCleared(state) {
       state.tiles = []
+      state.terrainsByCellKey = {}
+    },
+    terrainToolToggled(state, action: PayloadAction<MapTerrainType>) {
+      state.activeTerrainTool =
+        state.activeTerrainTool === action.payload ? null : action.payload
+    },
+    cellTerrainPainted(
+      state,
+      action: PayloadAction<{ row: number; col: number; terrainType: MapTerrainType }>,
+    ) {
+      const key = getMapBuilderCellKey(action.payload.row, action.payload.col)
+      state.terrainsByCellKey[key] = action.payload.terrainType
     },
   },
 })
@@ -124,9 +142,19 @@ export const {
   tileRotated,
   tilePlaceUpdated,
   tilesCleared,
+  terrainToolToggled,
+  cellTerrainPainted,
 } = mapBuilderSlice.actions
 
 export const selectMapBuilderTiles = (state: { mapBuilder: MapBuilderState }) =>
   state.mapBuilder.tiles
+
+export const selectMapBuilderTerrainsByCellKey = (state: {
+  mapBuilder: MapBuilderState
+}) => state.mapBuilder.terrainsByCellKey
+
+export const selectMapBuilderActiveTerrainTool = (state: {
+  mapBuilder: MapBuilderState
+}) => state.mapBuilder.activeTerrainTool
 
 export default mapBuilderSlice.reducer

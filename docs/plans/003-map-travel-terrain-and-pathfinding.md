@@ -113,7 +113,7 @@ YAML: mounts reference `speedModifiers: { road: 1.2, water: 0.5, … }` and `all
 | `src/lib/map/` | Parse grid, build nav graph, shortest path, weighted duration |
 | Tasks / travel slice | Path in travel task or recomputed from from/to + config version |
 | Map UI | Path line, errors for unreachable targets |
-| Map builder (dev) | Paint terrain, blocked footprints, validate places (**stretch**) |
+| Map builder (dev) | Terrain paint + `terrainType` in YAML (**done**); blocked footprints, validate places (**stretch**) |
 
 ## Design decisions still needed
 

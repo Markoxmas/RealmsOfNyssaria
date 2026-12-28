@@ -1,6 +1,6 @@
 # 116 — Full save persistence
 
-**Commit:** · Mon Dec 28, 2026 · *Persist character, inventory, and professions; remove plan 005.*
+**Commit:** `515b97b` · Mon Dec 28, 2026 · *Persist character, inventory, and professions; remove plan 005.*
 
 ## What was done
 

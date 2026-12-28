@@ -5,17 +5,20 @@ import {
   tileRotated,
 } from '@/dev/features/mapBuilder/mapBuilderSlice'
 import type { MapBuilderCell } from '@/dev/types/mapBuilder/mapBuilderCell'
+import type { MapTerrainType } from '@/types/map/mapTerrainType'
 import type { MapTilePlacement } from '@/types/map/mapTilePlacement'
 
 type MapBuilderSelectedTilePanelProps = {
   cell: MapBuilderCell
   tile: MapTilePlacement | undefined
+  terrainType: MapTerrainType | undefined
   onDeleted: () => void
 }
 
 export function MapBuilderSelectedTilePanel({
   cell,
   tile,
+  terrainType,
   onDeleted,
 }: MapBuilderSelectedTilePanelProps) {
   const dispatch = useAppDispatch()
@@ -23,7 +26,14 @@ export function MapBuilderSelectedTilePanel({
   if (!tile) {
     return (
       <div className="rounded border border-stone-700/70 bg-stone-950/40 p-3 text-sm text-stone-400">
-        Cell {cell.row},{cell.col} is empty. Drop an asset here to place it.
+        Cell {cell.row},{cell.col} has no placed asset.
+        {terrainType ? (
+          <span className="mt-1 block text-stone-300">
+            Terrain: <span className="capitalize">{terrainType}</span>
+          </span>
+        ) : (
+          <span className="mt-1 block">Drop an asset or paint terrain.</span>
+        )}
       </div>
     )
   }
@@ -38,8 +48,9 @@ export function MapBuilderSelectedTilePanel({
       <div>
         <h2 className="text-sm font-medium text-amber-100/90">Selected tile</h2>
         <p className="mt-1 text-xs text-stone-400">
-          {tile.asset} at {cell.row},{cell.col}
+          {tile.asset ?? '—'} at {cell.row},{cell.col}
           {tile.rotate ? ` · rotate ${tile.rotate}` : ''}
+          {terrainType ? ` · terrain ${terrainType}` : ''}
         </p>
         <p className="mt-1 text-xs text-stone-500">
           Drag the icon on the map to move it. Press Delete to remove.
