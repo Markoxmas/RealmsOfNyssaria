@@ -1,5 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { createInitialCharacter } from '@/lib/character/createInitialCharacter'
 import { createDefaultConsumableLoadout } from '@/lib/skills/createDefaultConsumableLoadout'
+import { testInventorySlot } from '../../helpers/inventoryTestFixtures'
 import { loadPersistedState } from '@/lib/persist/loadPersistedState'
 import { persistedStateStorageKey } from '@/lib/persist/persistedStateStorageKey'
 import { mockWindowLocalStorage } from '../../helpers/mockLocalStorage'
@@ -127,5 +129,25 @@ describe('loadPersistedState', () => {
     storage.set(persistedStateStorageKey, JSON.stringify(state))
 
     expect(loadPersistedState()).toEqual(state)
+  })
+
+  it('sanitizes character and inventory when present', () => {
+    const character = createInitialCharacter()
+    character.level = 9
+    character.exp = 50
+
+    storage.set(
+      persistedStateStorageKey,
+      JSON.stringify({
+        ...minimalPersistedState(),
+        character: { character },
+        inventory: { gold: 12_345, slots: [testInventorySlot('palm-log', 8)] },
+      }),
+    )
+
+    const loaded = loadPersistedState()
+    expect(loaded?.character?.character.level).toBe(9)
+    expect(loaded?.inventory?.gold).toBe(12_345)
+    expect(loaded?.inventory?.slots[0]?.item.id).toBe('palm-log')
   })
 })

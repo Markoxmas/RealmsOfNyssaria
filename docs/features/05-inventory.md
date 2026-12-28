@@ -7,6 +7,7 @@ Route: `/inventory`.
 - User sees **fixed-size inventory** with pagination (slots per page shown in the header).
 - **Category tabs** above the slot grid (**Equipment**, **Profession**, **Consumable**, **Upgrade**, **Quest**) filter which items are shown. With no tab selected, every slot (including empty) is visible. A selected tab shows only **filled** slots whose item type matches (Upgrade = gems and enchantments). Click the active tab again to clear the filter. Pagination applies to the filtered list; the header shows the filtered count.
 - Slot contents and **gold** come from Redux; each filled slot stores a **runtime copy** of the item (created from config when the item enters inventory). Socketed gems and enchantments live **on that equipment object**, not as a separate overlay.
+- When **`persistEnabled`** is `true`, **gold and all bag slots** persist to `localStorage` and override dev **`starterInventoryEnabled`** on reload; unknown item ids are dropped on load.
 - Contents update when tasks complete, loot is collected, crafting consumes or produces items, equipping moves items, quests complete, or a shop item is bought.
 
 ## Item slots

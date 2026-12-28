@@ -2,6 +2,9 @@ import { defaultSkillTreesConfig } from '@/config/default/loaders/skillTrees'
 import { isPersistedState } from '@/lib/persist/isPersistedState'
 import { persistedStateStorageKey } from '@/lib/persist/persistedStateStorageKey'
 import { defaultItemsById } from '@/config/default/loaders/items'
+import { sanitizePersistedCharacter } from '@/lib/persist/sanitizePersistedCharacter'
+import { sanitizePersistedInventory } from '@/lib/persist/sanitizePersistedInventory'
+import { sanitizePersistedProfessions } from '@/lib/persist/sanitizePersistedProfessions'
 import { createDefaultConsumableLoadout } from '@/lib/skills/createDefaultConsumableLoadout'
 import { createEmptySkillLoadout } from '@/lib/skills/createEmptySkillLoadout'
 import { sanitizeConsumableLoadout } from '@/lib/skills/sanitizeConsumableLoadout'
@@ -53,8 +56,18 @@ export function loadPersistedState(): PersistedState | undefined {
       ? sanitizeConsumableLoadout(state.skills.consumableLoadout, defaultItemsById)
       : createDefaultConsumableLoadout()
 
+    const character = state.character ? sanitizePersistedCharacter(state.character) : undefined
+    const inventory = state.inventory ? sanitizePersistedInventory(state.inventory) : undefined
+    const professions = state.professions
+      ? sanitizePersistedProfessions(state.professions)
+      : undefined
+
     return {
+      ...(state.schemaVersion !== undefined ? { schemaVersion: state.schemaVersion } : {}),
       map: state.map,
+      ...(character ? { character } : {}),
+      ...(inventory ? { inventory } : {}),
+      ...(professions ? { professions } : {}),
       tasks: state.tasks,
       quests: state.quests,
       bosses: state.bosses ?? { availableAtById: {} },

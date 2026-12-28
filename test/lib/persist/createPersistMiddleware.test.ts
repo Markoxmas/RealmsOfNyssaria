@@ -2,18 +2,9 @@ import { configureStore } from '@reduxjs/toolkit'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createPersistMiddleware } from '@/lib/persist/createPersistMiddleware'
 import { persistedStateStorageKey } from '@/lib/persist/persistedStateStorageKey'
+import { persistedSchemaVersion } from '@/types/persist/persistedState'
 import { mockWindowLocalStorage } from '../../helpers/mockLocalStorage'
 import { minimalPersistedState } from '../../helpers/minimalPersistedState'
-
-type TestRootState = {
-  map: { row: number; col: number }
-  tasks: { items: unknown[] }
-  quests: { byId: Record<string, unknown> }
-  bosses: { availableAtById: Record<string, number> }
-  shops: { byInstanceId: Record<string, unknown> }
-  skills: { loadout: (string | null)[] }
-  character: { name: string }
-}
 
 describe('createPersistMiddleware', () => {
   let storage: Map<string, string>
@@ -26,26 +17,36 @@ describe('createPersistMiddleware', () => {
     vi.unstubAllGlobals()
   })
 
-  it('saves map, tasks, quests, bosses, shops, and skills after each action', () => {
-    const preloaded: TestRootState = {
+  it('saves all persisted slices after each action', () => {
+    const preloaded = {
       map: { row: 2, col: 3 },
-      tasks: { items: [] },
+      character: { character: { name: 'Saved Hero', level: 5 } },
+      inventory: { gold: 42, slots: [] },
+      professions: { progressById: { woodcutting: { level: 2, exp: 10 } } },
+      tasks: { items: [], combatProfileFingerprint: 'fp' },
       quests: { byId: { 'pirate-trouble': { status: 'ongoing', killsByTargetId: {} } } },
       bosses: { availableAtById: { dragon: 99_000 } },
       shops: { byInstanceId: {} },
-      skills: { loadout: ['arcane-bolt', null, null, null, null] },
-      character: { name: 'Nyssario' },
+      skills: {
+        loadout: ['arcane-bolt', null, null, null, null],
+        consumableLoadout: ['food-ration', null, null],
+        skillTreeRanks: {},
+      },
+      settings: { autoUseHpThresholdPercent: 20, autoUseResourceThresholdPercent: 20 },
     }
 
     const store = configureStore({
       reducer: {
         map: (state = preloaded.map) => state,
+        character: (state = preloaded.character) => state,
+        inventory: (state = preloaded.inventory) => state,
+        professions: (state = preloaded.professions) => state,
         tasks: (state = preloaded.tasks) => state,
         quests: (state = preloaded.quests) => state,
         bosses: (state = preloaded.bosses) => state,
         shops: (state = preloaded.shops) => state,
         skills: (state = preloaded.skills) => state,
-        character: (state = preloaded.character) => state,
+        settings: (state = preloaded.settings) => state,
       },
       middleware: (getDefaultMiddleware) =>
         getDefaultMiddleware().concat(createPersistMiddleware()),
@@ -57,14 +58,16 @@ describe('createPersistMiddleware', () => {
     expect(raw).toBeDefined()
 
     const saved = JSON.parse(raw!) as ReturnType<typeof minimalPersistedState>
-    expect(saved).toEqual({
-      map: preloaded.map,
-      tasks: preloaded.tasks,
-      quests: preloaded.quests,
-      bosses: preloaded.bosses,
-      shops: preloaded.shops,
-      skills: preloaded.skills,
-    })
-    expect(saved).not.toHaveProperty('character')
+    expect(saved.schemaVersion).toBe(persistedSchemaVersion)
+    expect(saved.map).toEqual(preloaded.map)
+    expect(saved.character).toEqual(preloaded.character)
+    expect(saved.inventory).toEqual(preloaded.inventory)
+    expect(saved.professions).toEqual(preloaded.professions)
+    expect(saved.tasks).toEqual(preloaded.tasks)
+    expect(saved.quests).toEqual(preloaded.quests)
+    expect(saved.bosses).toEqual(preloaded.bosses)
+    expect(saved.shops).toEqual(preloaded.shops)
+    expect(saved.skills).toEqual(preloaded.skills)
+    expect(saved.settings).toEqual(preloaded.settings)
   })
 })

@@ -1,17 +1,39 @@
+import type { Character } from '@/types/character/character'
 import type { BossesState } from '@/types/bosses/bossesState'
+import type { InventorySlot } from '@/types/inventory/inventorySlot'
 import type { QuestEntry } from '@/types/quests/questEntry'
+import type { ProfessionProgress } from '@/types/professions/professionProgress'
 import type { ShopsState } from '@/types/shops/shopsState'
 import type { ConsumableLoadout } from '@/types/skills/consumableLoadout'
 import type { SkillLoadout } from '@/types/skills/skillLoadout'
 import type { SkillTreeRanks } from '@/types/skills/skillTreeRanks'
 import type { TaskItem } from '@/types/tasks/taskItem'
 
+export const persistedSchemaVersion = 1
+
+export type PersistedCharacterState = {
+  character: Character
+}
+
+export type PersistedInventoryState = {
+  gold: number
+  slots: InventorySlot[]
+}
+
+export type PersistedProfessionsState = {
+  progressById: Record<string, ProfessionProgress>
+}
+
 /** Slices written to and restored from localStorage when persistence is enabled. */
 export type PersistedState = {
+  schemaVersion?: number
   map: {
     row: number
     col: number
   }
+  character?: PersistedCharacterState
+  inventory?: PersistedInventoryState
+  professions?: PersistedProfessionsState
   tasks: {
     items: TaskItem[]
     combatProfileFingerprint?: string

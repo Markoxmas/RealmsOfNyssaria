@@ -6,7 +6,9 @@ import { partEntered } from '@/features/map/mapSlice'
 import { skillLoadoutDropped } from '@/features/skills/skillsSlice'
 import { persistedStateStorageKey } from '@/lib/persist/persistedStateStorageKey'
 import { mockWindowLocalStorage } from '../helpers/mockLocalStorage'
+import { createInitialCharacter } from '@/lib/character/createInitialCharacter'
 import { minimalPersistedState } from '../helpers/minimalPersistedState'
+import { testInventorySlot } from '../helpers/inventoryTestFixtures'
 
 describe('store', () => {
   it('exposes all root slice keys', () => {
@@ -46,11 +48,37 @@ describe('store', () => {
 describe('store when persistEnabled is true', () => {
   beforeEach(() => {
     vi.resetModules()
+    mockWindowLocalStorage()
   })
 
   afterEach(() => {
+    vi.unstubAllGlobals()
     vi.doUnmock('@/app/persistEnabled')
     vi.resetModules()
+  })
+
+  it('hydrates character and inventory from localStorage on creation', async () => {
+    vi.doMock('@/app/persistEnabled', () => ({ persistEnabled: true }))
+    const { storage } = mockWindowLocalStorage()
+    const character = createInitialCharacter()
+    character.level = 9
+    character.exp = 50
+
+    const persisted = {
+      ...minimalPersistedState(),
+      character: { character },
+      inventory: {
+        gold: 12_345,
+        slots: [testInventorySlot('palm-log', 8)],
+      },
+    }
+    storage.set(persistedStateStorageKey, JSON.stringify(persisted))
+
+    const { store: persistedStore } = await import('@/app/store')
+
+    expect(persistedStore.getState().character.character.level).toBe(9)
+    expect(persistedStore.getState().inventory.gold).toBe(12_345)
+    expect(persistedStore.getState().inventory.slots[0]?.item.id).toBe('palm-log')
   })
 
   it('hydrates map, tasks, quests, and bosses from localStorage on creation', async () => {

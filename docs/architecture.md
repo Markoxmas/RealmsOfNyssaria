@@ -56,7 +56,7 @@ Global shell, not feature gameplay.
 | `store.ts` | Redux store and reducer registration |
 | `hooks.ts` | Typed `useAppDispatch` / `useAppSelector` |
 | `router.tsx` | Route definitions |
-| `persistEnabled.ts` | Enable/disable `localStorage` persistence |
+| `persistEnabled.ts` | Enable/disable `localStorage` persistence (character, inventory, professions, skills, settings, tasks, quests, bosses, shops, map UI) |
 | `devFeaturesEnabled.ts` | Enable/disable dev-only routes (Map Builder) |
 | `starterSkillPointsEnabled.ts` | Dev default of 20 starting skill points |
 

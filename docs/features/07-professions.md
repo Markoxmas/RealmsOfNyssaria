@@ -6,6 +6,7 @@ Route: `/professions`.
 
 - User sees one **expandable card per profession** from world config (gathering and crafting professions).
 - **Level and EXP** on each card update when the player completes gather/craft tasks that award profession EXP.
+- When **`persistEnabled`** is `true`, **`progressById`** (level and EXP per profession) is saved to `localStorage` and merged with the current config profession list on reload.
 
 ## Profession card (collapsed header)
 

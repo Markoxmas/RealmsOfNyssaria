@@ -12,6 +12,9 @@ const loadedState = persistEnabled ? loadPersistedState() : undefined
 const preloadedState = loadedState
   ? {
       map: loadedState.map,
+      ...(loadedState.character ? { character: loadedState.character } : {}),
+      ...(loadedState.inventory ? { inventory: loadedState.inventory } : {}),
+      ...(loadedState.professions ? { professions: loadedState.professions } : {}),
       tasks: {
         items: loadedState.tasks.items,
         combatProfileFingerprint: loadedState.tasks.combatProfileFingerprint ?? '',

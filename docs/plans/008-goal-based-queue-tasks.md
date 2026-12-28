@@ -112,7 +112,7 @@ Default direction: **pre-authorized buy** (gold reserved or checked at execution
 
 ### Persistence
 
-- Persist goal fields on task objects in saved queue state ([005-full-save-persistence.md](005-full-save-persistence.md)).
+- Persist goal fields on task objects in saved queue state (queue already persists — see [history/116-full_save_persistence.md](../history/116-full_save_persistence.md)).
 - Migrate old tasks as `goalKind: fixedActions` with existing `amount`.
 
 ### YAML / config
@@ -146,7 +146,7 @@ Default direction: **pre-authorized buy** (gold reserved or checked at execution
 - [03-tasks.md](../features/03-tasks.md) — queue behavior, travel pairing, combat Est.
 - [04-map.md](../features/04-map.md) — activities and shops
 - [05-inventory.md](../features/05-inventory.md) — gold and items
-- [005-full-save-persistence.md](005-full-save-persistence.md) — queue in save
+- [history/116-full_save_persistence.md](../history/116-full_save_persistence.md) — full save snapshot
 - Quest assignments in `quests.yaml` and `createTaskFromQuestAssignment` — align APIs
 
 ## Out of scope (first delivery)

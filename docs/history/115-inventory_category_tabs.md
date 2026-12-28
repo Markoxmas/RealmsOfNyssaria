@@ -1,6 +1,6 @@
 # 115 — Inventory category filter tabs
 
-**Commit:** · Mon Dec 28, 2026 · *Add inventory category filter tabs and remove plan 010.*
+**Commit:** `ac9d23a` · Mon Dec 28, 2026 · *Add inventory category filter tabs and remove plan 010.*
 
 ## What was done
 

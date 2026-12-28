@@ -1,3 +1,6 @@
+import { isPersistedCharacterState } from '@/lib/persist/isPersistedCharacterState'
+import { isPersistedInventoryState } from '@/lib/persist/isPersistedInventoryState'
+import { isPersistedProfessionsState } from '@/lib/persist/isPersistedProfessionsState'
 import type { SkillLoadout } from '@/types/skills/skillLoadout'
 import { consumableLoadoutSlotCount } from '@/types/skills/consumableLoadoutSlotCount'
 import { skillLoadoutSlotCount } from '@/types/skills/skillLoadoutSlotCount'
@@ -500,6 +503,20 @@ function isSkillTreeRanks(value: unknown): boolean {
   )
 }
 
+function isPersistedSettingsState(value: unknown): value is PersistedState['settings'] {
+  if (typeof value !== 'object' || value === null) {
+    return false
+  }
+
+  const settings = value as Record<string, unknown>
+  return (
+    typeof settings.autoUseHpThresholdPercent === 'number' &&
+    Number.isFinite(settings.autoUseHpThresholdPercent) &&
+    typeof settings.autoUseResourceThresholdPercent === 'number' &&
+    Number.isFinite(settings.autoUseResourceThresholdPercent)
+  )
+}
+
 function isSkillsState(value: unknown): value is PersistedState['skills'] {
   if (typeof value !== 'object' || value === null) {
     return false
@@ -554,6 +571,14 @@ export function isPersistedState(value: unknown): value is PersistedState {
   const bosses = state.bosses
   const shops = state.shops
   const skills = state.skills
+  const character = state.character
+  const inventory = state.inventory
+  const professions = state.professions
+  const settings = state.settings
+
+  if (state.schemaVersion !== undefined && typeof state.schemaVersion !== 'number') {
+    return false
+  }
 
   if (typeof map !== 'object' || map === null) {
     return false
@@ -579,6 +604,22 @@ export function isPersistedState(value: unknown): value is PersistedState {
 
   // Older saves may omit skills; treat missing as empty in loadPersistedState.
   if (skills !== undefined && !isSkillsState(skills)) {
+    return false
+  }
+
+  if (character !== undefined && !isPersistedCharacterState(character)) {
+    return false
+  }
+
+  if (inventory !== undefined && !isPersistedInventoryState(inventory)) {
+    return false
+  }
+
+  if (professions !== undefined && !isPersistedProfessionsState(professions)) {
+    return false
+  }
+
+  if (settings !== undefined && !isPersistedSettingsState(settings)) {
     return false
   }
 

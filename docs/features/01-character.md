@@ -6,6 +6,7 @@ Route: `/character` (default home).
 
 - User sees their **character name** as the page title.
 - Stats and bars reflect **Redux character state**; they update when equipment, combat, or progression changes (including after battles sync HP/EXP).
+- When **`persistEnabled`** is `true`, the full character snapshot (level, EXP, attributes, worn gear with gems/enchants, map location, HP/shield/class resource) is **saved to `localStorage`** and restored on reload; combat stats are **recomputed on load** from equipment and skill-tree bonuses.
 
 ## Health and progression
 

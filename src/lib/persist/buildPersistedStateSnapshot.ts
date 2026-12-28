@@ -1,0 +1,22 @@
+import type { RootState } from '@/app/rootReducer'
+import { persistedSchemaVersion, type PersistedState } from '@/types/persist/persistedState'
+
+/** Collects every slice that should round-trip through localStorage. */
+export function buildPersistedStateSnapshot(state: RootState): PersistedState {
+  return {
+    schemaVersion: persistedSchemaVersion,
+    map: state.map,
+    character: state.character,
+    inventory: state.inventory,
+    professions: state.professions,
+    tasks: {
+      items: state.tasks.items,
+      combatProfileFingerprint: state.tasks.combatProfileFingerprint,
+    },
+    quests: state.quests,
+    bosses: state.bosses,
+    shops: state.shops,
+    skills: state.skills,
+    settings: state.settings,
+  }
+}
