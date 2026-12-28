@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
 import {
@@ -21,7 +21,11 @@ import { getMapPartAt } from '@/lib/map/getMapPartAt'
 import type { MapDirection } from '@/types/map/mapDirection'
 import type { MapTilePlacement } from '@/types/map/mapTilePlacement'
 
+const mapToolbarButtonClass =
+  'rounded-sm border border-amber-700/60 bg-amber-900/40 px-4 py-2 text-sm text-amber-50 transition-colors hover:bg-amber-800/50 aria-pressed:border-emerald-600/70 aria-pressed:bg-emerald-950/50 aria-pressed:text-emerald-50'
+
 export function MapPage() {
+  const [showTerrainOverlay, setShowTerrainOverlay] = useState(false)
   const dispatch = useAppDispatch()
   const navigate = useNavigate()
   const nowMs = useAnimationFrameNow()
@@ -77,6 +81,14 @@ export function MapPage() {
               Part {part.row + 1},{part.col + 1} of {defaultMapConfig.size}×
               {defaultMapConfig.size}
             </p>
+            <button
+              type="button"
+              className={`mt-3 ${mapToolbarButtonClass}`}
+              aria-pressed={showTerrainOverlay}
+              onClick={() => setShowTerrainOverlay((active) => !active)}
+            >
+              {showTerrainOverlay ? 'Hide terrain' : 'Show terrain'}
+            </button>
           </>
         ) : null}
       </div>
@@ -105,6 +117,7 @@ export function MapPage() {
                 tiles={tiles}
                 characterTile={characterTileOnPart}
                 travelPathSegments={travelPathOnPart}
+                showTerrainOverlay={showTerrainOverlay}
                 onPlaceSelect={handlePlaceSelect}
               />
             ) : (

@@ -1,4 +1,4 @@
-import { mapTerrainTypeOverlayColor } from '@/dev/lib/mapBuilder/mapTerrainTypeOverlayColor'
+import { mapTerrainTypeOverlayColor } from '@/lib/map/mapTerrainTypeOverlayColor'
 import type { MapTerrainType } from '@/types/map/mapTerrainType'
 import { mapTerrainTypeIds } from '@/types/map/mapTerrainType'
 

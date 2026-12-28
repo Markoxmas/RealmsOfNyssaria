@@ -1,6 +1,6 @@
 import type { MapTerrainType } from '@/types/map/mapTerrainType'
 
-/** Map-builder cell overlays: saturated hues, ~50% alpha so types read on brown terrain art. */
+/** Cell overlays: saturated hues, ~50% alpha so types read on brown terrain art (map builder + map view). */
 export const mapTerrainTypeOverlayColor: Record<MapTerrainType, string> = {
   road: 'rgba(220, 210, 195, 0.52)',
   grass: 'rgba(55, 210, 95, 0.5)',

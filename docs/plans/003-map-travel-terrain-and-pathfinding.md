@@ -80,11 +80,8 @@ Replace `buildManhattanTravelPath` usage with **`buildShortestTravelPath`** (nam
 
 ### Example maps
 
-- Refresh **Verdant Marches** (and one other part, e.g. **Kingdom of Kings**) with:
-  - Continuous **road network** linking places.
-  - **Blocked** footprints for huts/castles/walls — travel goes **around**.
-  - Mixed **grass/forest** off-road (slower) to show path preference for roads.
-- Align visual arrow assets with navigation `road` cells so map art matches movement.
+- Default parts (**Verdant Marches**, **Saltmere Reach**, **Kingdom of Kings**, **Sunscar Wastes**) already include a continuous **road network**, mixed `terrainType` cells, water, mountains, and **blocked** object footprints. Pathfinding still needs to consume that grid so travel goes around huts, castles, and walls, and prefers faster roads over grass/forest.
+- Align visual path assets with navigation `road` cells so map art matches movement.
 
 ### Skills page / UI (map only)
 

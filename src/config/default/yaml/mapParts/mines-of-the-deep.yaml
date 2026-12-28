@@ -1,127 +1,396 @@
+# Sunscar Wastes — desert mine, oasis, skull boss, coast, roads north/west.
+# asset names match files in /assets/mapAssets/{asset}.png
+# row/col are 0-based indices on the 10x10 grid.
+# terrainType is authoring for later travel rules: road, grass, desert, swamp, sea, mountain, object.
+# Optional place marks a travel location. Optional rotate: 1=90, 2=180, 3=270 clockwise.
 tiles:
-  - asset: arrowStraight
+  - asset: cactus
     row: 0
+    col: 0
+    terrainType: desert
+  - row: 0
+    col: 1
+    terrainType: desert
+  - row: 0
+    col: 2
+    terrainType: desert
+  - row: 0
+    col: 3
+    terrainType: desert
+  - row: 0
     col: 4
-  - asset: pathCorner
+    terrainType: desert
+  - asset: pathStraight
+    row: 0
+    col: 5
+    terrainType: road
+  - asset: cactus
+    row: 0
+    col: 6
+    terrainType: desert
+  - row: 0
+    col: 7
+    terrainType: desert
+  - asset: rocksMountain
+    row: 0
+    col: 8
+    terrainType: mountain
+  - asset: rocksTall
+    row: 0
+    col: 9
+    terrainType: mountain
+  - row: 1
+    col: 0
+    terrainType: desert
+  - row: 1
+    col: 1
+    terrainType: desert
+  - asset: cactusLarge
     row: 1
+    col: 2
+    terrainType: desert
+  - asset: cactus
+    row: 1
+    col: 3
+    terrainType: desert
+  - row: 1
     col: 4
+    terrainType: desert
   - asset: pathStraight
     row: 1
     col: 5
-    rotate: 1
-  - asset: pathCorner
-    row: 1
+    terrainType: road
+  - row: 1
     col: 6
-    rotate: 2
+    terrainType: desert
+  - asset: rocksMountain
+    row: 1
+    col: 7
+    terrainType: mountain
+  - asset: rocksA
+    row: 1
+    col: 8
+    terrainType: mountain
+  - asset: rocksMountain
+    row: 1
+    col: 9
+    terrainType: mountain
+  - asset: cactus
+    row: 2
+    col: 0
+    terrainType: desert
+  - row: 2
+    col: 1
+    terrainType: desert
+  - asset: pyramid
+    row: 2
+    col: 2
+    terrainType: object
+  - row: 2
+    col: 3
+    terrainType: desert
+  - row: 2
+    col: 4
+    terrainType: desert
   - asset: pathStraight
     row: 2
+    col: 5
+    terrainType: road
+  - asset: cactusLarge
+    row: 2
     col: 6
+    terrainType: desert
+  - asset: palmLarge
+    row: 2
+    col: 7
+    terrainType: desert
   - asset: rocks
-    row: 3
+    row: 2
+    col: 8
+    terrainType: mountain
+  - asset: rocksB
+    row: 2
+    col: 9
+    terrainType: mountain
+  - row: 3
     col: 0
-  - asset: pyramid
-    row: 3
+    terrainType: desert
+  - row: 3
     col: 1
-  - asset: rocksA
+    terrainType: desert
+  - asset: cactusLarge
     row: 3
     col: 2
-  - asset: pathStraight
+    terrainType: desert
+  - asset: cactus
+    row: 3
+    col: 3
+    terrainType: desert
+  - asset: pathCorner
+    row: 3
+    col: 4
+    rotate: 1
+    terrainType: road
+  - asset: pathCrossing
+    row: 3
+    col: 5
+    terrainType: road
+  - asset: pathEnd
     row: 3
     col: 6
+    rotate: 3
+    terrainType: road
+  - asset: tent
+    row: 3
+    col: 7
+    terrainType: object
+    place: "Oasis Camp"
+    items:
+      - palm-log
+  - asset: cactusLarge
+    row: 3
+    col: 8
+    terrainType: desert
+  - asset: cactus
+    row: 3
+    col: 9
+    terrainType: desert
+  - asset: cactus
+    row: 4
+    col: 0
+    terrainType: desert
   - asset: mine
     row: 4
-    col: 0
-    place: Mines of sand
+    col: 1
+    terrainType: object
+    place: "Sandstone Mine"
     items:
       - sand-ore
-  - asset: pathEnd
-    row: 4
-    col: 1
-    rotate: 1
-  - asset: pathStraight
+  - asset: rocksA
     row: 4
     col: 2
-    rotate: 1
+    terrainType: object
   - asset: pathCorner
     row: 4
     col: 3
+    rotate: 1
+    terrainType: road
+  - asset: pathCrossing
+    row: 4
+    col: 4
+    terrainType: road
+  - asset: pathSplit
+    row: 4
+    col: 5
     rotate: 2
-  - asset: pathStraight
+    terrainType: road
+  - asset: cactus
     row: 4
     col: 6
-  - asset: fence
-    row: 5
-    col: 0
-  - asset: graveyard
-    row: 5
-    col: 1
-  - asset: graveyard
-    row: 5
-    col: 2
-  - asset: arrowStraight
-    row: 5
-    col: 3
+    terrainType: desert
+  - asset: palm
+    row: 4
+    col: 7
+    terrainType: desert
+  - asset: textureWater
+    row: 4
+    col: 8
+    terrainType: sea
+  - asset: textureWater
+    row: 4
+    col: 9
+    terrainType: sea
   - asset: pathStraight
     row: 5
-    col: 6
-  - asset: arrowStraight
-    row: 6
     col: 0
     rotate: 1
-  - asset: arrowStraight
-    row: 6
+    terrainType: road
+  - asset: pathStraight
+    row: 5
     col: 1
     rotate: 1
-  - asset: arrowStraight
-    row: 6
+    terrainType: road
+  - asset: pathStraight
+    row: 5
     col: 2
     rotate: 1
-  - asset: arrowSplit
-    row: 6
+    terrainType: road
+  - asset: pathSplit
+    row: 5
     col: 3
     rotate: 3
-  - asset: pathStraight
-    row: 6
+    terrainType: road
+  - asset: pathSplit
+    row: 5
     col: 4
-    rotate: 1
+    rotate: 3
+    terrainType: road
+  - asset: pathSplit
+    row: 5
+    col: 5
+    rotate: 2
+    terrainType: road
+  - row: 5
+    col: 6
+    terrainType: desert
+  - row: 5
+    col: 7
+    terrainType: desert
+  - asset: textureWater
+    row: 5
+    col: 8
+    terrainType: sea
+  - asset: lake
+    row: 5
+    col: 9
+    terrainType: sea
+  - asset: cactus
+    row: 6
+    col: 0
+    terrainType: desert
+  - row: 6
+    col: 1
+    terrainType: desert
+  - row: 6
+    col: 2
+    terrainType: desert
+  - asset: cactus
+    row: 6
+    col: 3
+    terrainType: desert
+  - row: 6
+    col: 4
+    terrainType: desert
   - asset: pathStraight
     row: 6
     col: 5
-    rotate: 1
-  - asset: pathCorner
+    terrainType: road
+  - asset: cactus
     row: 6
     col: 6
-    rotate: 3
+    terrainType: desert
   - asset: textureWater
-    row: 7
+    row: 6
+    col: 7
+    terrainType: sea
+  - asset: textureWater
+    row: 6
+    col: 8
+    terrainType: sea
+  - asset: textureWater
+    row: 6
+    col: 9
+    terrainType: sea
+  - row: 7
+    col: 0
+    terrainType: desert
+  - row: 7
     col: 1
-  - asset: textureWater
+    terrainType: desert
+  - asset: skull
     row: 7
     col: 2
-  - asset: ship
+    terrainType: object
+    place: "Skull Sanctum"
+    boss: dragon
+  - asset: cactus
     row: 7
     col: 3
-  - asset: textureWater
-    row: 7
+    terrainType: desert
+  - row: 7
     col: 4
-  - asset: textureWater
+    terrainType: desert
+  - asset: pathStraight
     row: 7
     col: 5
+    terrainType: road
+  - row: 7
+    col: 6
+    terrainType: desert
   - asset: textureWater
+    row: 7
+    col: 7
+    terrainType: sea
+  - asset: lakeRound
+    row: 7
+    col: 8
+    terrainType: sea
+  - asset: textureWater
+    row: 7
+    col: 9
+    terrainType: sea
+  - asset: cactus
+    row: 8
+    col: 0
+    terrainType: desert
+  - asset: vulcano
     row: 8
     col: 1
-  - asset: textureWater
+    terrainType: mountain
+  - asset: rocksMountain
     row: 8
     col: 2
-  - asset: textureWater
-    row: 8
+    terrainType: mountain
+  - row: 8
     col: 3
-  - asset: textureWater
-    row: 8
+    terrainType: desert
+  - row: 8
     col: 4
+    terrainType: desert
+  - asset: pathEnd
+    row: 8
+    col: 5
+    terrainType: road
+  - asset: cactus
+    row: 8
+    col: 6
+    terrainType: desert
   - asset: textureWater
+    row: 8
+    col: 7
+    terrainType: sea
+  - asset: textureWater
+    row: 8
+    col: 8
+    terrainType: sea
+  - asset: textureWater
+    row: 8
+    col: 9
+    terrainType: sea
+  - asset: rocksTall
+    row: 9
+    col: 0
+    terrainType: mountain
+  - asset: rocks
+    row: 9
+    col: 1
+    terrainType: mountain
+  - asset: rocksB
     row: 9
     col: 2
-  - asset: textureWater
+    terrainType: mountain
+  - asset: cactus
     row: 9
     col: 3
+    terrainType: desert
+  - row: 9
+    col: 4
+    terrainType: desert
+  - row: 9
+    col: 5
+    terrainType: desert
+  - row: 9
+    col: 6
+    terrainType: desert
+  - asset: textureWater
+    row: 9
+    col: 7
+    terrainType: sea
+  - asset: textureWater
+    row: 9
+    col: 8
+    terrainType: sea
+  - asset: textureWater
+    row: 9
+    col: 9
+    terrainType: sea

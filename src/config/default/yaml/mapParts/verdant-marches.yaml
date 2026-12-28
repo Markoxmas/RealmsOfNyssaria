@@ -1,19 +1,98 @@
-# Tile decorations for Verdant Marches (map part row 0, col 0 / view 1,1).
+# Verdant Marches — starter woodland, palms, lake, and roads east/south.
 # asset names match files in /assets/mapAssets/{asset}.png
-# row/col are 0-based indices on the part's tileGridSize grid (10x10).
-# Optional place: marks a travel location (red clickable dot) on that tile.
-# Optional rotate: 1=90deg, 2=180deg, 3=270deg clockwise.
-# Optional items: item ids from the items pack available at this place.
-# Optional monsterBattle: monster ids from monsters.yaml that can be fought here.
-# Optional shop: shop id from shops.yaml available at this place.
+# row/col are 0-based indices on the 10x10 grid.
+# terrainType is authoring for later travel rules: road, grass, desert, swamp, sea, mountain, object.
+# Optional place marks a travel location. Optional rotate: 1=90, 2=180, 3=270 clockwise.
 tiles:
+  - asset: rocksMountain
+    row: 0
+    col: 0
+    terrainType: mountain
+  - asset: rocksTall
+    row: 0
+    col: 1
+    terrainType: mountain
+  - row: 0
+    col: 2
+    terrainType: grass
+  - asset: bush
+    row: 0
+    col: 3
+    terrainType: grass
+  - row: 0
+    col: 4
+    terrainType: grass
+  - asset: treePine
+    row: 0
+    col: 5
+    terrainType: grass
+  - row: 0
+    col: 6
+    terrainType: grass
+  - row: 0
+    col: 7
+    terrainType: swamp
+  - asset: textureWater
+    row: 0
+    col: 8
+    terrainType: sea
+  - asset: textureWater
+    row: 0
+    col: 9
+    terrainType: sea
+  - asset: rocks
+    row: 1
+    col: 0
+    terrainType: mountain
+  - asset: treePine
+    row: 1
+    col: 1
+    terrainType: grass
+  - row: 1
+    col: 2
+    terrainType: grass
+  - asset: treePineTallLarge
+    row: 1
+    col: 3
+    terrainType: grass
+  - asset: treePines
+    row: 1
+    col: 4
+    terrainType: grass
+  - row: 1
+    col: 5
+    terrainType: grass
+  - asset: treePine
+    row: 1
+    col: 6
+    terrainType: swamp
+  - row: 1
+    col: 7
+    terrainType: swamp
+  - asset: textureWater
+    row: 1
+    col: 8
+    terrainType: sea
+  - asset: lake
+    row: 1
+    col: 9
+    terrainType: sea
+  - asset: treePinesSmall
+    row: 2
+    col: 0
+    terrainType: grass
+  - row: 2
+    col: 1
+    terrainType: grass
   - asset: palm
     row: 2
     col: 2
-  - asset: palm
+    terrainType: grass
+  - asset: palmLarge
     row: 2
     col: 3
-    place: Palm Forest
+    terrainType: grass
+    place: "Palm Forest"
     shop: palm-forest-trader
     items:
       - palm-log
@@ -21,82 +100,305 @@ tiles:
   - asset: palm
     row: 2
     col: 4
-  - asset: houseTall
-    place: Monkey's Hut
+    terrainType: grass
+  - asset: pathEnd
+    row: 2
+    col: 5
+    rotate: 2
+    terrainType: road
+  - asset: treePines
+    row: 2
+    col: 6
+    terrainType: grass
+    place: "Pine Hollow"
+    items:
+      - palm-log
+  - asset: treePinesSmall
+    row: 2
+    col: 7
+    terrainType: grass
+  - asset: textureWater
+    row: 2
+    col: 8
+    terrainType: swamp
+  - asset: textureWater
+    row: 2
+    col: 9
+    terrainType: sea
+  - asset: treePine
+    row: 3
+    col: 0
+    terrainType: grass
+  - row: 3
+    col: 1
+    terrainType: grass
+  - asset: pathCorner
+    row: 3
+    col: 2
+    rotate: 1
+    terrainType: road
+  - asset: pathSplit
+    row: 3
+    col: 3
+    rotate: 1
+    terrainType: road
+  - asset: pathSplit
+    row: 3
+    col: 4
+    rotate: 1
+    terrainType: road
+  - asset: pathSplit
+    row: 3
+    col: 5
+    rotate: 2
+    terrainType: road
+  - row: 3
+    col: 6
+    terrainType: grass
+  - asset: treePine
+    row: 3
+    col: 7
+    terrainType: grass
+  - row: 3
+    col: 8
+    terrainType: swamp
+  - asset: textureWater
+    row: 3
+    col: 9
+    terrainType: sea
+  - row: 4
+    col: 0
+    terrainType: grass
+  - asset: bush
+    row: 4
+    col: 1
+    terrainType: grass
+  - asset: pathCorner
+    row: 4
+    col: 2
+    terrainType: road
+  - asset: pathSplit
     row: 4
     col: 3
-    monsterBattle:
-      - monkey
-  - asset: arrowEnd
+    rotate: 3
+    terrainType: road
+  - asset: pathCrossing
     row: 4
     col: 4
-    rotate: 3
-  - asset: arrowSplit
+    terrainType: road
+  - asset: pathSplit
     row: 4
     col: 5
-    rotate: 1
-  - asset: arrowStraight
+    rotate: 3
+    terrainType: road
+  - asset: pathStraight
     row: 4
     col: 6
     rotate: 1
-  - asset: arrowStraight
+    terrainType: road
+  - asset: pathStraight
     row: 4
     col: 7
     rotate: 1
-  - asset: arrowStraight
+    terrainType: road
+  - asset: pathStraight
     row: 4
     col: 8
     rotate: 1
-  - asset: arrowStraight
+    terrainType: road
+  - asset: pathStraight
     row: 4
     col: 9
     rotate: 1
-  - asset: cactus
-    row: 5
+    terrainType: road
+  - row: 5
     col: 0
-  - asset: campfire
+    terrainType: grass
+  - asset: treePines
     row: 5
+    col: 1
+    terrainType: grass
+  - asset: treePinesSmall
+    row: 5
+    col: 2
+    terrainType: grass
+  - row: 5
     col: 3
-  - asset: arrowStraight
+    terrainType: grass
+  - asset: pathStraight
     row: 5
+    col: 4
+    terrainType: road
+  - row: 5
     col: 5
-  - asset: cactus
+    terrainType: grass
+  - asset: treePine
+    row: 5
+    col: 6
+    terrainType: grass
+  - asset: treePines
+    row: 5
+    col: 7
+    terrainType: grass
+  - asset: treePine
+    row: 5
+    col: 8
+    terrainType: grass
+  - asset: treePinesSmall
+    row: 5
+    col: 9
+    terrainType: grass
+  - asset: fence
+    row: 6
+    col: 0
+    terrainType: object
+  - asset: houseTall
     row: 6
     col: 1
-  - asset: arrowCorner
+    terrainType: object
+    place: "Monkey's Hut"
+    monsterBattle:
+      - monkey
+  - asset: pathEnd
     row: 6
     col: 2
     rotate: 1
-  - asset: arrowStraight
+    terrainType: road
+  - asset: pathStraight
     row: 6
     col: 3
     rotate: 1
-  - asset: arrowStraight
+    terrainType: road
+  - asset: pathSplit
     row: 6
-    col: 4
-    rotate: 1
-  - asset: arrowCornerSquare
-    row: 6
-    col: 5
-    rotate: 3
-  - asset: arrowCorner
-    row: 7
-    col: 2
-  - asset: arrowStraight
-    row: 7
-    col: 3
-    rotate: 1
-  - asset: arrowCorner
-    row: 7
     col: 4
     rotate: 2
-  - asset: cactusLarge
-    row: 8
+    terrainType: road
+  - asset: treePinesSmall
+    row: 6
+    col: 5
+    terrainType: grass
+  - row: 6
+    col: 6
+    terrainType: grass
+  - asset: treePinesSmall
+    row: 6
+    col: 7
+    terrainType: grass
+  - asset: treePineTallLarge
+    row: 6
+    col: 8
+    terrainType: grass
+  - asset: treePine
+    row: 6
+    col: 9
+    terrainType: grass
+  - asset: treePines
+    row: 7
     col: 0
-  - asset: arrowStraight
+    terrainType: grass
+  - asset: treePinesSmall
+    row: 7
+    col: 1
+    terrainType: grass
+  - row: 7
+    col: 2
+    terrainType: grass
+  - asset: bush
+    row: 7
+    col: 3
+    terrainType: grass
+  - asset: pathStraight
+    row: 7
+    col: 4
+    terrainType: road
+  - asset: treePine
+    row: 7
+    col: 5
+    terrainType: grass
+  - row: 7
+    col: 6
+    terrainType: grass
+  - asset: lake
+    row: 7
+    col: 7
+    terrainType: sea
+  - asset: textureWater
+    row: 7
+    col: 8
+    terrainType: sea
+  - row: 7
+    col: 9
+    terrainType: grass
+  - row: 8
+    col: 0
+    terrainType: grass
+  - asset: treePine
+    row: 8
+    col: 1
+    terrainType: grass
+  - row: 8
+    col: 2
+    terrainType: grass
+  - asset: treePines
+    row: 8
+    col: 3
+    terrainType: grass
+  - asset: pathStraight
     row: 8
     col: 4
-  - asset: arrowStraight
+    terrainType: road
+  - row: 8
+    col: 5
+    terrainType: grass
+  - asset: bush
+    row: 8
+    col: 6
+    terrainType: grass
+  - asset: textureWater
+    row: 8
+    col: 7
+    terrainType: sea
+  - asset: lakeRound
+    row: 8
+    col: 8
+    terrainType: sea
+  - row: 8
+    col: 9
+    terrainType: grass
+  - asset: rocksA
+    row: 9
+    col: 0
+    terrainType: mountain
+  - row: 9
+    col: 1
+    terrainType: grass
+  - asset: bush
+    row: 9
+    col: 2
+    terrainType: grass
+  - row: 9
+    col: 3
+    terrainType: grass
+  - asset: pathStraight
     row: 9
     col: 4
-
+    terrainType: road
+  - row: 9
+    col: 5
+    terrainType: grass
+  - asset: treePines
+    row: 9
+    col: 6
+    terrainType: grass
+  - asset: treePinesSmall
+    row: 9
+    col: 7
+    terrainType: grass
+  - row: 9
+    col: 8
+    terrainType: grass
+  - asset: rocksB
+    row: 9
+    col: 9
+    terrainType: mountain

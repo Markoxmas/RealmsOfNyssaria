@@ -1,35 +1,401 @@
+# Saltmere Reach — swamp coast, pirate cove, lighthouse, roads west/south.
+# asset names match files in /assets/mapAssets/{asset}.png
+# row/col are 0-based indices on the 10x10 grid.
+# terrainType is authoring for later travel rules: road, grass, desert, swamp, sea, mountain, object.
+# Optional place marks a travel location. Optional rotate: 1=90, 2=180, 3=270 clockwise.
 tiles:
-  - asset: elementCross
-    row: 4
+  - asset: textureWater
+    row: 0
+    col: 0
+    terrainType: sea
+  - asset: textureWater
+    row: 0
+    col: 1
+    terrainType: sea
+  - asset: bush
+    row: 0
     col: 2
-  - asset: vulcano
-    row: 4
+    terrainType: swamp
+  - row: 0
+    col: 3
+    terrainType: swamp
+  - row: 0
+    col: 4
+    terrainType: grass
+  - asset: treePine
+    row: 0
     col: 5
-  - asset: arrowStraight
+    terrainType: grass
+  - row: 0
+    col: 6
+    terrainType: grass
+  - asset: treePines
+    row: 0
+    col: 7
+    terrainType: grass
+  - asset: rocksMountain
+    row: 0
+    col: 8
+    terrainType: mountain
+  - asset: rocksTall
+    row: 0
+    col: 9
+    terrainType: mountain
+  - asset: textureWater
+    row: 1
+    col: 0
+    terrainType: sea
+  - asset: lake
+    row: 1
+    col: 1
+    terrainType: sea
+  - asset: textureWater
+    row: 1
+    col: 2
+    terrainType: sea
+  - row: 1
+    col: 3
+    terrainType: swamp
+  - asset: treePine
+    row: 1
+    col: 4
+    terrainType: swamp
+  - row: 1
+    col: 5
+    terrainType: grass
+  - asset: bush
+    row: 1
+    col: 6
+    terrainType: grass
+  - row: 1
+    col: 7
+    terrainType: grass
+  - asset: rocks
+    row: 1
+    col: 8
+    terrainType: mountain
+  - asset: rocksMountain
+    row: 1
+    col: 9
+    terrainType: mountain
+  - asset: textureWater
+    row: 2
+    col: 0
+    terrainType: sea
+  - asset: textureWater
+    row: 2
+    col: 1
+    terrainType: sea
+  - asset: lakeRound
+    row: 2
+    col: 2
+    terrainType: sea
+  - asset: lakeRound
+    row: 2
+    col: 3
+    terrainType: sea
+  - row: 2
+    col: 4
+    terrainType: swamp
+  - row: 2
+    col: 5
+    terrainType: grass
+  - asset: treePines
+    row: 2
+    col: 6
+    terrainType: grass
+  - asset: pathEnd
+    row: 2
+    col: 7
+    rotate: 2
+    terrainType: road
+  - row: 2
+    col: 8
+    terrainType: grass
+  - asset: rocks
+    row: 2
+    col: 9
+    terrainType: mountain
+  - asset: textureWater
+    row: 3
+    col: 0
+    terrainType: sea
+  - asset: textureWater
+    row: 3
+    col: 1
+    terrainType: sea
+  - row: 3
+    col: 2
+    terrainType: swamp
+  - asset: treePine
+    row: 3
+    col: 3
+    terrainType: swamp
+  - row: 3
+    col: 4
+    terrainType: swamp
+  - asset: pathCorner
+    row: 3
+    col: 5
+    rotate: 1
+    terrainType: road
+  - asset: pathStraight
+    row: 3
+    col: 6
+    rotate: 1
+    terrainType: road
+  - asset: pathCorner
+    row: 3
+    col: 7
+    rotate: 3
+    terrainType: road
+  - row: 3
+    col: 8
+    terrainType: grass
+  - asset: treePines
+    row: 3
+    col: 9
+    terrainType: grass
+  - asset: pathStraight
     row: 4
     col: 0
     rotate: 1
-  - asset: treePineLarge
-    row: 6
-    col: 5
-  - asset: treePines
-    row: 6
-    col: 6
-  - asset: treePines
-    row: 7
-    col: 4
-  - asset: treePine
-    row: 7
-    col: 5
-  - asset: treePines
-    row: 7
-    col: 6
-  - asset: treePines
-    row: 8
-    col: 5
-  - asset: treePines
-    row: 8
-    col: 6
+    terrainType: road
   - asset: pathStraight
+    row: 4
+    col: 1
+    rotate: 1
+    terrainType: road
+  - asset: pathStraight
+    row: 4
+    col: 2
+    rotate: 1
+    terrainType: road
+  - asset: pathStraight
+    row: 4
+    col: 3
+    rotate: 1
+    terrainType: road
+  - asset: pathStraight
+    row: 4
+    col: 4
+    rotate: 1
+    terrainType: road
+  - asset: pathSplit
+    row: 4
+    col: 5
+    rotate: 2
+    terrainType: road
+  - asset: treePinesSmall
+    row: 4
+    col: 6
+    terrainType: grass
+  - row: 4
+    col: 7
+    terrainType: grass
+  - asset: bush
+    row: 4
+    col: 8
+    terrainType: grass
+  - row: 4
+    col: 9
+    terrainType: grass
+  - asset: ship
+    row: 5
+    col: 0
+    terrainType: sea
+  - asset: textureWater
+    row: 5
+    col: 1
+    terrainType: sea
+  - asset: treePine
+    row: 5
+    col: 2
+    terrainType: swamp
+  - row: 5
+    col: 3
+    terrainType: grass
+  - asset: bush
+    row: 5
+    col: 4
+    terrainType: grass
+  - asset: pathStraight
+    row: 5
+    col: 5
+    terrainType: road
+  - asset: treePine
+    row: 5
+    col: 6
+    terrainType: grass
+  - row: 5
+    col: 7
+    terrainType: grass
+  - asset: dock
+    row: 5
+    col: 8
+    terrainType: object
+    place: "Pirate Cove"
+    monsterBattle:
+      - pirate
+  - asset: treePinesSmall
+    row: 5
+    col: 9
+    terrainType: grass
+  - asset: textureWater
+    row: 6
+    col: 0
+    terrainType: sea
+  - asset: textureWater
+    row: 6
+    col: 1
+    terrainType: sea
+  - asset: textureWater
+    row: 6
+    col: 2
+    terrainType: sea
+  - asset: bush
+    row: 6
+    col: 3
+    terrainType: swamp
+  - asset: pathEnd
+    row: 6
+    col: 4
+    rotate: 1
+    terrainType: road
+  - asset: pathSplit
+    row: 6
+    col: 5
+    rotate: 2
+    terrainType: road
+  - row: 6
+    col: 6
+    terrainType: grass
+  - asset: bush
+    row: 6
+    col: 7
+    terrainType: grass
+  - asset: treePinesSmall
+    row: 6
+    col: 8
+    terrainType: grass
+  - asset: treePine
+    row: 6
+    col: 9
+    terrainType: grass
+  - asset: textureWater
+    row: 7
+    col: 0
+    terrainType: sea
+  - asset: textureWater
+    row: 7
+    col: 1
+    terrainType: sea
+  - asset: textureWater
+    row: 7
+    col: 2
+    terrainType: sea
+  - asset: lakeRound
+    row: 7
+    col: 3
+    terrainType: sea
+  - row: 7
+    col: 4
+    terrainType: swamp
+  - asset: pathStraight
+    row: 7
+    col: 5
+    terrainType: road
+  - row: 7
+    col: 6
+    terrainType: grass
+  - asset: treePines
+    row: 7
+    col: 7
+    terrainType: grass
+  - asset: lighthouse
+    row: 7
+    col: 8
+    terrainType: object
+    place: Tidewatch
+    items:
+      - palm-log
+  - row: 7
+    col: 9
+    terrainType: grass
+  - asset: textureWater
+    row: 8
+    col: 0
+    terrainType: sea
+  - asset: textureWater
+    row: 8
+    col: 1
+    terrainType: sea
+  - asset: lakeRound
+    row: 8
+    col: 2
+    terrainType: sea
+  - row: 8
+    col: 3
+    terrainType: swamp
+  - asset: bush
+    row: 8
+    col: 4
+    terrainType: swamp
+  - asset: pathStraight
+    row: 8
+    col: 5
+    terrainType: road
+  - asset: bush
+    row: 8
+    col: 6
+    terrainType: grass
+  - row: 8
+    col: 7
+    terrainType: grass
+  - asset: rocksA
+    row: 8
+    col: 8
+    terrainType: mountain
+  - asset: rocksB
+    row: 8
+    col: 9
+    terrainType: mountain
+  - asset: textureWater
+    row: 9
+    col: 0
+    terrainType: sea
+  - asset: lakeRound
+    row: 9
+    col: 1
+    terrainType: sea
+  - asset: treePine
+    row: 9
+    col: 2
+    terrainType: swamp
+  - row: 9
+    col: 3
+    terrainType: swamp
+  - asset: treePine
     row: 9
     col: 4
+    terrainType: swamp
+  - asset: pathStraight
+    row: 9
+    col: 5
+    terrainType: road
+  - asset: treePines
+    row: 9
+    col: 6
+    terrainType: grass
+  - asset: treePinesSmall
+    row: 9
+    col: 7
+    terrainType: grass
+  - asset: rocksTall
+    row: 9
+    col: 8
+    terrainType: mountain
+  - asset: rocksMountain
+    row: 9
+    col: 9
+    terrainType: mountain

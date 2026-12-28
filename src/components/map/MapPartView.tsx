@@ -1,4 +1,5 @@
 import { MapCharacterMarker } from '@/components/map/MapCharacterMarker'
+import { MapTerrainOverlay } from '@/components/map/MapTerrainOverlay'
 import { MapTravelPathOverlay } from '@/components/map/MapTravelPathOverlay'
 import type { MapTravelPathSegmentPercent } from '@/lib/map/getTravelPathLineSegmentsForMapPart'
 import { MapPlaceMarker } from '@/components/map/MapPlaceMarker'
@@ -12,6 +13,7 @@ type MapPartViewProps = {
   tiles: MapTilePlacement[]
   characterTile?: { row: number; col: number }
   travelPathSegments?: MapTravelPathSegmentPercent[]
+  showTerrainOverlay?: boolean
   onPlaceSelect: (tile: MapTilePlacement) => void
 }
 
@@ -21,6 +23,7 @@ export function MapPartView({
   tiles,
   characterTile,
   travelPathSegments,
+  showTerrainOverlay = false,
   onPlaceSelect,
 }: MapPartViewProps) {
   return (
@@ -32,6 +35,10 @@ export function MapPartView({
           draggable={false}
           className="absolute inset-0 h-full w-full object-cover"
         />
+
+        {showTerrainOverlay ? (
+          <MapTerrainOverlay tiles={tiles} tileGridSize={tileGridSize} />
+        ) : null}
 
         {tiles.map((tile) =>
           tile.asset ? (

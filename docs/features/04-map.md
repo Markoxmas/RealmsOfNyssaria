@@ -5,7 +5,9 @@ Routes: `/map`, `/map/:partId/place/:row/:col` (activities at a location), `/map
 ## World map
 
 - User sees the **current map part** name and its position in the **world grid** (e.g. part 1,1 of N×N).
-- User sees the **tile artwork** for that part and **place markers** on the grid.
+- The default world is a **2×2** of illustrated parts: **Verdant Marches**, **Saltmere Reach**, **Kingdom of Kings**, and **Sunscar Wastes**.
+- User sees the **tile artwork** for that part and **place markers** on the grid. Each marker sits on its landmark sprite (hut, castle, mine, palms, dock, lighthouse, tent, skull, and so on). Roads link the four parts; forests, coast, desert, mountains, water, and buildings fill the rest of each part.
+- **Show terrain** toggles a semi-transparent color overlay on each tile (same hues as the map builder: road, grass, desert, swamp, sea, mountain, object). Landmarks stay visible on top; click again to hide.
 - When the character is in the **map part you are viewing**, a **green dot** marks their **tile position** within that part (starter: Palm Forest on Verdant Marches). During **travel**, the dot **steps tile-by-tile** as each full square of travel time elapses, and a **green path line** shows the remaining route (half a tile from you, then full segments through tiles ahead; the line shortens as you move).
 - User can move to **adjacent parts** with **up / down / left / right** controls when those neighbors exist; disabled arrows when blocked by grid edge or empty cells.
 - Moving to a new part **updates saved map position** in game state.
@@ -13,6 +15,7 @@ Routes: `/map`, `/map/:partId/place/:row/:col` (activities at a location), `/map
 ## Selecting a location
 
 - User **clicks a place dot** on the map to open that location’s **activity** screen.
+- Places include **Palm Forest** (woodcutting + shop), **Pine Hollow** and **Tidewatch** (woodcutting), **Oasis Camp** (woodcutting), **Monkey's Hut** (monkeys), **Pirate Cove** (pirates), **Highmarket** (shop), **Castle of Dungeons**, **Sandstone Mine**, and **Skull Sanctum** (dragon boss).
 - Starting an activity **away from the character’s current (or queued) position** queues **travel** on the Tasks screen first; travel time is based on tile distance and travel speed.
 
 ## Location activities (place screen)

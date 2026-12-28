@@ -1,6 +1,6 @@
 # 118 — Map builder asset palette and plan 003 A*
 
-**Commit:** · Tue Dec 29, 2026 · *Group map builder assets; prune sprites; document A* in plan 003.*
+**Commit:** `1bf03bd` · Tue Dec 29, 2026 · *Group map builder assets; prune sprites; document A* in plan 003.*
 
 ## What was done
 

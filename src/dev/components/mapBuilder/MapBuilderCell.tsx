@@ -3,7 +3,7 @@ import {
   MAP_BUILDER_ASSET_MIME,
   MAP_BUILDER_MOVE_MIME,
 } from '@/dev/lib/mapBuilder/mapBuilderDragMime'
-import { mapTerrainTypeOverlayColor } from '@/dev/lib/mapBuilder/mapTerrainTypeOverlayColor'
+import { mapTerrainTypeOverlayColor } from '@/lib/map/mapTerrainTypeOverlayColor'
 import { getMapAssetUrl } from '@/lib/map/getMapAssetUrl'
 import type { MapTerrainType } from '@/types/map/mapTerrainType'
 import type { MapTilePlacement } from '@/types/map/mapTilePlacement'

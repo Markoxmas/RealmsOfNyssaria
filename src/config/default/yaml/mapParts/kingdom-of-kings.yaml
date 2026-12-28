@@ -1,87 +1,395 @@
+# Kingdom of Kings — walled town, castle dungeon, river, roads north/east.
+# asset names match files in /assets/mapAssets/{asset}.png
+# row/col are 0-based indices on the 10x10 grid.
+# terrainType is authoring for later travel rules: road, grass, desert, swamp, sea, mountain, object.
+# Optional place marks a travel location. Optional rotate: 1=90, 2=180, 3=270 clockwise.
 tiles:
+  - asset: treePines
+    row: 0
+    col: 0
+    terrainType: grass
+  - asset: treePinesSmall
+    row: 0
+    col: 1
+    terrainType: grass
+  - row: 0
+    col: 2
+    terrainType: grass
+  - asset: bush
+    row: 0
+    col: 3
+    terrainType: grass
   - asset: pathStraight
     row: 0
     col: 4
+    terrainType: road
+  - asset: treePine
+    row: 0
+    col: 5
+    terrainType: grass
+  - row: 0
+    col: 6
+    terrainType: grass
+  - asset: treePines
+    row: 0
+    col: 7
+    terrainType: grass
+  - asset: rocksTall
+    row: 0
+    col: 8
+    terrainType: mountain
+  - asset: rocksMountain
+    row: 0
+    col: 9
+    terrainType: mountain
+  - row: 1
+    col: 0
+    terrainType: grass
+  - asset: treePine
+    row: 1
+    col: 1
+    terrainType: grass
+  - row: 1
+    col: 2
+    terrainType: grass
+  - asset: treePines
+    row: 1
+    col: 3
+    terrainType: grass
   - asset: pathStraight
     row: 1
     col: 4
-  - asset: pathStraight
+    terrainType: road
+  - row: 1
+    col: 5
+    terrainType: grass
+  - asset: bush
+    row: 1
+    col: 6
+    terrainType: grass
+  - asset: rocksMountain
+    row: 1
+    col: 7
+    terrainType: mountain
+  - asset: rocksMountain
+    row: 1
+    col: 8
+    terrainType: mountain
+  - asset: rocks
+    row: 1
+    col: 9
+    terrainType: mountain
+  - asset: treePinesSmall
+    row: 2
+    col: 0
+    terrainType: grass
+  - asset: house
+    row: 2
+    col: 1
+    terrainType: object
+  - asset: houseChimney
+    row: 2
+    col: 2
+    terrainType: object
+  - row: 2
+    col: 3
+    terrainType: grass
+  - asset: pathSplit
     row: 2
     col: 4
+    terrainType: road
+  - asset: pathCorner
+    row: 2
+    col: 5
+    rotate: 2
+    terrainType: road
+  - asset: treePines
+    row: 2
+    col: 6
+    terrainType: grass
+  - asset: treePinesSmall
+    row: 2
+    col: 7
+    terrainType: grass
+  - asset: rocksA
+    row: 2
+    col: 8
+    terrainType: mountain
+  - asset: rocksB
+    row: 2
+    col: 9
+    terrainType: mountain
+  - asset: treePine
+    row: 3
+    col: 0
+    terrainType: grass
+  - asset: church
+    row: 3
+    col: 1
+    terrainType: object
+  - asset: mill
+    row: 3
+    col: 2
+    terrainType: object
+    place: Highmarket
+    shop: palm-forest-trader
+  - asset: treePinesSmall
+    row: 3
+    col: 3
+    terrainType: grass
   - asset: pathSplit
     row: 3
     col: 4
-  - asset: pathEnd
+    terrainType: road
+  - asset: pathCrossing
     row: 3
     col: 5
-    rotate: 3
-  - asset: arrowEnd
+    terrainType: road
+  - asset: pathCorner
+    row: 3
+    col: 6
+    rotate: 2
+    terrainType: road
+  - asset: treePine
+    row: 3
+    col: 7
+    terrainType: grass
+  - row: 3
+    col: 8
+    terrainType: grass
+  - asset: rocksTall
+    row: 3
+    col: 9
+    terrainType: mountain
+  - row: 4
+    col: 0
+    terrainType: grass
+  - asset: wall
+    row: 4
+    col: 1
+    terrainType: grass
+  - asset: wall
+    row: 4
+    col: 2
+    terrainType: grass
+  - asset: treePine
     row: 4
     col: 3
-    rotate: 3
+    terrainType: grass
+  - asset: pathSplit
+    row: 4
+    col: 4
+    terrainType: road
   - asset: pathCrossing
     row: 4
-    col: 4
-  - asset: pathCorner
+    col: 5
+    terrainType: road
+  - asset: pathSplit
     row: 4
-    col: 5
+    col: 6
     rotate: 2
-  - asset: arrowStraight
+    terrainType: road
+  - row: 4
+    col: 7
+    terrainType: grass
+  - asset: bush
+    row: 4
+    col: 8
+    terrainType: grass
+  - row: 4
+    col: 9
+    terrainType: grass
+  - row: 5
+    col: 0
+    terrainType: grass
+  - asset: towerWatch
+    row: 5
+    col: 1
+    terrainType: grass
+  - asset: treePinesSmall
+    row: 5
+    col: 2
+    terrainType: grass
+  - row: 5
+    col: 3
+    terrainType: grass
+  - asset: pathSplit
     row: 5
     col: 4
-  - asset: arrowStraight
+    terrainType: road
+  - asset: pathSplit
     row: 5
     col: 5
+    rotate: 3
+    terrainType: road
+  - asset: pathSplit
+    row: 5
+    col: 6
+    rotate: 3
+    terrainType: road
+  - asset: pathStraight
+    row: 5
+    col: 7
+    rotate: 1
+    terrainType: road
+  - asset: pathStraight
+    row: 5
+    col: 8
+    rotate: 1
+    terrainType: road
+  - asset: pathStraight
+    row: 5
+    col: 9
+    rotate: 1
+    terrainType: road
+  - asset: bush
+    row: 6
+    col: 0
+    terrainType: grass
   - asset: castle
     row: 6
     col: 1
-    place: Castle of Dungeons
+    terrainType: object
+  - asset: castleTall
+    row: 6
+    col: 2
+    terrainType: object
+    place: "Castle of Dungeons"
     dungeons:
       - castle-of-dungeons
-  - asset: arrowEnd
+  - asset: gate
     row: 6
     col: 3
-    rotate: 3
-  - asset: arrowCornerSquare
+    terrainType: object
+  - asset: pathStraight
     row: 6
     col: 4
-    rotate: 3
-  - asset: arrowSplit
+    terrainType: road
+  - asset: treePinesSmall
     row: 6
     col: 5
-  - asset: arrowStraight
-    row: 6
+    terrainType: grass
+  - row: 6
     col: 6
-    rotate: 1
-  - asset: arrowStraight
+    terrainType: grass
+  - asset: bush
     row: 6
     col: 7
-    rotate: 1
-  - asset: arrowStraight
-    row: 6
+    terrainType: grass
+  - row: 6
     col: 8
-    rotate: 1
-  - asset: arrowStraight
+    terrainType: grass
+  - asset: treePine
     row: 6
     col: 9
-    rotate: 1
+    terrainType: grass
+  - asset: treePines
+    row: 7
+    col: 0
+    terrainType: grass
   - asset: graveyard
     row: 7
     col: 1
-  - asset: rocksMountain
-    row: 7
+    terrainType: grass
+  - row: 7
     col: 2
-  - asset: rocksMountain
+    terrainType: grass
+  - asset: bush
     row: 7
     col: 3
-  - asset: rocksMountain
-    row: 7
-    col: 4
+    terrainType: grass
   - asset: pathEnd
     row: 7
+    col: 4
+    terrainType: road
+  - asset: treePine
+    row: 7
     col: 5
-  - asset: elementCross
+    terrainType: grass
+  - row: 7
+    col: 6
+    terrainType: grass
+  - asset: treePines
+    row: 7
+    col: 7
+    terrainType: grass
+  - asset: watchtower
+    row: 7
+    col: 8
+    terrainType: grass
+  - row: 7
+    col: 9
+    terrainType: grass
+  - row: 8
+    col: 0
+    terrainType: grass
+  - asset: treePine
+    row: 8
+    col: 1
+    terrainType: grass
+  - asset: textureWater
     row: 8
     col: 2
-    place: Dragonia
-    boss: dragon
+    terrainType: sea
+  - asset: lake
+    row: 8
+    col: 3
+    terrainType: sea
+  - asset: treePinesSmall
+    row: 8
+    col: 4
+    terrainType: grass
+  - row: 8
+    col: 5
+    terrainType: grass
+  - asset: stable
+    row: 8
+    col: 6
+    terrainType: grass
+  - row: 8
+    col: 7
+    terrainType: grass
+  - asset: treePine
+    row: 8
+    col: 8
+    terrainType: grass
+  - row: 8
+    col: 9
+    terrainType: grass
+  - asset: treePinesSmall
+    row: 9
+    col: 0
+    terrainType: grass
+  - row: 9
+    col: 1
+    terrainType: grass
+  - asset: textureWater
+    row: 9
+    col: 2
+    terrainType: sea
+  - asset: lakeRound
+    row: 9
+    col: 3
+    terrainType: sea
+  - asset: treePine
+    row: 9
+    col: 4
+    terrainType: grass
+  - row: 9
+    col: 5
+    terrainType: grass
+  - asset: treePines
+    row: 9
+    col: 6
+    terrainType: grass
+  - asset: houseViking
+    row: 9
+    col: 7
+    terrainType: grass
+  - row: 9
+    col: 8
+    terrainType: grass
+  - asset: bush
+    row: 9
+    col: 9
+    terrainType: grass

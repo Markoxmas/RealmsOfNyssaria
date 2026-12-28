@@ -13,9 +13,8 @@ parts:
   - id: mines-of-the-deep
     row: 1
     col: 1
-    name: Mines of the Deep
+    name: Sunscar Wastes
   - id: empty-land
     row: 0
     col: 1
-    name: Empty Land
-  
+    name: Saltmere Reach
