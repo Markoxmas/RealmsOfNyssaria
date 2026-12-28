@@ -2,6 +2,11 @@ import { describe, expect, it } from 'vitest'
 import { parseSkillTreesConfig } from '@/lib/skills/parseSkillTreesConfig'
 
 const knownSkillIds = new Set(['crushing-blow', 'venom-cut', 'arcane-bolt', 'arcane-bolt-ignite'])
+const knownClassIds = new Set(['warrior', 'mage', 'ranger'])
+
+function parseTrees(yaml: string) {
+  return parseSkillTreesConfig(yaml, { knownSkillIds, knownClassIds })
+}
 
 const validYaml = `
 skillTrees:
@@ -29,7 +34,7 @@ skillTrees:
 
 describe('parseSkillTreesConfig', () => {
   it('parses a learn-skill tree with parent requirements', () => {
-    const config = parseSkillTreesConfig(validYaml, { knownSkillIds })
+    const config = parseTrees(validYaml)
 
     expect(config.skillTrees).toHaveLength(1)
     expect(config.skillTrees[0]?.nodes[1]?.requires).toEqual([
@@ -40,7 +45,7 @@ describe('parseSkillTreesConfig', () => {
   it('throws when a node references an unknown skill id', () => {
     const yaml = validYaml.replace('skillId: venom-cut', 'skillId: missing-skill')
 
-    expect(() => parseSkillTreesConfig(yaml, { knownSkillIds })).toThrow(
+    expect(() => parseTrees(yaml)).toThrow(
       'Skill trees config entry at index 0 is invalid.',
     )
   })
@@ -48,7 +53,7 @@ describe('parseSkillTreesConfig', () => {
   it('throws when a requirement points at a missing node', () => {
     const yaml = validYaml.replace('nodeId: warrior-crushing-blow', 'nodeId: missing-node')
 
-    expect(() => parseSkillTreesConfig(yaml, { knownSkillIds })).toThrow(
+    expect(() => parseTrees(yaml)).toThrow(
       'Skill trees config entry at index 0 is invalid.',
     )
   })
@@ -80,7 +85,7 @@ skillTrees:
             points: 1
 `
 
-    const config = parseSkillTreesConfig(yaml, { knownSkillIds })
+    const config = parseTrees(yaml)
     const upgrade = config.skillTrees[0]?.nodes[1]
 
     expect(upgrade).toMatchObject({
@@ -122,7 +127,7 @@ skillTrees:
             value: 0.2
 `
 
-    const config = parseSkillTreesConfig(yaml, { knownSkillIds })
+    const config = parseTrees(yaml)
     const statNode = config.skillTrees[0]?.nodes[1]
 
     expect(statNode).toMatchObject({
@@ -158,7 +163,7 @@ skillTrees:
             value: 0.1
 `
 
-    expect(() => parseSkillTreesConfig(yaml, { knownSkillIds })).toThrow(
+    expect(() => parseTrees(yaml)).toThrow(
       'Skill trees config entry at index 0 is invalid.',
     )
   })
@@ -185,7 +190,7 @@ skillTrees:
         skillId: venom-cut
 `
 
-    expect(() => parseSkillTreesConfig(yaml, { knownSkillIds })).toThrow(
+    expect(() => parseTrees(yaml)).toThrow(
       'Skill trees config entry at index 0 is invalid.',
     )
   })

@@ -43,7 +43,12 @@ describe('characterReducer', () => {
         equipmentEquipped({
           slotId: 'head',
           inventorySlotIndex: 0,
-          equipmentItem: testEquippedSlot('helmet').item,
+          equipmentItem: testEquipmentInstance('helmet', {
+            str: 0,
+            int: 25,
+            gems: [],
+            enchantment: undefined,
+          }),
           replacedItem: null,
         }),
       )
@@ -60,7 +65,7 @@ describe('characterReducer', () => {
         equipmentEquipped({
           slotId: 'ring1',
           inventorySlotIndex: 0,
-          equipmentItem: testEquippedSlot('ring').item,
+          equipmentItem: testEquipmentInstance('ring', { str: 0, int: 10 }),
           replacedItem: null,
         }),
       )
@@ -70,8 +75,8 @@ describe('characterReducer', () => {
         equipmentEquipped({
           slotId: 'ring1',
           inventorySlotIndex: 1,
-          equipmentItem: testEquippedSlot('veteran-ring').item,
-          replacedItem: testEquippedSlot('ring').item,
+          equipmentItem: testEquipmentInstance('veteran-ring', { str: 0, int: 30 }),
+          replacedItem: testEquipmentInstance('ring', { str: 0, int: 10 }),
         }),
       )
 
@@ -225,7 +230,12 @@ describe('characterReducer', () => {
 
   describe('equipmentGemInserted', () => {
     it('sockets a gem on worn gear and recalculates combat stats', () => {
-      const helmet = testEquipmentInstance('helmet', { gems: [], enchantment: undefined })
+      const helmet = testEquipmentInstance('helmet', {
+        str: 0,
+        int: 10,
+        gems: [],
+        enchantment: undefined,
+      })
       let state = characterState()
       state = characterReducer(
         state,
@@ -236,7 +246,7 @@ describe('characterReducer', () => {
           replacedItem: null,
         }),
       )
-      const atkBeforeGem = state.character.atk
+      const critDamageBeforeGem = state.character.critDamage
 
       const next = characterReducer(
         state,
@@ -244,12 +254,12 @@ describe('characterReducer', () => {
           location: { kind: 'equipped', slotId: 'head' },
           equipmentItemId: 'helmet',
           gemInventorySlotIndex: 1,
-          gemId: 'garnet-of-strength',
+          gemId: 'sapphire-of-focus',
         }),
       )
 
-      expect(next.character.equipment.head?.item.gems).toEqual(['garnet-of-strength'])
-      expect(next.character.atk).toBeGreaterThan(atkBeforeGem)
+      expect(next.character.equipment.head?.item.gems).toEqual(['sapphire-of-focus'])
+      expect(next.character.critDamage).toBeGreaterThan(critDamageBeforeGem)
     })
 
     it('ignores gem inserts that target inventory instead of worn gear', () => {

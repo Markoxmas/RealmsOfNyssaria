@@ -1,6 +1,5 @@
 import { parse } from 'yaml'
 import { assertUniqueItemIds } from '@/lib/items/assertUniqueItemIds'
-import { isCharacterClassId } from '@/lib/character/isCharacterClassId'
 import { parseItemBaseFields } from '@/lib/items/parseItemBaseFields'
 import { isEquipmentItemSubtype } from '@/lib/items/isEquipmentItemSubtype'
 import { isItemRarity } from '@/lib/items/isItemRarity'
@@ -8,10 +7,22 @@ import { isItemTier } from '@/lib/items/isItemTier'
 import { isCharacterBonusStatId } from '@/lib/character/isCharacterBonusStatId'
 import { isOptionalAttributeStat } from '@/lib/items/isOptionalAttributeStat'
 import { parseCharacterStatBonusList } from '@/lib/items/parseCharacterStatBonusList'
+import type { CharacterClassId } from '@/types/character/characterClassId'
 import type { EquipmentItem } from '@/types/items/item'
 
 type RawEquipmentItemsConfig = {
   items?: unknown
+}
+
+export type ParseEquipmentItemsConfigOptions = {
+  knownClassIds: ReadonlySet<string>
+}
+
+function isKnownClassId(
+  value: unknown,
+  knownClassIds: ReadonlySet<string>,
+): value is CharacterClassId {
+  return typeof value === 'string' && knownClassIds.has(value)
 }
 
 function isPositiveInteger(value: unknown): value is number {
@@ -46,7 +57,10 @@ function parseGemIdList(value: unknown): string[] | null {
   return ids
 }
 
-function parseEquipmentItem(value: unknown): EquipmentItem | null {
+function parseEquipmentItem(
+  value: unknown,
+  knownClassIds: ReadonlySet<string>,
+): EquipmentItem | null {
   const base = parseItemBaseFields(value)
   if (!base) {
     return null
@@ -70,7 +84,8 @@ function parseEquipmentItem(value: unknown): EquipmentItem | null {
     return null
   }
 
-  if (item.classId !== undefined && !isCharacterClassId(item.classId)) {
+  const itemClassId = item.classId
+  if (itemClassId !== undefined && !isKnownClassId(itemClassId, knownClassIds)) {
     return null
   }
 
@@ -134,8 +149,8 @@ function parseEquipmentItem(value: unknown): EquipmentItem | null {
     bonuses: bonusStats,
   }
 
-  if (item.classId !== undefined) {
-    equipmentItem.classId = item.classId
+  if (itemClassId !== undefined) {
+    equipmentItem.classId = itemClassId
   }
   if (item.requiredLevel !== undefined) {
     equipmentItem.requiredLevel = item.requiredLevel
@@ -159,7 +174,10 @@ function parseEquipmentItem(value: unknown): EquipmentItem | null {
   return equipmentItem
 }
 
-export function parseEquipmentItemsConfig(yamlText: string): EquipmentItem[] {
+export function parseEquipmentItemsConfig(
+  yamlText: string,
+  options: ParseEquipmentItemsConfigOptions,
+): EquipmentItem[] {
   const raw = parse(yamlText) as RawEquipmentItemsConfig
 
   if (!Array.isArray(raw.items)) {
@@ -167,7 +185,7 @@ export function parseEquipmentItemsConfig(yamlText: string): EquipmentItem[] {
   }
 
   const items = raw.items.map((entry, index) => {
-    const parsed = parseEquipmentItem(entry)
+    const parsed = parseEquipmentItem(entry, options.knownClassIds)
     if (!parsed) {
       throw new Error(`Equipment items config entry at index ${index} is invalid.`)
     }

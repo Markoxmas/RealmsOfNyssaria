@@ -1,3 +1,4 @@
+import { defaultCharacterClassIds } from '@/config/default/loaders/classes'
 import enchantmentItemsYaml from '../yaml/items/enchantments.yaml?raw'
 import equipmentYaml from '../yaml/items/equipment.yaml?raw'
 import gemItemsYaml from '../yaml/items/gems.yaml?raw'
@@ -14,7 +15,7 @@ import type { Item } from '@/types/items/item'
 export const defaultItemsConfig = mergeItemsConfig([
   parseProfessionItemsConfig(professionItemsYaml),
   parseQuestItemsConfig(questItemsYaml),
-  parseEquipmentItemsConfig(equipmentYaml),
+  parseEquipmentItemsConfig(equipmentYaml, { knownClassIds: defaultCharacterClassIds }),
   parseGemItemsConfig(gemItemsYaml),
   parseEnchantmentItemsConfig(enchantmentItemsYaml),
 ])

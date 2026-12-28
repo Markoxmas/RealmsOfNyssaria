@@ -14,13 +14,13 @@ export type Character = {
   /** Geometric growth constant for exp required per level (e.g. 1.1 = +10%). */
   expConst: number
 
-  /** Strength: warrior primary; increases physical attack. */
+  /** Strength. */
   str: number
   /** Stamina: increases HP and defense. */
   sta: number
-  /** Intellect: mage primary; increases magical attack. */
+  /** Intellect. */
   int: number
-  /** Dexterity: ranger primary; increases ranged attack. */
+  /** Dexterity. */
   dex: number
 
   /** HP at level 1 (before STA bonus). */

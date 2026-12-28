@@ -1,3 +1,4 @@
+import classesYaml from '@/config/default/yaml/classes.yaml?raw'
 import craftingYaml from './yaml/crafting.yaml?raw'
 import monstersYaml from './yaml/monsters.yaml?raw'
 import professionsYaml from './yaml/professions.yaml?raw'
@@ -7,6 +8,7 @@ import gemItemsYaml from '@/config/default/yaml/items/gems.yaml?raw'
 import equipmentYaml from '@/config/default/yaml/items/equipment.yaml?raw'
 import professionItemsYaml from './yaml/items/profession-items.yaml?raw'
 import questItemsYaml from './yaml/items/quest-items.yaml?raw'
+import { parseClassesConfig } from '@/lib/character/parseClassesConfig'
 import { mergeItemsConfig } from '@/lib/items/mergeItemsConfig'
 import { parseEnchantmentItemsConfig } from '@/lib/items/parseEnchantmentItemsConfig'
 import { parseEquipmentItemsConfig } from '@/lib/items/parseEquipmentItemsConfig'
@@ -25,10 +27,13 @@ import type { Quest } from '@/types/quests/quest'
 
 /** Builds test item, craft, and profession loaders from `test/config/yaml/`. */
 export function buildTestConfigLoaders() {
+  const defaultClassesConfig = parseClassesConfig(classesYaml)
+  const knownClassIds = new Set(defaultClassesConfig.classes.map((gameClass) => gameClass.id))
+
   const defaultItemsConfig = mergeItemsConfig([
     parseProfessionItemsConfig(professionItemsYaml),
     parseQuestItemsConfig(questItemsYaml),
-    parseEquipmentItemsConfig(equipmentYaml),
+    parseEquipmentItemsConfig(equipmentYaml, { knownClassIds }),
     parseGemItemsConfig(gemItemsYaml),
     parseEnchantmentItemsConfig(enchantmentItemsYaml),
   ])

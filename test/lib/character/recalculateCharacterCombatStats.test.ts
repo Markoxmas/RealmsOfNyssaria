@@ -3,7 +3,7 @@ import { createEmptyCharacterBonusStatTotals } from '@/lib/character/createEmpty
 import { createEmptyEquipment } from '@/lib/character/createEmptyEquipment'
 import { createInitialCharacter } from '@/lib/character/createInitialCharacter'
 import { recalculateCharacterCombatStats } from '@/lib/character/recalculateCharacterCombatStats'
-import { testEquippedSlot } from '../../helpers/inventoryTestFixtures'
+import { testEquippedSlot, testEquipmentInstance } from '../../helpers/inventoryTestFixtures'
 
 describe('recalculateCharacterCombatStats', () => {
   it('recomputes atk def and totalHp from attributes', () => {
@@ -21,7 +21,13 @@ describe('recalculateCharacterCombatStats', () => {
   it('applies socketed gem bonuses to combat stats when gear is equipped', () => {
     const character = createInitialCharacter()
     const equipment = createEmptyEquipment()
-    equipment.chest = testEquippedSlot('chest')
+    equipment.chest = {
+      item: testEquipmentInstance('chest', {
+        str: 0,
+        int: 20,
+        gems: ['sapphire-of-focus', 'onyx-of-leech', 'garnet-of-strength'],
+      }),
+    }
 
     const equipped = recalculateCharacterCombatStats({
       ...character,

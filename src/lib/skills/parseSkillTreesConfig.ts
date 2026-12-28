@@ -1,12 +1,20 @@
 import { parse } from 'yaml'
-import { isCharacterClassId } from '@/lib/character/isCharacterClassId'
 import { parseSkillTreeNode } from '@/lib/skills/parseSkillTreeNode'
+import type { CharacterClassId } from '@/types/character/characterClassId'
 import type { SkillTree } from '@/types/skills/skillTree'
 import type { SkillTreeNode } from '@/types/skills/skillTreeNode'
 import type { SkillTreesConfig } from '@/types/skills/skillTreesConfig'
 
 type ParseSkillTreesConfigOptions = {
   knownSkillIds: ReadonlySet<string>
+  knownClassIds: ReadonlySet<string>
+}
+
+function isKnownClassId(
+  value: unknown,
+  knownClassIds: ReadonlySet<string>,
+): value is CharacterClassId {
+  return typeof value === 'string' && knownClassIds.has(value)
 }
 
 function treeHasCycle(tree: SkillTree): boolean {
@@ -39,16 +47,21 @@ function treeHasCycle(tree: SkillTree): boolean {
   return tree.nodes.some((node) => visit(node.id))
 }
 
-function parseSkillTree(value: unknown, knownSkillIds: ReadonlySet<string>): SkillTree | null {
+function parseSkillTree(
+  value: unknown,
+  knownSkillIds: ReadonlySet<string>,
+  knownClassIds: ReadonlySet<string>,
+): SkillTree | null {
   if (typeof value !== 'object' || value === null) {
     return null
   }
 
   const record = value as Record<string, unknown>
+  const classId = record.classId
   if (
     typeof record.id !== 'string' ||
     record.id.length === 0 ||
-    !isCharacterClassId(record.classId) ||
+    !isKnownClassId(classId, knownClassIds) ||
     typeof record.name !== 'string' ||
     record.name.length === 0 ||
     typeof record.description !== 'string' ||
@@ -88,7 +101,7 @@ function parseSkillTree(value: unknown, knownSkillIds: ReadonlySet<string>): Ski
 
   const tree: SkillTree = {
     id: record.id,
-    classId: record.classId,
+    classId,
     name: record.name,
     description: record.description,
     nodes,
@@ -113,7 +126,7 @@ export function parseSkillTreesConfig(
 
   const skillTrees: SkillTree[] = []
   for (let index = 0; index < raw.skillTrees.length; index += 1) {
-    const tree = parseSkillTree(raw.skillTrees[index], options.knownSkillIds)
+    const tree = parseSkillTree(raw.skillTrees[index], options.knownSkillIds, options.knownClassIds)
     if (!tree) {
       throw new Error(`Skill trees config entry at index ${index} is invalid.`)
     }

@@ -3,12 +3,11 @@ import { characterToBattleCharacter } from '@/lib/battle/characterToBattleCharac
 import { createInitialCharacter } from '@/lib/character/createInitialCharacter'
 
 describe('characterToBattleCharacter', () => {
-  it('snapshots combat stats from the initial warrior character', () => {
+  it('snapshots combat stats from the initial mage character', () => {
     const character = createInitialCharacter()
     const battle = characterToBattleCharacter(character)
 
-    expect(battle.classId).toBe('warrior')
-    expect(battle.damageType).toBe('physical')
+    expect(battle.classId).toBe('mage')
     expect(battle.level).toBe(character.level)
     expect(battle.maxHp).toBe(character.totalHp)
     expect(battle.hp).toBe(character.hp)

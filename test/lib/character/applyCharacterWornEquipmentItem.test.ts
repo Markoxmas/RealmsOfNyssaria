@@ -6,7 +6,12 @@ import { testEquipmentInstance } from '../../helpers/inventoryTestFixtures'
 describe('applyCharacterWornEquipmentItem', () => {
   it('replaces the worn item and recalculates stats', () => {
     const character = createInitialCharacter()
-    const helmet = testEquipmentInstance('helmet', { gems: [], enchantment: undefined })
+    const helmet = testEquipmentInstance('helmet', {
+      str: 0,
+      int: 25,
+      gems: [],
+      enchantment: undefined,
+    })
 
     const next = applyCharacterWornEquipmentItem(character, 'head', helmet)
 

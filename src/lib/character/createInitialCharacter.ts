@@ -1,4 +1,5 @@
 import { starterWingsEquipped } from '@/app/starterWingsEquipped'
+import { defaultCharacterClassId } from '@/config/default/loaders/classes'
 import { defaultItemsById } from '@/config/default/loaders/items'
 import { defaultCharacterMapLocation } from '@/lib/character/defaultCharacterMapLocation'
 import { applyCharacterWornEquipmentItem } from '@/lib/character/applyCharacterWornEquipmentItem'
@@ -10,13 +11,13 @@ import { instantiateItemFromTemplate } from '@/lib/items/instantiateItemFromTemp
 import type { Character } from '@/types/character/character'
 import type { EquipmentItem } from '@/types/items/item'
 
-/** Hardcoded starter character used until character config exists. */
+/** Starter character; default class comes from `classes.yaml`. */
 export function createInitialCharacter(): Character {
   const attributes = createStartingAttributes()
 
   const character = recalculateCharacterCombatStats({
     name: 'Nyssario',
-    classId: 'warrior',
+    classId: defaultCharacterClassId,
     level: 1,
     exp: 0,
     baseExp: 100,

@@ -38,5 +38,5 @@ Route: `/character` (default home).
 
 ## Stats table
 
-- User sees a **stats table** (class, damage type, STR/STA/INT/DEX with equipment bonuses where applicable, ATK, DEF, max HP, attack speed, crit, block, absorb, shield, bloodsuck, **travel speed** (default 10), etc.).
+- User sees a **stats table** (class name from config, STR/STA/INT/DEX with equipment bonuses where applicable, ATK, DEF, max HP, attack speed, crit, block, absorb, shield, bloodsuck, **travel speed** (default 10), etc.).
 - Values update when gear or underlying combat stats change; **socketed gems**, the piece’s **enchantment** (if set in config), **direct stats** on equipment (e.g. wings travel speed), and **skill-tree stat bonuses** add their bonuses.

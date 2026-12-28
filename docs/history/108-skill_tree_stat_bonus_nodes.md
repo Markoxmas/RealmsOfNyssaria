@@ -1,6 +1,6 @@
 # 108 — Skill tree stat bonus nodes
 
-**Commit:** · Mon Dec 28, 2026 · *Add skill-tree stat bonuses and recalculate combat when talents are spent.*
+**Commit:** `7f8c5fb` · Mon Dec 28, 2026 · *Add skill-tree stat bonuses and recalculate combat when talents are spent.*
 
 ## What was done
 

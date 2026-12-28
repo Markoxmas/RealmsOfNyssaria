@@ -30,7 +30,6 @@ export function createTestBattleCharacter(overrides?: Partial<BattleCharacter>):
     atk: 500,
     def: 50,
     atkIntervalMs: 100,
-    damageType: 'physical',
     lowAtk: 1,
     highAtk: 1,
     critRate: 0,

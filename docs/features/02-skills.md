@@ -10,7 +10,7 @@ Route: `/skills`.
 
 ## Skill tree
 
-- The **Skill tree** tab shows the class tree from **`skillTrees.yaml`**. The starter warrior tree includes every skill currently in **`skills.yaml`**.
+- The **Skill tree** tab shows the tree for your class from **`skillTrees.yaml`**. The default **mage** character uses the tree whose `classId` matches **`classes.yaml`** `defaultClassId` (that tree currently includes every skill in **`skills.yaml`**).
 - Nodes are skill icons linked by arrows. Unlearned nodes stay dark. A learned node lights up and shows its current rank in the bottom-right corner.
 - Hovering a node that still needs a parent shows **Requires** plus that parent skill name in red.
 - An **upgrade** node uses the same icon as the skill it upgrades. Its tooltip describes the upgrade. Learning it replaces the base skill with the upgraded skill in the known catalog and in any loadout slot that held the base skill.

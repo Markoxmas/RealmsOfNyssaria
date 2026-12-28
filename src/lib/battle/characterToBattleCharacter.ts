@@ -1,6 +1,5 @@
 import { defaultItemsById } from '@/config/default/loaders/items'
 import { calculateAttackIntervalMs } from '@/lib/character/calculateAttackIntervalMs'
-import { getClassDamageType } from '@/lib/character/getClassDamageType'
 import { getEquipmentAttributeBonuses } from '@/lib/character/getEquipmentAttributeBonuses'
 import { createEmptySkillLoadout } from '@/lib/skills/createEmptySkillLoadout'
 import type { BattleCharacter } from '@/types/battle/battleCharacter'
@@ -16,7 +15,6 @@ export function characterToBattleCharacter(
 
   return {
     classId: character.classId,
-    damageType: getClassDamageType(character.classId),
     level: character.level,
     exp: character.exp,
     baseExp: character.baseExp,

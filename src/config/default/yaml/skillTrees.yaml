@@ -5,7 +5,7 @@
 # stat-bonus adds statBonuses once per rank, up to maxRanks.
 skillTrees:
   - id: warrior
-    classId: warrior
+    classId: mage
     name: Warrior
     description: Spend skill points to unlock combat skills. Child skills need their parent unlocked first.
     nodes:

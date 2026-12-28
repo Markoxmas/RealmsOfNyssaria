@@ -6,19 +6,21 @@ import { createCharacterTestStore, runAppThunk } from '../../helpers/createChara
 describe('equipItemFromInventory', () => {
   it('dispatches equipmentEquipped when the item is valid for the slot', () => {
     const store = createCharacterTestStore()
-    store.dispatch(inventoryItemsAdded({ itemId: 'helmet', amount: 1 }))
+    store.dispatch(inventoryItemsAdded({ itemId: 'angel-wings', amount: 1 }))
 
     runAppThunk(
       store,
       equipItemFromInventory({
-        slotId: 'head',
+        slotId: 'wings',
         inventorySlotIndex: 0,
-        itemId: 'helmet',
+        itemId: 'angel-wings',
       }),
     )
 
-    expect(store.getState().character.character.equipment.head?.item.id).toBe('helmet')
-    expect(store.getState().inventory.slots[0]).toBeNull()
+    expect(store.getState().character.character.equipment.wings?.item.id).toBe('angel-wings')
+    expect(
+      store.getState().inventory.slots.some((slot) => slot?.item.id === 'rapid-angel-wings'),
+    ).toBe(true)
   })
 
   it('does nothing when the inventory slot index is empty', () => {

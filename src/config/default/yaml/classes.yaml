@@ -1,0 +1,18 @@
+# Character classes referenced by equipment classId, skill trees, and saves.
+defaultClassId: mage
+
+classes:
+  - id: warrior
+    name: Warrior
+    description: Front-line fighter; strength drives attack scaling.
+    primaryAttribute: str
+
+  - id: mage
+    name: Mage
+    description: Arcane caster; intellect drives attack scaling.
+    primaryAttribute: int
+
+  - id: ranger
+    name: Ranger
+    description: Agile hunter; dexterity drives attack scaling.
+    primaryAttribute: dex

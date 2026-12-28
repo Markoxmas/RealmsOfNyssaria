@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import { parseEquipmentItemsConfig } from '@/lib/items/parseEquipmentItemsConfig'
 
+const knownClassIds = new Set(['warrior', 'mage', 'ranger'])
+
+function parseEquipment(yaml: string) {
+  return parseEquipmentItemsConfig(yaml, { knownClassIds })
+}
+
 const validYaml = `
 items:
   - id: test-helm
@@ -14,7 +20,7 @@ items:
 
 describe('parseEquipmentItemsConfig', () => {
   it('parses valid equipment items', () => {
-    const items = parseEquipmentItemsConfig(validYaml)
+    const items = parseEquipment(validYaml)
 
     expect(items).toHaveLength(1)
     expect(items[0]?.type).toBe('equipment')
@@ -37,7 +43,7 @@ items:
     stats:
       - travelSpeed: 10
 `
-    const items = parseEquipmentItemsConfig(yaml)
+    const items = parseEquipment(yaml)
 
     expect(items[0]?.bonuses).toEqual([{ stat: 'travelSpeed', value: 10 }])
   })
@@ -57,7 +63,7 @@ items:
       - sapphire-of-focus
 `
 
-    const items = parseEquipmentItemsConfig(yaml)
+    const items = parseEquipment(yaml)
 
     expect(items[0]?.gemSlots).toBe(3)
     expect(items[0]?.gems).toEqual(['garnet-of-strength', 'sapphire-of-focus'])
@@ -76,7 +82,7 @@ items:
     enchantment: savage-edge
 `
 
-    const items = parseEquipmentItemsConfig(yaml)
+    const items = parseEquipment(yaml)
 
     expect(items[0]?.enchantment).toBe('savage-edge')
   })
@@ -96,7 +102,22 @@ items:
       - gem-b
 `
 
-    expect(() => parseEquipmentItemsConfig(yaml)).toThrow('entry at index 0 is invalid')
+    expect(() => parseEquipment(yaml)).toThrow('entry at index 0 is invalid')
+  })
+
+  it('throws when classId is not in the class catalog', () => {
+    const yaml = `
+items:
+  - id: paladin-helm
+    name: Paladin Helm
+    subtype: head
+    rarity: common
+    tier: 0
+    icon: helmet
+    classId: paladin
+`
+
+    expect(() => parseEquipment(yaml)).toThrow('entry at index 0 is invalid')
   })
 
   it('throws when an entry is invalid', () => {
@@ -110,7 +131,7 @@ items:
     icon: x
 `
 
-    expect(() => parseEquipmentItemsConfig(yaml)).toThrow('entry at index 0 is invalid')
+    expect(() => parseEquipment(yaml)).toThrow('entry at index 0 is invalid')
   })
 
   it('throws when equipment item ids duplicate', () => {
@@ -130,6 +151,6 @@ items:
     icon: b
 `
 
-    expect(() => parseEquipmentItemsConfig(yaml)).toThrow('Equipment item ids must be unique.')
+    expect(() => parseEquipment(yaml)).toThrow('Equipment item ids must be unique.')
   })
 })
