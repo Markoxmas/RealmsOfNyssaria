@@ -33,7 +33,7 @@ The game is driven by a shared **engine** that accepts a **world config**. Rules
 - **Classes** for v1: **warrior**, **mage**, **ranger**, defined in [`classes.yaml`](../src/config/default/yaml/classes.yaml). Each class has two **subclasses**; the player picks one on the Skills page and that choice selects the skill tree. Equipment restrictions stay on **class**, not subclass.
 - **Combat skills** (class-appropriate): defined in config with **cooldowns**; **instant**, **cast**, and **channeled** skills; **buffs** and **debuffs** on character and monsters. Unattended fights use loadout **slot priority** so queued battles match playback. Casting spells, physical attacks, DoTs, channeling spells, and buffs are in combat now.
 - **Gear** can be equipped; gemming and upgrading are part of the gear progression direction for v1.
-- **Inventory** holds items, materials, quest items, and unequipped gear. **Category tabs** (equipment, materials, upgrade, quest, consumables) are planned in [plans/010-inventory-categories-and-tabs.md](plans/010-inventory-categories-and-tabs.md); today `/inventory` lists all slot types together with page navigation only.
+- **Inventory** holds items, materials, quest items, and unequipped gear. **`/inventory`** has **category tabs** (equipment, profession, consumable, upgrade, quest) to filter the bag view — see [features/05-inventory.md](features/05-inventory.md).
 
 ## Battle
 
