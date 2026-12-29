@@ -37,7 +37,7 @@ Routes: `/quests`, `/quests/:questId`.
 ## Create task (ongoing quests)
 
 - For each assignment while the quest is ongoing, user can **Create task** when the game rules allow it (enough HP, materials, profession level, etc.); button is disabled when not.
-- Creating a task **queues work on the Tasks screen** and navigates there. Assignment types supported today:
+- Creating a task **queues work on the Tasks screen** and navigates there. When the assignment’s map place is not where the character is (or will be after the current queue), a **travel task** is inserted first—same as starting the activity from the map. Assignment types supported today:
   - **Kill** — battle task for the target monster (remaining count).
   - **Gather** — gather task for a profession item (remaining count).
   - **Craft** — craft task for a recipe (up to remaining count and material limits).

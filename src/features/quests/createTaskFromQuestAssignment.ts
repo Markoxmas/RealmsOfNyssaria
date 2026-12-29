@@ -18,6 +18,9 @@ import { isGatherProfessionItem } from '@/lib/items/isGatherProfessionItem'
 import { findMonsterDroppingItem } from '@/lib/monsters/findMonsterDroppingItem'
 import { findProfessionForCraft } from '@/lib/quests/findProfessionForCraft'
 import { getQuestAssignmentProgress } from '@/lib/quests/getQuestAssignmentProgress'
+import { findMapPlaceActivityForGatherItem } from '@/lib/map/findMapPlaceActivityForGatherItem'
+import { findMapPlaceActivityForMonster } from '@/lib/map/findMapPlaceActivityForMonster'
+import { createQuestAssignmentTravelContext } from '@/lib/quests/createQuestAssignmentTravelContext'
 import { createBattleQueueConsumableFields } from '@/lib/tasks/createBattleQueueConsumableFields'
 
 type CreateTaskFromQuestAssignmentArgs = {
@@ -63,6 +66,10 @@ export function createTaskFromQuestAssignment(
         dispatch(
           battleQueued({
             queuedAt,
+            travel: createQuestAssignmentTravelContext(
+              state,
+              findMapPlaceActivityForMonster(monster.id),
+            ),
             characterName: character.name,
             characterTotalHp: character.totalHp,
             characterTotalResource: character.totalResource,
@@ -103,6 +110,10 @@ export function createTaskFromQuestAssignment(
           gatherQueued({
             professionName: profession.name,
             queuedAt,
+            travel: createQuestAssignmentTravelContext(
+              state,
+              findMapPlaceActivityForGatherItem(item.id),
+            ),
             items: [
               {
                 itemId: item.id,
@@ -160,6 +171,10 @@ export function createTaskFromQuestAssignment(
         dispatch(
           battleQueued({
             queuedAt,
+            travel: createQuestAssignmentTravelContext(
+              state,
+              findMapPlaceActivityForMonster(monster.id),
+            ),
             characterName: character.name,
             characterTotalHp: character.totalHp,
             characterTotalResource: character.totalResource,

@@ -30,7 +30,8 @@ describe('createTaskFromQuestAssignment', () => {
     )
 
     expect(queued).toBe(true)
-    expect(store.getState().tasks.items[0]?.kind).toBe('battle')
+    expect(store.getState().tasks.items[0]?.kind).toBe('travel')
+    expect(store.getState().tasks.items[1]?.kind).toBe('battle')
   })
 
   it('queues a gather task for a gather assignment', () => {
@@ -71,7 +72,8 @@ describe('createTaskFromQuestAssignment', () => {
     )
 
     expect(queued).toBe(true)
-    const task = store.getState().tasks.items[0]
+    expect(store.getState().tasks.items[0]?.kind).toBe('travel')
+    const task = store.getState().tasks.items[1]
     expect(task?.kind).toBe('battle')
     if (task?.kind === 'battle') {
       expect(task.collectGoal?.itemId).toBe('monkey-token')

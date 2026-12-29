@@ -50,7 +50,7 @@ Combat is resolved by the engine into a calculated sequence of events, then opti
 - Skills are **data-driven** (YAML), shared by classes and eventually monsters.
 - Effects include damage, healing, shields, and applying timed **buffs/debuffs** (stat changes, DoT, control—exact set TBD).
 - **Cooldowns** and cast/channel **time** affect when the next action can occur and how long fights take.
-- **Today:** fights resolve **casting spells**, **physical attacks**, **DoTs**, **channeling spells**, and **buffs** from the five-slot loadout (and monster skill lists). **Loadout** persists when saves are enabled; **casting spells** and **physical attacks** support **on-use proc** triggers (`onUseTriggers` in YAML). Per-class **combat resources** (MP, rage, energy) and **skill resource costs** ship in [`classes.yaml`](../src/config/default/yaml/classes.yaml) — see [features/01-character.md](features/01-character.md) and [history/113-class_combat_resources.md](history/113-class_combat_resources.md). **Food / potion battle slots** and auto-use at HP and resource thresholds ship in [history/114-combat_consumables.md](history/114-combat_consumables.md) and [features/11-settings.md](features/11-settings.md). **Death / resurrection** remains in [plans/009-combat-death-and-resurrection.md](plans/009-combat-death-and-resurrection.md). **Skill trees** (learn / upgrade / stat-bonus nodes, skill points, Skills page) are in [`skillTrees.yaml`](../src/config/default/yaml/skillTrees.yaml), one tree per **subclass**. **Config-owned classes and subclasses** live in [`classes.yaml`](../src/config/default/yaml/classes.yaml). Switching subclass after the first choice is still out of scope.
+- **Today:** fights resolve **casting spells**, **physical attacks**, **DoTs**, **channeling spells**, and **buffs** from the five-slot loadout (and monster skill lists). **Loadout** persists when saves are enabled; **casting spells** and **physical attacks** support **on-use proc** triggers (`onUseTriggers` in YAML). Per-class **combat resources** (MP, rage, energy) and **skill resource costs** ship in [`classes.yaml`](../src/config/default/yaml/classes.yaml) — see [features/01-character.md](features/01-character.md) and [history/113-class_combat_resources.md](history/113-class_combat_resources.md). **Food / potion battle slots** and auto-use at HP and resource thresholds ship in [history/114-combat_consumables.md](history/114-combat_consumables.md) and [features/11-settings.md](features/11-settings.md). **Death / resurrection** remains in [plans/009-combat-death-and-resurrection.md](plans/009-combat-death-and-resurrection.md). **Transferable DoTs/debuffs** across chained kills are in [plans/006-transferable-dots-and-debuffs.md](plans/006-transferable-dots-and-debuffs.md). **Skill trees** (learn / upgrade / stat-bonus nodes, skill points, Skills page) are in [`skillTrees.yaml`](../src/config/default/yaml/skillTrees.yaml), one tree per **subclass**. **Config-owned classes and subclasses** live in [`classes.yaml`](../src/config/default/yaml/classes.yaml). Switching subclass after the first choice is still out of scope.
 
 ### Resolution and playback
 
@@ -79,7 +79,7 @@ Players collect materials, queue crafts/gathers, and improve profession skill th
 - **Shops** — map places can host a merchant. Stock is a configured slot grid, rolled from per-slot item probabilities, gold costs, and amounts, and rerolled daily, weekly (on a configured weekday), or monthly (1st). Stackable offers can sell more than one unit; unstackable gear sells as 1. Palm Forest and Highmarket have the daily example shop. The player selects a slot and buys it once per refresh if they have enough gold and inventory space. Player behavior: [features/04-map.md](features/04-map.md).
 - **Rarity**: generated as white / green / blue / purple.
 - **Tier**: e.g. tier 1, tier 2, tier 3 (and beyond as content grows).
-- Equipped gear can be **gemmed** and **upgraded** as part of progression.
+- Equipped gear can be **gemmed** and **enchanted** on the Upgrade screen today; broader **gear progression** (+item level, reforge, extra sockets, sets, legendaries, etc.) is explored in [plans/007-gear-progression-expansion.md](plans/007-gear-progression-expansion.md).
 
 ## Quests
 
@@ -97,6 +97,22 @@ A book of knowledge that exposes game information from config:
 - Other discoverable config-backed facts
 
 Entries fill in as you **unlock** content. Includes **search** so you can find entries quickly.
+
+## Engine config (planned)
+
+- **Global game config** — a single `game.yaml` (or equivalent) for cross-cutting balance: character `maxLevel` and EXP curve (`baseExp` / `expConst`), starter combat baselines, attribute growth, inventory slot count, starter gold, and related knobs currently hardcoded in `src/lib/`; see [plans/002-global-game-config.md](plans/002-global-game-config.md).
+
+## Stats model (planned)
+
+- **Secondary ratings** — gear grants stats like **Haste** and **Critical Strike** instead of raw `atkSpeed` / `critRate` fractions; `stats.yaml` (or equivalent) defines **mapping curves** from rating totals to combat primaries (attack speed, crit chance, future cast/cooldown haste); see [plans/005-secondary-stats-and-rating-curves.md](plans/005-secondary-stats-and-rating-curves.md).
+
+## Presentation (planned)
+
+- **Portraits and skins** — character and monster images in battle, player portrait on the Character screen, merchant and place illustrations on shop/location UI, and **unlockable character skins** (tier gear, boss kills, gold purchase, and similar); see [plans/004-character-monster-portraits-and-skins.md](plans/004-character-monster-portraits-and-skins.md).
+
+## Meta progression (planned)
+
+- **Achievements** — YAML-defined milestones (monster/dungeon/boss kills, quest count, gold held, full tier gear, and similar) with lifetime counters and a dedicated **Achievements** nav page; see [plans/001-achievement-system.md](plans/001-achievement-system.md).
 
 ## Related docs
 
