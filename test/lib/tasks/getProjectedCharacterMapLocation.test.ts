@@ -17,6 +17,7 @@ describe('getProjectedCharacterMapLocation', () => {
         toRow: 4,
         toCol: 3,
         distanceSquares: 2,
+        travelSpeed: 10,
         startedAt: 0,
         endsAt: 1000,
         grantedArrival: false,

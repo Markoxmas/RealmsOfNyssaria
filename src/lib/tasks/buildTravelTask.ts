@@ -1,6 +1,8 @@
-import { getMapTravelDistanceSquares } from '@/lib/map/getMapTravelDistanceSquares'
-import { getTravelDurationMs } from '@/lib/map/getTravelDurationMs'
+import { defaultGameConfig } from '@/config/default/loaders/game'
+import { defaultMapConfig, defaultMapPartTilesById } from '@/config/default/loaders/map'
 import { areCharacterMapLocationsEqual } from '@/lib/map/areCharacterMapLocationsEqual'
+import { getManhattanTravelDurationMs } from '@/lib/map/getManhattanTravelDurationMs'
+import { getMapTravelDistanceSquares } from '@/lib/map/getMapTravelDistanceSquares'
 import type { CharacterMapLocation } from '@/types/character/characterMapLocation'
 import type { TravelTask } from '@/types/tasks/travelTask'
 
@@ -28,7 +30,20 @@ export function buildTravelTask(args: {
     return undefined
   }
 
-  const durationMs = getTravelDurationMs(distanceSquares, args.travelSpeed)
+  const durationMs = getManhattanTravelDurationMs({
+    from: args.from,
+    to: args.to,
+    travelSpeed: args.travelSpeed,
+    mapParts: defaultMapConfig.parts,
+    partsById: args.partsById,
+    tileGridSize: args.tileGridSize,
+    tilesByPartId: defaultMapPartTilesById,
+    travelConfig: defaultGameConfig.travel,
+  })
+  if (durationMs <= 0) {
+    return undefined
+  }
+
   const startedAt = args.queueStartsAt
   const endsAt = startedAt + durationMs
 
@@ -43,6 +58,7 @@ export function buildTravelTask(args: {
     toRow: args.to.row,
     toCol: args.to.col,
     distanceSquares,
+    travelSpeed: args.travelSpeed,
     startedAt,
     endsAt,
     grantedArrival: false,

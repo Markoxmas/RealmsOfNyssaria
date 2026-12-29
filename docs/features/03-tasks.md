@@ -23,7 +23,7 @@ Routes: `/tasks`, `/tasks/:taskId/battle` (live battle view for combat tasks).
 ## Travel tasks
 
 - When the user queues an activity **at a different map tile** than where the character will be (including after earlier queued work), a **travel task** is inserted **immediately before** that activity.
-- Travel time uses **Manhattan tile distance** on the world map (sum of horizontal and vertical steps; terrain-neutral for now) and the character’s **travel speed** in **squares per hour** (default 10 → 6 minutes per tile).
+- Travel time follows the **Manhattan path** (horizontal steps, then vertical) on the world map. Each entered tile uses **minutes per terrain** from `game.yaml` at the default travel speed (e.g. road 1 min, grass 2 min); the character’s **travel speed** scales that time (higher speed → shorter legs). Routing still ignores blocked objects and optimal pathfinding until A* ships ([plan 003](../plans/003-map-travel-terrain-and-pathfinding.md)).
 - The travel row shows destination name, tile count, progress, and countdown. **Travel tasks cannot be canceled** from the queue (cancel the following activity instead, which removes the paired travel leg per cancel rules).
 - When travel **finishes**, the character’s **map position** updates to that destination. The completed travel row **stays visible** (tile count, duration context) until the user **clicks it** to clear—**no rewards modal**, and travel is **not** part of **Collect all rewards**.
 

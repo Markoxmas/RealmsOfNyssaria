@@ -87,6 +87,10 @@ function isTravelTask(value: unknown): value is TravelTask {
     typeof task.distanceSquares === 'number' &&
     Number.isInteger(task.distanceSquares) &&
     task.distanceSquares > 0 &&
+    (task.travelSpeed === undefined ||
+      (typeof task.travelSpeed === 'number' &&
+        Number.isFinite(task.travelSpeed) &&
+        task.travelSpeed > 0)) &&
     typeof task.startedAt === 'number' &&
     Number.isFinite(task.startedAt) &&
     typeof task.endsAt === 'number' &&

@@ -5,7 +5,7 @@ import { getMapLocationAfterPartialTravel } from '@/lib/map/getMapLocationAfterP
 import type { TravelTask } from '@/types/tasks/travelTask'
 
 const partsById = getMapPartPositionsById(defaultMapConfig)
-const msPerSquare = 6 * 60 * 1000
+const msPerRoadTile = 1 * 60 * 1000
 
 function makeTravel(overrides: Partial<TravelTask> = {}): TravelTask {
   return {
@@ -19,15 +19,16 @@ function makeTravel(overrides: Partial<TravelTask> = {}): TravelTask {
     toRow: 4,
     toCol: 3,
     distanceSquares: 2,
+    travelSpeed: 10,
     startedAt: 0,
-    endsAt: msPerSquare * 2,
+    endsAt: msPerRoadTile * 2,
     grantedArrival: false,
     ...overrides,
   }
 }
 
 describe('getMapLocationAfterPartialTravel', () => {
-  it('counts only fully elapsed squares (13 min of 6 min moves 2 tiles vertically)', () => {
+  it('counts only fully elapsed squares (13 min of 1 min road tiles moves 2 tiles vertically)', () => {
     const travel = makeTravel()
     const location = getMapLocationAfterPartialTravel({
       travelTask: travel,
@@ -44,7 +45,7 @@ describe('getMapLocationAfterPartialTravel', () => {
     const travel = makeTravel()
     const location = getMapLocationAfterPartialTravel({
       travelTask: travel,
-      nowMs: 11 * 60 * 1000 + 59 * 1000,
+      nowMs: msPerRoadTile + 59 * 1000,
       mapParts: defaultMapConfig.parts,
       partsById,
       tileGridSize: defaultMapConfig.tileGridSize,

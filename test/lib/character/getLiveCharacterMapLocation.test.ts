@@ -3,7 +3,7 @@ import { getLiveCharacterMapLocation } from '@/lib/character/getLiveCharacterMap
 import type { TaskItem } from '@/types/tasks/taskItem'
 
 const palm = { partId: 'verdant-marches', row: 2, col: 3 }
-const msPerSquare = 6 * 60 * 1000
+const msPerRoadTile = 1 * 60 * 1000
 
 describe('getLiveCharacterMapLocation', () => {
   it('returns a tile along the path while travel is in progress', () => {
@@ -19,13 +19,14 @@ describe('getLiveCharacterMapLocation', () => {
         toRow: 4,
         toCol: 3,
         distanceSquares: 2,
+        travelSpeed: 10,
         startedAt: 0,
-        endsAt: msPerSquare * 2,
+        endsAt: msPerRoadTile * 2,
         grantedArrival: false,
       },
     ]
 
-    const location = getLiveCharacterMapLocation(palm, tasks, msPerSquare + 1000)
+    const location = getLiveCharacterMapLocation(palm, tasks, msPerRoadTile + 1000)
 
     expect(location).toEqual({ partId: 'verdant-marches', row: 3, col: 3 })
   })

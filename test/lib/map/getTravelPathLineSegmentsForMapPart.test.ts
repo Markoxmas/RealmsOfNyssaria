@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { getTravelPathLineSegmentsForMapPart } from '@/lib/map/getTravelPathLineSegmentsForMapPart'
 import type { TaskItem } from '@/types/tasks/taskItem'
 
-const msPerSquare = 6 * 60 * 1000
+const msPerRoadTile = 1 * 60 * 1000
 
 describe('getTravelPathLineSegmentsForMapPart', () => {
   it('returns a continuous polyline on the viewed part', () => {
@@ -18,15 +18,16 @@ describe('getTravelPathLineSegmentsForMapPart', () => {
         toRow: 4,
         toCol: 3,
         distanceSquares: 2,
+        travelSpeed: 10,
         startedAt: 0,
-        endsAt: msPerSquare * 2,
+        endsAt: msPerRoadTile * 2,
         grantedArrival: false,
       },
     ]
 
     const segments = getTravelPathLineSegmentsForMapPart(
       tasks,
-      msPerSquare + 1000,
+      msPerRoadTile + 1000,
       'verdant-marches',
     )
 

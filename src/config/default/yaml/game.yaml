@@ -1,0 +1,14 @@
+# Global game parameters (see docs/plans/002-global-game-config.md).
+# First slice: per-terrain travel time for Manhattan path legs (A* / obstacles later).
+
+travel:
+  # Minutes per tile at referenceTravelSpeed; gear/mounts scale via character travelSpeed.
+  referenceTravelSpeed: 10
+  terrainMinutesPerTile:
+    road: 1
+    grass: 2
+    desert: 3
+    swamp: 3
+    sea: 3
+    mountain: 2
+    object: 2

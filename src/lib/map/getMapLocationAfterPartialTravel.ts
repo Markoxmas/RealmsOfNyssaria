@@ -1,7 +1,12 @@
+import { defaultGameConfig } from '@/config/default/loaders/game'
+import { defaultMapPartTilesById } from '@/config/default/loaders/map'
 import { buildManhattanTravelPath } from '@/lib/map/buildManhattanTravelPath'
+import { getTravelPathCompletedSquareIndex } from '@/lib/map/getTravelPathCompletedSquareIndex'
 import type { CharacterMapLocation } from '@/types/character/characterMapLocation'
 import type { MapPart } from '@/types/map/mapPart'
 import type { TravelTask } from '@/types/tasks/travelTask'
+
+const defaultTravelSpeed = defaultGameConfig.travel.referenceTravelSpeed
 
 export function getTravelMsPerSquare(travelTask: TravelTask): number {
   if (travelTask.distanceSquares <= 0) {
@@ -58,16 +63,24 @@ export function getMapLocationAfterPartialTravel(args: {
     return from
   }
 
-  const msPerSquare = getTravelMsPerSquare(travelTask)
-  if (msPerSquare <= 0) {
-    return from
-  }
-
   const elapsedMs = nowMs - travelTask.startedAt
-  const completedSquares = Math.min(
-    travelTask.distanceSquares,
-    Math.floor(elapsedMs / msPerSquare),
-  )
+  const travelSpeed =
+    typeof travelTask.travelSpeed === 'number' && travelTask.travelSpeed > 0
+      ? travelTask.travelSpeed
+      : defaultTravelSpeed
+
+  const completedSquares = getTravelPathCompletedSquareIndex({
+    from,
+    to,
+    elapsedMs,
+    travelSpeed,
+    mapParts: args.mapParts,
+    partsById: args.partsById,
+    tileGridSize: args.tileGridSize,
+    tilesByPartId: defaultMapPartTilesById,
+    travelConfig: defaultGameConfig.travel,
+    maxSquares: travelTask.distanceSquares,
+  })
 
   return path[completedSquares] ?? from
 }

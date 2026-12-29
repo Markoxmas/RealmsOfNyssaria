@@ -1,6 +1,6 @@
 # 121 — Mounts config and catalog page
 
-**Commit:** · Tue Dec 29, 2026 · *Add mounts config, ownership state, and Mounts catalog UI.*
+**Commit:** `215efb8` · Tue Dec 29, 2026 · *Add mounts config, ownership state, and catalog UI.*
 
 ## What was done
 

@@ -236,7 +236,7 @@ describe('tasksReducer', () => {
       }
 
       expect(next.items[0].distanceSquares).toBe(2)
-      expect(next.items[0].endsAt - next.items[0].startedAt).toBe(12 * 60 * 1_000)
+      expect(next.items[0].endsAt - next.items[0].startedAt).toBe(2 * 60 * 1_000)
       expect(next.items[1].startedAt).toBe(next.items[0].endsAt)
     })
   })

@@ -80,6 +80,7 @@ default/
     professions.yaml
     quests.yaml
     mounts.yaml
+    game.yaml             # global balance (travel terrain times; more in plan 002)
     map.yaml
     items/              # equipment.yaml, consumables.yaml, profession-items.yaml, quest-items.yaml, …
     mapParts/           # one YAML per part id (e.g. verdant-marches.yaml)
@@ -96,6 +97,7 @@ default/
     professions.ts
     quests.ts
     mounts.ts
+    game.ts
     map.ts
     mapParts.ts         # loads mapParts/*.yaml
 ```
