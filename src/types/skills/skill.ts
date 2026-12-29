@@ -39,6 +39,8 @@ export type PhysicalAttackSkill = SkillCommon & {
 export type DotSkill = SkillCommon & {
   skillType: 'dot'
   tickCount: number
+  /** When true, remaining ticks slide to the next monster in a multi-kill task chain. */
+  transferToNextTarget?: boolean
 } & SkillDamageFields
 
 export type ChannelingSpellSkill = SkillCommon & {
@@ -50,6 +52,8 @@ export type BuffSkill = SkillCommon & {
   skillType: 'buff'
   affected: SkillAffectedTarget
   affectedStats: SkillAffectedStat[]
+  /** When true on enemy debuffs, remaining duration slides to the next monster in the chain. */
+  transferToNextTarget?: boolean
 }
 
 export type Skill =

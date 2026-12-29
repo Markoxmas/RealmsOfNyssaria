@@ -1,4 +1,5 @@
 import { createActiveBattleBuff } from '@/lib/battle/createActiveBattleBuff'
+import { dropNonTransferableMonsterTargetedBattleBuffs } from '@/lib/battle/dropNonTransferableMonsterTargetedBattleBuffs'
 import { dropMonsterTargetedBattleBuffs } from '@/lib/battle/dropMonsterTargetedBattleBuffs'
 import type { ActiveBattleBuff } from '@/types/battle/activeBattleBuff'
 import type { BattleEvent } from '@/types/battle/battleEvent'
@@ -29,6 +30,10 @@ export function getActiveBattleBuffsFromEvents(args: {
     }
 
     if (event.monsterHp <= 0) {
+      dropNonTransferableMonsterTargetedBattleBuffs(buffs, args.skillsById)
+    }
+
+    if (event.characterHp <= 0) {
       dropMonsterTargetedBattleBuffs(buffs)
     }
 

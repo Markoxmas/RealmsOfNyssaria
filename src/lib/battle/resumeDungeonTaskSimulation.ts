@@ -69,7 +69,7 @@ export function resumeDungeonTaskSimulation(args: {
     })
 
   let resumeActiveDots = view.isBetweenBattles
-    ? undefined
+    ? characterSkillState?.transferableDots
     : getActiveBattleDotsFromEvents({
         events: prefixEvents,
         nowMs: args.nowMs,

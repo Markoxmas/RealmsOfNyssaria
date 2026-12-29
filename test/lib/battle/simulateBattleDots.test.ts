@@ -158,7 +158,7 @@ describe('simulateBattle DoTs', () => {
     expect(applies[1]?.at).toBe(12_000)
   })
 
-  it('starts the next kill by applying the DoT again', () => {
+  it('carries transferable ignite into the next kill without reapplying', () => {
     const firstFight = simulateBattle({
       character: createTestBattleCharacter({
         skillLoadout: loadout('ignite'),
@@ -190,8 +190,49 @@ describe('simulateBattle DoTs', () => {
       characterSkillState: firstFight.characterSkillState,
     })
 
+    expect(firstFight.characterSkillState.transferableDots?.[0]?.skillId).toBe('ignite')
+
+    const firstAction = nextFight.events.find((event) => event.attacker === 'character')
+    expect(firstAction?.kind).toBe('dotTick')
+    expect(firstAction?.skillId).toBe('ignite')
+  })
+
+  it('starts the next kill by applying a non-transferable DoT again', () => {
+    const firstFight = simulateBattle({
+      character: createTestBattleCharacter({
+        skillLoadout: loadout('rend'),
+        lowAtk: 1,
+        highAtk: 1,
+        hp: 5000,
+        maxHp: 5000,
+      }),
+      monster: createSkillMonster({ hp: 8, maxHp: 8 }),
+      startedAt: 0,
+      battleIndex: 0,
+      nextRandom: () => 0.5,
+    })
+
+    expect(firstFight.outcome).toBe('characterWon')
+    expect(firstFight.characterSkillState.transferableDots ?? []).toHaveLength(0)
+
+    const nextFight = simulateBattle({
+      character: createTestBattleCharacter({
+        skillLoadout: loadout('rend'),
+        lowAtk: 1,
+        highAtk: 1,
+        hp: firstFight.characterHp,
+        maxHp: 5000,
+      }),
+      monster: createSkillMonster({ hp: 8, maxHp: 8 }),
+      startedAt: firstFight.endedAt,
+      battleIndex: 1,
+      nextRandom: () => 0.5,
+      characterSkillState: firstFight.characterSkillState,
+    })
+
     const firstAction = nextFight.events.find((event) => event.attacker === 'character')
     expect(firstAction?.kind).toBe('dotApply')
+    expect(firstAction?.skillId).toBe('rend')
     expect(firstAction?.at).toBe(firstFight.endedAt)
   })
 })

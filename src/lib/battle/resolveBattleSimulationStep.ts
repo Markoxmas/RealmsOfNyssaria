@@ -1,6 +1,8 @@
 import { applyPendingBattleBuff } from '@/lib/battle/applyPendingBattleBuff'
 import { applyPendingBattleDot } from '@/lib/battle/applyPendingBattleDot'
 import { clearBattleActorPendingAction } from '@/lib/battle/clearBattleActorPendingAction'
+import { clearBattleDotsOnFightEnd } from '@/lib/battle/clearBattleDotsOnFightEnd'
+import { dropNonTransferableMonsterTargetedBattleBuffs } from '@/lib/battle/dropNonTransferableMonsterTargetedBattleBuffs'
 import { dropMonsterTargetedBattleBuffs } from '@/lib/battle/dropMonsterTargetedBattleBuffs'
 import { interruptActiveBattleChannel } from '@/lib/battle/interruptActiveBattleChannel'
 import { refreshBattleBuffedCombatants } from '@/lib/battle/refreshBattleBuffedCombatants'
@@ -39,6 +41,7 @@ function scheduleActor(args: {
 }
 
 function finishFightIfNeeded(args: {
+  simulation: RunBattleSimulationArgs
   character: BattleActorRuntime
   monster: BattleActorRuntime
   at: number
@@ -48,15 +51,23 @@ function finishFightIfNeeded(args: {
   if (args.monster.hp <= 0) {
     clearBattleActorPendingAction(args.monster)
     interruptActiveBattleChannel(args.character, args.at)
-    args.dots.length = 0
-    dropMonsterTargetedBattleBuffs(args.buffs)
+    clearBattleDotsOnFightEnd({
+      dots: args.dots,
+      skillsById: args.simulation.skillsById,
+      characterWon: true,
+    })
+    dropNonTransferableMonsterTargetedBattleBuffs(args.buffs, args.simulation.skillsById)
     return true
   }
 
   if (args.character.hp <= 0) {
     clearBattleActorPendingAction(args.character)
     interruptActiveBattleChannel(args.monster, args.at)
-    args.dots.length = 0
+    clearBattleDotsOnFightEnd({
+      dots: args.dots,
+      skillsById: args.simulation.skillsById,
+      characterWon: false,
+    })
     dropMonsterTargetedBattleBuffs(args.buffs)
     return true
   }
@@ -104,7 +115,7 @@ export function resolveBattleSimulationStep(args: {
       events: args.events,
     })
     if (args.monster.hp <= 0) {
-      dropMonsterTargetedBattleBuffs(args.buffs)
+      dropNonTransferableMonsterTargetedBattleBuffs(args.buffs, args.simulation.skillsById)
     }
     if (args.simulation.consumables) {
       refreshBattleConsumableNextCheck({
@@ -148,8 +159,16 @@ export function resolveBattleSimulationStep(args: {
     })
 
     if (args.monster.hp <= 0 || args.character.hp <= 0) {
-      args.dots.length = 0
-      dropMonsterTargetedBattleBuffs(args.buffs)
+      clearBattleDotsOnFightEnd({
+        dots: args.dots,
+        skillsById: args.simulation.skillsById,
+        characterWon: args.monster.hp <= 0 && args.character.hp > 0,
+      })
+      if (args.monster.hp <= 0) {
+        dropNonTransferableMonsterTargetedBattleBuffs(args.buffs, args.simulation.skillsById)
+      } else {
+        dropMonsterTargetedBattleBuffs(args.buffs)
+      }
     } else if (actor.pendingPhase !== 'channelTick') {
       scheduleActor({
         simulation: args.simulation,
@@ -224,6 +243,7 @@ export function resolveBattleSimulationStep(args: {
 
   if (
     finishFightIfNeeded({
+      simulation: args.simulation,
       character: args.character,
       monster: args.monster,
       at: args.upcoming.at,

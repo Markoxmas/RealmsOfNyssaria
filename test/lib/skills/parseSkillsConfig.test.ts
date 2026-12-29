@@ -55,6 +55,63 @@ describe('parseSkillsConfig', () => {
     }
   })
 
+  it('parses transferToNextTarget on dots and enemy buffs', () => {
+    const yaml = `
+skills:
+  - id: ignite
+    name: Ignite
+    icon: ignite
+    skillType: dot
+    cooldown: 0
+    duration: 12000
+    tickCount: 4
+    transferToNextTarget: true
+    baseDmg: 3
+    coefficient: 0.35
+    scalingStat: INT
+  - id: curse-of-weakness
+    name: Curse
+    icon: curse
+    skillType: buff
+    cooldown: 0
+    duration: 12000
+    affected: enemy
+    transferToNextTarget: true
+    affectedStats:
+      - stat: def
+        amount: -0.1
+`
+    const config = parseSkillsConfig(yaml)
+    const ignite = config.skills[0]
+    const curse = config.skills[1]
+    expect(ignite?.skillType).toBe('dot')
+    if (ignite?.skillType === 'dot') {
+      expect(ignite.transferToNextTarget).toBe(true)
+    }
+    expect(curse?.skillType).toBe('buff')
+    if (curse?.skillType === 'buff') {
+      expect(curse.transferToNextTarget).toBe(true)
+    }
+  })
+
+  it('rejects transferToNextTarget on self buffs', () => {
+    const yaml = `
+skills:
+  - id: bad-shout
+    name: Bad
+    icon: bad
+    skillType: buff
+    cooldown: 0
+    duration: 1000
+    affected: self
+    transferToNextTarget: true
+    affectedStats:
+      - stat: str
+        amount: 1
+`
+    expect(() => parseSkillsConfig(yaml)).toThrow('entry at index 0 is invalid')
+  })
+
   it('throws when dot is missing tickCount', () => {
     const yaml = `
 skills:

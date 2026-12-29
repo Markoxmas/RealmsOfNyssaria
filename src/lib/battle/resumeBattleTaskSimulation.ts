@@ -119,7 +119,7 @@ export function resumeBattleTaskSimulation(args: ResumeBattleTaskArgs): BattleTa
     })
 
   let resumeActiveDots = view.isBetweenBattles
-    ? undefined
+    ? characterSkillState?.transferableDots
     : getActiveBattleDotsFromEvents({
         events: prefixEvents,
         nowMs: args.nowMs,

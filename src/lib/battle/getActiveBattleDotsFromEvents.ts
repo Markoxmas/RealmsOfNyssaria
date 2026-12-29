@@ -1,4 +1,6 @@
+import { clearBattleDotsOnFightEnd } from '@/lib/battle/clearBattleDotsOnFightEnd'
 import { createActiveBattleDot } from '@/lib/battle/createActiveBattleDot'
+import { isSkillTransferToNextTarget } from '@/lib/skills/isSkillTransferToNextTarget'
 import type { ActiveBattleDot } from '@/types/battle/activeBattleDot'
 import type { BattleEvent } from '@/types/battle/battleEvent'
 import type { Skill } from '@/types/skills/skill'
@@ -11,14 +13,24 @@ function findDotIndex(
   return dots.findIndex((dot) => dot.skillId === skillId && dot.source === source)
 }
 
-/** Rebuilds DoTs still ticking in the current fight from events up to nowMs. */
-export function getActiveBattleDotsFromEvents(args: {
+function findBattleStartAt(events: BattleEvent[], battleIndex: number): number | undefined {
+  for (const event of events) {
+    if (event.battleIndex === battleIndex) {
+      return event.at
+    }
+  }
+
+  return undefined
+}
+
+function replayBattleDotsOnIndex(args: {
   events: BattleEvent[]
   nowMs: number
   battleIndex: number
   skillsById: Record<string, Skill>
+  seedDots: ActiveBattleDot[]
 }): ActiveBattleDot[] {
-  const dots: ActiveBattleDot[] = []
+  const dots = args.seedDots.map((dot) => ({ ...dot }))
 
   for (const event of args.events) {
     if (event.at > args.nowMs) {
@@ -30,7 +42,11 @@ export function getActiveBattleDotsFromEvents(args: {
     }
 
     if (event.monsterHp <= 0 || event.characterHp <= 0) {
-      dots.length = 0
+      clearBattleDotsOnFightEnd({
+        dots,
+        skillsById: args.skillsById,
+        characterWon: event.monsterHp <= 0 && event.characterHp > 0,
+      })
       continue
     }
 
@@ -76,4 +92,35 @@ export function getActiveBattleDotsFromEvents(args: {
   }
 
   return dots.filter((dot) => dot.expiresAt > args.nowMs && dot.nextTickIndex <= dot.tickCount)
+}
+
+/** Rebuilds DoTs still ticking in the current fight from events up to nowMs. */
+export function getActiveBattleDotsFromEvents(args: {
+  events: BattleEvent[]
+  nowMs: number
+  battleIndex: number
+  skillsById: Record<string, Skill>
+}): ActiveBattleDot[] {
+  let seedDots: ActiveBattleDot[] = []
+
+  if (args.battleIndex > 0) {
+    const battleStartAt = findBattleStartAt(args.events, args.battleIndex)
+    if (battleStartAt !== undefined && args.nowMs >= battleStartAt) {
+      seedDots = replayBattleDotsOnIndex({
+        events: args.events,
+        nowMs: battleStartAt,
+        battleIndex: args.battleIndex - 1,
+        skillsById: args.skillsById,
+        seedDots: [],
+      }).filter((dot) => isSkillTransferToNextTarget(args.skillsById[dot.skillId]))
+    }
+  }
+
+  return replayBattleDotsOnIndex({
+    events: args.events,
+    nowMs: args.nowMs,
+    battleIndex: args.battleIndex,
+    skillsById: args.skillsById,
+    seedDots,
+  })
 }

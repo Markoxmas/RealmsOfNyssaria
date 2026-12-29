@@ -1,6 +1,6 @@
 # 124 — Portraits in character, battle, and shop
 
-**Commit:** · Tue Dec 29, 2026 · *Add character, battle, and shop portraits with skins config; remove plan 004.*
+**Commit:** `b583684` · Tue Dec 29, 2026 · *Add character, battle, and shop portraits with skins config.*
 
 ## What was done
 

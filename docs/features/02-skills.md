@@ -55,7 +55,7 @@ Route: `/skills`.
 - Skill cooldowns and the global cooldown carry over to the next kill in the same battle task.
 - Combat currently uses **casting spells**, **physical attacks**, **DoTs**, **channeling spells**, and **buffs** from the loadout.
 - **DoTs** apply instantly and deal no damage on apply. They tick `tickCount` times across `duration` (for example 4 ticks over 4000 ms land at 1000, 2000, 3000, and 4000). Other skills can be used while a DoT is ticking.
-- A DoT is not reapplied while it is still on the target. After it expires, or when a new monster starts, the loadout can apply it again.
+- A DoT is not reapplied while it is still on the target. After it expires, the loadout can apply it again. Skills with **`transferToNextTarget: true`** in config keep their remaining duration and tick schedule on the **next monster** in a multi-kill chain (other DoTs still clear when a kill ends).
 - **Channeling spells** start like casts and keep the caster busy for the full channel duration. Damage ticks `tickCount` times across `duration`, with the last tick at the end of the channel. Other skills cannot start while a channel is active. A cooldown of 0 lets the same channel start again as soon as it finishes; a longer cooldown is respected.
 - If the monster dies mid-channel, remaining ticks stop and the next kill can start a new action.
 - **Buffs** apply instantly and deal no damage. They change the listed stats on the caster (`affected: self`) or the opponent (`affected: enemy`) for `duration`. Flat amounts add or subtract; fractional amounts between -1 and 1 are percent changes. Other skills can be used while a buff is active.

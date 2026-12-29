@@ -177,6 +177,53 @@ describe('simulateBattle buffs', () => {
     expect(firstAction?.kind).toBe('hit')
   })
 
+  it('carries transferable ignite without reapplying on the next monster', () => {
+    const firstFight = simulateBattle({
+      character: createTestBattleCharacter({
+        skillLoadout: loadout('ignite', 'crushing-blow'),
+        lowAtk: 1,
+        highAtk: 1,
+        hp: 5000,
+        maxHp: 5000,
+      }),
+      monster: createSkillMonster({ hp: 8, maxHp: 8 }),
+      startedAt: 0,
+      battleIndex: 0,
+      nextRandom: () => 0.5,
+    })
+
+    expect(firstFight.outcome).toBe('characterWon')
+    expect(firstFight.characterSkillState.transferableDots?.[0]?.skillId).toBe('ignite')
+
+    const nextFight = simulateBattle({
+      character: createTestBattleCharacter({
+        skillLoadout: loadout('ignite', 'crushing-blow'),
+        lowAtk: 1,
+        highAtk: 1,
+        hp: firstFight.characterHp,
+        maxHp: 5000,
+      }),
+      monster: createSkillMonster({ hp: 8, maxHp: 8 }),
+      startedAt: firstFight.endedAt,
+      battleIndex: 1,
+      nextRandom: () => 0.5,
+      characterSkillState: firstFight.characterSkillState,
+    })
+
+    const igniteApplies = nextFight.events.filter(
+      (event) => event.kind === 'dotApply' && event.skillId === 'ignite',
+    )
+    const firstIgniteTick = nextFight.events.find(
+      (event) => event.kind === 'dotTick' && event.skillId === 'ignite',
+    )
+
+    expect(igniteApplies).toHaveLength(0)
+    expect(firstIgniteTick).toBeDefined()
+    expect((firstIgniteTick?.at ?? 0)).toBeLessThan(
+      nextFight.events.find((event) => event.skillId === 'crushing-blow')?.at ?? Infinity,
+    )
+  })
+
   it('reapplies an enemy debuff on the next monster', () => {
     const firstFight = simulateBattle({
       character: createTestBattleCharacter({

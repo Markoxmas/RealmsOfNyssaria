@@ -1,4 +1,5 @@
 import { formatSkillCooldownSeconds } from '@/lib/battle/formatSkillCooldownSeconds'
+import { getActiveBattleDotsFromEvents } from '@/lib/battle/getActiveBattleDotsFromEvents'
 import type { BattleDotPlayback, BattleDotPlaybackState } from '@/types/battle/battleDotPlayback'
 import type { BattleEvent } from '@/types/battle/battleEvent'
 import type { Skill } from '@/types/skills/skill'
@@ -31,55 +32,28 @@ export function getBattleDotPlaybackState(args: {
     return empty
   }
 
-  const active = new Map<
-    string,
-    { skill: Skill; source: BattleEvent['attacker']; expiresAt: number }
-  >()
-
-  for (const event of args.events) {
-    if (event.at > args.nowMs) {
-      break
-    }
-
-    if (event.battleIndex !== args.battleIndex || !event.skillId) {
-      continue
-    }
-
-    const skill = args.skillsById[event.skillId]
-    if (!skill || skill.skillType !== 'dot') {
-      continue
-    }
-
-    const key = `${event.attacker}:${skill.id}`
-
-    if (event.kind === 'dotApply' && event.dotExpiresAt !== undefined) {
-      active.set(key, {
-        skill,
-        source: event.attacker,
-        expiresAt: event.dotExpiresAt,
-      })
-      continue
-    }
-
-    if (
-      event.kind === 'dotTick' &&
-      event.dotExpiresAt !== undefined &&
-      args.nowMs >= event.dotExpiresAt
-    ) {
-      active.delete(key)
-    }
-  }
+  const activeDots = getActiveBattleDotsFromEvents({
+    events: args.events,
+    nowMs: args.nowMs,
+    battleIndex: args.battleIndex,
+    skillsById: args.skillsById,
+  })
 
   const characterDots: BattleDotPlayback[] = []
   const monsterDots: BattleDotPlayback[] = []
 
-  for (const entry of active.values()) {
-    const playback = toPlayback(entry.skill, entry.expiresAt - args.nowMs)
+  for (const dot of activeDots) {
+    const skill = args.skillsById[dot.skillId]
+    if (!skill || skill.skillType !== 'dot') {
+      continue
+    }
+
+    const playback = toPlayback(skill, dot.expiresAt - args.nowMs)
     if (!playback) {
       continue
     }
 
-    if (entry.source === 'character') {
+    if (dot.source === 'character') {
       monsterDots.push(playback)
     } else {
       characterDots.push(playback)

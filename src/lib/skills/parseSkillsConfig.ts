@@ -108,6 +108,18 @@ function parseSkillBase(record: Record<string, unknown>): {
   }
 }
 
+function parseTransferToNextTarget(record: Record<string, unknown>): boolean | null {
+  if (record.transferToNextTarget === undefined) {
+    return false
+  }
+
+  if (record.transferToNextTarget !== true && record.transferToNextTarget !== false) {
+    return null
+  }
+
+  return record.transferToNextTarget
+}
+
 function parseDamageFields(record: Record<string, unknown>): {
   baseDmg: number
   coefficient: number
@@ -157,11 +169,21 @@ function parseSkill(value: unknown): Skill | null {
       return null
     }
 
+    const transferToNextTarget = parseTransferToNextTarget(record)
+    if (transferToNextTarget === null) {
+      return null
+    }
+
+    if (transferToNextTarget && record.affected !== 'enemy') {
+      return null
+    }
+
     return {
       ...base,
       skillType: 'buff',
       affected: record.affected,
       affectedStats,
+      ...(transferToNextTarget ? { transferToNextTarget: true } : {}),
     }
   }
 
@@ -197,11 +219,22 @@ function parseSkill(value: unknown): Skill | null {
       return null
     }
 
+    if (base.skillType === 'channeling-spell' && record.transferToNextTarget !== undefined) {
+      return null
+    }
+
+    const transferToNextTarget =
+      base.skillType === 'dot' ? parseTransferToNextTarget(record) : false
+    if (transferToNextTarget === null) {
+      return null
+    }
+
     return {
       ...base,
       skillType: base.skillType,
       tickCount: record.tickCount,
       ...damage,
+      ...(transferToNextTarget ? { transferToNextTarget: true } : {}),
     }
   }
 

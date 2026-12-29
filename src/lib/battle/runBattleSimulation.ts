@@ -64,7 +64,18 @@ function resolveStartingBuffs(args: RunBattleSimulationArgs): ActiveBattleBuff[]
     return cloneActiveBattleBuffs(args.activeBuffs)
   }
 
-  return cloneActiveBattleBuffs(args.characterSkillState?.activeBuffs)
+  return [
+    ...cloneActiveBattleBuffs(args.characterSkillState?.activeBuffs),
+    ...cloneActiveBattleBuffs(args.characterSkillState?.transferableMonsterBuffs),
+  ]
+}
+
+function resolveStartingDots(args: RunBattleSimulationArgs): ActiveBattleDot[] {
+  if (args.activeDots) {
+    return cloneActiveBattleDots(args.activeDots)
+  }
+
+  return cloneActiveBattleDots(args.characterSkillState?.transferableDots)
 }
 
 /** Event-by-event fight: schedule each side's next action, then resolve the sooner step. */
@@ -80,7 +91,7 @@ export function runBattleSimulation(args: RunBattleSimulationArgs): BattleResult
     startedAt: args.startedAt,
     skillsById: args.skillsById,
   })
-  const dots = cloneActiveBattleDots(args.activeDots)
+  const dots = resolveStartingDots(args)
   const channels = cloneActiveBattleChannels(args.activeChannels)
   const buffs = resolveStartingBuffs(args)
 
@@ -190,7 +201,14 @@ export function runBattleSimulation(args: RunBattleSimulationArgs): BattleResult
     characterShield: character.shield,
     monsterHp: monster.hp,
     outcome,
-    characterSkillState: snapshotBattleSkillRuntimeState(character, buffs, endedAt),
+    characterSkillState: snapshotBattleSkillRuntimeState({
+      actor: character,
+      buffs,
+      dots,
+      endedAt,
+      skillsById: args.skillsById,
+      characterWon: outcome === 'characterWon',
+    }),
   }
 
   logBattlePlanToConsole({

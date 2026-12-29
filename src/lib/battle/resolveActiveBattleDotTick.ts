@@ -1,5 +1,6 @@
 import { applyBloodsuckHeal } from '@/lib/battle/applyBloodsuckHeal'
 import { calculateActorSkillBaseDamage } from '@/lib/battle/calculateActorSkillBaseDamage'
+import { clearBattleDotsOnFightEnd } from '@/lib/battle/clearBattleDotsOnFightEnd'
 import { clearBattleActorPendingAction } from '@/lib/battle/clearBattleActorPendingAction'
 import { interruptActiveBattleChannel } from '@/lib/battle/interruptActiveBattleChannel'
 import {
@@ -115,13 +116,19 @@ export function resolveActiveBattleDotTick(args: {
     args.dots.splice(args.dotIndex, 1)
   }
 
-  if (args.monster.hp <= 0) {
-    clearBattleActorPendingAction(args.monster)
-    interruptActiveBattleChannel(args.character, args.at)
-    args.dots.length = 0
-  } else if (args.character.hp <= 0) {
-    clearBattleActorPendingAction(args.character)
-    interruptActiveBattleChannel(args.monster, args.at)
-    args.dots.length = 0
+  if (args.monster.hp <= 0 || args.character.hp <= 0) {
+    if (args.monster.hp <= 0) {
+      clearBattleActorPendingAction(args.monster)
+      interruptActiveBattleChannel(args.character, args.at)
+    } else {
+      clearBattleActorPendingAction(args.character)
+      interruptActiveBattleChannel(args.monster, args.at)
+    }
+
+    clearBattleDotsOnFightEnd({
+      dots: args.dots,
+      skillsById: args.simulation.skillsById,
+      characterWon: args.monster.hp <= 0 && args.character.hp > 0,
+    })
   }
 }

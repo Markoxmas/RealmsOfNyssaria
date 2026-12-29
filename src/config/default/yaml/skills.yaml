@@ -22,6 +22,9 @@ globalCooldownMs: 1000
 #   affected (self | enemy), affectedStats: [{ stat, amount }]
 #   amount: |value| > 1 flat +/- stat; (0,1) or (0,-1) percent change; sign = buff/debuff.
 #
+# dot and enemy buff skills (optional):
+#   transferToNextTarget: true — remaining duration/ticks slide to the next monster in a multi-kill chain.
+#
 # casting-spell and physical-attack only:
 #   onUseTriggers: [{ chance: 0-1, skillId: <dot or buff id>, target: self | enemy }]
 #   Proc skills are instant (no cast/channel); DoT procs use target: enemy; buff/debuff target must match affected.
@@ -81,6 +84,7 @@ skills:
     cooldown: 0
     duration: 12000
     tickCount: 4
+    transferToNextTarget: true
     baseDmg: 3
     coefficient: 0.35
     scalingStat: INT
