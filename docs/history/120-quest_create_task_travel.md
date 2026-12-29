@@ -1,6 +1,6 @@
 # 120 — Quest Create task queues travel
 
-**Commit:** · Tue Dec 29, 2026 · *Queue travel before quest Create task; add improvement plans 001–007.*
+**Commit:** `ddb5794` · Tue Dec 29, 2026 · *Queue travel before quest Create task; add improvement plans 001–007.*
 
 ## What was done
 

@@ -20,45 +20,28 @@ Separate **what you see** from **how you move**:
 | Layer | Purpose |
 | --- | --- |
 | **Visual** | Existing `asset`, `rotate` — PNG on the tile (roads, palms, castle sprite). |
-| **Terrain / traversal** | Per-tile (or per-cell) **terrain id** → passable?, base **movement cost**, optional **tags** (`road`, `water`, `flight-only`). |
+| **Terrain / traversal** | Per-tile **`terrainType`** (`road`, `grass`, `desert`, `swamp`, `sea`, `mountain`, `object`) → passable?, base **movement cost**, mount bonuses. |
 | **Place / activity** | Existing `place`, `shop`, `monsterBattle`, etc. — usually on a **passable** tile adjacent to obstacles, not inside blocked cells. |
 
-**Blocked vs slow:** A **castle** might occupy a 2×2 footprint of `blocked` cells; **forest** off-road might be passable but **slower** than `road`. **Water** might be blocked on foot until swimming mounts exist.
+**Blocked vs slow:** **Road / grass / desert / swamp** are normal ground (costs **to be tuned**; grass covers off-road and “forest” look). **`sea`** and **`mountain`** are **impassable on foot** unless the active mount allows them (see **Mounts** below). **`object`** tiles depend on the prop:
 
-First delivery can use a small **terrain catalog** in config:
+| Object kind | Traversal |
+| --- | --- |
+| **Passable** (map builder: Object passable — e.g. campfire, ship) | Walkable at **grass-equivalent** speed/cost. |
+| **Blocked** (castles, huts, walls, most structures) | **Not** walkable; pathfinder must **route around** them. |
+| **Place / activity** on a blocked object tile | Player may still **travel to that destination cell** (shop, dungeon entrance, etc.); intermediate steps cannot cut through other blocked cells. |
 
-```yaml
-# terrain.yaml (illustrative)
-terrains:
-  - id: road
-    passable: true
-    movementCost: 1.0      # multiplier vs baseline square
-    tags: [road, ground]
-  - id: grass
-    passable: true
-    movementCost: 1.5
-    tags: [ground]
-  - id: forest
-    passable: true
-    movementCost: 2.0
-    tags: [ground]
-  - id: water
-    passable: false        # true when swim mount rules exist
-    tags: [water]
-  - id: blocked
-    passable: false
-    tags: []
-```
+Terrain ids match **`MapTerrainType`** and map-part YAML `terrainType` (map builder paint is **done**).
 
 ### Defining the grid per map part
 
 Options (**pick one in implementation**; document in architecture):
 
-1. **`terrainId` per tile entry** — extend `mapParts/*.yaml` tiles with `terrain: road` (default `grass` for empty cells).
-2. **Dense `navigation` matrix** — `rows × cols` of terrain ids (fast for editors; explicit for every cell).
-3. **Paint rules** — asset → default terrain (e.g. `arrowStraight` → `road`, `castle` → `blocked` footprint); overrides per tile.
+1. **`terrainType` per tile** — **shipped** on `mapParts/*.yaml` tiles (default implicit `grass` where omitted during migration).
+2. **Dense `navigation` matrix** — optional alternative for editors.
+3. **Asset rules** — map builder categories map assets to default `terrainType` and **passable vs blocked** `object` footprints (**partially shipped** in dev tooling).
 
-**Places** must sit on passable tiles (validate at load). **Multi-tile props** (castle, lake) define **footprint** rectangles of `blocked` or special terrain.
+**Places** must be reachable (validate at load). **Multi-tile props** mark `object` + blocked footprint; pathfinding goes around unless the goal is that cell.
 
 **Part edges:** Keep current world-wrapping / adjacent-part rules; only allow steps into neighbor parts on **passable** edge tiles (**to be decided** for empty `empty-land` parts).
 
@@ -89,24 +72,39 @@ Replace `buildManhattanTravelPath` usage with **`buildShortestTravelPath`** (nam
 - Green line overlay follows **shortest-time polyline**, not Manhattan.
 - Map **legend** or dev overlay for terrain (**optional**).
 
-## Future: mounts (out of first slice, design now)
+## Mounts (config shipped; sim + UI later)
 
-Store **mount type** on character or inventory; apply **speed multipliers per terrain tag**:
+**Config:** [`mounts.yaml`](../../src/config/default/yaml/mounts.yaml) — each mount has `id`, `name`, `icon` (`public/assets/mounts/<icon>.png`), `type`, and **`speedIncreasePercent`**.
 
-| Mount style | Typical rule (illustrative) |
-| --- | --- |
-| **Walking** | Bonus on `road` / `ground`; normal elsewhere; no water |
-| **Swimming** | `water` passable + bonus; slow on `road` |
-| **Flying** | Ignores ground obstacles; only `flight-only` no-fly zones block; different baseline speed |
+**Speed bonus (where the mount applies):**
 
-YAML: mounts reference `speedModifiers: { road: 1.2, water: 0.5, … }` and `allowedTags` / `ignoredTags`. Pathfinder recomputes weights when mount changes.
+\[
+\text{effectiveSpeed} = \text{baseTravelSpeed} \times \left(1 + \frac{\text{speedIncreasePercent}}{100}\right)
+\]
+
+Examples: **100%** → 2× speed → **half** travel time; **200%** → 3× speed → **one-third** travel time. Only the **active** mount’s bonus applies on tiles where that mount’s rules say it applies; other terrains use base speed (no specialty bonus).
+
+| `type` | Speed bonus applies on | Traversal unlock |
+| --- | --- | --- |
+| **general** | `road`, `grass`, `desert`, `swamp` | — |
+| **grass** | `grass` only (strong bonus; no bonus elsewhere) | — |
+| **desert** | `desert` only | — |
+| **swamp** | `swamp` only | — |
+| **sea** | `sea` only (when swimming) | **`sea` tiles passable** (swim); without a sea mount, `sea` is blocked |
+| **mountain** | `mountain` only (when flying) | **`mountain` tiles passable** (fly over); without a mountain mount, `mountain` is blocked |
+
+**No mount / wrong mount:** `road`, `grass`, `desert`, `swamp`, passable `object` — walk at base speed (plus **general** mount bonus if equipped). **`sea`** and **`mountain`** — **obstacles** unless the player has the corresponding mount type active.
+
+**Ownership / UI:** stored on character or inventory (**to be decided**); **Mounts** nav screen is a placeholder ([05-mounts.md](../features/05-mounts.md)). Pathfinder must recompute edge weights when the active mount changes.
+
+**Sample mounts (one per type):** Steadfast Courser (general 40%), Verdant Stag (grass 90%), Dune Strider (desert 90%), Bog Walker (swamp 120%), Tidefin Seahorse (sea 70%), Cloudwing Drake (mountain 60%).
 
 ## Layers (when implemented)
 
 | Layer | Role |
 | --- | --- |
-| `terrain.yaml` + loaders | Terrain definitions, tags, costs |
-| `mapParts/*.yaml` | Visual tiles + terrain/footprints per cell |
+| `mounts.yaml` + loader | Mount types, icons, speedIncreasePercent (**shipped**) |
+| `mapParts/*.yaml` | Visual tiles + `terrainType` / object passability per cell |
 | `src/lib/map/` | Parse grid, build nav graph, **A\*** shortest-time path, weighted duration |
 | Tasks / travel slice | Path in travel task or recomputed from from/to + config version |
 | Map UI | Path line, errors for unreachable targets |

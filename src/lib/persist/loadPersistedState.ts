@@ -2,6 +2,8 @@ import { defaultSkillTreesConfig } from '@/config/default/loaders/skillTrees'
 import { isPersistedState } from '@/lib/persist/isPersistedState'
 import { persistedStateStorageKey } from '@/lib/persist/persistedStateStorageKey'
 import { defaultItemsById } from '@/config/default/loaders/items'
+import { defaultMountsConfig } from '@/config/default/loaders/mounts'
+import { sanitizeOwnedMountIds } from '@/lib/mounts/sanitizeOwnedMountIds'
 import { sanitizePersistedCharacter } from '@/lib/persist/sanitizePersistedCharacter'
 import { sanitizePersistedInventory } from '@/lib/persist/sanitizePersistedInventory'
 import { sanitizePersistedProfessions } from '@/lib/persist/sanitizePersistedProfessions'
@@ -62,6 +64,14 @@ export function loadPersistedState(): PersistedState | undefined {
       ? sanitizePersistedProfessions(state.professions)
       : undefined
 
+    const knownMountIds = new Set(defaultMountsConfig.mounts.map((mount) => mount.id))
+    const mounts =
+      state.mounts !== undefined
+        ? {
+            ownedMountIds: sanitizeOwnedMountIds(state.mounts.ownedMountIds, knownMountIds),
+          }
+        : undefined
+
     return {
       ...(state.schemaVersion !== undefined ? { schemaVersion: state.schemaVersion } : {}),
       map: state.map,
@@ -81,6 +91,7 @@ export function loadPersistedState(): PersistedState | undefined {
           state.settings?.autoUseResourceThresholdPercent,
         ),
       },
+      ...(mounts !== undefined ? { mounts } : {}),
     }
   } catch {
     return undefined

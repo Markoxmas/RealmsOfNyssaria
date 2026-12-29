@@ -21,6 +21,7 @@ describe('store', () => {
         'character',
         'inventory',
         'map',
+        'mounts',
         'mapBuilder',
         'professions',
         'quests',

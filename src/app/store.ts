@@ -28,6 +28,7 @@ const preloadedState = loadedState
         skillTreeRanks: loadedState.skills.skillTreeRanks ?? {},
       },
       settings: loadedState.settings,
+      ...(loadedState.mounts ? { mounts: loadedState.mounts } : {}),
     }
   : undefined
 

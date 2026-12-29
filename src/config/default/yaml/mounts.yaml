@@ -1,0 +1,49 @@
+# Mount definitions for map travel (behavior: docs/plans/003-map-travel-terrain-and-pathfinding.md).
+# Icons: public/assets/mounts/<icon>.jpeg (basename only in YAML).
+#
+# type:
+#   general  — speedIncreasePercent on road, grass, desert, swamp only
+#   grass    — bonus on grass only (off-road / forest tiles use grass terrain)
+#   desert   — bonus on desert only
+#   swamp    — bonus on swamp only
+#   sea      — swim mount: can traverse sea; bonus on sea only
+#   mountain — flying mount: can traverse mountain; bonus on mountain only
+#
+# speedIncreasePercent: additive percent on top of base travel speed where the mount applies.
+#   100 → 2× speed (half travel time); 200 → 3× speed (one-third travel time).
+mounts:
+  - id: steadfast-courser
+    name: Steadfast Courser
+    icon: steadfast-courser
+    type: general
+    speedIncreasePercent: 40
+
+  - id: verdant-stag
+    name: Verdant Stag
+    icon: verdant-stag
+    type: grass
+    speedIncreasePercent: 90
+
+  - id: dune-strider
+    name: Dune Strider
+    icon: dune-strider
+    type: desert
+    speedIncreasePercent: 90
+
+  - id: bog-walker
+    name: Bog Walker
+    icon: bog-walker
+    type: swamp
+    speedIncreasePercent: 120
+
+  - id: tidefin-seahorse
+    name: Tidefin Seahorse
+    icon: tidefin-seahorse
+    type: sea
+    speedIncreasePercent: 70
+
+  - id: cloudwing-drake
+    name: Cloudwing Drake
+    icon: cloudwing-drake
+    type: mountain
+    speedIncreasePercent: 60

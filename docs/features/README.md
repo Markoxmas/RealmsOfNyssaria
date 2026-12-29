@@ -1,6 +1,6 @@
 # Feature docs
 
-User-facing behavior for each **main nav** area (see `src/lib/mainNavItems.ts`). Files are prefixed **`01`–`10`** in **menu order** so they sort alphabetically. These are **product overviews**, not implementation guides — for code layout use [architecture.md](../architecture.md).
+User-facing behavior for each **main nav** area (see `src/lib/mainNavItems.ts`). Files are prefixed **`01`–`12`** in **menu order** so they sort alphabetically. These are **product overviews**, not implementation guides — for code layout use [architecture.md](../architecture.md).
 
 | Doc | Nav label | Route |
 | --- | --- | --- |
@@ -8,13 +8,14 @@ User-facing behavior for each **main nav** area (see `src/lib/mainNavItems.ts`).
 | [02-skills.md](02-skills.md) | Skills | `/skills` |
 | [03-tasks.md](03-tasks.md) | Tasks | `/tasks` (+ battle sub-routes) |
 | [04-map.md](04-map.md) | Map | `/map` (+ place activities) |
-| [05-inventory.md](05-inventory.md) | Inventory | `/inventory` |
-| [06-upgrade.md](06-upgrade.md) | Upgrade | `/upgrade` |
-| [07-professions.md](07-professions.md) | Professions | `/professions` |
-| [08-quests.md](08-quests.md) | Quests | `/quests`, `/quests/:questId` |
-| [09-book-of-knowledge.md](09-book-of-knowledge.md) | Book of Knowledge | `/book-of-knowledge` |
-| [10-map-builder.md](10-map-builder.md) | Map Builder (dev) | `/dev/map-builder` |
-| [11-settings.md](11-settings.md) | Settings | `/settings` |
+| [05-mounts.md](05-mounts.md) | Mounts | `/mounts` |
+| [06-inventory.md](06-inventory.md) | Inventory | `/inventory` |
+| [07-upgrade.md](07-upgrade.md) | Upgrade | `/upgrade` |
+| [08-professions.md](08-professions.md) | Professions | `/professions` |
+| [09-quests.md](09-quests.md) | Quests | `/quests`, `/quests/:questId` |
+| [10-book-of-knowledge.md](10-book-of-knowledge.md) | Book of Knowledge | `/book-of-knowledge` |
+| [11-map-builder.md](11-map-builder.md) | Map Builder (dev) | `/dev/map-builder` |
+| [12-settings.md](12-settings.md) | Settings | `/settings` |
 
 ## Agent rule (required)
 

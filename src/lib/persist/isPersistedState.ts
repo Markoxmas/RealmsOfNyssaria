@@ -542,6 +542,21 @@ function isSkillsState(value: unknown): value is PersistedState['skills'] {
   return true
 }
 
+function isMountsState(value: unknown): value is NonNullable<PersistedState['mounts']> {
+  if (typeof value !== 'object' || value === null) {
+    return false
+  }
+
+  const mounts = value as Record<string, unknown>
+  const ownedMountIds = mounts.ownedMountIds
+
+  if (!Array.isArray(ownedMountIds)) {
+    return false
+  }
+
+  return ownedMountIds.every((id) => typeof id === 'string' && id.length > 0)
+}
+
 function isBossesState(value: unknown): value is PersistedState['bosses'] {
   if (typeof value !== 'object' || value === null) {
     return false
@@ -575,6 +590,7 @@ export function isPersistedState(value: unknown): value is PersistedState {
   const inventory = state.inventory
   const professions = state.professions
   const settings = state.settings
+  const mounts = state.mounts
 
   if (state.schemaVersion !== undefined && typeof state.schemaVersion !== 'number') {
     return false
@@ -620,6 +636,10 @@ export function isPersistedState(value: unknown): value is PersistedState {
   }
 
   if (settings !== undefined && !isPersistedSettingsState(settings)) {
+    return false
+  }
+
+  if (mounts !== undefined && !isMountsState(mounts)) {
     return false
   }
 

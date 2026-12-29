@@ -79,6 +79,7 @@ default/
     dungeons.yaml
     professions.yaml
     quests.yaml
+    mounts.yaml
     map.yaml
     items/              # equipment.yaml, consumables.yaml, profession-items.yaml, quest-items.yaml, …
     mapParts/           # one YAML per part id (e.g. verdant-marches.yaml)
@@ -94,6 +95,7 @@ default/
     dungeons.ts
     professions.ts
     quests.ts
+    mounts.ts
     map.ts
     mapParts.ts         # loads mapParts/*.yaml
 ```
@@ -191,12 +193,13 @@ Matches `mainNavItems` routes:
 2. **Skills** — subclass picker, skill tree unlocks, learned catalog, five-slot skill loadout, and three consumable slots (`/skills`)  
 3. **Tasks** — action queue and offline catch-up via timestamps  
 4. **Map** — multi-part world; places open task selection  
-5. **Inventory** — items and gold  
-6. **Upgrade** — pick worn or inventory equipment for gemming/enchanting  
-7. **Professions** — gathering/crafting levels and recipes  
-8. **Quests** — kill, gather, craft, collect assignments  
-9. **Book of Knowledge** — tabbed config guide (`src/lib/bookOfKnowledge/`, Map tab complete)  
-10. **Settings** — combat consumable auto-use thresholds (`src/features/settings/`, `/settings`)  
+5. **Mounts** — owned-mount catalog (`src/features/mounts/`, `src/pages/mounts/`, `/mounts`)  
+6. **Inventory** — items and gold  
+7. **Upgrade** — pick worn or inventory equipment for gemming/enchanting  
+8. **Professions** — gathering/crafting levels and recipes  
+9. **Quests** — kill, gather, craft, collect assignments  
+10. **Book of Knowledge** — tabbed config guide (`src/lib/bookOfKnowledge/`, Map tab complete)  
+11. **Settings** — combat consumable auto-use thresholds (`src/features/settings/`, `/settings`)  
 
 With dev flag: **Map Builder**.
 

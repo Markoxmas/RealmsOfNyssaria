@@ -7,6 +7,7 @@ import { CharacterPage } from '@/pages/CharacterPage'
 import { InventoryPage } from '@/pages/InventoryPage'
 import { UpgradePage } from '@/pages/UpgradePage'
 import { MapPage } from '@/pages/map/MapPage'
+import { MountsPage } from '@/pages/mounts/MountsPage'
 import { BattlePage } from '@/pages/tasks/BattlePage'
 import { ShopPage } from '@/pages/map/ShopPage'
 import { PlaceTasksPage } from '@/pages/tasks/PlaceTasksPage'
@@ -28,6 +29,7 @@ export function AppRouter() {
           <Route path="tasks" element={<TasksPage />} />
           <Route path="tasks/:taskId/battle" element={<BattlePage />} />
           <Route path="map" element={<MapPage />} />
+          <Route path="mounts" element={<MountsPage />} />
           <Route path="map/:partId/place/:row/:col" element={<PlaceTasksPage />} />
           <Route path="map/:partId/place/:row/:col/shop" element={<ShopPage />} />
           <Route path="inventory" element={<InventoryPage />} />

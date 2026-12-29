@@ -5,6 +5,7 @@ const coreNavItems = [
   { to: '/skills', label: 'Skills', shortLabel: 'Skill' },
   { to: '/tasks', label: 'Tasks', shortLabel: 'Tasks' },
   { to: '/map', label: 'Map', shortLabel: 'Map' },
+  { to: '/mounts', label: 'Mounts', shortLabel: 'Mount' },
   { to: '/inventory', label: 'Inventory', shortLabel: 'Inv' },
   { to: '/upgrade', label: 'Upgrade', shortLabel: 'Upgr' },
   { to: '/professions', label: 'Professions', shortLabel: 'Prof' },
