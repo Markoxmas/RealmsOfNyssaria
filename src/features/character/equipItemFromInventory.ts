@@ -25,8 +25,10 @@ export function equipItemFromInventory(args: {
 
     const item = inventorySlot.item
     const character = state.character.character
+    const slotSubtype = equipmentSlotItemSubtype(args.slotId)
     if (
-      item.subtype !== equipmentSlotItemSubtype(args.slotId) ||
+      slotSubtype === undefined ||
+      item.subtype !== slotSubtype ||
       !canEquipItemForClass(item, character.classId) ||
       !canEquipItemForLevel(item, character.level)
     ) {

@@ -85,6 +85,7 @@ export function applyTaskCancellationToQueue(args: {
   nowMs: number
   characterMapLocation: CharacterMapLocation
   travelSpeed: number
+  ownedMountIds: string[]
   createId: () => string
 }): ApplyTaskCancellationResult | undefined {
   const cancelIndex = args.items.findIndex((task) => task.id === args.cancelTaskId)
@@ -121,6 +122,7 @@ export function applyTaskCancellationToQueue(args: {
     startIndex: rescheduleFromIndex,
     characterMapLocation,
     travelSpeed: args.travelSpeed,
+    ownedMountIds: args.ownedMountIds,
     queueResumeAt: args.nowMs,
     createId: args.createId,
   })

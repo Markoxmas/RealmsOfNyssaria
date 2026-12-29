@@ -1,13 +1,13 @@
 import { defaultMapConfig } from '@/config/default/loaders/map'
 import { areCharacterMapLocationsEqual } from '@/lib/map/areCharacterMapLocationsEqual'
 import { buildContinuousTravelPolylineWorld } from '@/lib/map/buildContinuousTravelPolylineWorld'
-import { buildManhattanTravelPath } from '@/lib/map/buildManhattanTravelPath'
 import {
   clipWorldPolylineToMapPartSegments,
   type MapTravelPathSegmentPercent,
 } from '@/lib/map/clipWorldPolylineToMapPartSegments'
 import { getMapLocationAfterPartialTravel } from '@/lib/map/getMapLocationAfterPartialTravel'
 import { getMapPartPositionsById } from '@/lib/map/getMapPartPositionsById'
+import { getTravelPathForTravelTask } from '@/lib/map/getTravelPathForTravelTask'
 import { isTravelTaskInProgress } from '@/lib/tasks/getTaskActivityLocation'
 import type { TaskItem } from '@/types/tasks/taskItem'
 
@@ -38,19 +38,8 @@ export function getTravelPathLineSegmentsForMapPart(
     row: activeTravel.fromRow,
     col: activeTravel.fromCol,
   }
-  const to = {
-    partId: activeTravel.toPartId,
-    row: activeTravel.toRow,
-    col: activeTravel.toCol,
-  }
 
-  const path = buildManhattanTravelPath(
-    from,
-    to,
-    defaultMapConfig.parts,
-    mapPartPositionsById,
-    defaultMapConfig.tileGridSize,
-  )
+  const path = getTravelPathForTravelTask(activeTravel)
 
   const liveLocation =
     getMapLocationAfterPartialTravel({

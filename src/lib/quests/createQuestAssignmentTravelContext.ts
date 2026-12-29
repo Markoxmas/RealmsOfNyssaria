@@ -17,6 +17,7 @@ export function createQuestAssignmentTravelContext(
   return createTaskQueueTravelContext(
     selectCharacterMapLocation(state),
     character.travelSpeed,
+    state.mounts?.ownedMountIds ?? [],
     place,
   )
 }

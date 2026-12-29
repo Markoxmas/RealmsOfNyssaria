@@ -33,12 +33,12 @@ describe('parseEquipmentItemsConfig', () => {
   it('parses optional stats bonuses on equipment', () => {
     const yaml = `
 items:
-  - id: test-wings
-    name: Test Wings
-    subtype: wings
+  - id: test-cloak
+    name: Test Cloak
+    subtype: cloak
     rarity: common
     tier: 0
-    icon: angelWings
+    icon: cloak
     gemSlots: 0
     stats:
       - travelSpeed: 10

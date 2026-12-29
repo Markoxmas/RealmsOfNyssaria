@@ -19,10 +19,10 @@ Route: `/character` (default home).
 
 ## Equipment
 
-- User sees an **equipment layout** (head, shoulders, weapons, armor slots, etc.) around a central **wings** slot (larger square, fixed size).
-- User can **click an equipment slot** (including **wings**) to open the equip flow.
-- **Wings** are normal **equipment** (`subtype: wings`) in config; they support rarity, gem slots, and enchantments like other gear. Direct **stats** on the piece (e.g. travel speed) apply when equipped.
-- Equipped items show in their slots; empty slots are visible and clickable.
+- User sees an **equipment layout** (head, shoulders, weapons, armor slots, etc.) around a central **mount** slot (larger square, fixed size).
+- User can **click an equipment slot** to open the equip flow. The **mount** slot is display-only.
+- The mount slot shows the **owned mount currently used** on the character’s map tile (best speed bonus for that terrain). Hovering the mount shows its name and travel bonus.
+- Equipped items show in their slots; empty gear slots are visible and clickable.
 
 ## Equip flow (modal)
 
@@ -31,10 +31,6 @@ Route: `/character` (default home).
 - When the slot already has gear, user can **Unequip** to return it to inventory; stats recalculate and the item can appear in the equippable list again without closing the modal.
 - If nothing qualifies, user sees a message that no equippable items are available.
 
-## Dev defaults
-
-- With **`starterWingsEquipped`** (`src/app/starterWingsEquipped.ts`, default `true` while persistence is off in dev), a **fresh** character starts with **Rapid Angel Wings** already equipped for faster map travel testing. Set the flag to `false` for an empty wings slot.
-
 ## Map position
 
 - Character state tracks **map location**: **map part id** plus **tile row/col** within that part (0-based, same grid as place markers). New characters start at **Palm Forest** on **Verdant Marches**; the map screen shows a **green dot** on that tile when you view that part.
@@ -42,4 +38,4 @@ Route: `/character` (default home).
 ## Stats table
 
 - User sees a **stats table** (class name from config, **subclass** name after one is chosen on the Skills page, STR/STA/INT/DEX with equipment bonuses where applicable, ATK, DEF, max HP, attack speed, crit, block, absorb, shield, bloodsuck, **travel speed** (default 10), etc.). Until a subclass is chosen, the Subclass row shows **—**.
-- Values update when gear or underlying combat stats change; **socketed gems**, the piece’s **enchantment** (if set in config), **direct stats** on equipment (e.g. wings travel speed), and **skill-tree stat bonuses** add their bonuses.
+- Values update when gear or underlying combat stats change; **socketed gems**, the piece’s **enchantment** (if set in config), **direct stats** on equipment, and **skill-tree stat bonuses** add their bonuses.

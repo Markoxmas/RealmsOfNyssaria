@@ -1,22 +1,24 @@
 import { CharacterEquipmentSlot } from '@/components/character/CharacterEquipmentSlot'
-import { CharacterWingsSlot } from '@/components/character/CharacterWingsSlot'
+import { CharacterMountSlot } from '@/components/character/CharacterMountSlot'
 import {
   equipmentBottomSlotIds,
   equipmentLeftSlotIds,
   equipmentRightSlotIds,
   equipmentTopSlotIds,
-  equipmentWingsSlotId,
 } from '@/lib/character/equipmentSlotIds'
 import type { CharacterEquipment } from '@/types/character/characterEquipment'
 import type { EquipmentSlotId } from '@/types/character/equipmentSlotId'
+import type { Mount } from '@/types/mounts/mount'
 
 type CharacterEquipmentCircleProps = {
   equipment: CharacterEquipment
+  activeMount: Mount | undefined
   onSelectSlot: (slotId: EquipmentSlotId) => void
 }
 
 export function CharacterEquipmentCircle({
   equipment,
+  activeMount,
   onSelectSlot,
 }: CharacterEquipmentCircleProps) {
   const [head, shoulder, cloak, trinket] = equipmentLeftSlotIds
@@ -42,10 +44,7 @@ export function CharacterEquipmentCircle({
 
       <CharacterEquipmentSlot slotId={head} slot={equipment[head]} onSelect={onSelectSlot} />
       <div className="row-span-4 flex items-center justify-center self-stretch">
-        <CharacterWingsSlot
-          slot={equipment[equipmentWingsSlotId]}
-          onSelect={() => onSelectSlot(equipmentWingsSlotId)}
-        />
+        <CharacterMountSlot mount={activeMount} />
       </div>
       <CharacterEquipmentSlot slotId={chest} slot={equipment[chest]} onSelect={onSelectSlot} />
 

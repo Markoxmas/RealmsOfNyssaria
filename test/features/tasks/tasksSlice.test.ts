@@ -55,6 +55,7 @@ function reduceTaskCancellation(
     nowMs: cancelledAt,
     characterMapLocation: testCharacter.mapLocation,
     travelSpeed: testCharacter.travelSpeed,
+    ownedMountIds: [],
     createId: () => crypto.randomUUID(),
   })
   if (!cancellation) {

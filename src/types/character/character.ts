@@ -92,7 +92,7 @@ export type Character = {
 
   /** Base map travel speed before worn-item bonuses (default 10). */
   baseTravelSpeed: number
-  /** Effective map travel speed including wings and other bonuses. */
+  /** Effective map travel speed including gear and other bonuses. */
   travelSpeed: number
 
   equipment: CharacterEquipment

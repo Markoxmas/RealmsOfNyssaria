@@ -1,3 +1,4 @@
+import { areCharacterMapLocationsEqual } from '@/lib/map/areCharacterMapLocationsEqual'
 import { buildTravelTask } from '@/lib/tasks/buildTravelTask'
 import { getProjectedCharacterMapLocation } from '@/lib/tasks/getProjectedCharacterMapLocation'
 import type { CharacterMapLocation } from '@/types/character/characterMapLocation'
@@ -10,16 +11,21 @@ export function queueTravelTaskIfNeeded(args: {
   existingItems: TaskItem[]
   activityLocation: TaskActivityLocation
   travelSpeed: number
+  ownedMountIds: string[]
   queueStartsAt: number
   createId: () => string
   partsById: Record<string, { row: number; col: number }>
   tileGridSize: number
-}): { travelTask?: TravelTask; queueStartsAt: number } {
+}): { travelTask?: TravelTask; queueStartsAt: number; travelBlocked: boolean } {
   const from = getProjectedCharacterMapLocation(args.characterMapLocation, args.existingItems)
   const to: CharacterMapLocation = {
     partId: args.activityLocation.partId,
     row: args.activityLocation.row,
     col: args.activityLocation.col,
+  }
+
+  if (areCharacterMapLocationsEqual(from, to)) {
+    return { queueStartsAt: args.queueStartsAt, travelBlocked: false }
   }
 
   const travelTask = buildTravelTask({
@@ -28,17 +34,19 @@ export function queueTravelTaskIfNeeded(args: {
     to,
     destinationPlaceName: args.activityLocation.placeName,
     travelSpeed: args.travelSpeed,
+    ownedMountIds: args.ownedMountIds,
     queueStartsAt: args.queueStartsAt,
     partsById: args.partsById,
     tileGridSize: args.tileGridSize,
   })
 
   if (!travelTask) {
-    return { queueStartsAt: args.queueStartsAt }
+    return { queueStartsAt: args.queueStartsAt, travelBlocked: true }
   }
 
   return {
     travelTask,
     queueStartsAt: travelTask.endsAt,
+    travelBlocked: false,
   }
 }

@@ -1,7 +1,8 @@
 import { defaultGameConfig } from '@/config/default/loaders/game'
 import { defaultMapPartTilesById } from '@/config/default/loaders/map'
-import { buildManhattanTravelPath } from '@/lib/map/buildManhattanTravelPath'
 import { getTravelPathCompletedSquareIndex } from '@/lib/map/getTravelPathCompletedSquareIndex'
+import { getTravelPathForTravelTask } from '@/lib/map/getTravelPathForTravelTask'
+import { resolveOwnedMounts } from '@/lib/mounts/resolveOwnedMounts'
 import type { CharacterMapLocation } from '@/types/character/characterMapLocation'
 import type { MapPart } from '@/types/map/mapPart'
 import type { TravelTask } from '@/types/tasks/travelTask'
@@ -46,19 +47,8 @@ export function getMapLocationAfterPartialTravel(args: {
     row: travelTask.fromRow,
     col: travelTask.fromCol,
   }
-  const to: CharacterMapLocation = {
-    partId: travelTask.toPartId,
-    row: travelTask.toRow,
-    col: travelTask.toCol,
-  }
 
-  const path = buildManhattanTravelPath(
-    from,
-    to,
-    args.mapParts,
-    args.partsById,
-    args.tileGridSize,
-  )
+  const path = getTravelPathForTravelTask(travelTask)
   if (path.length === 0) {
     return from
   }
@@ -70,15 +60,14 @@ export function getMapLocationAfterPartialTravel(args: {
       : defaultTravelSpeed
 
   const completedSquares = getTravelPathCompletedSquareIndex({
-    from,
-    to,
+    path,
     elapsedMs,
     travelSpeed,
     mapParts: args.mapParts,
-    partsById: args.partsById,
     tileGridSize: args.tileGridSize,
     tilesByPartId: defaultMapPartTilesById,
     travelConfig: defaultGameConfig.travel,
+    ownedMounts: resolveOwnedMounts(travelTask.ownedMountIds ?? []),
     maxSquares: travelTask.distanceSquares,
   })
 

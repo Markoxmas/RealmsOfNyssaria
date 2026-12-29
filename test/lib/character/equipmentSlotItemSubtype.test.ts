@@ -11,4 +11,8 @@ describe('equipmentSlotItemSubtype', () => {
     expect(equipmentSlotItemSubtype('head')).toBe('head')
     expect(equipmentSlotItemSubtype('mainHand')).toBe('mainHand')
   })
+
+  it('returns undefined for the mount slot', () => {
+    expect(equipmentSlotItemSubtype('mount')).toBeUndefined()
+  })
 })

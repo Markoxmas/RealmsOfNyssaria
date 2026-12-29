@@ -14,6 +14,9 @@ export function getEquippableInventoryEntries(
   characterLevel: number,
 ): EquippableInventoryEntry[] {
   const subtype = equipmentSlotItemSubtype(slotId)
+  if (!subtype) {
+    return []
+  }
 
   return slots.flatMap((slot, inventorySlotIndex) => {
     if (slot === null || slot.item.type !== 'equipment') {

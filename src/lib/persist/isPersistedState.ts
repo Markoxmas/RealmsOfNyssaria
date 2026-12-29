@@ -91,6 +91,19 @@ function isTravelTask(value: unknown): value is TravelTask {
       (typeof task.travelSpeed === 'number' &&
         Number.isFinite(task.travelSpeed) &&
         task.travelSpeed > 0)) &&
+    (task.path === undefined ||
+      (Array.isArray(task.path) &&
+        task.path.every(
+          (step) =>
+            typeof step === 'object' &&
+            step !== null &&
+            typeof (step as { partId?: unknown }).partId === 'string' &&
+            typeof (step as { row?: unknown }).row === 'number' &&
+            typeof (step as { col?: unknown }).col === 'number',
+        ))) &&
+    (task.ownedMountIds === undefined ||
+      (Array.isArray(task.ownedMountIds) &&
+        task.ownedMountIds.every((mountId) => typeof mountId === 'string'))) &&
     typeof task.startedAt === 'number' &&
     Number.isFinite(task.startedAt) &&
     typeof task.endsAt === 'number' &&

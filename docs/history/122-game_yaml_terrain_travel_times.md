@@ -1,6 +1,6 @@
 # 122 — Game YAML terrain travel times
 
-**Commit:** · Tue Dec 29, 2026 · *Add game.yaml terrain travel times and hook Manhattan travel duration.*
+**Commit:** `706b246` · Tue Dec 29, 2026 · *Add game.yaml terrain travel times and hook Manhattan travel duration.*
 
 ## What was done
 

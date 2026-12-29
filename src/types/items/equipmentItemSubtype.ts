@@ -15,4 +15,3 @@ export type EquipmentItemSubtype =
   | 'cloak'
   | 'shoes'
   | 'trinket'
-  | 'wings'

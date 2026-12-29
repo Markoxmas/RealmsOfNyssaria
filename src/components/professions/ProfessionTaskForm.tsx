@@ -4,6 +4,7 @@ import { useAppDispatch, useAppSelector } from '@/app/hooks'
 import { GatherItemAmountRow } from '@/components/professions/GatherItemAmountRow'
 import { selectProfessionLevel } from '@/features/professions/professionsSlice'
 import { selectCharacter, selectCharacterMapLocation } from '@/features/character/characterSlice'
+import { selectOwnedMountIds } from '@/features/mounts/mountsSlice'
 import { gatherQueued } from '@/features/tasks/tasksSlice'
 import { createTaskQueueTravelContext } from '@/lib/tasks/createTaskQueueTravelContext'
 import type { PlaceActivityContext } from '@/types/map/placeActivityContext'
@@ -26,6 +27,7 @@ export function ProfessionTaskForm({
   const navigate = useNavigate()
   const character = useAppSelector(selectCharacter)
   const characterMapLocation = useAppSelector(selectCharacterMapLocation)
+  const ownedMountIds = useAppSelector(selectOwnedMountIds)
   const professionLevel = useAppSelector((state) => selectProfessionLevel(state, professionId))
   const [amounts, setAmounts] = useState<Record<string, number>>(() =>
     Object.fromEntries(items.map((item) => [item.id, 0])),
@@ -46,6 +48,7 @@ export function ProfessionTaskForm({
         travel: createTaskQueueTravelContext(
           characterMapLocation,
           character.travelSpeed,
+          ownedMountIds,
           place,
         ),
         items: unlockedItems.map((item) => ({

@@ -2,6 +2,7 @@ import { configureStore } from '@reduxjs/toolkit'
 import type { AppDispatch, AppThunk, RootState } from '@/app/store'
 import characterReducer from '@/features/character/characterSlice'
 import inventoryReducer from '@/features/inventory/inventorySlice'
+import mountsReducer from '@/features/mounts/mountsSlice'
 import professionsReducer from '@/features/professions/professionsSlice'
 import questsReducer from '@/features/quests/questsSlice'
 import settingsReducer from '@/features/settings/settingsSlice'
@@ -14,6 +15,7 @@ export function createAppTestStore() {
     reducer: {
       character: characterReducer,
       inventory: inventoryReducer,
+      mounts: mountsReducer,
       professions: professionsReducer,
       quests: questsReducer,
       settings: settingsReducer,

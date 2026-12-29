@@ -4,6 +4,7 @@ import { persistedStateStorageKey } from '@/lib/persist/persistedStateStorageKey
 import { defaultItemsById } from '@/config/default/loaders/items'
 import { defaultMountsConfig } from '@/config/default/loaders/mounts'
 import { sanitizeOwnedMountIds } from '@/lib/mounts/sanitizeOwnedMountIds'
+import { migratePersistedWingsEquipmentSlot } from '@/lib/persist/migratePersistedWingsEquipmentSlot'
 import { sanitizePersistedCharacter } from '@/lib/persist/sanitizePersistedCharacter'
 import { sanitizePersistedInventory } from '@/lib/persist/sanitizePersistedInventory'
 import { sanitizePersistedProfessions } from '@/lib/persist/sanitizePersistedProfessions'
@@ -35,7 +36,7 @@ export function loadPersistedState(): PersistedState | undefined {
       return undefined
     }
 
-    const parsed: unknown = JSON.parse(raw)
+    const parsed: unknown = migratePersistedWingsEquipmentSlot(JSON.parse(raw))
     if (!isPersistedState(parsed)) {
       return undefined
     }

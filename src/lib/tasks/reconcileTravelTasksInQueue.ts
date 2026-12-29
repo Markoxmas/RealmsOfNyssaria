@@ -13,6 +13,7 @@ export function reconcileTravelTasksInQueue(args: {
   startIndex: number
   characterMapLocation: CharacterMapLocation
   travelSpeed: number
+  ownedMountIds: string[]
   queueResumeAt: number
   createId: () => string
 }): void {
@@ -43,6 +44,7 @@ export function reconcileTravelTasksInQueue(args: {
         to,
         destinationPlaceName: activityLocation.placeName,
         travelSpeed: args.travelSpeed,
+        ownedMountIds: args.ownedMountIds,
         queueStartsAt: cursor,
         partsById: mapPartPositionsById,
         tileGridSize: defaultMapConfig.tileGridSize,

@@ -58,7 +58,7 @@ export type EquipmentItem = ItemBase & {
   gems: string[]
   /** Applied enchantment item id, at most one per piece. */
   enchantment?: string
-  /** Direct stat bonuses on the piece (e.g. wings travel speed), in addition to gems/enchantment. */
+  /** Direct stat bonuses on the piece, in addition to gems/enchantment. */
   bonuses: CharacterStatBonus[]
 }
 

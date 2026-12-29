@@ -2,7 +2,7 @@
 # Required: id, name, icon, equipment (array of equipment subtypes), stats (array of stat entries).
 # Each stats entry is a single-object map, e.g. `- atk: 8` or `- critRate: 0.03`.
 # equipment subtype values match equipment items: necklace, ring, head, shoulder, chest,
-#   hands, legs, mainHand, offHand, cloak, shoes, trinket, wings
+#   hands, legs, mainHand, offHand, cloak, shoes, trinket
 items:
   - id: savage-edge
     name: Savage Edge

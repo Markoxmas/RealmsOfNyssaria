@@ -1,9 +1,15 @@
 import { Link, Navigate, useParams } from 'react-router-dom'
+import { useAppSelector } from '@/app/hooks'
 import { MonsterBattleTaskForm } from '@/components/battle/MonsterBattleTaskForm'
 import { BossTaskForm } from '@/components/bosses/BossTaskForm'
 import { DungeonTaskForm } from '@/components/dungeons/DungeonTaskForm'
 import { ProfessionTaskForm } from '@/components/professions/ProfessionTaskForm'
 import { ActivityAccordion } from '@/components/tasks/ActivityAccordion'
+import { selectCharacter, selectCharacterMapLocation } from '@/features/character/characterSlice'
+import { selectOwnedMountIds } from '@/features/mounts/mountsSlice'
+import { selectTasks } from '@/features/tasks/tasksSlice'
+import { canTravelBetweenMapLocations } from '@/lib/map/canTravelBetweenMapLocations'
+import { getProjectedCharacterMapLocation } from '@/lib/tasks/getProjectedCharacterMapLocation'
 import { defaultDungeonsById } from '@/config/default/loaders/dungeons'
 import { defaultItemsById } from '@/config/default/loaders/items'
 import { defaultMapPartTilesById } from '@/config/default/loaders/map'
@@ -19,6 +25,10 @@ export function PlaceTasksPage() {
   const { partId, row: rowParam, col: colParam } = useParams()
   const row = Number(rowParam)
   const col = Number(colParam)
+  const character = useAppSelector(selectCharacter)
+  const characterMapLocation = useAppSelector(selectCharacterMapLocation)
+  const ownedMountIds = useAppSelector(selectOwnedMountIds)
+  const tasks = useAppSelector(selectTasks)
 
   if (!partId || !Number.isInteger(row) || !Number.isInteger(col)) {
     return <Navigate to="/map" replace />
@@ -56,6 +66,14 @@ export function PlaceTasksPage() {
     placeName: tile.place,
   }
 
+  const projectedLocation = getProjectedCharacterMapLocation(characterMapLocation, tasks)
+  const canReachPlace = canTravelBetweenMapLocations({
+    from: projectedLocation,
+    to: { partId, row, col },
+    travelSpeed: character.travelSpeed,
+    ownedMountIds,
+  })
+
   return (
     <section className="mx-auto flex w-full max-w-xl flex-col gap-5">
       <div>
@@ -70,25 +88,32 @@ export function PlaceTasksPage() {
       </div>
 
       <div className="flex flex-col gap-3">
-        {monsters.length > 0 ? (
+        {!canReachPlace ? (
+          <p className="rounded-sm border border-amber-800/70 bg-amber-950/40 px-3 py-2 text-sm text-amber-100">
+            You cannot reach this location with your current mounts. Sea needs a water mount and
+            mountains need a flying mount.
+          </p>
+        ) : null}
+
+        {canReachPlace && monsters.length > 0 ? (
           <ActivityAccordion title="Monsters">
             <MonsterBattleTaskForm monsters={monsters} place={place} />
           </ActivityAccordion>
         ) : null}
 
-        {boss ? (
+        {canReachPlace && boss ? (
           <ActivityAccordion title="Boss">
             <BossTaskForm boss={boss} place={place} />
           </ActivityAccordion>
         ) : null}
 
-        {dungeons.length > 0 ? (
+        {canReachPlace && dungeons.length > 0 ? (
           <ActivityAccordion title="Dungeons">
             <DungeonTaskForm dungeons={dungeons} place={place} />
           </ActivityAccordion>
         ) : null}
 
-        {shop ? (
+        {canReachPlace && shop ? (
           <ActivityAccordion title="Shop">
             <div className="flex flex-col gap-3">
               <p className="text-sm text-stone-300">{shop.merchantName} is trading here.</p>
@@ -102,18 +127,20 @@ export function PlaceTasksPage() {
           </ActivityAccordion>
         ) : null}
 
-        {professionGroups.map(({ profession, items }) => (
-          <ActivityAccordion key={profession.id} title={profession.name}>
-            <ProfessionTaskForm
-              professionId={profession.id}
-              professionName={profession.name}
-              items={items}
-              place={place}
-            />
-          </ActivityAccordion>
-        ))}
+        {canReachPlace
+          ? professionGroups.map(({ profession, items }) => (
+              <ActivityAccordion key={profession.id} title={profession.name}>
+                <ProfessionTaskForm
+                  professionId={profession.id}
+                  professionName={profession.name}
+                  items={items}
+                  place={place}
+                />
+              </ActivityAccordion>
+            ))
+          : null}
 
-        {!hasActivities ? (
+        {canReachPlace && !hasActivities ? (
           <p className="text-sm text-stone-500">No activities available here yet.</p>
         ) : null}
       </div>

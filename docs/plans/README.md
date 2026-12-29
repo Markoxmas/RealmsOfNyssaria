@@ -6,7 +6,6 @@ Notes on **intended refactors and follow-ups** that are not yet implemented. The
 | --- | --- | --- |
 | [001](001-achievement-system.md) | Achievement system | Config-driven milestones (kills, dungeons, bosses, quests, gold, gear tier); counters + Achievements nav page |
 | [002](002-global-game-config.md) | Global game config | Single `game.yaml` for max level, EXP curve, starter stats, inventory slots, starter gold, shared balance knobs |
-| [003](003-map-travel-terrain-and-pathfinding.md) | Map travel terrain & pathfinding | Roads/blocked terrain in YAML, per-tile movement cost, shortest-time paths; room for future mounts (fly/swim/walk) |
 | [004](004-character-monster-portraits-and-skins.md) | Portraits & character skins | Battle/character/shop/place art; monster & merchant images; unlockable skins (tier, boss, gold, …) |
 | [005](005-secondary-stats-and-rating-curves.md) | Secondary stats & rating curves | Haste-style ratings on gear; YAML mapping to atk speed, crit, etc.; optional primary-stat audit |
 | [006](006-transferable-dots-and-debuffs.md) | Transferable DoTs & debuffs | Per-skill `transferToNextTarget` flag; carry dots/enemy debuffs across multi-kill battles (WoW-style) |

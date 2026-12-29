@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
 import { selectBossRemainingMs } from '@/features/bosses/bossesSlice'
 import { selectCharacter, selectCharacterMapLocation } from '@/features/character/characterSlice'
+import { selectOwnedMountIds } from '@/features/mounts/mountsSlice'
 import { selectSkillLoadout } from '@/features/skills/skillsSlice'
 import { createBattleQueueConsumableFields } from '@/lib/tasks/createBattleQueueConsumableFields'
 import { useStore } from 'react-redux'
@@ -25,6 +26,7 @@ export function BossTaskForm({ boss, place }: BossTaskFormProps) {
   const navigate = useNavigate()
   const character = useAppSelector(selectCharacter)
   const characterMapLocation = useAppSelector(selectCharacterMapLocation)
+  const ownedMountIds = useAppSelector(selectOwnedMountIds)
   const skillLoadout = useAppSelector(selectSkillLoadout)
   const store = useStore<RootState>()
   const tasks = useAppSelector(selectTasks)
@@ -63,6 +65,7 @@ export function BossTaskForm({ boss, place }: BossTaskFormProps) {
         travel: createTaskQueueTravelContext(
           characterMapLocation,
           character.travelSpeed,
+          ownedMountIds,
           place,
         ),
         characterName: character.name,

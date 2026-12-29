@@ -1,8 +1,9 @@
 import { defaultGameConfig } from '@/config/default/loaders/game'
 import { defaultMapConfig, defaultMapPartTilesById } from '@/config/default/loaders/map'
 import { areCharacterMapLocationsEqual } from '@/lib/map/areCharacterMapLocationsEqual'
-import { getManhattanTravelDurationMs } from '@/lib/map/getManhattanTravelDurationMs'
-import { getMapTravelDistanceSquares } from '@/lib/map/getMapTravelDistanceSquares'
+import { findShortestTimeTravelPath } from '@/lib/map/findShortestTimeTravelPath'
+import { getTravelPathDurationMs } from '@/lib/map/getTravelPathDurationMs'
+import { resolveOwnedMounts } from '@/lib/mounts/resolveOwnedMounts'
 import type { CharacterMapLocation } from '@/types/character/characterMapLocation'
 import type { TravelTask } from '@/types/tasks/travelTask'
 
@@ -12,6 +13,7 @@ export function buildTravelTask(args: {
   to: CharacterMapLocation
   destinationPlaceName: string
   travelSpeed: number
+  ownedMountIds: string[]
   queueStartsAt: number
   partsById: Record<string, { row: number; col: number }>
   tileGridSize: number
@@ -20,17 +22,8 @@ export function buildTravelTask(args: {
     return undefined
   }
 
-  const distanceSquares = getMapTravelDistanceSquares(
-    args.from,
-    args.to,
-    args.partsById,
-    args.tileGridSize,
-  )
-  if (distanceSquares <= 0) {
-    return undefined
-  }
-
-  const durationMs = getManhattanTravelDurationMs({
+  const ownedMounts = resolveOwnedMounts(args.ownedMountIds)
+  const path = findShortestTimeTravelPath({
     from: args.from,
     to: args.to,
     travelSpeed: args.travelSpeed,
@@ -39,6 +32,20 @@ export function buildTravelTask(args: {
     tileGridSize: args.tileGridSize,
     tilesByPartId: defaultMapPartTilesById,
     travelConfig: defaultGameConfig.travel,
+    ownedMounts,
+  })
+  if (!path || path.length < 2) {
+    return undefined
+  }
+
+  const durationMs = getTravelPathDurationMs({
+    path,
+    travelSpeed: args.travelSpeed,
+    mapParts: defaultMapConfig.parts,
+    tileGridSize: args.tileGridSize,
+    tilesByPartId: defaultMapPartTilesById,
+    travelConfig: defaultGameConfig.travel,
+    ownedMounts,
   })
   if (durationMs <= 0) {
     return undefined
@@ -57,10 +64,12 @@ export function buildTravelTask(args: {
     toPartId: args.to.partId,
     toRow: args.to.row,
     toCol: args.to.col,
-    distanceSquares,
+    distanceSquares: path.length - 1,
     travelSpeed: args.travelSpeed,
     startedAt,
     endsAt,
     grantedArrival: false,
+    path,
+    ownedMountIds: [...args.ownedMountIds],
   }
 }

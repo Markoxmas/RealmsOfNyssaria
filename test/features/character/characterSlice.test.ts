@@ -113,8 +113,7 @@ describe('characterReducer', () => {
     })
 
     it('equips every equipment slot and recalculates stats for full gear', () => {
-      const itemBySlot: Record<EquipmentSlotId, string> = {
-        wings: 'angel-wings',
+      const itemBySlot: Partial<Record<EquipmentSlotId, string>> = {
         necklace: 'necklace',
         ring1: 'ring',
         ring2: 'ring',
@@ -135,20 +134,30 @@ describe('characterReducer', () => {
       let inventorySlotIndex = 0
 
       for (const slotId of equipmentSlotIds) {
+        const itemId = itemBySlot[slotId]
+        if (!itemId) {
+          continue
+        }
+
         state = characterReducer(
           state,
           equipmentEquipped({
             slotId,
             inventorySlotIndex,
-            equipmentItem: testWornItem(itemBySlot[slotId]),
+            equipmentItem: testWornItem(itemId),
             replacedItem: null,
           }),
         )
         inventorySlotIndex += 1
       }
 
+      expect(state.character.equipment.mount).toBeNull()
       for (const slotId of equipmentSlotIds) {
-        expect(state.character.equipment[slotId]?.item.id).toBe(itemBySlot[slotId])
+        const itemId = itemBySlot[slotId]
+        if (!itemId) {
+          continue
+        }
+        expect(state.character.equipment[slotId]?.item.id).toBe(itemId)
       }
       expect(state.character.totalHp).toBeGreaterThan(baseTotalHp)
     })
@@ -206,26 +215,21 @@ describe('characterReducer', () => {
       expect(store.getState()).toEqual(before)
     })
 
-    it('equips wings into the wings slot and increases travel speed', () => {
+    it('does not equip inventory items into the mount slot', () => {
       const store = createCharacterTestStore()
-      store.dispatch(inventoryItemsAdded({ itemId: 'angel-wings', amount: 1 }))
-      expect(store.getState().character.character.equipment.wings?.item.id).toBe(
-        'rapid-angel-wings',
-      )
-      expect(store.getState().character.character.travelSpeed).toBe(3610)
+      store.dispatch(inventoryItemsAdded({ itemId: 'helmet', amount: 1 }))
+      const before = store.getState()
 
       runAppThunk(
         store,
         equipItemFromInventory({
-          slotId: 'wings',
+          slotId: 'mount',
           inventorySlotIndex: 0,
-          itemId: 'angel-wings',
+          itemId: 'helmet',
         }),
       )
 
-      const character = store.getState().character.character
-      expect(character.equipment.wings?.item.id).toBe('angel-wings')
-      expect(character.travelSpeed).toBe(20)
+      expect(store.getState()).toEqual(before)
     })
   })
 

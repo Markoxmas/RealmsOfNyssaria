@@ -4,6 +4,7 @@ import { useAppDispatch, useAppSelector } from '@/app/hooks'
 import { DungeonAmountRow } from '@/components/dungeons/DungeonAmountRow'
 import { defaultMonstersById } from '@/config/default/loaders/monsters'
 import { selectCharacter, selectCharacterMapLocation } from '@/features/character/characterSlice'
+import { selectOwnedMountIds } from '@/features/mounts/mountsSlice'
 import { selectSkillLoadout } from '@/features/skills/skillsSlice'
 import { createBattleQueueConsumableFields } from '@/lib/tasks/createBattleQueueConsumableFields'
 import { useStore } from 'react-redux'
@@ -25,6 +26,7 @@ export function DungeonTaskForm({ dungeons, place }: DungeonTaskFormProps) {
   const navigate = useNavigate()
   const character = useAppSelector(selectCharacter)
   const characterMapLocation = useAppSelector(selectCharacterMapLocation)
+  const ownedMountIds = useAppSelector(selectOwnedMountIds)
   const skillLoadout = useAppSelector(selectSkillLoadout)
   const store = useStore<RootState>()
   const [amounts, setAmounts] = useState<Record<string, number>>(() =>
@@ -69,6 +71,7 @@ export function DungeonTaskForm({ dungeons, place }: DungeonTaskFormProps) {
         travel: createTaskQueueTravelContext(
           characterMapLocation,
           character.travelSpeed,
+          ownedMountIds,
           place,
         ),
         characterName: character.name,

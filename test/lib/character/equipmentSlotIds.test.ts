@@ -5,13 +5,13 @@ import {
   equipmentRightSlotIds,
   equipmentSlotIds,
   equipmentTopSlotIds,
-  equipmentWingsSlotId,
+  equipmentMountSlotId,
 } from '@/lib/character/equipmentSlotIds'
 
 describe('equipmentSlotIds', () => {
   it('lists every slot exactly once across layout groups', () => {
     const grouped = [
-      equipmentWingsSlotId,
+      equipmentMountSlotId,
       ...equipmentTopSlotIds,
       ...equipmentLeftSlotIds,
       ...equipmentRightSlotIds,

@@ -24,7 +24,7 @@ The game is driven by a shared **engine** that accepts a **world config**. Rules
 - The world map is made of **parts** arranged in an **X × X** grid of parts.
 - You move between adjacent parts (**up / down / left / right**).
 - Each part shows **locations** as clickable dots.
-- You **travel** between locations; travel takes time and is queued like other actions.
+- You **travel** between locations; travel takes time and is queued like other actions. Routes use **A\*** shortest-time pathfinding around blocked tiles, with owned **mount** bonuses and sea/mountain mount requirements.
 - Locations determine what you can do there (combat, gathering, quests, shops, and so on).
 
 ## Character

@@ -54,6 +54,7 @@ export function cancelQueuedTask(taskId: string): AppThunk<CancelQueuedTaskResul
       nowMs: cancelledAt,
       characterMapLocation: character.mapLocation,
       travelSpeed: character.travelSpeed,
+      ownedMountIds: getState().mounts.ownedMountIds,
       createId: () => crypto.randomUUID(),
     })
 

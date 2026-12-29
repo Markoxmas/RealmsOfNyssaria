@@ -146,12 +146,16 @@ const tasksSlice = createSlice({
       let queueStartsAt =
         lastEndsAt === undefined ? action.payload.queuedAt : Math.max(lastEndsAt, action.payload.queuedAt)
 
-      queueStartsAt = appendTravelBeforeActivity(
+      const travelResult = appendTravelBeforeActivity(
         state.items,
         action.payload.travel,
         queueStartsAt,
         () => crypto.randomUUID(),
       )
+      if (travelResult.travelBlocked) {
+        return
+      }
+      queueStartsAt = travelResult.queueStartsAt
 
       const nextTasks = buildGatherTasks({
         professionName: action.payload.professionName,
@@ -182,12 +186,16 @@ const tasksSlice = createSlice({
       const lastEndsAt = getTaskQueueEndsAt(state.items)
       let cursor =
         lastEndsAt === undefined ? action.payload.queuedAt : Math.max(lastEndsAt, action.payload.queuedAt)
-      cursor = appendTravelBeforeActivity(
+      const travelResult = appendTravelBeforeActivity(
         state.items,
         action.payload.travel,
         cursor,
         () => crypto.randomUUID(),
       )
+      if (travelResult.travelBlocked) {
+        return
+      }
+      cursor = travelResult.queueStartsAt
       let character: BattleCharacter = { ...action.payload.character }
       const activityLocation = action.payload.travel?.activityLocation
       const consumables = getBattleConsumableSimContext({
@@ -292,12 +300,16 @@ const tasksSlice = createSlice({
         lastEndsAt === undefined
           ? action.payload.queuedAt
           : Math.max(lastEndsAt, action.payload.queuedAt)
-      cursor = appendTravelBeforeActivity(
+      const travelResult = appendTravelBeforeActivity(
         state.items,
         action.payload.travel,
         cursor,
         () => crypto.randomUUID(),
       )
+      if (travelResult.travelBlocked) {
+        return
+      }
+      cursor = travelResult.queueStartsAt
       let character: BattleCharacter = { ...action.payload.character }
       const activityLocation = action.payload.travel?.activityLocation
       const consumables = getBattleConsumableSimContext({
@@ -394,12 +406,16 @@ const tasksSlice = createSlice({
           ? action.payload.queuedAt
           : Math.max(lastEndsAt, action.payload.queuedAt)
 
-      startedAt = appendTravelBeforeActivity(
+      const travelResult = appendTravelBeforeActivity(
         state.items,
         action.payload.travel,
         startedAt,
         () => crypto.randomUUID(),
       )
+      if (travelResult.travelBlocked) {
+        return
+      }
+      startedAt = travelResult.queueStartsAt
 
       const consumables = getBattleConsumableSimContext({
         character: action.payload.estimationCharacter,

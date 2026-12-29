@@ -119,6 +119,7 @@ describe('applyTaskCancellationToQueue', () => {
       nowMs,
       characterMapLocation: palm,
       travelSpeed: 10,
+      ownedMountIds: [],
       createId: () => 'new-travel-id',
     })
 

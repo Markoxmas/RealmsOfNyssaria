@@ -1,3 +1,5 @@
+import type { CharacterMapLocation } from '@/types/character/characterMapLocation'
+
 /** Timed movement between map tiles before an activity at another location. */
 export type TravelTask = {
   kind: 'travel'
@@ -9,12 +11,16 @@ export type TravelTask = {
   toPartId: string
   toRow: number
   toCol: number
-  /** Manhattan tile distance used for duration. */
+  /** Path tile count used for duration (A* route length minus start). */
   distanceSquares: number
-  /** Travel speed (squares/hour) used when this leg was scheduled. */
+  /** Travel speed used when this leg was scheduled. */
   travelSpeed: number
   startedAt: number
   endsAt: number
   /** Whether arrival has updated the character map position. */
   grantedArrival: boolean
+  /** Shortest-time route including start and destination. */
+  path?: CharacterMapLocation[]
+  /** Owned mounts snapshotted when the leg was scheduled. */
+  ownedMountIds?: string[]
 }

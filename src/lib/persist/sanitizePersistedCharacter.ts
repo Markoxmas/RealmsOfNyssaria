@@ -2,6 +2,7 @@ import { defaultItemsById } from '@/config/default/loaders/items'
 import { equipmentSlotIds } from '@/lib/character/equipmentSlotIds'
 import { isSubclassForClass } from '@/lib/character/isSubclassForClass'
 import { isPersistedCharacter } from '@/lib/persist/isPersistedCharacter'
+import { migratePersistedWingsEquipmentSlot } from '@/lib/persist/migratePersistedWingsEquipmentSlot'
 import { cloneItem } from '@/lib/items/cloneItem'
 import { recalculateCharacterCombatStats } from '@/lib/character/recalculateCharacterCombatStats'
 import type { Character } from '@/types/character/character'
@@ -36,7 +37,10 @@ export function sanitizePersistedCharacter(value: unknown): PersistedCharacterSt
     return undefined
   }
 
-  const record = value as Record<string, unknown>
+  const migrated = migratePersistedWingsEquipmentSlot({ character: value }) as {
+    character: unknown
+  }
+  const record = migrated.character as Record<string, unknown>
   const rawCharacter = record.character
 
   if (!isPersistedCharacter(rawCharacter)) {

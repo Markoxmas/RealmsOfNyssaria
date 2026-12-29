@@ -7,13 +7,17 @@ import { CharacterResourceBar } from '@/components/character/CharacterResourceBa
 import { CharacterStatsTable } from '@/components/character/CharacterStatsTable'
 import { EquipItemModal } from '@/components/character/EquipItemModal'
 import { selectCharacter, selectCharacterEquipment } from '@/features/character/characterSlice'
+import { selectOwnedMounts } from '@/features/mounts/mountsSlice'
 import { expRequiredForLevel } from '@/lib/character/expRequiredForLevel'
 import { getGameClass } from '@/lib/character/getGameClass'
+import { getActiveMountAtLocation } from '@/lib/mounts/getActiveMountAtLocation'
 import type { EquipmentSlotId } from '@/types/character/equipmentSlotId'
 
 export function CharacterPage() {
   const character = useAppSelector(selectCharacter)
   const equipment = useAppSelector(selectCharacterEquipment)
+  const ownedMounts = useAppSelector(selectOwnedMounts)
+  const activeMount = getActiveMountAtLocation(character.mapLocation, ownedMounts)
   const [selectedSlotId, setSelectedSlotId] = useState<EquipmentSlotId | null>(null)
   const expToLevel = expRequiredForLevel(character.baseExp, character.expConst, character.level)
   const combatResource = getGameClass(character.classId).combatResource
@@ -29,7 +33,11 @@ export function CharacterPage() {
         barColor={combatResource.barColor}
       />
       <CharacterExpBar level={character.level} exp={character.exp} expToLevel={expToLevel} />
-      <CharacterEquipmentCircle equipment={equipment} onSelectSlot={setSelectedSlotId} />
+      <CharacterEquipmentCircle
+        equipment={equipment}
+        activeMount={activeMount}
+        onSelectSlot={setSelectedSlotId}
+      />
       <CharacterStatsTable character={character} />
 
       {selectedSlotId ? (

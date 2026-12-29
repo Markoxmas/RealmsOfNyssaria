@@ -3,15 +3,20 @@ import { getEquippableInventoryEntries } from '@/lib/character/getEquippableInve
 import { testInventorySlot } from '../../helpers/inventoryTestFixtures'
 
 describe('getEquippableInventoryEntries', () => {
-  it('lists wings items only for the wings slot', () => {
-    const slots = [testInventorySlot('angel-wings'), testInventorySlot('helmet')]
-
-    const wingsEntries = getEquippableInventoryEntries(slots, 'wings', 'mage', 1)
-    expect(wingsEntries).toHaveLength(1)
-    expect(wingsEntries[0]?.itemId).toBe('angel-wings')
+  it('lists helmet items only for the head slot', () => {
+    const slots = [testInventorySlot('helmet'), testInventorySlot('cloak')]
 
     const headEntries = getEquippableInventoryEntries(slots, 'head', 'mage', 1)
     expect(headEntries).toHaveLength(1)
     expect(headEntries[0]?.itemId).toBe('helmet')
+
+    const cloakEntries = getEquippableInventoryEntries(slots, 'cloak', 'mage', 1)
+    expect(cloakEntries).toHaveLength(1)
+    expect(cloakEntries[0]?.itemId).toBe('cloak')
+  })
+
+  it('lists no equipment for the mount slot', () => {
+    const slots = [testInventorySlot('helmet')]
+    expect(getEquippableInventoryEntries(slots, 'mount', 'mage', 1)).toEqual([])
   })
 })

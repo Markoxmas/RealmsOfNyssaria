@@ -19,7 +19,7 @@ Route: `/inventory`.
 ## Gold
 
 - User sees **total gold** carried in inventory, with a gold marker beside the amount.
-- A new game starts with **10000 gold**. With **`starterInventoryEnabled`** (dev default), the bag gets **one** of every config item and **100** of each **consumable**; seeded armor and accessories are restricted to **mage** so they match the default test character (ranger **Bow** and class-neutral **wings** are the main exceptions).
+- A new game starts with **10000 gold**. With **`starterInventoryEnabled`** (dev default), the bag gets **one** of every config item and **100** of each **consumable**; seeded armor and accessories are restricted to **mage** so they match the default test character (ranger **Bow** is the main exception).
 - Buying a shop offer **subtracts** that slot’s gold cost and adds the offered amount of the item.
 
 ## Pagination

@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
 import { MonsterAmountRow } from '@/components/battle/MonsterAmountRow'
 import { selectCharacter, selectCharacterMapLocation } from '@/features/character/characterSlice'
+import { selectOwnedMountIds } from '@/features/mounts/mountsSlice'
 import { selectSkillLoadout } from '@/features/skills/skillsSlice'
 import { createBattleQueueConsumableFields } from '@/lib/tasks/createBattleQueueConsumableFields'
 import { useStore } from 'react-redux'
@@ -24,6 +25,7 @@ export function MonsterBattleTaskForm({ monsters, place }: MonsterBattleTaskForm
   const navigate = useNavigate()
   const character = useAppSelector(selectCharacter)
   const characterMapLocation = useAppSelector(selectCharacterMapLocation)
+  const ownedMountIds = useAppSelector(selectOwnedMountIds)
   const skillLoadout = useAppSelector(selectSkillLoadout)
   const store = useStore<RootState>()
   const [amounts, setAmounts] = useState<Record<string, number>>(() =>
@@ -43,6 +45,7 @@ export function MonsterBattleTaskForm({ monsters, place }: MonsterBattleTaskForm
         travel: createTaskQueueTravelContext(
           characterMapLocation,
           character.travelSpeed,
+          ownedMountIds,
           place,
         ),
         characterName: character.name,

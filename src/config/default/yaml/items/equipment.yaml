@@ -1,6 +1,6 @@
 # Equipment items (type: equipment).
 # Required: id, name, subtype, rarity, icon, tier
-# subtype: necklace | ring | head | shoulder | chest | hands | legs | mainHand | offHand | cloak | shoes | trinket | wings
+# subtype: necklace | ring | head | shoulder | chest | hands | legs | mainHand | offHand | cloak | shoes | trinket
 #   ring equips in ring1 or ring2.
 # rarity: common | uncommon | rare | epic | unique
 #   common=white, uncommon=green, rare=blue, epic=purple, unique=red
@@ -184,21 +184,3 @@ items:
     gemSlots: 2
     gems:
       - sapphire-of-focus
-  - id: angel-wings
-    name: Angel Wings
-    subtype: wings
-    rarity: common
-    tier: 0
-    icon: angelWings
-    gemSlots: 0
-    stats:
-      - travelSpeed: 10
-  - id: rapid-angel-wings
-    name: Rapid Angel Wings
-    subtype: wings
-    rarity: epic
-    tier: 0
-    icon: angelWings
-    gemSlots: 0
-    stats:
-      - travelSpeed: 3600

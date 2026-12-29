@@ -13,5 +13,4 @@ export const equipmentItemSubtypes: EquipmentItemSubtype[] = [
   'cloak',
   'shoes',
   'trinket',
-  'wings',
 ]
