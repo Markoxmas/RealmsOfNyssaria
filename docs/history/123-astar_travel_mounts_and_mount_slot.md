@@ -1,6 +1,6 @@
 # 123 — A* travel, mount terrain rules, and mount slot
 
-**Commit:** · Tue Dec 29, 2026 · *Add A* map travel with mount bonuses and replace wings with a mount slot.*
+**Commit:** `949aac1` · Tue Dec 29, 2026 · *Add A* map travel with mount bonuses and replace wings with a mount slot.*
 
 ## What was done
 

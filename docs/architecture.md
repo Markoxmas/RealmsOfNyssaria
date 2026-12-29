@@ -70,6 +70,7 @@ Default world pack.
 default/
   yaml/
     classes.yaml
+    skins.yaml
     currency.yaml
     crafting.yaml
     monsters.yaml
@@ -86,6 +87,7 @@ default/
     mapParts/           # one YAML per part id (e.g. verdant-marches.yaml)
   loaders/
     classes.ts
+    skins.ts
     currency.ts
     crafting.ts
     items.ts            # merges items/*.yaml

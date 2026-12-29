@@ -5,6 +5,7 @@ import type { Monster } from '@/types/monsters/monster'
 const baseMonster: Monster = {
   id: 'm',
   name: 'M',
+  image: 'm-portrait',
   level: 1,
   hp: 10,
   atk: 1,

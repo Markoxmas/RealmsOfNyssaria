@@ -11,7 +11,6 @@ import {
 describe('equipmentSlotIds', () => {
   it('lists every slot exactly once across layout groups', () => {
     const grouped = [
-      equipmentMountSlotId,
       ...equipmentTopSlotIds,
       ...equipmentLeftSlotIds,
       ...equipmentRightSlotIds,
@@ -19,6 +18,7 @@ describe('equipmentSlotIds', () => {
     ]
 
     expect(equipmentSlotIds).toEqual(grouped)
+    expect(equipmentBottomSlotIds).toContain(equipmentMountSlotId)
     expect(new Set(equipmentSlotIds).size).toBe(equipmentSlotIds.length)
   })
 })

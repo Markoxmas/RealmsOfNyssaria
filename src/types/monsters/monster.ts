@@ -3,6 +3,8 @@ import type { MonsterItemDrop } from '@/types/monsters/monsterItemDrop'
 export type Monster = {
   id: string
   name: string
+  /** Portrait asset id under public/assets/monsters/. */
+  image: string
   level: number
   hp: number
   atk: number

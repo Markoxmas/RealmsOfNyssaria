@@ -13,6 +13,7 @@ import { shopItemBought } from '@/features/shops/shopItemBought'
 import { shopOpened } from '@/features/shops/shopOpened'
 import { selectShopInstanceById } from '@/features/shops/shopsSlice'
 import { createShopInstanceId } from '@/lib/shops/createShopInstanceId'
+import { getMerchantPortraitUrl } from '@/lib/shops/getMerchantPortraitUrl'
 import { getShopSlotAmount } from '@/lib/shops/getShopSlotAmount'
 import { getShopSlotGoldCost } from '@/lib/shops/getShopSlotGoldCost'
 
@@ -70,6 +71,15 @@ export function ShopPage() {
           Shop at {tile.place} · refreshes {shop.refresh}
           {instance ? ` · last stock ${instance.lastRefreshedOn}` : ''}
         </p>
+      </div>
+
+      <div className="flex justify-center rounded-sm border border-stone-700/70 bg-stone-950/40 px-4 py-4">
+        <img
+          src={getMerchantPortraitUrl(shop.image)}
+          alt=""
+          className="max-h-40 max-w-full object-contain sm:max-h-48"
+          draggable={false}
+        />
       </div>
 
       {instance ? (

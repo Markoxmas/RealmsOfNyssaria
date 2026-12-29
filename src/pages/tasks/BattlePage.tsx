@@ -4,6 +4,7 @@ import { useAppSelector } from '@/app/hooks'
 import { BattleStatusEffectRow } from '@/components/battle/BattleStatusEffectRow'
 import { CharacterBattleSkillHud } from '@/components/battle/CharacterBattleSkillHud'
 import { CombatantStatus } from '@/components/battle/CombatantStatus'
+import { defaultMonstersById } from '@/config/default/loaders/monsters'
 import { defaultSkillsById } from '@/config/default/loaders/skills'
 import { selectCharacter } from '@/features/character/characterSlice'
 import {
@@ -18,7 +19,9 @@ import { getDungeonBattleViewState } from '@/lib/battle/getDungeonBattleViewStat
 import { getDungeonFightAtIndex } from '@/lib/dungeons/getDungeonFightAtIndex'
 import { getDungeonTotalFights } from '@/lib/dungeons/getDungeonTotalFights'
 import { expRequiredForLevel } from '@/lib/character/expRequiredForLevel'
+import { getCharacterPortraitUrl } from '@/lib/character/getCharacterPortraitUrl'
 import { getGameClass } from '@/lib/character/getGameClass'
+import { getMonsterPortraitUrl } from '@/lib/monsters/getMonsterPortraitUrl'
 
 export function BattlePage() {
   const { taskId } = useParams()
@@ -76,7 +79,9 @@ export function BattlePage() {
   }
 
   const expToLevel = expRequiredForLevel(character.baseExp, character.expConst, character.level)
-  const combatResource = getGameClass(character.classId).combatResource
+  const gameClass = getGameClass(character.classId)
+  const combatResource = gameClass.combatResource
+  const characterPortraitUrl = getCharacterPortraitUrl(gameClass.image)
 
   if (task.kind === 'dungeon') {
     const view = getDungeonBattleViewState(task, nowMs)
@@ -84,6 +89,10 @@ export function BattlePage() {
     const totalFights = getDungeonTotalFights(task)
     const monsterName = fight?.monsterName ?? task.dungeonName
     const monsterMaxHp = fight?.monsterMaxHp ?? 0
+    const dungeonMonster = fight ? defaultMonstersById[fight.monsterId] : undefined
+    const dungeonMonsterPortraitUrl = dungeonMonster
+      ? getMonsterPortraitUrl(dungeonMonster.image)
+      : undefined
     const dots = getBattleDotPlaybackState({
       events: task.events,
       nowMs,
@@ -121,6 +130,7 @@ export function BattlePage() {
 
         <CombatantStatus
           name={monsterName}
+          portraitUrl={dungeonMonsterPortraitUrl}
           hp={view.monsterHp}
           totalHp={monsterMaxHp}
           detail={`Enemy ${view.battleIndex + 1}/${totalFights}`}
@@ -131,6 +141,7 @@ export function BattlePage() {
 
         <CombatantStatus
           name={task.characterName}
+          portraitUrl={characterPortraitUrl}
           hp={view.characterHp}
           totalHp={view.characterMaxHp}
           floatingTexts={characterFloats}
@@ -164,6 +175,10 @@ export function BattlePage() {
   }
 
   const view = getBattleViewState(task, nowMs)
+  const taskMonster = defaultMonstersById[task.monsterId]
+  const taskMonsterPortraitUrl = taskMonster
+    ? getMonsterPortraitUrl(taskMonster.image)
+    : undefined
   const title = task.kind === 'boss' ? 'Boss' : 'Battle'
   const fightDetail =
     task.kind === 'boss'
@@ -205,6 +220,7 @@ export function BattlePage() {
 
       <CombatantStatus
         name={task.monsterName}
+        portraitUrl={taskMonsterPortraitUrl}
         hp={view.monsterHp}
         totalHp={task.monsterMaxHp}
         detail={fightDetail}
@@ -215,6 +231,7 @@ export function BattlePage() {
 
       <CombatantStatus
         name={task.characterName}
+        portraitUrl={characterPortraitUrl}
         hp={view.characterHp}
         totalHp={view.characterMaxHp}
         floatingTexts={characterFloats}

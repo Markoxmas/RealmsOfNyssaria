@@ -16,6 +16,9 @@ export function parseShop(value: unknown): Shop | null {
   if (typeof record.merchantName !== 'string' || record.merchantName.length === 0) {
     return null
   }
+  if (typeof record.image !== 'string' || record.image.length === 0) {
+    return null
+  }
 
   const slotGrid = parseShopSlotGrid(record.slotGrid)
   if (!slotGrid) {
@@ -55,6 +58,7 @@ export function parseShop(value: unknown): Shop | null {
   const shop: Shop = {
     id: record.id,
     merchantName: record.merchantName,
+    image: record.image,
     slotGrid,
     refresh: record.refresh,
     slots,

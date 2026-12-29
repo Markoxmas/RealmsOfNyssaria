@@ -6,6 +6,7 @@ const validYaml = `
 shops:
   - id: palm-forest-trader
     merchantName: Sela of the Palms
+    image: monkey-merchant-512
     slotGrid: [1, 2]
     refresh: daily
     slots:
@@ -20,6 +21,7 @@ describe('parseShopsConfig', () => {
 
     expect(config.shops).toHaveLength(1)
     expect(config.shops[0]?.merchantName).toBe('Sela of the Palms')
+    expect(config.shops[0]?.image).toBe('monkey-merchant-512')
     expect(config.shops[0]?.slotGrid).toEqual([1, 2])
     expect(config.shops[0]?.slots[0]).toEqual([
       { itemId: 'palm-log', probability: 0.7, goldCost: 2, amount: 5 },
@@ -32,6 +34,7 @@ describe('parseShopsConfig', () => {
 shops:
   - id: weekly-trader
     merchantName: Weekly
+    image: test-merchant
     slotGrid: [1, 1]
     refresh: weekly
     refreshWeekday: monday
@@ -53,6 +56,7 @@ shops:
 shops:
   - id: bad-odds
     merchantName: Bad
+    image: test-merchant
     slotGrid: [1, 1]
     refresh: daily
     slots:
@@ -67,6 +71,7 @@ shops:
 shops:
   - id: missing-amount
     merchantName: Bad
+    image: test-merchant
     slotGrid: [1, 1]
     refresh: daily
     slots:
@@ -80,6 +85,7 @@ shops:
 shops:
   - id: bad-gold
     merchantName: Bad
+    image: test-merchant
     slotGrid: [1, 1]
     refresh: daily
     slots:
@@ -93,6 +99,7 @@ shops:
 shops:
   - id: bad-amount
     merchantName: Bad
+    image: test-merchant
     slotGrid: [1, 1]
     refresh: daily
     slots:
@@ -106,6 +113,7 @@ shops:
 shops:
   - id: bad-grid
     merchantName: Bad
+    image: test-merchant
     slotGrid: [2, 3]
     refresh: daily
     slots:
@@ -119,6 +127,7 @@ shops:
 shops:
   - id: weekly-trader
     merchantName: Weekly
+    image: test-merchant
     slotGrid: [1, 1]
     refresh: weekly
     slots:
@@ -138,6 +147,7 @@ shops:
 shops:
   - id: stacked-helmet
     merchantName: Bad
+    image: test-merchant
     slotGrid: [1, 1]
     refresh: daily
     slots:
@@ -153,12 +163,14 @@ shops:
 shops:
   - id: palm-forest-trader
     merchantName: One
+    image: test-merchant
     slotGrid: [1, 1]
     refresh: daily
     slots:
       - - [palm-log, 1, 2, 1]
   - id: palm-forest-trader
     merchantName: Two
+    image: test-merchant
     slotGrid: [1, 1]
     refresh: daily
     slots:

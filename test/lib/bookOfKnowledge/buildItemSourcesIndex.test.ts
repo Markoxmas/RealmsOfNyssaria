@@ -36,6 +36,7 @@ describe('buildItemSourcesIndex', () => {
         {
           id: 'monkey',
           name: 'Monkey',
+          image: 'monkey',
           level: 1,
           hp: 10,
           atk: 1,

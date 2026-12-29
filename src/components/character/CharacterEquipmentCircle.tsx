@@ -1,22 +1,27 @@
 import { CharacterEquipmentSlot } from '@/components/character/CharacterEquipmentSlot'
 import { CharacterMountSlot } from '@/components/character/CharacterMountSlot'
+import { CharacterPortrait } from '@/components/character/CharacterPortrait'
 import {
   equipmentBottomSlotIds,
   equipmentLeftSlotIds,
+  equipmentMountSlotId,
   equipmentRightSlotIds,
   equipmentTopSlotIds,
 } from '@/lib/character/equipmentSlotIds'
+import type { CharacterClassId } from '@/types/character/characterClassId'
 import type { CharacterEquipment } from '@/types/character/characterEquipment'
 import type { EquipmentSlotId } from '@/types/character/equipmentSlotId'
 import type { Mount } from '@/types/mounts/mount'
 
 type CharacterEquipmentCircleProps = {
+  classId: CharacterClassId
   equipment: CharacterEquipment
   activeMount: Mount | undefined
   onSelectSlot: (slotId: EquipmentSlotId) => void
 }
 
 export function CharacterEquipmentCircle({
+  classId,
   equipment,
   activeMount,
   onSelectSlot,
@@ -44,7 +49,7 @@ export function CharacterEquipmentCircle({
 
       <CharacterEquipmentSlot slotId={head} slot={equipment[head]} onSelect={onSelectSlot} />
       <div className="row-span-4 flex items-center justify-center self-stretch">
-        <CharacterMountSlot mount={activeMount} />
+        <CharacterPortrait classId={classId} />
       </div>
       <CharacterEquipmentSlot slotId={chest} slot={equipment[chest]} onSelect={onSelectSlot} />
 
@@ -67,14 +72,18 @@ export function CharacterEquipmentCircle({
 
       <div aria-hidden="true" />
       <div className="flex justify-center gap-2 sm:gap-3">
-        {equipmentBottomSlotIds.map((slotId) => (
-          <CharacterEquipmentSlot
-            key={slotId}
-            slotId={slotId}
-            slot={equipment[slotId]}
-            onSelect={onSelectSlot}
-          />
-        ))}
+        {equipmentBottomSlotIds.map((slotId) =>
+          slotId === equipmentMountSlotId ? (
+            <CharacterMountSlot key={slotId} mount={activeMount} />
+          ) : (
+            <CharacterEquipmentSlot
+              key={slotId}
+              slotId={slotId}
+              slot={equipment[slotId]}
+              onSelect={onSelectSlot}
+            />
+          ),
+        )}
       </div>
       <div aria-hidden="true" />
     </div>

@@ -98,7 +98,7 @@ Each row is a **potential** system. None are committed until product picks a bun
 
 | Idea | Player action | Progression feel |
 | --- | --- | --- |
-| **Transmog / appearance** | Unlock look; stats from underlying gear | Collection without power ([004](004-character-monster-portraits-and-skins.md) skins overlap) |
+| **Transmog / appearance** | Unlock look; stats from underlying gear | Collection without power (overlaps `skins.yaml` when unlock rules land) |
 | **Weapon glow tier** | Tied to +N or set completion | Visible progression |
 
 **Pros:** Motivation without sim churn. **Cons:** Art pipeline; separate from combat balance.

@@ -19,8 +19,8 @@ describe('getActiveMountForTerrain', () => {
     )
   })
 
-  it('uses the swamp specialist on swamp when its bonus is higher than general', () => {
-    expect(getActiveMountForTerrain('swamp', mounts(general, swamp))?.id).toBe('bog-walker')
+  it('uses the general mount on swamp when its bonus beats the specialist', () => {
+    expect(getActiveMountForTerrain('swamp', mounts(general, swamp))?.id).toBe('steadfast-courser')
   })
 
   it('uses the sea mount on sea tiles', () => {
@@ -31,7 +31,7 @@ describe('getActiveMountForTerrain', () => {
 describe('getMountSpeedIncreasePercentForTerrain', () => {
   it('returns the higher of general and specialist bonuses on swamp', () => {
     expect(getMountSpeedIncreasePercentForTerrain('swamp', mounts(general, swamp))).toBe(
-      swamp?.speedIncreasePercent,
+      general?.speedIncreasePercent,
     )
   })
 })

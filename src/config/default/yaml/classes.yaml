@@ -6,6 +6,7 @@ classes:
   - id: warrior
     name: Warrior
     description: Front-line fighter; strength drives attack scaling.
+    image: male-warrior-512
     primaryAttribute: str
     combatResource:
       id: rage
@@ -23,6 +24,7 @@ classes:
   - id: mage
     name: Mage
     description: Arcane caster; intellect drives attack scaling.
+    image: female-mage-512
     primaryAttribute: int
     combatResource:
       id: mp
@@ -40,6 +42,7 @@ classes:
   - id: ranger
     name: Ranger
     description: Agile hunter; dexterity drives attack scaling.
+    image: female-ranger-512
     primaryAttribute: dex
     combatResource:
       id: energy

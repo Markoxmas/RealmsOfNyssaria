@@ -8,6 +8,7 @@ describe('buildMonsterKnowledgeEntries', () => {
         {
           id: 'z-b',
           name: 'Zebra',
+          image: 'zebra',
           level: 2,
           hp: 20,
           atk: 2,
@@ -22,6 +23,7 @@ describe('buildMonsterKnowledgeEntries', () => {
         {
           id: 'a-a',
           name: 'Ape',
+          image: 'ape',
           level: 1,
           hp: 10,
           atk: 1,

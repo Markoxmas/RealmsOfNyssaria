@@ -15,6 +15,7 @@ classes:
   - id: warrior
     name: Warrior
     description: Test warrior
+    image: test-warrior
     primaryAttribute: str
     combatResource:
       id: rage
@@ -31,6 +32,7 @@ classes:
   - id: mage
     name: Mage
     description: Test mage
+    image: test-mage
     primaryAttribute: int
     combatResource:
       id: mp
@@ -49,6 +51,7 @@ describe('parseClassesConfig', () => {
 
     expect(config.defaultClassId).toBe('warrior')
     expect(config.classes).toHaveLength(2)
+    expect(config.classes[0]?.image).toBe('test-warrior')
     expect(config.classes[0]?.primaryAttribute).toBe('str')
     expect(config.classes[0]?.subclasses.map((subclass) => subclass.id)).toEqual([
       'protector',
@@ -64,6 +67,7 @@ classes:
   - id: warrior
     name: Warrior
     description: Test
+    image: test
     primaryAttribute: str
 ${testCombatResourceYaml}
     subclasses:
@@ -83,6 +87,7 @@ classes:
   - id: warrior
     name: One
     description: Test
+    image: test
     primaryAttribute: str
 ${testCombatResourceYaml}
     subclasses:
@@ -92,6 +97,7 @@ ${testCombatResourceYaml}
   - id: warrior
     name: Two
     description: Test
+    image: test
     primaryAttribute: str
 ${testCombatResourceYaml}
     subclasses:
@@ -129,6 +135,7 @@ classes:
   - id: warrior
     name: Warrior
     description: Test
+    image: test
     primaryAttribute: str
 `
 
@@ -143,6 +150,7 @@ classes:
   - id: warrior
     name: Warrior
     description: Test
+    image: test
     primaryAttribute: str
 ${testCombatResourceYaml}
     subclasses:
@@ -152,6 +160,7 @@ ${testCombatResourceYaml}
   - id: mage
     name: Mage
     description: Test
+    image: test
     primaryAttribute: int
 ${testCombatResourceYaml}
     subclasses:

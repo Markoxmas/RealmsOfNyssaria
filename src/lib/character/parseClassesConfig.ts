@@ -73,6 +73,8 @@ function parseGameClass(value: unknown): GameClass | null {
     typeof record.name !== 'string' ||
     record.name.length === 0 ||
     typeof record.description !== 'string' ||
+    typeof record.image !== 'string' ||
+    record.image.length === 0 ||
     !isCharacterAttributeId(record.primaryAttribute) ||
     !Array.isArray(record.subclasses) ||
     record.subclasses.length === 0
@@ -103,6 +105,7 @@ function parseGameClass(value: unknown): GameClass | null {
     id: record.id,
     name: record.name,
     description: record.description,
+    image: record.image,
     primaryAttribute: record.primaryAttribute,
     combatResource,
     subclasses,

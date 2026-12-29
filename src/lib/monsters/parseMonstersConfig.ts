@@ -54,6 +54,8 @@ function isMonster(value: unknown): value is Monster {
     monster.id.length > 0 &&
     typeof monster.name === 'string' &&
     monster.name.length > 0 &&
+    typeof monster.image === 'string' &&
+    monster.image.length > 0 &&
     typeof monster.level === 'number' &&
     Number.isInteger(monster.level) &&
     monster.level > 0 &&

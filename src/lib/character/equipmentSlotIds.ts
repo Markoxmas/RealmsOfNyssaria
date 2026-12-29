@@ -9,15 +9,14 @@ export const equipmentLeftSlotIds: EquipmentSlotId[] = ['head', 'shoulder', 'clo
 /** Right column (starts one row below jewelry). */
 export const equipmentRightSlotIds: EquipmentSlotId[] = ['chest', 'hands', 'legs', 'shoes']
 
-/** Bottom row: weapons (below the side columns; corners empty). */
-export const equipmentBottomSlotIds: EquipmentSlotId[] = ['mainHand', 'offHand']
+/** Bottom row: weapons and mount (below the side columns; corners empty). */
+export const equipmentBottomSlotIds: EquipmentSlotId[] = ['mainHand', 'offHand', 'mount']
 
 /** Center slot on the character screen (active travel mount). */
 export const equipmentMountSlotId: EquipmentSlotId = 'mount'
 
 /** All equipment slots (used to initialize empty equipment). */
 export const equipmentSlotIds: EquipmentSlotId[] = [
-  equipmentMountSlotId,
   ...equipmentTopSlotIds,
   ...equipmentLeftSlotIds,
   ...equipmentRightSlotIds,

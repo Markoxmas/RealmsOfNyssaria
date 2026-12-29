@@ -5,6 +5,7 @@ import type { Shop } from '@/types/shops/shop'
 const shop: Shop = {
   id: 'palm-forest-trader',
   merchantName: 'Sela of the Palms',
+  image: 'test-merchant',
   slotGrid: [1, 1],
   refresh: 'daily',
   slots: [

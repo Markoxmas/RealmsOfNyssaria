@@ -39,7 +39,7 @@ Routes: `/map`, `/map/:partId/place/:row/:col` (activities at a location), `/map
 ### Shop
 
 - When the place lists a shop, user sees a **Shop** section with the **merchant name**.
-- **Open shop** shows a grid of the current stock (rows and columns from the shop config).
+- **Open shop** shows the merchant **portrait** (from `shops.yaml` `image`) above the stock grid (rows and columns from the shop config).
 - Each slot shows the rolled item icon and the **gold cost** under the slot, with the same gold marker used for the inventory gold balance. The cost is **white** when the player has enough gold and **red** when they do not.
 - Stackable offers can sell more than one unit; the slot shows that **amount**. Unstackable gear is sold as 1.
 - User **selects** a slot, then clicks **Buy**. Buy stays disabled until a slot is selected.

@@ -52,6 +52,7 @@ describe('buildQuestKnowledgeEntries', () => {
         monkey: {
           id: 'monkey',
           name: 'Monkey',
+          image: 'monkey',
           level: 1,
           hp: 1,
           atk: 1,

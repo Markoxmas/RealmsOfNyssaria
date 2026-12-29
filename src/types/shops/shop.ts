@@ -5,6 +5,8 @@ import type { ShopWeekday } from '@/types/shops/shopWeekday'
 export type Shop = {
   id: string
   merchantName: string
+  /** Portrait asset id under public/assets/merchants/. */
+  image: string
   /** `[rows, columns]` for the shop grid. */
   slotGrid: [number, number]
   refresh: ShopRefreshCadence

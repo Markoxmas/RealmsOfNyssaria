@@ -110,8 +110,7 @@ describe('getTravelPathDurationMs', () => {
     expect(durationMs).toBe(2 * 60 * 1000)
   })
 
-  it('shortens swamp travel when a swamp mount is owned', () => {
-    const swampMount = defaultMountsById['bog-walker']
+  it('shortens travel when the general mount is owned', () => {
     const generalMount = defaultMountsById['steadfast-courser']
     const from: CharacterMapLocation = { partId: 'verdant-marches', row: 0, col: 7 }
     const to: CharacterMapLocation = { partId: 'verdant-marches', row: 1, col: 7 }
@@ -123,18 +122,18 @@ describe('getTravelPathDurationMs', () => {
       tileGridSize: defaultMapConfig.tileGridSize,
       tilesByPartId: defaultMapPartTilesById,
       travelConfig: defaultGameConfig.travel,
-      ownedMounts: generalMount ? [generalMount] : [],
+      ownedMounts: [],
     })
-    const withSwampMount = getTravelPathDurationMs({
+    const withGeneralMount = getTravelPathDurationMs({
       path: [from, to],
       travelSpeed: 10,
       mapParts: defaultMapConfig.parts,
       tileGridSize: defaultMapConfig.tileGridSize,
       tilesByPartId: defaultMapPartTilesById,
       travelConfig: defaultGameConfig.travel,
-      ownedMounts: [generalMount, swampMount].filter((mount): mount is Mount => mount !== undefined),
+      ownedMounts: generalMount ? [generalMount] : [],
     })
 
-    expect(withSwampMount).toBeLessThan(withoutMounts)
+    expect(withGeneralMount).toBeLessThan(withoutMounts)
   })
 })

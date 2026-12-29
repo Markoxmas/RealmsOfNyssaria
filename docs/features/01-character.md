@@ -19,7 +19,9 @@ Route: `/character` (default home).
 
 ## Equipment
 
-- User sees an **equipment layout** (head, shoulders, weapons, armor slots, etc.) around a central **mount** slot (larger square, fixed size).
+- User sees a **class portrait** in the center of the equipment layout (image from `classes.yaml` for the character’s class).
+- **Top row:** necklace and two ring slots. **Bottom row:** main hand, off hand, and **mount** (same size as weapon slots).
+- Side columns: armor and accessory slots as before.
 - User can **click an equipment slot** to open the equip flow. The **mount** slot is display-only.
 - The mount slot shows the **owned mount currently used** on the character’s map tile (best speed bonus for that terrain). Hovering the mount shows its name and travel bonus.
 - Equipped items show in their slots; empty gear slots are visible and clickable.

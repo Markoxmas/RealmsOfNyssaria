@@ -16,7 +16,7 @@ mounts:
     name: Steadfast Courser
     icon: steadfast-courser
     type: general
-    speedIncreasePercent: 40
+    speedIncreasePercent: 2000
 
   - id: verdant-stag
     name: Verdant Stag

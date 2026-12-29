@@ -5,6 +5,7 @@ const validYaml = `
 monsters:
   - id: test-monkey
     name: Test Monkey
+    image: test-monkey-portrait
     level: 1
     hp: 10
     atk: 1
@@ -24,6 +25,7 @@ describe('parseMonstersConfig', () => {
     const config = parseMonstersConfig(validYaml)
 
     expect(config.monsters[0]?.id).toBe('test-monkey')
+    expect(config.monsters[0]?.image).toBe('test-monkey-portrait')
     expect(config.monsters[0]?.drops?.[0]?.id).toBe('palm-log')
   })
 
@@ -38,6 +40,7 @@ describe('parseMonstersConfig', () => {
 monsters:
   - id: skilled-monkey
     name: Skilled Monkey
+    image: skilled-monkey-portrait
     level: 1
     hp: 10
     atk: 1
@@ -62,6 +65,7 @@ monsters:
 monsters:
   - id: skilled-monkey
     name: Skilled Monkey
+    image: skilled-monkey-portrait
     level: 1
     hp: 10
     atk: 1
@@ -84,6 +88,7 @@ monsters:
 monsters:
   - id: dup
     name: A
+    image: dup-a
     level: 1
     hp: 10
     atk: 1
@@ -95,6 +100,7 @@ monsters:
     exp: 0
   - id: dup
     name: B
+    image: dup-b
     level: 1
     hp: 10
     atk: 1

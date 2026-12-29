@@ -34,6 +34,7 @@ export function CharacterPage() {
       />
       <CharacterExpBar level={character.level} exp={character.exp} expToLevel={expToLevel} />
       <CharacterEquipmentCircle
+        classId={character.classId}
         equipment={equipment}
         activeMount={activeMount}
         onSelectSlot={setSelectedSlotId}

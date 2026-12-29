@@ -106,9 +106,9 @@ Entries fill in as you **unlock** content. Includes **search** so you can find e
 
 - **Secondary ratings** — gear grants stats like **Haste** and **Critical Strike** instead of raw `atkSpeed` / `critRate` fractions; `stats.yaml` (or equivalent) defines **mapping curves** from rating totals to combat primaries (attack speed, crit chance, future cast/cooldown haste); see [plans/005-secondary-stats-and-rating-curves.md](plans/005-secondary-stats-and-rating-curves.md).
 
-## Presentation (planned)
+## Presentation
 
-- **Portraits and skins** — character and monster images in battle, player portrait on the Character screen, merchant and place illustrations on shop/location UI, and **unlockable character skins** (tier gear, boss kills, gold purchase, and similar); see [plans/004-character-monster-portraits-and-skins.md](plans/004-character-monster-portraits-and-skins.md).
+- **Portraits (partial)** — class portrait on Character, combatant portraits in battle, merchant portrait on the shop screen (`classes.yaml`, `monsters.yaml`, `shops.yaml`). **`skins.yaml`** stubs alternate looks; unlock/selection and **place scene** art on location screens are still open.
 
 ## Meta progression (planned)
 

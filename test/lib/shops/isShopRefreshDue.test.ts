@@ -5,6 +5,7 @@ import type { Shop } from '@/types/shops/shop'
 const dailyShop: Shop = {
   id: 'daily',
   merchantName: 'Daily',
+  image: 'test-merchant',
   slotGrid: [1, 1],
   refresh: 'daily',
   slots: [[{ itemId: 'palm-log', probability: 1, goldCost: 2, amount: 1 }]],

@@ -1,5 +1,6 @@
 # Merchant shops placed on map locations via mapParts `shop: <id>`.
-# merchantName: display name (only merchant field for now).
+# merchantName: display name.
+# image: portrait basename under public/assets/merchants/.
 # slotGrid: [rows, columns] — slot count is rows * columns.
 # refresh: daily | weekly | monthly
 #   daily — reroll every calendar day at midnight
@@ -12,6 +13,7 @@
 shops:
   - id: palm-forest-trader
     merchantName: Sela of the Palms
+    image: monkey-merchant-512
     slotGrid: [2, 3]
     refresh: daily
     slots:
