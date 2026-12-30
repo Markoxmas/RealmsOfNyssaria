@@ -1,6 +1,8 @@
 import { parse } from 'yaml'
 import { isCharacterAttributeId } from '@/lib/character/isCharacterAttributeId'
 import { isHexColor } from '@/lib/character/isHexColor'
+import { parseGameClassLevelUp } from '@/lib/character/parseGameClassLevelUp'
+import { parseGameClassStarting } from '@/lib/character/parseGameClassStarting'
 import type { ClassesConfig } from '@/types/character/classesConfig'
 import type { GameClass } from '@/types/character/gameClass'
 import type { GameClassCombatResource } from '@/types/character/gameClassCombatResource'
@@ -87,6 +89,16 @@ function parseGameClass(value: unknown): GameClass | null {
     return null
   }
 
+  const starting = parseGameClassStarting(record.starting)
+  if (!starting) {
+    return null
+  }
+
+  const levelUp = parseGameClassLevelUp(record.levelUp)
+  if (!levelUp) {
+    return null
+  }
+
   const subclasses: GameSubclass[] = []
   for (const entry of record.subclasses) {
     const subclass = parseGameSubclass(entry)
@@ -108,12 +120,14 @@ function parseGameClass(value: unknown): GameClass | null {
     image: record.image,
     primaryAttribute: record.primaryAttribute,
     combatResource,
+    starting,
+    levelUp,
     subclasses,
   }
 }
 
 export function parseClassesConfig(yamlText: string): ClassesConfig {
-  const raw = parse(yamlText) as RawClassesConfig
+  const raw = parse(yamlText, { merge: true }) as RawClassesConfig
 
   if (typeof raw.defaultClassId !== 'string' || raw.defaultClassId.trim() === '') {
     throw new Error('Classes config "defaultClassId" must be a non-empty string.')

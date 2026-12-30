@@ -4,6 +4,16 @@ import { mapTerrainTypeIds } from '@/types/map/mapTerrainType'
 import type { GameConfig, GameTravelTerrainMinutesPerTile } from '@/types/game/gameTravelConfig'
 
 type RawGameConfig = {
+  character?: {
+    leveling?: {
+      maxLevel?: unknown
+      baseExp?: unknown
+      expConst?: unknown
+    }
+  }
+  inventory?: {
+    slotCount?: unknown
+  }
   travel?: {
     referenceTravelSpeed?: unknown
     terrainMinutesPerTile?: unknown
@@ -12,6 +22,10 @@ type RawGameConfig = {
 
 function isPositiveFiniteNumber(value: unknown): value is number {
   return typeof value === 'number' && Number.isFinite(value) && value > 0
+}
+
+function isPositiveInteger(value: unknown): value is number {
+  return typeof value === 'number' && Number.isInteger(value) && value > 0
 }
 
 function parseTerrainMinutesPerTile(value: unknown): GameTravelTerrainMinutesPerTile {
@@ -41,6 +55,44 @@ function parseTerrainMinutesPerTile(value: unknown): GameTravelTerrainMinutesPer
   return result
 }
 
+function parseCharacterLeveling(raw: RawGameConfig['character']): GameConfig['character'] {
+  if (raw?.leveling === undefined) {
+    throw new Error('Game config must include character.leveling.')
+  }
+
+  const { maxLevel, baseExp, expConst } = raw.leveling
+  if (!isPositiveInteger(maxLevel)) {
+    throw new Error('Game config character.leveling.maxLevel must be a positive integer.')
+  }
+  if (!isPositiveInteger(baseExp)) {
+    throw new Error('Game config character.leveling.baseExp must be a positive integer.')
+  }
+  if (!isPositiveFiniteNumber(expConst)) {
+    throw new Error('Game config character.leveling.expConst must be a positive number.')
+  }
+
+  return {
+    leveling: {
+      maxLevel,
+      baseExp,
+      expConst,
+    },
+  }
+}
+
+function parseInventory(raw: RawGameConfig['inventory']): GameConfig['inventory'] {
+  if (raw === undefined) {
+    throw new Error('Game config must include an "inventory" section.')
+  }
+
+  const slotCount = raw.slotCount
+  if (!isPositiveInteger(slotCount)) {
+    throw new Error('Game config inventory.slotCount must be a positive integer.')
+  }
+
+  return { slotCount }
+}
+
 export function parseGameConfig(yamlText: string): GameConfig {
   const raw = parse(yamlText) as RawGameConfig
 
@@ -54,6 +106,8 @@ export function parseGameConfig(yamlText: string): GameConfig {
   }
 
   return {
+    character: parseCharacterLeveling(raw.character),
+    inventory: parseInventory(raw.inventory),
     travel: {
       referenceTravelSpeed,
       terrainMinutesPerTile: parseTerrainMinutesPerTile(raw.travel.terrainMinutesPerTile),

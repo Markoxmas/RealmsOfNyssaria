@@ -12,7 +12,8 @@ Route: `/character` (default home).
 
 - User sees a **HP bar** (current HP vs max HP).
 - User sees a **class combat resource bar** under HP (e.g. **MP**, **Rage**, **Energy**) with name, current/max, and a **configurable bar color** from `classes.yaml`.
-- User sees an **EXP bar** (yellow fill) with **level**, current EXP, and EXP needed for the next level.
+- User sees an **EXP bar** (yellow fill) with **level**, current EXP, and EXP needed for the next level. The curve (`baseExp`, `expConst`, **max level**) comes from **`game.yaml`** (default max level **120**). At max level, only **“Level N”** is shown—the progress bar is hidden and no further level-ups occur.
+- New characters use **per-class starting stats and growth** from **`classes.yaml`** (`starting` baselines and `levelUp` primary/secondary attribute growth). **Base travel speed** on a new character matches **`game.yaml`** `travel.referenceTravelSpeed`.
 - **Level-up** refills HP and the class resource pool to their new maximums.
 - Each character **level** grants one **skill point**, including level 1. Points are spent on the Skills page skill tree.
 - With **`starterSkillPointsEnabled`** (default `true`), a fresh character starts with **20 skill points** for testing. Level-ups still add one more point.

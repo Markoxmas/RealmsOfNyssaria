@@ -6,24 +6,34 @@ import { calculateCharacterTotalResource } from '@/lib/character/calculateCharac
 import { expRequiredForLevel } from '@/lib/character/expRequiredForLevel'
 import { getEffectiveAttributes } from '@/lib/character/getEffectiveAttributes'
 import { growAttributesForLevelUp } from '@/lib/character/growAttributesForLevelUp'
+import type { GameCharacterLevelingConfig } from '@/types/game/gameCharacterLevelingConfig'
 import type { LevelingCombatStats } from '@/types/character/levelingCombatStats'
 
 /**
  * Applies experience and resolves any level-ups.
  * On level-up: base attributes grow, combat stats recalculate with equipment, HP fully restores.
  */
-export function applyExpGain<T extends LevelingCombatStats>(stats: T, gainedExp: number): T {
+export function applyExpGain<T extends LevelingCombatStats>(
+  stats: T,
+  gainedExp: number,
+  leveling: GameCharacterLevelingConfig,
+): T {
   if (gainedExp <= 0) {
     return stats
   }
+
+  const { baseExp, expConst, maxLevel } = leveling
 
   let next: T = {
     ...stats,
     exp: stats.exp + gainedExp,
   }
 
-  while (next.exp >= expRequiredForLevel(next.baseExp, next.expConst, next.level)) {
-    next.exp -= expRequiredForLevel(next.baseExp, next.expConst, next.level)
+  while (
+    next.level < maxLevel &&
+    next.exp >= expRequiredForLevel(baseExp, expConst, next.level)
+  ) {
+    next.exp -= expRequiredForLevel(baseExp, expConst, next.level)
 
     const level = next.level + 1
     const attributes = growAttributesForLevelUp(

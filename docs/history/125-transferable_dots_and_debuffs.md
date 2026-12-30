@@ -1,6 +1,6 @@
 # 125 — Transferable DoTs and debuffs across kills
 
-**Commit:** · Tue Dec 29, 2026 · *Add transferToNextTarget for DoTs and enemy debuffs in multi-kill combat.*
+**Commit:** `28ff4c8` · Tue Dec 29, 2026 · *Add transferToNextTarget for DoTs and enemy debuffs in multi-kill combat.*
 
 ## What was done
 

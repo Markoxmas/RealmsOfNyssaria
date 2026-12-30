@@ -1,5 +1,6 @@
 import { defaultItemsById } from '@/config/default/loaders/items'
 import { applyExpGain } from '@/lib/character/applyExpGain'
+import { getCharacterLevelingConfig } from '@/lib/game/getCharacterLevelingConfig'
 import { getEquipmentAttributeBonuses } from '@/lib/character/getEquipmentAttributeBonuses'
 import { recalculateCharacterCombatStats } from '@/lib/character/recalculateCharacterCombatStats'
 import type { Character } from '@/types/character/character'
@@ -8,13 +9,15 @@ import type { Character } from '@/types/character/character'
 export function applyCharacterExpGain(character: Character, gainedExp: number): Character {
   const equipmentBonuses = getEquipmentAttributeBonuses(character.equipment, defaultItemsById)
 
+  const leveling = getCharacterLevelingConfig()
+
   const leveled = applyExpGain(
     {
       classId: character.classId,
       level: character.level,
       exp: character.exp,
-      baseExp: character.baseExp,
-      expConst: character.expConst,
+      baseExp: leveling.baseExp,
+      expConst: leveling.expConst,
       str: character.str,
       sta: character.sta,
       int: character.int,
@@ -41,6 +44,7 @@ export function applyCharacterExpGain(character: Character, gainedExp: number): 
       atkIntervalMs: 0,
     },
     gainedExp,
+    leveling,
   )
 
   const leveledUp = leveled.level > character.level

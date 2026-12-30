@@ -2,9 +2,14 @@ type CharacterExpBarProps = {
   level: number
   exp: number
   expToLevel: number
+  atMaxLevel?: boolean
 }
 
-export function CharacterExpBar({ level, exp, expToLevel }: CharacterExpBarProps) {
+export function CharacterExpBar({ level, exp, expToLevel, atMaxLevel = false }: CharacterExpBarProps) {
+  if (atMaxLevel) {
+    return <p className="text-sm text-stone-400">Level {level}</p>
+  }
+
   const fraction = expToLevel > 0 ? exp / expToLevel : 0
   const percent = Math.min(100, Math.max(0, fraction * 100))
   const label = `${exp}/${expToLevel}`

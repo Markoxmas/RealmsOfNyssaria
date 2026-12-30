@@ -1,6 +1,6 @@
 # 002 — Global game config
 
-**Status:** Not implemented
+**Status:** Largely implemented (Dec 2026) — leveling + inventory in `game.yaml`; class starting/growth in `classes.yaml`; see `docs/history/126-global_game_and_class_config.md`.
 
 ## Problem (today)
 

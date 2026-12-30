@@ -1,6 +1,4 @@
-import { getPrimaryAttributeId } from '@/lib/character/getPrimaryAttributeId'
-import { primaryAttributeGrowth } from '@/lib/character/primaryAttributeGrowth'
-import { secondaryAttributeGrowth } from '@/lib/character/secondaryAttributeGrowth'
+import { getGameClass } from '@/lib/character/getGameClass'
 import type { CharacterAttributeId } from '@/types/character/characterAttributeId'
 import type { CharacterClassId } from '@/types/character/characterClassId'
 
@@ -9,7 +7,9 @@ export function growAttributesForLevelUp(
   attributes: Record<CharacterAttributeId, number>,
   classId: CharacterClassId,
 ): Record<CharacterAttributeId, number> {
-  const primaryAttributeId = getPrimaryAttributeId(classId)
+  const gameClass = getGameClass(classId)
+  const primaryAttributeId = gameClass.primaryAttribute
+  const { primaryAttributeGrowth, secondaryAttributeGrowth } = gameClass.levelUp
 
   return {
     str:

@@ -1,63 +1,94 @@
+import {
+  starterNearMaxLevelEnabled,
+  starterNearMaxLevelMonkeyExp,
+  starterNearMaxLevelMonkeyKillsToLevel,
+} from '@/app/starterNearMaxLevelEnabled'
 import { defaultCharacterClassId } from '@/config/default/loaders/classes'
+import { defaultGameConfig } from '@/config/default/loaders/game'
+import { advanceCharacterToLevel } from '@/lib/character/advanceCharacterToLevel'
 import { defaultCharacterMapLocation } from '@/lib/character/defaultCharacterMapLocation'
+import { expRequiredForLevel } from '@/lib/character/expRequiredForLevel'
 import { createEmptyEquipment } from '@/lib/character/createEmptyEquipment'
 import { createStartingAttributes } from '@/lib/character/createStartingAttributes'
+import { getGameClass } from '@/lib/character/getGameClass'
 import { recalculateCharacterCombatStats } from '@/lib/character/recalculateCharacterCombatStats'
 import type { Character } from '@/types/character/character'
 
 /** Starter character; default class comes from `classes.yaml`. */
 export function createInitialCharacter(): Character {
-  const attributes = createStartingAttributes()
+  const classId = defaultCharacterClassId
+  const gameClass = getGameClass(classId)
+  const { starting } = gameClass
+  const { maxLevel, baseExp, expConst } = defaultGameConfig.character.leveling
+  const baseTravelSpeed = defaultGameConfig.travel.referenceTravelSpeed
+  const attributes = createStartingAttributes(classId)
 
   const character = recalculateCharacterCombatStats({
     name: 'Nyssario',
-    classId: defaultCharacterClassId,
+    classId,
     subclassId: null,
     level: 1,
     exp: 0,
-    baseExp: 100,
-    expConst: 1.1,
+    baseExp,
+    expConst,
     str: attributes.str,
     sta: attributes.sta,
     int: attributes.int,
     dex: attributes.dex,
-    baseHp: 100,
-    hpConst: 1.05,
-    hp: 100,
-    totalHp: 100,
-    resourceConst: 1.05,
-    resource: 100,
-    totalResource: 100,
-    baseAtk: 10,
-    atkConst: 1.05,
-    atk: 10,
-    lowAtk: 0.8,
-    highAtk: 1.2,
-    baseDef: 0,
-    defConst: 1.05,
-    def: 0,
-    baseSpeed: 800,
-    baseCritRate: 0,
-    baseCritDamage: 0.3,
-    baseAtkSpeed: 0,
-    baseAbsorb: 0,
-    baseBloodsuck: 0,
-    atkSpeed: 0,
-    critRate: 0,
-    critDamage: 0.3,
+    baseHp: starting.baseHp,
+    hpConst: starting.hpConst,
+    hp: starting.baseHp,
+    totalHp: starting.baseHp,
+    resourceConst: starting.resourceConst,
+    resource: starting.baseHp,
+    totalResource: starting.baseHp,
+    baseAtk: starting.baseAtk,
+    atkConst: starting.atkConst,
+    atk: starting.baseAtk,
+    lowAtk: starting.lowAtk,
+    highAtk: starting.highAtk,
+    baseDef: starting.baseDef,
+    defConst: starting.defConst,
+    def: starting.baseDef,
+    baseSpeed: starting.baseSpeed,
+    baseCritRate: starting.baseCritRate,
+    baseCritDamage: starting.baseCritDamage,
+    baseAtkSpeed: starting.baseAtkSpeed,
+    baseAbsorb: starting.baseAbsorb,
+    baseBloodsuck: starting.baseBloodsuck,
+    atkSpeed: starting.baseAtkSpeed,
+    critRate: starting.baseCritRate,
+    critDamage: starting.baseCritDamage,
     blockRate: 0,
-    absorb: 0,
+    absorb: starting.baseAbsorb,
     shield: 0,
-    bloodsuck: 0,
-    baseTravelSpeed: 10,
-    travelSpeed: 10,
+    bloodsuck: starting.baseBloodsuck,
+    baseTravelSpeed,
+    travelSpeed: baseTravelSpeed,
     equipment: createEmptyEquipment(),
     mapLocation: { ...defaultCharacterMapLocation },
   })
 
-  return {
+  let next: Character = {
     ...character,
     hp: character.totalHp,
     resource: character.totalResource,
+  }
+
+  if (!starterNearMaxLevelEnabled) {
+    return next
+  }
+
+  const nearMaxLevel = Math.max(1, maxLevel - 1)
+  next = advanceCharacterToLevel(next, nearMaxLevel)
+
+  const expToReachMaxLevel = expRequiredForLevel(baseExp, expConst, nearMaxLevel)
+  const expFromMonkeys =
+    starterNearMaxLevelMonkeyExp * starterNearMaxLevelMonkeyKillsToLevel
+  const starterExp = Math.max(0, expToReachMaxLevel - expFromMonkeys)
+
+  return {
+    ...next,
+    exp: starterExp,
   }
 }

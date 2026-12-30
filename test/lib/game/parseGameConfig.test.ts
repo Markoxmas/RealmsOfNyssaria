@@ -1,7 +1,16 @@
 import { describe, expect, it } from 'vitest'
 import { parseGameConfig } from '@/lib/game/parseGameConfig'
 
-const validTravelYaml = `
+const baseGameYaml = `
+character:
+  leveling:
+    maxLevel: 120
+    baseExp: 100
+    expConst: 1.1
+
+inventory:
+  slotCount: 100
+
 travel:
   referenceTravelSpeed: 10
   terrainMinutesPerTile:
@@ -15,8 +24,11 @@ travel:
 `
 
 describe('parseGameConfig', () => {
-  it('parses travel terrain minutes per tile', () => {
-    const config = parseGameConfig(validTravelYaml)
+  it('parses character leveling, inventory, and travel', () => {
+    const config = parseGameConfig(baseGameYaml)
+    expect(config.character.leveling.maxLevel).toBe(120)
+    expect(config.character.leveling.baseExp).toBe(100)
+    expect(config.inventory.slotCount).toBe(100)
     expect(config.travel.referenceTravelSpeed).toBe(10)
     expect(config.travel.terrainMinutesPerTile.road).toBe(1)
     expect(config.travel.terrainMinutesPerTile.grass).toBe(2)
@@ -25,6 +37,13 @@ describe('parseGameConfig', () => {
   it('requires every map terrain type', () => {
     expect(() =>
       parseGameConfig(`
+character:
+  leveling:
+    maxLevel: 120
+    baseExp: 100
+    expConst: 1.1
+inventory:
+  slotCount: 100
 travel:
   referenceTravelSpeed: 10
   terrainMinutesPerTile:

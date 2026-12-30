@@ -69,7 +69,7 @@ Default world pack.
 ```text
 default/
   yaml/
-    classes.yaml
+    classes.yaml          # classes, subclasses, per-class starting baselines & level-up attribute growth
     skins.yaml
     currency.yaml
     crafting.yaml
@@ -81,7 +81,7 @@ default/
     professions.yaml
     quests.yaml
     mounts.yaml
-    game.yaml             # global balance (travel terrain times; more in plan 002)
+    game.yaml             # global balance: character leveling (maxLevel, baseExp, expConst), inventory slotCount, travel terrain times
     map.yaml
     items/              # equipment.yaml, consumables.yaml, profession-items.yaml, quest-items.yaml, …
     mapParts/           # one YAML per part id (e.g. verdant-marches.yaml)

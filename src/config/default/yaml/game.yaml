@@ -1,6 +1,15 @@
 # Global game parameters (see docs/plans/002-global-game-config.md).
 # Per-terrain travel time. A* uses these costs with mount bonuses.
 
+character:
+  leveling:
+    maxLevel: 120
+    baseExp: 100
+    expConst: 1.1
+
+inventory:
+  slotCount: 100
+
 travel:
   # Minutes per tile at referenceTravelSpeed; gear/mounts scale via character travelSpeed.
   referenceTravelSpeed: 10

@@ -18,9 +18,10 @@ import { getBattleViewState } from '@/lib/battle/getBattleViewState'
 import { getDungeonBattleViewState } from '@/lib/battle/getDungeonBattleViewState'
 import { getDungeonFightAtIndex } from '@/lib/dungeons/getDungeonFightAtIndex'
 import { getDungeonTotalFights } from '@/lib/dungeons/getDungeonTotalFights'
-import { expRequiredForLevel } from '@/lib/character/expRequiredForLevel'
 import { getCharacterPortraitUrl } from '@/lib/character/getCharacterPortraitUrl'
 import { getGameClass } from '@/lib/character/getGameClass'
+import { expRequiredForCharacterLevel } from '@/lib/game/expRequiredForCharacterLevel'
+import { isCharacterAtMaxLevel } from '@/lib/game/isCharacterAtMaxLevel'
 import { getMonsterPortraitUrl } from '@/lib/monsters/getMonsterPortraitUrl'
 
 export function BattlePage() {
@@ -78,7 +79,8 @@ export function BattlePage() {
     return <Navigate to="/tasks" replace />
   }
 
-  const expToLevel = expRequiredForLevel(character.baseExp, character.expConst, character.level)
+  const atMaxLevel = isCharacterAtMaxLevel(character.level)
+  const expToLevel = atMaxLevel ? 0 : expRequiredForCharacterLevel(character.level)
   const gameClass = getGameClass(character.classId)
   const combatResource = gameClass.combatResource
   const characterPortraitUrl = getCharacterPortraitUrl(gameClass.image)
@@ -155,6 +157,7 @@ export function BattlePage() {
             level: character.level,
             exp: character.exp,
             expToLevel,
+            atMaxLevel,
           }}
         >
           <BattleStatusEffectRow dots={dots.characterDots} buffs={buffs.characterBuffs} />
@@ -245,6 +248,7 @@ export function BattlePage() {
           level: character.level,
           exp: character.exp,
           expToLevel,
+          atMaxLevel,
         }}
       >
         <BattleStatusEffectRow dots={dots.characterDots} buffs={buffs.characterBuffs} />

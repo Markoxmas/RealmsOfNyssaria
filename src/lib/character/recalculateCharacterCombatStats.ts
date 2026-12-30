@@ -1,5 +1,6 @@
 import { defaultItemsById } from '@/config/default/loaders/items'
 import { addCharacterBonusStatTotals } from '@/lib/character/addCharacterBonusStatTotals'
+import { clampCharacterRateStat } from '@/lib/character/clampCharacterRateStat'
 import { calculateCharacterAtk } from '@/lib/character/calculateCharacterAtk'
 import { calculateCharacterDef } from '@/lib/character/calculateCharacterDef'
 import { calculateCharacterTotalHp } from '@/lib/character/calculateCharacterTotalHp'
@@ -74,8 +75,8 @@ export function recalculateCharacterCombatStats<T extends Character>(
     resource,
     atk,
     def,
-    atkSpeed: character.baseAtkSpeed + bonuses.atkSpeed,
-    critRate: character.baseCritRate + bonuses.critRate,
+    atkSpeed: clampCharacterRateStat(character.baseAtkSpeed + bonuses.atkSpeed),
+    critRate: clampCharacterRateStat(character.baseCritRate + bonuses.critRate),
     critDamage: character.baseCritDamage + bonuses.critDamage,
     absorb: character.baseAbsorb + bonuses.absorb,
     bloodsuck: character.baseBloodsuck + bonuses.bloodsuck,

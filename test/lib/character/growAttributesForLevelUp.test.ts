@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest'
+import { getGameClass } from '@/lib/character/getGameClass'
 import { growAttributesForLevelUp } from '@/lib/character/growAttributesForLevelUp'
-import { primaryAttributeGrowth } from '@/lib/character/primaryAttributeGrowth'
-import { secondaryAttributeGrowth } from '@/lib/character/secondaryAttributeGrowth'
 
 describe('growAttributesForLevelUp', () => {
   it('applies primary growth to STR for warrior', () => {
+    const gameClass = getGameClass('warrior')
+    const { primaryAttributeGrowth, secondaryAttributeGrowth } = gameClass.levelUp
     const next = growAttributesForLevelUp(
       { str: 10, sta: 10, int: 10, dex: 10 },
       'warrior',

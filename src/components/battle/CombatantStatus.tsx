@@ -15,6 +15,7 @@ type CombatantStatusProps = {
     level: number
     exp: number
     expToLevel: number
+    atMaxLevel?: boolean
   }
   resource?: {
     label: string
@@ -62,7 +63,12 @@ export function CombatantStatus({
         />
       ) : null}
       {exp ? (
-        <CharacterExpBar level={exp.level} exp={exp.exp} expToLevel={exp.expToLevel} />
+        <CharacterExpBar
+          level={exp.level}
+          exp={exp.exp}
+          expToLevel={exp.expToLevel}
+          atMaxLevel={exp.atMaxLevel}
+        />
       ) : null}
       {children}
     </div>

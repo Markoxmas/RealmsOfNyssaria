@@ -8,6 +8,31 @@ const testCombatResourceYaml = `
       barColor: "#3b82f6"
       baseMax: 100`
 
+const testClassProgressionYaml = `
+    levelUp:
+      primaryAttributeGrowth: 3
+      secondaryAttributeGrowth: 2
+    starting:
+      str: 15
+      sta: 15
+      int: 15
+      dex: 15
+      baseHp: 100
+      hpConst: 1.05
+      baseAtk: 10
+      atkConst: 1.05
+      lowAtk: 0.8
+      highAtk: 1.2
+      baseDef: 0
+      defConst: 1.05
+      baseSpeed: 800
+      resourceConst: 1.05
+      baseCritRate: 0
+      baseCritDamage: 0.3
+      baseAtkSpeed: 0
+      baseAbsorb: 0
+      baseBloodsuck: 0`
+
 const validYaml = `
 defaultClassId: warrior
 
@@ -22,6 +47,7 @@ classes:
       name: Rage
       barColor: "#92400e"
       baseMax: 100
+${testClassProgressionYaml}
     subclasses:
       - id: protector
         name: Protector
@@ -39,6 +65,7 @@ classes:
       name: MP
       barColor: "#3b82f6"
       baseMax: 100
+${testClassProgressionYaml}
     subclasses:
       - id: dark-mage
         name: Dark Mage
@@ -70,6 +97,7 @@ classes:
     image: test
     primaryAttribute: str
 ${testCombatResourceYaml}
+${testClassProgressionYaml}
     subclasses:
       - id: protector
         name: Protector
@@ -90,6 +118,7 @@ classes:
     image: test
     primaryAttribute: str
 ${testCombatResourceYaml}
+${testClassProgressionYaml}
     subclasses:
       - id: protector
         name: Protector
@@ -100,6 +129,7 @@ ${testCombatResourceYaml}
     image: test
     primaryAttribute: str
 ${testCombatResourceYaml}
+${testClassProgressionYaml}
     subclasses:
       - id: berserker
         name: Berserker
@@ -153,6 +183,7 @@ classes:
     image: test
     primaryAttribute: str
 ${testCombatResourceYaml}
+${testClassProgressionYaml}
     subclasses:
       - id: protector
         name: Protector
@@ -163,6 +194,7 @@ ${testCombatResourceYaml}
     image: test
     primaryAttribute: int
 ${testCombatResourceYaml}
+${testClassProgressionYaml}
     subclasses:
       - id: protector
         name: Dark Mage

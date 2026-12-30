@@ -1,3 +1,5 @@
+import type { GameCharacterLevelingConfig } from '@/types/game/gameCharacterLevelingConfig'
+import type { GameInventoryConfig } from '@/types/game/gameInventoryConfig'
 import type { MapTerrainType } from '@/types/map/mapTerrainType'
 
 export type GameTravelTerrainMinutesPerTile = Record<MapTerrainType, number>
@@ -9,5 +11,9 @@ export type GameTravelConfig = {
 }
 
 export type GameConfig = {
+  character: {
+    leveling: GameCharacterLevelingConfig
+  }
+  inventory: GameInventoryConfig
   travel: GameTravelConfig
 }
