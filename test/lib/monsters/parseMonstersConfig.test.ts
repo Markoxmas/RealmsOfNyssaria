@@ -9,12 +9,13 @@ monsters:
     level: 1
     hp: 10
     atk: 1
-    speed: 1000
     lowAtk: 0.8
     highAtk: 1.2
     lowGold: 0
     highGold: 1
     exp: 5
+    skills:
+      - crushing-blow
     drops:
       - id: palm-log
         dropRate: 0.5
@@ -22,7 +23,9 @@ monsters:
 
 describe('parseMonstersConfig', () => {
   it('parses valid monsters yaml', () => {
-    const config = parseMonstersConfig(validYaml)
+    const config = parseMonstersConfig(validYaml, {
+      knownSkillIds: new Set(['crushing-blow']),
+    })
 
     expect(config.monsters[0]?.id).toBe('test-monkey')
     expect(config.monsters[0]?.image).toBe('test-monkey-portrait')
@@ -31,11 +34,14 @@ describe('parseMonstersConfig', () => {
 
   it('validates drop item ids when knownItemIds is provided', () => {
     expect(() =>
-      parseMonstersConfig(validYaml, { knownItemIds: new Set(['helmet']) }),
+      parseMonstersConfig(validYaml, {
+        knownItemIds: new Set(['helmet']),
+        knownSkillIds: new Set(['crushing-blow']),
+      }),
     ).toThrow('references unknown item id "palm-log"')
   })
 
-  it('parses optional monster skill ids', () => {
+  it('parses monster skill ids', () => {
     const yaml = `
 monsters:
   - id: skilled-monkey
@@ -44,7 +50,6 @@ monsters:
     level: 1
     hp: 10
     atk: 1
-    speed: 1000
     lowAtk: 1
     highAtk: 1
     lowGold: 0
@@ -69,7 +74,6 @@ monsters:
     level: 1
     hp: 10
     atk: 1
-    speed: 1000
     lowAtk: 1
     highAtk: 1
     lowGold: 0
@@ -92,26 +96,30 @@ monsters:
     level: 1
     hp: 10
     atk: 1
-    speed: 1000
     lowAtk: 1
     highAtk: 1
     lowGold: 0
     highGold: 0
     exp: 0
+    skills:
+      - crushing-blow
   - id: dup
     name: B
     image: dup-b
     level: 1
     hp: 10
     atk: 1
-    speed: 1000
     lowAtk: 1
     highAtk: 1
     lowGold: 0
     highGold: 0
     exp: 0
+    skills:
+      - crushing-blow
 `
 
-    expect(() => parseMonstersConfig(yaml)).toThrow('monster ids must be unique')
+    expect(() =>
+      parseMonstersConfig(yaml, { knownSkillIds: new Set(['crushing-blow']) }),
+    ).toThrow('monster ids must be unique')
   })
 })

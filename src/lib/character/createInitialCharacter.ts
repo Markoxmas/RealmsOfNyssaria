@@ -1,3 +1,4 @@
+import { starterMageCombatReadyEnabled } from '@/app/starterMageCombatReadyEnabled'
 import {
   starterNearMaxLevelEnabled,
   starterNearMaxLevelMonkeyExp,
@@ -26,7 +27,7 @@ export function createInitialCharacter(): Character {
   const character = recalculateCharacterCombatStats({
     name: 'Nyssario',
     classId,
-    subclassId: null,
+    subclassId: starterMageCombatReadyEnabled && classId === 'mage' ? 'dark-mage' : null,
     level: 1,
     exp: 0,
     baseExp,
@@ -50,7 +51,6 @@ export function createInitialCharacter(): Character {
     baseDef: starting.baseDef,
     defConst: starting.defConst,
     def: starting.baseDef,
-    baseSpeed: starting.baseSpeed,
     baseCritRate: starting.baseCritRate,
     baseCritDamage: starting.baseCritDamage,
     baseAtkSpeed: starting.baseAtkSpeed,

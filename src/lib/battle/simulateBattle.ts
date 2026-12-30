@@ -1,8 +1,6 @@
 import { defaultSkillsById, defaultSkillsConfig } from '@/config/default/loaders/skills'
 import { applyIncomingDamage } from '@/lib/battle/applyIncomingDamage'
 import { applyCriticalDamage } from '@/lib/battle/applyCriticalDamage'
-import { calculateAttackDamage } from '@/lib/battle/calculateAttackDamage'
-import { calculateOutgoingAttackDamage } from '@/lib/battle/calculateOutgoingAttackDamage'
 import { rollCriticalHit } from '@/lib/battle/rollCriticalHit'
 import { rollSkillVarianceDamage } from '@/lib/battle/rollSkillVarianceDamage'
 import { runBattleSimulation } from '@/lib/battle/runBattleSimulation'
@@ -37,23 +35,6 @@ export function simulateBattle(args: {
     activeBuffs: args.activeBuffs,
     skillsById: defaultSkillsById,
     globalCooldownMs: defaultSkillsConfig.globalCooldownMs,
-    rollCharacterAutoDamage: (character) =>
-      calculateOutgoingAttackDamage({
-        atk: character.atk,
-        lowAtk: character.lowAtk,
-        highAtk: character.highAtk,
-        critRate: character.critRate,
-        critDamage: character.critDamage,
-        damageRandom: args.nextRandom(),
-        critRandom: args.nextRandom(),
-      }),
-    rollMonsterAutoDamage: (monster) =>
-      calculateAttackDamage({
-        atk: monster.atk,
-        lowAtk: monster.lowAtk,
-        highAtk: monster.highAtk,
-        random: args.nextRandom(),
-      }),
     rollCharacterSkillDamage: (character, _skill, baseDamage) => {
       const varied = rollSkillVarianceDamage({
         baseDamage,

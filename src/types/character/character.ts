@@ -60,9 +60,7 @@ export type Character = {
   /** Current defense (scaled base + STA). */
   def: number
 
-  /** Base milliseconds between attacks. */
-  baseSpeed: number
-  /** Fraction faster than baseSpeed (0 = none, 0.5 = 50% faster). */
+  /** Fractional attack speed bonus from gear and trees (reserved for future haste). */
   atkSpeed: number
 
   /** Base crit rate before equipment and gems (0-1). */

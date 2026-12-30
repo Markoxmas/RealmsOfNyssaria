@@ -5,7 +5,10 @@ import { combatQueueListener } from '@/app/combatQueueListener'
 import { rootReducer } from '@/app/rootReducer'
 import { recalculateCharacterCombatStatsFromStore } from '@/features/character/recalculateCharacterCombatStatsFromStore'
 import { skillTreeNodeLearned } from '@/features/skills/skillsSlice'
+import { getStarterSkillPointBonus } from '@/features/skills/getStarterSkillPointBonus'
 import { createInitialCharacter } from '@/lib/character/createInitialCharacter'
+
+const starterBonus = getStarterSkillPointBonus()
 
 function createStatsTestStore() {
   return configureStore({
@@ -28,18 +31,21 @@ describe('recalculateCharacterCombatStatsFromStore', () => {
       skillTreeNodeLearned({
         nodeId: 'warrior-crushing-blow',
         characterLevel: 6,
+        bonusSkillPoints: starterBonus,
       }),
     )
     store.dispatch(
       skillTreeNodeLearned({
         nodeId: 'warrior-critical-power',
         characterLevel: 6,
+        bonusSkillPoints: starterBonus,
       }),
     )
     store.dispatch(
       skillTreeNodeLearned({
         nodeId: 'warrior-critical-power',
         characterLevel: 6,
+        bonusSkillPoints: starterBonus,
       }),
     )
 
@@ -57,12 +63,14 @@ describe('recalculateCharacterCombatStatsFromStore', () => {
       skillTreeNodeLearned({
         nodeId: 'warrior-crushing-blow',
         characterLevel: 2,
+        bonusSkillPoints: starterBonus,
       }),
     )
     store.dispatch(
       skillTreeNodeLearned({
         nodeId: 'warrior-critical-power',
         characterLevel: 2,
+        bonusSkillPoints: starterBonus,
       }),
     )
 

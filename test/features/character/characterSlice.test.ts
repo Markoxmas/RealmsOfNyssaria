@@ -47,7 +47,7 @@ describe('characterReducer', () => {
 
       const next = characterReducer(state, subclassChosen('protector'))
 
-      expect(next.character.subclassId).toBeNull()
+      expect(next.character.subclassId).toBe('dark-mage')
     })
 
     it('does not change subclass after one is already chosen', () => {

@@ -1,6 +1,6 @@
 # 126 — Global game config and class baselines
 
-**Commit:** · Wed Dec 30, 2026 · *Centralize character leveling and class baselines in YAML with max level 120.*
+**Commit:** `816be2a` · Wed Dec 30, 2026 · *Centralize character leveling and class baselines in YAML with max level 120.*
 
 ## What was done
 

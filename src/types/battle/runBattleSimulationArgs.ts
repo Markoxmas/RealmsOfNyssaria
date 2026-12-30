@@ -22,8 +22,6 @@ export type RunBattleSimulationArgs = {
   activeBuffs?: ActiveBattleBuff[]
   skillsById: Record<string, Skill>
   globalCooldownMs: number
-  rollCharacterAutoDamage: (character: BattleCombatant) => BattleOutgoingHit
-  rollMonsterAutoDamage: (monster: BattleCombatant) => number
   rollCharacterSkillDamage: (
     character: BattleCombatant,
     skill: Skill,

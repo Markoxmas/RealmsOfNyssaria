@@ -12,7 +12,8 @@ Route: `/skills`.
 ## Skill tree
 
 - The **Skill tree** tab first asks you to **choose a subclass** for your class. Mage options are **Dark Mage** and **Elemental Mage**. After you pick one, that subclass tree from **`skillTrees.yaml`** is shown. The choice cannot be changed yet.
-- **Dark Mage** keeps the existing testing tree (all of the original combat skills, Critical Power, and the Arcane Bolt upgrade). Other subclasses have a small tree of **four** example skills.
+- With **`starterMageCombatReadyEnabled`** (`src/app/starterMageCombatReadyEnabled.ts`, default `true`), a fresh **mage** starts as **Dark Mage** with **Arcane Bolt** already learned and placed in loadout slot 1.
+- **Dark Mage** keeps the existing testing tree (all of the original combat skills, Critical Power, and the Arcane Bolt upgrade). **Arcane Bolt** is the root node at the top of the tree. Other subclasses have a small tree of **four** example skills.
 - Nodes are skill icons linked by arrows. Unlearned nodes stay dark. A learned node lights up and shows its current rank in the bottom-right corner.
 - Hovering a node that still needs a parent shows **Requires** plus that parent skill name in red.
 - An **upgrade** node uses the same icon as the skill it upgrades. Its tooltip describes the upgrade. Learning it replaces the base skill with the upgraded skill in the known catalog and in any loadout slot that held the base skill.
@@ -60,7 +61,7 @@ Route: `/skills`.
 - If the monster dies mid-channel, remaining ticks stop and the next kill can start a new action.
 - **Buffs** apply instantly and deal no damage. They change the listed stats on the caster (`affected: self`) or the opponent (`affected: enemy`) for `duration`. Flat amounts add or subtract; fractional amounts between -1 and 1 are percent changes. Other skills can be used while a buff is active.
 - A buff is not reapplied while it is still active. After it expires, the loadout can apply it again. A self-buff stays on the character for the next kill in the same task. An enemy buff or debuff ends when that monster dies and must be applied again on the next monster.
-- If the loadout has no casting spell, physical attack, DoT, channeling spell, or buff, the character still uses basic attacks on the normal attack interval.
+- Combat uses **skills only**; there is no basic attack. Fights need at least one usable skill in the loadout (and monsters need configured skill ids).
 - Changing the loadout while a fight is queued or running re-simulates unfinished combat with the new skills.
 - The battle page shows the loadout under the character, with a live cast bar (spell name above the bar), reuse-cooldown countdowns on skills that have a cooldown, and the same hover tooltips as the Skills catalog on loadout slots and active effect icons. The cast bar is hidden when idle but keeps its space so the layout stays stable. Casting spells fill the bar; channeling spells drain it from full to empty. DoTs and buffs on each combatant share one icon row with remaining duration shown there only.
 - Active DoTs and buffs appear as small icons with a remaining-seconds timer on the afflicted combatant.

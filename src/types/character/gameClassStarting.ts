@@ -10,7 +10,6 @@ export type GameClassStarting = Record<CharacterAttributeId, number> & {
   highAtk: number
   baseDef: number
   defConst: number
-  baseSpeed: number
   resourceConst: number
   baseCritRate: number
   baseCritDamage: number

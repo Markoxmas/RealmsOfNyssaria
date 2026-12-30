@@ -10,7 +10,6 @@ describe('monsterToBattleCombatant', () => {
       atk: monkey.atk,
       lowAtk: monkey.lowAtk,
       highAtk: monkey.highAtk,
-      atkIntervalMs: monkey.speed,
       hp: monkey.hp,
       maxHp: monkey.hp,
       def: 0,

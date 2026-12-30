@@ -18,7 +18,7 @@ describe('createInitialCharacter', () => {
 
     expect(character.name).toBe('Nyssario')
     expect(character.classId).toBe('mage')
-    expect(character.subclassId).toBeNull()
+    expect(character.subclassId).toBe('dark-mage')
     if (starterNearMaxLevelEnabled) {
       expect(character.level).toBe(maxLevel - 1)
       const expToLevel = expRequiredForLevel(baseExp, expConst, character.level)

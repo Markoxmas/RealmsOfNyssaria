@@ -9,12 +9,12 @@ describe('getSkillTreeConnectors', () => {
 
     const connectors = getSkillTreeConnectors(tree!)
     expect(connectors).toContainEqual({
-      fromNodeId: 'warrior-crushing-blow',
-      toNodeId: 'warrior-venom-cut',
+      fromNodeId: 'warrior-arcane-bolt',
+      toNodeId: 'warrior-crushing-blow',
     })
     expect(connectors).toContainEqual({
       fromNodeId: 'warrior-crushing-blow',
-      toNodeId: 'warrior-arcane-bolt',
+      toNodeId: 'warrior-venom-cut',
     })
   })
 })

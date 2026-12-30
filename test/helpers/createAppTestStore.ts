@@ -1,5 +1,6 @@
 import { configureStore } from '@reduxjs/toolkit'
 import type { AppDispatch, AppThunk, RootState } from '@/app/store'
+import type { PreloadedState } from '@reduxjs/toolkit'
 import characterReducer from '@/features/character/characterSlice'
 import inventoryReducer from '@/features/inventory/inventorySlice'
 import mountsReducer from '@/features/mounts/mountsSlice'
@@ -8,9 +9,21 @@ import questsReducer from '@/features/quests/questsSlice'
 import settingsReducer from '@/features/settings/settingsSlice'
 import skillsReducer from '@/features/skills/skillsSlice'
 import tasksReducer from '@/features/tasks/tasksSlice'
+import { createInitialCharacter } from '@/lib/character/createInitialCharacter'
 import { createEmptyInventoryState } from '@/lib/inventory/createStarterInventoryState'
 
-export function createAppTestStore() {
+type TestRootState = {
+  character: ReturnType<typeof characterReducer>
+  inventory: ReturnType<typeof inventoryReducer>
+  mounts: ReturnType<typeof mountsReducer>
+  professions: ReturnType<typeof professionsReducer>
+  quests: ReturnType<typeof questsReducer>
+  settings: ReturnType<typeof settingsReducer>
+  skills: ReturnType<typeof skillsReducer>
+  tasks: ReturnType<typeof tasksReducer>
+}
+
+export function createAppTestStore(preloadedState?: PreloadedState<TestRootState>) {
   return configureStore({
     reducer: {
       character: characterReducer,
@@ -24,6 +37,18 @@ export function createAppTestStore() {
     },
     preloadedState: {
       inventory: createEmptyInventoryState(),
+      ...preloadedState,
+    },
+  })
+}
+
+export function createAppTestStoreWithoutSubclass() {
+  return createAppTestStore({
+    character: {
+      character: {
+        ...createInitialCharacter(),
+        subclassId: null,
+      },
     },
   })
 }

@@ -10,12 +10,12 @@ skillTrees:
     name: Dark Mage
     description: Spend skill points to unlock combat skills. Child skills need their parent unlocked first.
     nodes:
-      - id: warrior-crushing-blow
+      - id: warrior-arcane-bolt
         row: 1
         column: 2
         maxRanks: 1
         type: learn-skill
-        skillId: crushing-blow
+        skillId: arcane-bolt
 
       - id: warrior-venom-cut
         row: 2
@@ -44,14 +44,14 @@ skillTrees:
           - stat: critDamage
             value: 0.2
 
-      - id: warrior-arcane-bolt
+      - id: warrior-crushing-blow
         row: 2
         column: 3
         maxRanks: 1
         type: learn-skill
-        skillId: arcane-bolt
+        skillId: crushing-blow
         requires:
-          - nodeId: warrior-crushing-blow
+          - nodeId: warrior-arcane-bolt
             points: 1
 
       - id: warrior-rend

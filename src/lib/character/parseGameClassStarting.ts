@@ -30,7 +30,6 @@ export function parseGameClassStarting(value: unknown): GameClassStarting | null
   const highAtk = record.highAtk
   const baseDef = record.baseDef
   const defConst = record.defConst
-  const baseSpeed = record.baseSpeed
   const resourceConst = record.resourceConst
   const baseCritRate = record.baseCritRate
   const baseCritDamage = record.baseCritDamage
@@ -51,7 +50,6 @@ export function parseGameClassStarting(value: unknown): GameClassStarting | null
     !isPositiveFiniteNumber(highAtk) ||
     !isNonNegativeFiniteNumber(baseDef) ||
     !isPositiveFiniteNumber(defConst) ||
-    !isPositiveInteger(baseSpeed) ||
     !isPositiveFiniteNumber(resourceConst) ||
     !isNonNegativeFiniteNumber(baseCritRate) ||
     !isNonNegativeFiniteNumber(baseCritDamage) ||
@@ -75,7 +73,6 @@ export function parseGameClassStarting(value: unknown): GameClassStarting | null
     highAtk,
     baseDef,
     defConst,
-    baseSpeed,
     resourceConst,
     baseCritRate,
     baseCritDamage,

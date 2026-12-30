@@ -1,11 +1,15 @@
 import { describe, expect, it } from 'vitest'
 import { subclassChosen } from '@/features/character/subclassChosen'
 import { learnSkillTreeNode } from '@/features/skills/learnSkillTreeNode'
-import { createAppTestStore, runAppThunkOnStore } from '../../helpers/createAppTestStore'
+import {
+  createAppTestStore,
+  createAppTestStoreWithoutSubclass,
+  runAppThunkOnStore,
+} from '../../helpers/createAppTestStore'
 
 describe('learnSkillTreeNode', () => {
   it('does not learn a node before a subclass is chosen', () => {
-    const store = createAppTestStore()
+    const store = createAppTestStoreWithoutSubclass()
 
     runAppThunkOnStore(store, learnSkillTreeNode('warrior-crushing-blow'))
 
@@ -14,7 +18,6 @@ describe('learnSkillTreeNode', () => {
 
   it('learns a root node for the character subclass', () => {
     const store = createAppTestStore()
-    store.dispatch(subclassChosen('dark-mage'))
 
     runAppThunkOnStore(store, learnSkillTreeNode('warrior-crushing-blow'))
 
@@ -23,16 +26,14 @@ describe('learnSkillTreeNode', () => {
 
   it('does not learn a child node before its parent', () => {
     const store = createAppTestStore()
-    store.dispatch(subclassChosen('dark-mage'))
 
-    runAppThunkOnStore(store, learnSkillTreeNode('warrior-arcane-bolt'))
+    runAppThunkOnStore(store, learnSkillTreeNode('warrior-venom-cut'))
 
-    expect(store.getState().skills.skillTreeRanks['warrior-arcane-bolt']).toBeUndefined()
+    expect(store.getState().skills.skillTreeRanks['warrior-venom-cut']).toBeUndefined()
   })
 
   it('does not learn a node from another subclass tree', () => {
     const store = createAppTestStore()
-    store.dispatch(subclassChosen('dark-mage'))
 
     runAppThunkOnStore(store, learnSkillTreeNode('elemental-mage-fireball'))
 

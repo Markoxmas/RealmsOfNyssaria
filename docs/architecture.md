@@ -59,6 +59,7 @@ Global shell, not feature gameplay.
 | `persistEnabled.ts` | Enable/disable `localStorage` persistence (character, inventory, professions, skills, settings, tasks, quests, bosses, shops, map UI) |
 | `devFeaturesEnabled.ts` | Enable/disable dev-only routes (Map Builder) |
 | `starterSkillPointsEnabled.ts` | Dev default of 20 starting skill points |
+| `starterMageCombatReadyEnabled.ts` | Dev default: Dark Mage, Arcane Bolt learned + in loadout slot 1 |
 
 Entry: `src/main.tsx` → `App.tsx` (router). Main menu labels/routes: `src/lib/mainNavItems.ts`.
 

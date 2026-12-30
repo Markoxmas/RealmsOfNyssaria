@@ -5,7 +5,7 @@ import type { SkillLoadoutDropTarget } from '@/lib/skills/applySkillLoadoutDrop'
 import { canLearnSkillTreeNode } from '@/lib/skills/canLearnSkillTreeNode'
 import { defaultItemsById } from '@/config/default/loaders/items'
 import { createDefaultConsumableLoadout } from '@/lib/skills/createDefaultConsumableLoadout'
-import { createEmptySkillLoadout } from '@/lib/skills/createEmptySkillLoadout'
+import { createInitialSkillsState } from '@/lib/skills/createInitialSkillsState'
 import { isConsumableItemId } from '@/lib/skills/isConsumableItemId'
 import { findSkillTreeNode } from '@/lib/skills/findSkillTreeNode'
 import { getKnownSkillIdsFromSkillTrees } from '@/lib/skills/getKnownSkillIdsFromSkillTrees'
@@ -26,11 +26,7 @@ export type SkillsState = {
   skillTreeRanks: SkillTreeRanks
 }
 
-const initialState: SkillsState = {
-  loadout: createEmptySkillLoadout(),
-  consumableLoadout: createDefaultConsumableLoadout(),
-  skillTreeRanks: {},
-}
+const initialState: SkillsState = createInitialSkillsState()
 
 type SkillLoadoutDropPayload = {
   drag: SkillDragPayload

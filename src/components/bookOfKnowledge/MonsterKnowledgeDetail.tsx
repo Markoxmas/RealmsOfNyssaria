@@ -39,10 +39,6 @@ export function MonsterKnowledgeDetail({ entry }: MonsterKnowledgeDetailProps) {
           </dd>
         </div>
         <div>
-          <dt className="text-stone-500">Attack speed</dt>
-          <dd>{entry.speed}ms between attacks</dd>
-        </div>
-        <div>
           <dt className="text-stone-500">Gold per kill</dt>
           <dd>
             {entry.lowGold}–{entry.highGold}

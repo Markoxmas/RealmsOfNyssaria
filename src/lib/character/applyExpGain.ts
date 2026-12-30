@@ -1,4 +1,3 @@
-import { calculateAttackIntervalMs } from '@/lib/character/calculateAttackIntervalMs'
 import { calculateCharacterAtk } from '@/lib/character/calculateCharacterAtk'
 import { calculateCharacterDef } from '@/lib/character/calculateCharacterDef'
 import { calculateCharacterTotalHp } from '@/lib/character/calculateCharacterTotalHp'
@@ -102,7 +101,6 @@ export function applyExpGain<T extends LevelingCombatStats>(
       def,
       hp: maxHp,
       resource: maxResource,
-      atkIntervalMs: calculateAttackIntervalMs(next.baseSpeed, next.atkSpeed),
     }
   }
 

@@ -59,7 +59,6 @@ export function buildMonsterKnowledgeEntries(
         atk: monster.atk,
         lowAtk: monster.lowAtk,
         highAtk: monster.highAtk,
-        speed: monster.speed,
         lowGold: monster.lowGold,
         highGold: monster.highGold,
         exp: monster.exp,

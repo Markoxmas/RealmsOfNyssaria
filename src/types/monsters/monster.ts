@@ -12,8 +12,6 @@ export type Monster = {
   lowAtk: number
   /** Multiplier for the high end of attack damage variance. */
   highAtk: number
-  /** Milliseconds between attacks. */
-  speed: number
   /** Inclusive low end of gold dropped per kill. */
   lowGold: number
   /** Inclusive high end of gold dropped per kill. */
@@ -27,9 +25,6 @@ export type Monster = {
   respawn?: number
   /** Optional item drop table rolled independently per kill. */
   drops?: MonsterItemDrop[]
-  /**
-   * Optional priority skill ids (slot 1 first, max 5).
-   * When omitted or empty, the monster uses timed auto-attacks from `speed`.
-   */
-  skills?: string[]
+  /** Priority skill ids (slot 1 first, max 5) used in combat. */
+  skills: string[]
 }

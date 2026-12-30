@@ -3,23 +3,23 @@ import { canLearnSkillTreeNode } from '@/lib/skills/canLearnSkillTreeNode'
 import type { SkillTreeLearnSkillNode } from '@/types/skills/skillTreeLearnSkillNode'
 
 const rootNode: SkillTreeLearnSkillNode = {
-  id: 'warrior-crushing-blow',
+  id: 'warrior-arcane-bolt',
   row: 1,
   column: 1,
   maxRanks: 1,
   type: 'learn-skill',
-  skillId: 'crushing-blow',
+  skillId: 'arcane-bolt',
   requires: [],
 }
 
 const childNode: SkillTreeLearnSkillNode = {
-  id: 'warrior-venom-cut',
+  id: 'warrior-crushing-blow',
   row: 2,
   column: 1,
   maxRanks: 1,
   type: 'learn-skill',
-  skillId: 'venom-cut',
-  requires: [{ nodeId: 'warrior-crushing-blow', points: 1 }],
+  skillId: 'crushing-blow',
+  requires: [{ nodeId: 'warrior-arcane-bolt', points: 1 }],
 }
 
 describe('canLearnSkillTreeNode', () => {
@@ -39,7 +39,7 @@ describe('canLearnSkillTreeNode', () => {
     expect(
       canLearnSkillTreeNode({
         node: childNode,
-        ranks: { 'warrior-crushing-blow': 1 },
+        ranks: { 'warrior-arcane-bolt': 1 },
         unspentPoints: 1,
       }),
     ).toBe(true)
@@ -49,7 +49,7 @@ describe('canLearnSkillTreeNode', () => {
     expect(
       canLearnSkillTreeNode({
         node: rootNode,
-        ranks: { 'warrior-crushing-blow': 1 },
+        ranks: { 'warrior-arcane-bolt': 1 },
         unspentPoints: 1,
       }),
     ).toBe(false)

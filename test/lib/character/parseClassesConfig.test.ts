@@ -25,7 +25,6 @@ const testClassProgressionYaml = `
       highAtk: 1.2
       baseDef: 0
       defConst: 1.05
-      baseSpeed: 800
       resourceConst: 1.05
       baseCritRate: 0
       baseCritDamage: 0.3

@@ -20,7 +20,7 @@ Split **authoring stats** (what drops on gear) from **combat primaries** (what b
 | **Secondary ratings** | Integer or rating points on gear; player-facing names | Haste, Critical Strike, Versatility, Mastery, … |
 | **Combat primaries** | Final numbers battle + UI use after **mapping** | Effective `atkSpeed`, `critRate`, `critDamage`, cast haste, … |
 
-Authors put **`haste: 42`** on a ring, not **`atkSpeed: 0.08`**. A **config-driven curve** converts total haste rating → **effective attack speed bonus** (and any other linked primaries). Curves live in YAML (`stats.yaml` or a section in [002](002-global-game-config.md) `game.yaml`) so packs can retune without code.
+Authors put **`haste: 42`** on a ring, not **`atkSpeed: 0.08`**. A **config-driven curve** converts total haste rating → **effective attack speed bonus** (and any other linked primaries). Curves live in YAML (`stats.yaml` or a section in [126](../history/126-global_game_and_class_config.md) `game.yaml`) so packs can retune without code.
 
 ### Illustrative secondary stats (product can trim/rename)
 
@@ -119,7 +119,7 @@ Document final taxonomy in architecture + Book of Knowledge stat glossary.
 
 | Topic | Notes |
 | --- | --- |
-| Curve location | Dedicated `stats.yaml` vs `game.yaml` section ([002](002-global-game-config.md)) |
+| Curve location | Dedicated `stats.yaml` vs `game.yaml` section ([126](../history/126-global_game_and_class_config.md)) |
 | Integer vs % on items | “+17 Haste” vs “+17 rating” display |
 | Buff stacking | Additive ratings then one map vs map then add primaries |
 | Class mastery | Per-class mastery effect tables |
@@ -141,7 +141,7 @@ Document final taxonomy in architecture + Book of Knowledge stat glossary.
 - [01-character.md](../features/01-character.md) — stat display today
 - [05-inventory.md](../features/05-inventory.md) — equipment tooltips
 - [history/108-skill_tree_stat_bonus_nodes.md](../history/108-skill_tree_stat_bonus_nodes.md) — direct `critRate` on tree
-- [002-global-game-config.md](002-global-game-config.md) — global coefficients if curves share caps
+- [../history/126-global_game_and_class_config.md](../history/126-global_game_and_class_config.md) — global coefficients if curves share caps
 - [009-combat-death-and-resurrection.md](009-combat-death-and-resurrection.md) — combat balance sensitivity
 
 ## Why change

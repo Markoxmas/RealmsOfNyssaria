@@ -98,9 +98,9 @@ A book of knowledge that exposes game information from config:
 
 Entries fill in as you **unlock** content. Includes **search** so you can find entries quickly.
 
-## Engine config (planned)
+## Engine config (shipped)
 
-- **Global game config** — a single `game.yaml` (or equivalent) for cross-cutting balance: character `maxLevel` and EXP curve (`baseExp` / `expConst`), starter combat baselines, attribute growth, inventory slot count, starter gold, and related knobs currently hardcoded in `src/lib/`; see [plans/002-global-game-config.md](plans/002-global-game-config.md).
+- **Global game config** — `game.yaml` holds character leveling (`maxLevel`, `baseExp`, `expConst`), inventory `slotCount`, and travel terrain times; per-class starting baselines and attribute growth live in `classes.yaml`. See [history/126-global_game_and_class_config.md](history/126-global_game_and_class_config.md).
 
 ## Stats model (planned)
 

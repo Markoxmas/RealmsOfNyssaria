@@ -5,8 +5,11 @@ import skillsReducer, {
   skillLoadoutDropped,
   skillTreeNodeLearned,
 } from '@/features/skills/skillsSlice'
+import { getStarterSkillPointBonus } from '@/features/skills/getStarterSkillPointBonus'
 import { createDefaultConsumableLoadout } from '@/lib/skills/createDefaultConsumableLoadout'
 import { createEmptySkillLoadout } from '@/lib/skills/createEmptySkillLoadout'
+
+const starterBonus = getStarterSkillPointBonus()
 
 describe('skillsSlice', () => {
   it('starts with default consumable loadout', () => {
@@ -39,54 +42,44 @@ describe('skillsSlice', () => {
   })
 
   it('stores loadout changes from drag events for learned skills', () => {
-    const learned = skillsReducer(
+    const withCrushing = skillsReducer(
       undefined,
       skillTreeNodeLearned({
         nodeId: 'warrior-crushing-blow',
         characterLevel: 1,
-      }),
-    )
-    const withArcaneParent = skillsReducer(
-      learned,
-      skillTreeNodeLearned({
-        nodeId: 'warrior-arcane-bolt',
-        characterLevel: 2,
+        bonusSkillPoints: starterBonus,
       }),
     )
 
     const state = skillsReducer(
-      withArcaneParent,
+      withCrushing,
       skillLoadoutDropped({
-        drag: { source: 'catalog', skillId: 'arcane-bolt' },
-        target: { kind: 'bar' },
+        drag: { source: 'catalog', skillId: 'crushing-blow' },
+        target: { kind: 'slot', slotIndex: 1 },
       }),
     )
 
-    expect(state.loadout[0]).toBe('arcane-bolt')
+    expect(state.loadout[1]).toBe('crushing-blow')
   })
 
   it('ignores catalog drops for skills that are not learned', () => {
+    const before = skillsReducer(undefined, { type: 'init' })
+
     const state = skillsReducer(
-      undefined,
+      before,
       skillLoadoutDropped({
-        drag: { source: 'catalog', skillId: 'arcane-bolt' },
-        target: { kind: 'bar' },
+        drag: { source: 'catalog', skillId: 'ignite' },
+        target: { kind: 'slot', slotIndex: 1 },
       }),
     )
 
-    expect(state.loadout).toEqual(createEmptySkillLoadout())
+    expect(state.loadout[1]).toBe(null)
   })
 
   it('learns a root skill tree node when a point is available', () => {
-    const state = skillsReducer(
-      undefined,
-      skillTreeNodeLearned({
-        nodeId: 'warrior-crushing-blow',
-        characterLevel: 1,
-      }),
-    )
+    const state = skillsReducer(undefined, { type: 'init' })
 
-    expect(state.skillTreeRanks['warrior-crushing-blow']).toBe(1)
+    expect(state.skillTreeRanks['warrior-arcane-bolt']).toBe(1)
   })
 
   it('rejects a child node until its parent is learned', () => {
@@ -102,40 +95,21 @@ describe('skillsSlice', () => {
   })
 
   it('replaces the equipped base skill when an upgrade node is learned', () => {
-    const withBase = skillsReducer(
-      undefined,
-      skillTreeNodeLearned({
-        nodeId: 'warrior-crushing-blow',
-        characterLevel: 2,
-      }),
-    )
-    const withArcane = skillsReducer(
-      withBase,
-      skillTreeNodeLearned({
-        nodeId: 'warrior-arcane-bolt',
-        characterLevel: 2,
-      }),
-    )
     const withBlizzard = skillsReducer(
-      withArcane,
+      undefined,
       skillTreeNodeLearned({
         nodeId: 'warrior-blizzard',
         characterLevel: 3,
-      }),
-    )
-    const equipped = skillsReducer(
-      withBlizzard,
-      skillLoadoutDropped({
-        drag: { source: 'catalog', skillId: 'arcane-bolt' },
-        target: { kind: 'bar' },
+        bonusSkillPoints: starterBonus,
       }),
     )
 
     const state = skillsReducer(
-      equipped,
+      withBlizzard,
       skillTreeNodeLearned({
         nodeId: 'warrior-arcane-bolt-ignite',
         characterLevel: 4,
+        bonusSkillPoints: starterBonus,
       }),
     )
 
@@ -149,6 +123,7 @@ describe('skillsSlice', () => {
       skillTreeNodeLearned({
         nodeId: 'warrior-crushing-blow',
         characterLevel: 6,
+        bonusSkillPoints: starterBonus,
       }),
     )
     const withFirstRank = skillsReducer(
@@ -156,6 +131,7 @@ describe('skillsSlice', () => {
       skillTreeNodeLearned({
         nodeId: 'warrior-critical-power',
         characterLevel: 6,
+        bonusSkillPoints: starterBonus,
       }),
     )
     const state = skillsReducer(
@@ -163,6 +139,7 @@ describe('skillsSlice', () => {
       skillTreeNodeLearned({
         nodeId: 'warrior-critical-power',
         characterLevel: 6,
+        bonusSkillPoints: starterBonus,
       }),
     )
 
@@ -175,6 +152,7 @@ describe('skillsSlice', () => {
       skillTreeNodeLearned({
         nodeId: 'warrior-crushing-blow',
         characterLevel: 10,
+        bonusSkillPoints: starterBonus,
       }),
     )
 
@@ -184,6 +162,7 @@ describe('skillsSlice', () => {
         skillTreeNodeLearned({
           nodeId: 'warrior-critical-power',
           characterLevel: 10,
+          bonusSkillPoints: starterBonus,
         }),
       )
     }
@@ -192,22 +171,15 @@ describe('skillsSlice', () => {
   })
 
   it('rejects learning when no skill points remain', () => {
-    const learned = skillsReducer(
+    const state = skillsReducer(
       undefined,
       skillTreeNodeLearned({
-        nodeId: 'warrior-crushing-blow',
+        nodeId: 'warrior-venom-cut',
         characterLevel: 1,
+        bonusSkillPoints: 0,
       }),
     )
 
-    const state = skillsReducer(
-      learned,
-      skillTreeNodeLearned({
-        nodeId: 'warrior-arcane-bolt',
-        characterLevel: 1,
-      }),
-    )
-
-    expect(state.skillTreeRanks['warrior-arcane-bolt']).toBeUndefined()
+    expect(state.skillTreeRanks['warrior-venom-cut']).toBeUndefined()
   })
 })

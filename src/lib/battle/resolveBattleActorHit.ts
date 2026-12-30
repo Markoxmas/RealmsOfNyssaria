@@ -14,7 +14,7 @@ import type { BattleAttacker } from '@/types/battle/battleAttacker'
 import type { BattleEvent } from '@/types/battle/battleEvent'
 import type { RunBattleSimulationArgs } from '@/types/battle/runBattleSimulationArgs'
 
-/** Resolves a pending auto-attack, physical skill, or finished cast. */
+/** Resolves a pending physical skill hit or finished cast. */
 export function resolveBattleActorHit(args: {
   simulation: RunBattleSimulationArgs
   attacker: BattleAttacker
@@ -27,7 +27,10 @@ export function resolveBattleActorHit(args: {
 }): void {
   if (args.attacker === 'character') {
     const pendingSkill = args.character.pendingSkill
-    if (pendingSkill?.skillType === 'physical-attack') {
+    if (!pendingSkill) {
+      return
+    }
+    if (pendingSkill.skillType === 'physical-attack') {
       commitBattleSkillUse({
         actor: args.character,
         skill: pendingSkill,
@@ -35,14 +38,11 @@ export function resolveBattleActorHit(args: {
         globalCooldownMs: args.simulation.globalCooldownMs,
       })
     }
-    const outgoing =
-      pendingSkill === null
-        ? args.simulation.rollCharacterAutoDamage(args.character.combatant)
-        : args.simulation.rollCharacterSkillDamage(
-            args.character.combatant,
-            pendingSkill,
-            calculateActorSkillBaseDamage(args.character, pendingSkill),
-          )
+    const outgoing = args.simulation.rollCharacterSkillDamage(
+      args.character.combatant,
+      pendingSkill,
+      calculateActorSkillBaseDamage(args.character, pendingSkill),
+    )
 
     const incoming = args.simulation.applyHitToMonster({
       rawDamage: outgoing.damage,
@@ -51,9 +51,6 @@ export function resolveBattleActorHit(args: {
     })
 
     args.monster.hp = incoming.hp
-    if (args.character.pendingSkill === null) {
-      args.character.nextAutoAttackAt += args.character.combatant.atkIntervalMs
-    }
 
     const bloodsuck = applyBloodsuckHeal({
       hp: args.character.hp,
@@ -64,9 +61,8 @@ export function resolveBattleActorHit(args: {
     args.character.hp = bloodsuck.hp
 
     if (
-      pendingSkill &&
-      (pendingSkill.skillType === 'physical-attack' ||
-        pendingSkill.skillType === 'casting-spell')
+      pendingSkill.skillType === 'physical-attack' ||
+      pendingSkill.skillType === 'casting-spell'
     ) {
       spendBattleSkillResource(args.character, pendingSkill)
     }
@@ -85,31 +81,32 @@ export function resolveBattleActorHit(args: {
         isCrit: outgoing.isCrit,
         isBlocked: incoming.isBlocked,
         heal: bloodsuck.heal,
-        skillId: pendingSkill?.id,
+        skillId: pendingSkill.id,
         kind: 'hit',
       }),
     )
 
-    if (pendingSkill) {
-      applyBattleSkillOnUseTriggers({
-        source: 'character',
-        usedSkill: pendingSkill,
-        character: args.character,
-        monster: args.monster,
-        at: args.at,
-        battleIndex: args.simulation.battleIndex,
-        dots: args.dots,
-        buffs: args.buffs,
-        events: args.events,
-        skillsById: args.simulation.skillsById,
-        rollProcChance: args.simulation.rollProcChance,
-      })
-    }
+    applyBattleSkillOnUseTriggers({
+      source: 'character',
+      usedSkill: pendingSkill,
+      character: args.character,
+      monster: args.monster,
+      at: args.at,
+      battleIndex: args.simulation.battleIndex,
+      dots: args.dots,
+      buffs: args.buffs,
+      events: args.events,
+      skillsById: args.simulation.skillsById,
+      rollProcChance: args.simulation.rollProcChance,
+    })
     return
   }
 
   const pendingSkill = args.monster.pendingSkill
-  if (pendingSkill?.skillType === 'physical-attack') {
+  if (!pendingSkill) {
+    return
+  }
+  if (pendingSkill.skillType === 'physical-attack') {
     commitBattleSkillUse({
       actor: args.monster,
       skill: pendingSkill,
@@ -117,14 +114,11 @@ export function resolveBattleActorHit(args: {
       globalCooldownMs: args.simulation.globalCooldownMs,
     })
   }
-  const rawDamage =
-    pendingSkill === null
-      ? args.simulation.rollMonsterAutoDamage(args.monster.combatant)
-      : args.simulation.rollMonsterSkillDamage(
-          args.monster.combatant,
-          pendingSkill,
-          calculateActorSkillBaseDamage(args.monster, pendingSkill),
-        )
+  const rawDamage = args.simulation.rollMonsterSkillDamage(
+    args.monster.combatant,
+    pendingSkill,
+    calculateActorSkillBaseDamage(args.monster, pendingSkill),
+  )
 
   const incoming = args.simulation.applyHitToCharacter({
     rawDamage,
@@ -135,9 +129,6 @@ export function resolveBattleActorHit(args: {
 
   args.character.hp = incoming.hp
   args.character.shield = incoming.shield
-  if (args.monster.pendingSkill === null) {
-    args.monster.nextAutoAttackAt += args.monster.combatant.atkIntervalMs
-  }
 
   args.events.push(
     createBattlePlaybackEvent({
@@ -153,13 +144,12 @@ export function resolveBattleActorHit(args: {
       isCrit: false,
       isBlocked: incoming.isBlocked,
       heal: 0,
-      skillId: pendingSkill?.id,
+      skillId: pendingSkill.id,
       kind: 'hit',
     }),
   )
 
-  if (pendingSkill) {
-    applyBattleSkillOnUseTriggers({
+  applyBattleSkillOnUseTriggers({
       source: 'monster',
       usedSkill: pendingSkill,
       character: args.character,
@@ -172,5 +162,4 @@ export function resolveBattleActorHit(args: {
       skillsById: args.simulation.skillsById,
       rollProcChance: args.simulation.rollProcChance,
     })
-  }
 }

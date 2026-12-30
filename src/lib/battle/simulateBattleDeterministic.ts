@@ -1,7 +1,5 @@
 import { defaultSkillsById, defaultSkillsConfig } from '@/config/default/loaders/skills'
 import { applyExpectedIncomingDamage } from '@/lib/battle/applyExpectedIncomingDamage'
-import { calculateAttackDamage } from '@/lib/battle/calculateAttackDamage'
-import { calculateDeterministicOutgoingAttackDamage } from '@/lib/battle/calculateDeterministicOutgoingAttackDamage'
 import { rollSkillVarianceDamage } from '@/lib/battle/rollSkillVarianceDamage'
 import { runBattleSimulation } from '@/lib/battle/runBattleSimulation'
 import type { ActiveBattleBuff } from '@/types/battle/activeBattleBuff'
@@ -53,23 +51,6 @@ export function simulateBattleDeterministic(args: {
     activeBuffs: args.activeBuffs,
     skillsById: defaultSkillsById,
     globalCooldownMs: defaultSkillsConfig.globalCooldownMs,
-    rollCharacterAutoDamage: (character) => ({
-      damage: calculateDeterministicOutgoingAttackDamage({
-        atk: character.atk,
-        lowAtk: character.lowAtk,
-        highAtk: character.highAtk,
-        critRate: character.critRate,
-        critDamage: character.critDamage,
-      }),
-      isCrit: false,
-    }),
-    rollMonsterAutoDamage: (monster) =>
-      calculateAttackDamage({
-        atk: monster.atk,
-        lowAtk: monster.lowAtk,
-        highAtk: monster.highAtk,
-        random: 0.5,
-      }),
     rollCharacterSkillDamage: (character, _skill, baseDamage) => ({
       damage: deterministicSkillDamage({
         combatant: character,

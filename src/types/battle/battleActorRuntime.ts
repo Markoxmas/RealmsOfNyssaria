@@ -12,11 +12,9 @@ export type BattleActorRuntime = {
   resource: number
   /** Max class combat resource for this fight (updates on level-up between kills). */
   maxResource: number
-  usesSkills: boolean
   skillReadyAtById: Record<string, number>
   gcdReadyAt: number
   busyUntil: number
-  nextAutoAttackAt: number
   pendingDamageAt: number | null
   pendingSkill: Skill | null
   /**

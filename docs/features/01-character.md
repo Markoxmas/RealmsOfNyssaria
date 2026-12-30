@@ -40,5 +40,5 @@ Route: `/character` (default home).
 
 ## Stats table
 
-- User sees a **stats table** (class name from config, **subclass** name after one is chosen on the Skills page, STR/STA/INT/DEX with equipment bonuses where applicable, ATK, DEF, max HP, attack speed, crit, block, absorb, shield, bloodsuck, **travel speed** (default 10), etc.). Until a subclass is chosen, the Subclass row shows **—**.
+- User sees a **stats table**: one **Class** row shows the **subclass** display name when chosen on the Skills page, otherwise the base class name (e.g. Mage). **Max HP** and **max combat resource** are not listed here—they appear on the HP and resource bars. Other rows include STR/STA/INT/DEX (with equipment bonuses where applicable), ATK, DEF, crit, block, absorb, shield, bloodsuck, and **travel speed** (default 10).
 - Values update when gear or underlying combat stats change; **socketed gems**, the piece’s **enchantment** (if set in config), **direct stats** on equipment, and **skill-tree stat bonuses** add their bonuses.

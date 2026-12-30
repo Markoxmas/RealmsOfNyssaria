@@ -4,10 +4,14 @@ import { characterToBattleCharacter } from '@/lib/battle/characterToBattleCharac
 import { estimateDeterministicBattleTaskDurationMs } from '@/lib/battle/estimateDeterministicBattleTaskDurationMs'
 import { monsterToBattleCombatant } from '@/lib/battle/monsterToBattleCombatant'
 import { createInitialCharacter } from '@/lib/character/createInitialCharacter'
+import { defaultTestSkillLoadout } from '../../helpers/defaultTestSkillLoadout'
 
 describe('estimateDeterministicBattleTaskDurationMs', () => {
   it('returns stable duration for the same inputs', () => {
-    const character = characterToBattleCharacter(createInitialCharacter())
+    const character = characterToBattleCharacter(
+      createInitialCharacter(),
+      defaultTestSkillLoadout(),
+    )
     const monkey = defaultMonstersById.monkey
 
     const first = estimateDeterministicBattleTaskDurationMs({

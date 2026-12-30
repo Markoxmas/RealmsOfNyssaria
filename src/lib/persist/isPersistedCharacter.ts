@@ -82,7 +82,6 @@ export function isPersistedCharacter(value: unknown): value is Character {
     'baseDef',
     'defConst',
     'def',
-    'baseSpeed',
     'baseCritRate',
     'baseCritDamage',
     'baseAtkSpeed',

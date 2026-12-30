@@ -1,11 +1,10 @@
 # Monster definitions for combat.
-# speed is milliseconds between attacks.
 # lowAtk / highAtk multiply atk for damage variance.
 # lowGold / highGold: inclusive gold drop range per kill.
 # exp: experience granted to the character per kill.
 # drops: item ids from the items pack with dropRate in [0, 1] rolled independently per kill.
 # respawn: optional seconds until the monster can be fought again after a kill (bosses).
-# skills: optional priority skill ids from skills.yaml (slot 1 first, max 5).
+# skills: priority skill ids from skills.yaml (slot 1 first, max 5).
 monsters:
   - id: monkey
     name: Monkey
@@ -13,7 +12,6 @@ monsters:
     level: 5
     hp: 50
     atk: 1
-    speed: 2000
     lowAtk: 0.8
     highAtk: 1.2
     lowGold: 1
@@ -42,12 +40,13 @@ monsters:
     level: 7
     hp: 60
     atk: 2
-    speed: 2000
     lowAtk: 0.8
     highAtk: 1.2
     lowGold: 2
     highGold: 5
     exp: 70
+    skills:
+      - crushing-blow
     drops:
       - id: greaves
         dropRate: 0.1
@@ -69,12 +68,13 @@ monsters:
     level: 12
     hp: 10000
     atk: 3
-    speed: 2000
     lowAtk: 0.8
     highAtk: 1.2
     lowGold: 25
     highGold: 50
     exp: 400
+    skills:
+      - crushing-blow
     drops:
       - id: sword
         dropRate: 0.25
@@ -90,13 +90,14 @@ monsters:
     level: 15
     hp: 3000
     atk: 3
-    speed: 2000
     lowAtk: 0.8
     highAtk: 1.2
     lowGold: 40
     highGold: 80
     exp: 500
     respawn: 30
+    skills:
+      - crushing-blow
     drops:
       - id: sword
         dropRate: 0.3

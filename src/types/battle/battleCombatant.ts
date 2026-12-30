@@ -5,8 +5,6 @@ export type BattleCombatant = {
   atk: number
   lowAtk: number
   highAtk: number
-  /** Effective milliseconds between attacks when the combatant has no usable skills. */
-  atkIntervalMs: number
   hp: number
   /** Maximum HP (caps bloodsuck healing). */
   maxHp: number

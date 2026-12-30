@@ -19,7 +19,7 @@ import { applyTaskCancellationToQueue } from '@/lib/tasks/applyTaskCancellationT
 import { getDungeonTotalFights } from '@/lib/dungeons/getDungeonTotalFights'
 import { monsterToBattleCombatant } from '@/lib/battle/monsterToBattleCombatant'
 import { createInitialCharacter } from '@/lib/character/createInitialCharacter'
-import { createEmptySkillLoadout } from '@/lib/skills/createEmptySkillLoadout'
+import { defaultTestSkillLoadout } from '../../helpers/defaultTestSkillLoadout'
 import { createTestBattleCharacter } from '../../helpers/createTestBattleCharacter'
 import { defaultBattleQueueConsumableFields } from '../../helpers/defaultBattleQueueConsumableFields'
 
@@ -68,7 +68,7 @@ function reduceTaskCancellation(
       items: cancellation.items,
       cancelledAt,
       character: testCharacter,
-      skillLoadout: createEmptySkillLoadout(),
+      skillLoadout: defaultTestSkillLoadout(),
       ...defaultBattleQueueConsumableFields(),
       rescheduleFromIndex: cancellation.rescheduleFromIndex,
     }),
@@ -158,7 +158,7 @@ describe('tasksReducer', () => {
         characterTotalResource: 5000,
           character: createTestBattleCharacter(),
           estimationCharacter: testCharacter,
-          skillLoadout: createEmptySkillLoadout(),
+          skillLoadout: defaultTestSkillLoadout(),
           ...defaultBattleQueueConsumableFields(),
           queuedAt: 0,
           monsters: [
@@ -202,7 +202,7 @@ describe('tasksReducer', () => {
         characterTotalResource: 5000,
           character: createTestBattleCharacter(),
           estimationCharacter: testCharacter,
-          skillLoadout: createEmptySkillLoadout(),
+          skillLoadout: defaultTestSkillLoadout(),
           ...defaultBattleQueueConsumableFields(),
           queuedAt: 1_000,
           travel: {
@@ -255,7 +255,7 @@ describe('tasksReducer', () => {
         characterTotalResource: 5000,
           character: createTestBattleCharacter(),
           estimationCharacter: testCharacter,
-          skillLoadout: createEmptySkillLoadout(),
+          skillLoadout: defaultTestSkillLoadout(),
           ...defaultBattleQueueConsumableFields(),
           queuedAt: 500,
           dungeons: [
@@ -297,7 +297,7 @@ describe('tasksReducer', () => {
         characterTotalResource: 5000,
           character: createTestBattleCharacter(),
           estimationCharacter: testCharacter,
-          skillLoadout: createEmptySkillLoadout(),
+          skillLoadout: defaultTestSkillLoadout(),
           ...defaultBattleQueueConsumableFields(),
           monsterId: dragon.id,
           monsterName: dragon.name,
@@ -332,7 +332,7 @@ describe('tasksReducer', () => {
         characterTotalResource: 5000,
         character: createTestBattleCharacter(),
         estimationCharacter: testCharacter,
-        skillLoadout: createEmptySkillLoadout(),
+        skillLoadout: defaultTestSkillLoadout(),
           ...defaultBattleQueueConsumableFields(),
         monsterId: dragon.id,
         monsterName: dragon.name,
@@ -401,7 +401,7 @@ describe('tasksReducer', () => {
         characterTotalResource: 5000,
           character: createTestBattleCharacter(),
           estimationCharacter: testCharacter,
-          skillLoadout: createEmptySkillLoadout(),
+          skillLoadout: defaultTestSkillLoadout(),
           ...defaultBattleQueueConsumableFields(),
           queuedAt: 0,
           monsters: [
@@ -610,7 +610,7 @@ describe('tasksReducer', () => {
           characterTotalResource: testCharacter.totalResource,
           character: createTestBattleCharacter(),
           estimationCharacter: testCharacter,
-          skillLoadout: createEmptySkillLoadout(),
+          skillLoadout: defaultTestSkillLoadout(),
           ...defaultBattleQueueConsumableFields(),
           queuedAt: 0,
           monsters: [
@@ -890,7 +890,7 @@ describe('tasksReducer', () => {
         characterTotalResource: 5000,
           character: createTestBattleCharacter(),
           estimationCharacter: testCharacter,
-          skillLoadout: createEmptySkillLoadout(),
+          skillLoadout: defaultTestSkillLoadout(),
           ...defaultBattleQueueConsumableFields(),
           queuedAt: 0,
           monsters: [
@@ -973,7 +973,7 @@ describe('tasksReducer', () => {
         characterTotalResource: 5000,
           character: createTestBattleCharacter(),
           estimationCharacter: testCharacter,
-          skillLoadout: createEmptySkillLoadout(),
+          skillLoadout: defaultTestSkillLoadout(),
           ...defaultBattleQueueConsumableFields(),
           monsterId: dragon.id,
           monsterName: dragon.name,
@@ -1018,7 +1018,7 @@ describe('tasksReducer', () => {
         characterTotalResource: 5000,
           character: createTestBattleCharacter(),
           estimationCharacter: testCharacter,
-          skillLoadout: createEmptySkillLoadout(),
+          skillLoadout: defaultTestSkillLoadout(),
           ...defaultBattleQueueConsumableFields(),
           queuedAt: 0,
           dungeons: [
@@ -1102,7 +1102,7 @@ describe('tasksReducer', () => {
         characterTotalResource: 5000,
           character: createTestBattleCharacter(),
           estimationCharacter: testCharacter,
-          skillLoadout: createEmptySkillLoadout(),
+          skillLoadout: defaultTestSkillLoadout(),
           ...defaultBattleQueueConsumableFields(),
           queuedAt: 0,
           monsters: [

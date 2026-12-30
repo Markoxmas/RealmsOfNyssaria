@@ -28,7 +28,6 @@ export function getBattleCombatProfileFingerprint(
     blockRate: battle.blockRate,
     absorb: battle.absorb,
     bloodsuck: battle.bloodsuck,
-    atkIntervalMs: battle.atkIntervalMs,
     scalingStr: battle.scalingStr,
     scalingDex: battle.scalingDex,
     scalingInt: battle.scalingInt,

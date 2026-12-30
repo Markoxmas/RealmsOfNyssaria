@@ -24,7 +24,6 @@ export type MonsterKnowledgeEntry = {
   atk: number
   lowAtk: number
   highAtk: number
-  speed: number
   lowGold: number
   highGold: number
   exp: number

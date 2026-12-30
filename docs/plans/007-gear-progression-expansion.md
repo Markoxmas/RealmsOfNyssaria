@@ -18,7 +18,7 @@
 Design additions should:
 
 1. **Stay idle-friendly** — meaningful progress from queueable activities (gather, craft, kills), not twitch minigames.
-2. **Config-first** — costs, caps, and curves in YAML ([002](002-global-game-config.md) or `gearProgression.yaml`), not one-off UI logic.
+2. **Config-first** — costs, caps, and curves in YAML ([126](../history/126-global_game_and_class_config.md) or `gearProgression.yaml`), not one-off UI logic.
 3. **Compose with existing** — gems/enchants remain valuable; new systems add **parallel sinks** or **later-phase** goals, not instant obsolescence.
 4. **Per-piece identity** — ideally a favourite sword can **grow** with the character instead of only being replaced.
 5. **Clear UI home** — extend `/upgrade`, add sub-routes, or add a **Forge** nav item — **to be decided** after picking features.
@@ -46,7 +46,7 @@ Each row is a **potential** system. None are committed until product picks a bun
 | **Upgrade level** (+1 … + cap per tier) | Spend gold + materials (ore, bars) on Upgrade screen | Same item gets higher base atk/def or ilvl-style scaling |
 | **Awaken / ascend** | Threshold at +max → consumes duplicate or boss token → tier bump on the **same** icon/name |
 
-**Pros:** Strong “my weapon grew with me” fantasy; fits idle repeat crafts. **Cons:** Balance vs drop treadmill; must cap or drops feel worthless. **Hooks:** smithing recipes, [002](002-global-game-config.md) costs.
+**Pros:** Strong “my weapon grew with me” fantasy; fits idle repeat crafts. **Cons:** Balance vs drop treadmill; must cap or drops feel worthless. **Hooks:** smithing recipes, [126](../history/126-global_game_and_class_config.md) costs.
 
 ### B. Stat reroll (reforge / temper)
 
@@ -152,7 +152,7 @@ Phased: (1) +N + costs in YAML → (2) reforge → (3) one set tier → avoid sh
 - [05-inventory.md](../features/05-inventory.md) — tooltips, equipment instances
 - [history/072-gem_and_enchantment_item_types.md](../history/072-gem_and_enchantment_item_types.md)
 - [005-secondary-stats-and-rating-curves.md](005-secondary-stats-and-rating-curves.md)
-- [002-global-game-config.md](002-global-game-config.md)
+- [../history/126-global_game_and_class_config.md](../history/126-global_game_and_class_config.md)
 - [001-achievement-system.md](001-achievement-system.md)
 
 ## Why change

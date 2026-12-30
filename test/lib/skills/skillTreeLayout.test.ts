@@ -23,7 +23,7 @@ describe('getSkillTreeGridMetrics', () => {
 describe('getSkillTreeNodeOffset', () => {
   it('places the root node on the first row using the tree min column', () => {
     const tree = defaultSkillTreesConfig.skillTrees[0]
-    const root = tree?.nodes.find((node) => node.id === 'warrior-crushing-blow')
+    const root = tree?.nodes.find((node) => node.id === 'warrior-arcane-bolt')
     expect(root).toBeDefined()
 
     expect(getSkillTreeNodeOffset(root!, 1)).toEqual({

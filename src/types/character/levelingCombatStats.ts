@@ -23,13 +23,10 @@ export type LevelingCombatStats = {
   atkConst: number
   baseDef: number
   defConst: number
-  baseSpeed: number
-  atkSpeed: number
   hp: number
   maxHp: number
   resource: number
   maxResource: number
   atk: number
   def: number
-  atkIntervalMs: number
 }

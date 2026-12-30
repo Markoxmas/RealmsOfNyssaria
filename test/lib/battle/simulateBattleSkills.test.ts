@@ -1,32 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { simulateBattle } from '@/lib/battle/simulateBattle'
-import { createEmptySkillLoadout } from '@/lib/skills/createEmptySkillLoadout'
-import type { BattleCombatant } from '@/types/battle/battleCombatant'
 import type { SkillLoadout } from '@/types/skills/skillLoadout'
 import { createTestBattleCharacter } from '../../helpers/createTestBattleCharacter'
-
-function createSkillMonster(overrides?: Partial<BattleCombatant>): BattleCombatant {
-  return {
-    atk: 1,
-    lowAtk: 1,
-    highAtk: 1,
-    atkIntervalMs: 10_000,
-    hp: 10_000,
-    maxHp: 10_000,
-    def: 0,
-    critRate: 0,
-    critDamage: 0,
-    blockRate: 0,
-    absorb: 0,
-    shield: 0,
-    bloodsuck: 0,
-    scalingStr: 1,
-    scalingDex: 1,
-    scalingInt: 1,
-    skillLoadout: createEmptySkillLoadout(),
-    ...overrides,
-  }
-}
+import { createTestMonsterCombatant } from '../../helpers/createTestMonsterCombatant'
 
 function loadout(slot0: string | null, slot1: string | null = null): SkillLoadout {
   return [slot0, slot1, null, null, null]
@@ -40,7 +16,7 @@ describe('simulateBattle skills', () => {
         lowAtk: 1,
         highAtk: 1,
       }),
-      monster: createSkillMonster(),
+      monster: createTestMonsterCombatant(),
       startedAt: 1_000,
       battleIndex: 0,
       nextRandom: () => 0.5,
@@ -63,7 +39,7 @@ describe('simulateBattle skills', () => {
         lowAtk: 1,
         highAtk: 1,
       }),
-      monster: createSkillMonster(),
+      monster: createTestMonsterCombatant(),
       startedAt: 0,
       battleIndex: 0,
       nextRandom: () => 0.5,
@@ -83,7 +59,7 @@ describe('simulateBattle skills', () => {
         lowAtk: 1,
         highAtk: 1,
       }),
-      monster: createSkillMonster({ hp: 80, maxHp: 80 }),
+      monster: createTestMonsterCombatant({ hp: 80, maxHp: 80 }),
       startedAt: 0,
       battleIndex: 0,
       nextRandom: () => 0.5,
@@ -105,7 +81,7 @@ describe('simulateBattle skills', () => {
         lowAtk: 1,
         highAtk: 1,
       }),
-      monster: createSkillMonster({
+      monster: createTestMonsterCombatant({
         skillLoadout: loadout('crushing-blow'),
         scalingStr: 40,
         hp: 10_000,
@@ -133,7 +109,7 @@ describe('simulateBattle skills', () => {
         hp: 5000,
         maxHp: 5000,
       }),
-      monster: createSkillMonster({ hp: 40, maxHp: 40 }),
+      monster: createTestMonsterCombatant({ hp: 40, maxHp: 40 }),
       startedAt: 0,
       battleIndex: 0,
       nextRandom: () => 0.5,
@@ -151,7 +127,7 @@ describe('simulateBattle skills', () => {
         hp: result.characterHp,
         maxHp: 5000,
       }),
-      monster: createSkillMonster({ hp: 40, maxHp: 40 }),
+      monster: createTestMonsterCombatant({ hp: 40, maxHp: 40 }),
       startedAt: result.endedAt,
       battleIndex: 1,
       nextRandom: () => 0.5,

@@ -8,7 +8,6 @@ export function monsterToBattleCombatant(monster: Monster): BattleCombatant {
     atk: monster.atk,
     lowAtk: monster.lowAtk,
     highAtk: monster.highAtk,
-    atkIntervalMs: monster.speed,
     hp: monster.hp,
     maxHp: monster.hp,
     def: 0,

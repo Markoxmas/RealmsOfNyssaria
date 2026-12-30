@@ -9,7 +9,7 @@ const baseMonster: Monster = {
   level: 1,
   hp: 10,
   atk: 1,
-  speed: 1000,
+  skills: ['crushing-blow'],
   lowAtk: 1,
   highAtk: 1,
   lowGold: 0,

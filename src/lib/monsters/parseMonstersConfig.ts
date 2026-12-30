@@ -25,7 +25,7 @@ function isMonsterItemDrop(value: unknown): value is MonsterItemDrop {
 }
 
 function isMonsterSkillIds(value: unknown): value is string[] {
-  if (!Array.isArray(value) || value.length === 0 || value.length > 5) {
+  if (!Array.isArray(value) || value.length < 1 || value.length > 5) {
     return false
   }
 
@@ -47,7 +47,7 @@ function isMonster(value: unknown): value is Monster {
     (typeof monster.respawn === 'number' &&
       Number.isInteger(monster.respawn) &&
       monster.respawn > 0)
-  const hasValidSkills = monster.skills === undefined || isMonsterSkillIds(monster.skills)
+  const hasValidSkills = isMonsterSkillIds(monster.skills)
 
   return (
     typeof monster.id === 'string' &&
@@ -71,9 +71,6 @@ function isMonster(value: unknown): value is Monster {
     typeof monster.highAtk === 'number' &&
     Number.isFinite(monster.highAtk) &&
     monster.highAtk > 0 &&
-    typeof monster.speed === 'number' &&
-    Number.isFinite(monster.speed) &&
-    monster.speed > 0 &&
     typeof monster.lowGold === 'number' &&
     Number.isInteger(monster.lowGold) &&
     monster.lowGold >= 0 &&

@@ -1,4 +1,4 @@
-import { createEmptySkillLoadout } from '@/lib/skills/createEmptySkillLoadout'
+import { defaultTestSkillLoadout } from './defaultTestSkillLoadout'
 import type { BattleCharacter } from '@/types/battle/battleCharacter'
 
 /** Strong character snapshot so battle simulations finish quickly in tests. */
@@ -26,13 +26,10 @@ export function createTestBattleCharacter(overrides?: Partial<BattleCharacter>):
     atkConst: 1.1,
     baseDef: 10,
     defConst: 1.1,
-    baseSpeed: 1000,
-    atkSpeed: 1,
     hp: 5000,
     maxHp: 5000,
     atk: 500,
     def: 50,
-    atkIntervalMs: 100,
     lowAtk: 1,
     highAtk: 1,
     critRate: 0,
@@ -44,7 +41,7 @@ export function createTestBattleCharacter(overrides?: Partial<BattleCharacter>):
     scalingStr: 40,
     scalingDex: 10,
     scalingInt: 10,
-    skillLoadout: createEmptySkillLoadout(),
+    skillLoadout: defaultTestSkillLoadout(),
     ...overrides,
   }
 }

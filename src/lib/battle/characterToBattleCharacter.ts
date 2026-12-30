@@ -1,5 +1,4 @@
 import { defaultItemsById } from '@/config/default/loaders/items'
-import { calculateAttackIntervalMs } from '@/lib/character/calculateAttackIntervalMs'
 import { getEquipmentAttributeBonuses } from '@/lib/character/getEquipmentAttributeBonuses'
 import { createEmptySkillLoadout } from '@/lib/skills/createEmptySkillLoadout'
 import type { BattleCharacter } from '@/types/battle/battleCharacter'
@@ -33,12 +32,9 @@ export function characterToBattleCharacter(
     atkConst: character.atkConst,
     baseDef: character.baseDef,
     defConst: character.defConst,
-    baseSpeed: character.baseSpeed,
-    atkSpeed: character.atkSpeed,
     atk: character.atk,
     lowAtk: character.lowAtk,
     highAtk: character.highAtk,
-    atkIntervalMs: calculateAttackIntervalMs(character.baseSpeed, character.atkSpeed),
     hp: character.hp,
     maxHp: character.totalHp,
     resource: character.resource,

@@ -45,7 +45,7 @@ describe('buildEquipmentKnowledgeEntries', () => {
           atk: 1,
           lowAtk: 1,
           highAtk: 1,
-          speed: 1000,
+          skills: ['crushing-blow'],
           lowGold: 0,
           highGold: 0,
           exp: 0,
