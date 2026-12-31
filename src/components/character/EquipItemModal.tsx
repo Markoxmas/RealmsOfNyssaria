@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
 import { EquipItemCandidateCell } from '@/components/character/EquipItemCandidateCell'
 import { selectCharacter } from '@/features/character/characterSlice'
@@ -30,6 +30,12 @@ export function EquipItemModal({ slotId, onClose }: EquipItemModalProps) {
   const canEquip = selectedInventorySlotIndex !== null
   const equipped = character.equipment[slotId]
   const canUnequip = equipped !== null
+  const equipCompare = useMemo(
+    () => ({
+      equippedItem: equipped?.item ?? null,
+    }),
+    [equipped],
+  )
 
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
@@ -99,7 +105,9 @@ export function EquipItemModal({ slotId, onClose }: EquipItemModalProps) {
             <h2 id="equip-item-title" className="font-serif text-xl text-amber-50">
               Equip {label}
             </h2>
-            <p className="mt-1 text-sm text-stone-400">Choose an item from your inventory.</p>
+            <p className="mt-1 text-sm text-stone-400">
+              Hover items to compare stats. Select one, then Equip.
+            </p>
           </div>
           <button
             type="button"
@@ -120,6 +128,7 @@ export function EquipItemModal({ slotId, onClose }: EquipItemModalProps) {
                 amount={entry.amount}
                 selected={selectedInventorySlotIndex === entry.inventorySlotIndex}
                 onToggle={() => handleToggle(entry.inventorySlotIndex)}
+                equipCompare={equipCompare}
               />
             ))
           ) : (

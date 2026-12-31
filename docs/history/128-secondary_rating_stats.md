@@ -1,6 +1,6 @@
 # 128 — Secondary ratings on gear and game.yaml conversion
 
-**Commit:** · · *Gear grants Haste/Precision/etc.; game.yaml ratingPerPercent maps to combat fractions with code caps.*
+**Commit:** `53bcc30` · · *Gear grants Haste/Precision/etc.; game.yaml ratingPerPercent maps to combat fractions with code caps.*
 
 ## What was done
 

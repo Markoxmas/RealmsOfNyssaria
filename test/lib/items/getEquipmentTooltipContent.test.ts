@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { defaultItemsById } from '@/config/default/loaders/items'
 import { getEquipmentTooltipContent } from '@/lib/items/getEquipmentTooltipContent'
+import { testWornItem } from '../../helpers/inventoryTestFixtures'
 
 describe('getEquipmentTooltipContent', () => {
   it('builds stats and restriction lines for equipment', () => {
@@ -17,7 +18,7 @@ describe('getEquipmentTooltipContent', () => {
     expect(content?.stats.length).toBeGreaterThan(0)
     expect(content?.classRestriction?.met).toBe(true)
     expect(content?.levelRestriction?.met).toBe(true)
-    expect(content?.gemSlotLines).toEqual(['+5 STR'])
+    expect(content?.gemSlotLines?.map((line) => line.text)).toEqual(['+5 STR'])
   })
 
   it('shows gem stat bonuses for socketed gems on equipment', () => {
@@ -35,7 +36,11 @@ describe('getEquipmentTooltipContent', () => {
       itemsById: defaultItemsById,
     })
 
-    expect(content?.gemSlotLines).toEqual(['+5 STR', '+55 Ferocity', '<empty>'])
+    expect(content?.gemSlotLines?.map((line) => line.text)).toEqual([
+      '+5 STR',
+      '+55 Ferocity',
+      '<empty>',
+    ])
   })
 
   it('shows enchantment stat lines on equipment after restrictions', () => {
@@ -48,7 +53,10 @@ describe('getEquipmentTooltipContent', () => {
       itemsById: defaultItemsById,
     })
 
-    expect(content?.enchantmentStatLines).toEqual(['+8 ATK', '+150 Precision'])
+    expect(content?.enchantmentStatLines?.map((line) => line.text)).toEqual([
+      '+8 ATK',
+      '+150 Precision',
+    ])
   })
 
   it('shows gem stat bonus on hover content', () => {
@@ -62,7 +70,7 @@ describe('getEquipmentTooltipContent', () => {
     })
 
     expect(content?.tierLabel).toBe('Gem')
-    expect(content?.stats).toEqual(['+5 STR'])
+    expect(content?.stats.map((line) => line.text)).toEqual(['+5 STR'])
   })
 
   it('shows enchantment stats and valid equipment', () => {
@@ -75,8 +83,42 @@ describe('getEquipmentTooltipContent', () => {
       itemsById: defaultItemsById,
     })
 
-    expect(content?.stats).toContain('+8 ATK')
+    expect(content?.stats.map((line) => line.text)).toContain('+8 ATK')
     expect(content?.infoLines?.[0]).toContain('mainHand')
+  })
+
+  it('appends slot-local equip deltas only on item stat lines', () => {
+    const content = getEquipmentTooltipContent(testWornItem('ironskin-chest'), {
+      classId: 'mage',
+      level: 1,
+      itemsById: defaultItemsById,
+      equipCompare: {
+        equippedItem: testWornItem('spellweave-chest'),
+      },
+    })
+
+    const staLine = content?.stats.find(
+      (line) => line.text.startsWith('+') && line.text.endsWith(' STA'),
+    )
+    expect(staLine?.deltaDirection).toBe('up')
+    expect(staLine?.deltaText).toMatch(/^\(\+\d+\)$/)
+    expect(content?.stats.some((line) => line.text.startsWith('Max HP'))).toBe(false)
+    expect(content?.stats.some((line) => line.text.startsWith('ATK '))).toBe(false)
+  })
+
+  it('shows loss lines for stats the equipped item had but the candidate omits', () => {
+    const content = getEquipmentTooltipContent(testWornItem('boots'), {
+      classId: 'mage',
+      level: 1,
+      itemsById: defaultItemsById,
+      equipCompare: {
+        equippedItem: testWornItem('swift-treads'),
+      },
+    })
+
+    const hasteLoss = content?.stats.find((line) => line.text === '+0 Haste')
+    expect(hasteLoss?.deltaDirection).toBe('down')
+    expect(hasteLoss?.deltaText).toBe('(-90)')
   })
 
   it('returns minimal content for non-equipment items', () => {

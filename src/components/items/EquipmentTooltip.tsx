@@ -2,6 +2,7 @@ import type { RefObject } from 'react'
 import { emptyEquipmentGemSlotTooltipLabel } from '@/lib/items/buildEquipmentGemSlotTooltipLines'
 import { itemRarityTextClassName } from '@/lib/items/itemRarityTextClassName'
 import type { EquipmentTooltipContent } from '@/types/items/equipmentTooltipContent'
+import type { EquipmentTooltipStatLine } from '@/types/items/equipmentTooltipStatLine'
 
 type EquipmentTooltipProps = {
   content: EquipmentTooltipContent
@@ -11,8 +12,36 @@ type EquipmentTooltipProps = {
 }
 
 function restrictionClassName(met: boolean): string {
-  // Darker red for unmet restrictions so unique (bright red) rarity stays distinct.
   return met ? 'text-stone-100' : 'text-red-800'
+}
+
+function deltaClassName(direction: EquipmentTooltipStatLine['deltaDirection']): string {
+  if (direction === 'up') {
+    return 'text-emerald-400'
+  }
+
+  if (direction === 'down') {
+    return 'text-red-400'
+  }
+
+  return 'text-stone-500'
+}
+
+function TooltipStatLine({
+  line,
+  valueClassName,
+}: {
+  line: EquipmentTooltipStatLine
+  valueClassName: string
+}) {
+  return (
+    <p className={`text-sm ${valueClassName}`}>
+      {line.text}
+      {line.deltaText ? (
+        <span className={`ml-1 ${deltaClassName(line.deltaDirection)}`}>{line.deltaText}</span>
+      ) : null}
+    </p>
+  )
 }
 
 export function EquipmentTooltip({ content, left, top, tooltipRef }: EquipmentTooltipProps) {
@@ -31,22 +60,19 @@ export function EquipmentTooltip({ content, left, top, tooltipRef }: EquipmentTo
         {content.tierLabel ? <p className="text-sm text-stone-300">{content.tierLabel}</p> : null}
 
         {content.gemSlotLines?.map((line, slotIndex) => (
-          <p
+          <TooltipStatLine
             key={`gem-slot-${slotIndex}`}
-            className={`text-sm ${
-              line === emptyEquipmentGemSlotTooltipLabel
+            line={line}
+            valueClassName={
+              line.text === emptyEquipmentGemSlotTooltipLabel
                 ? 'text-stone-400'
                 : 'text-violet-300/95'
-            }`}
-          >
-            {line}
-          </p>
+            }
+          />
         ))}
 
         {content.stats.map((stat) => (
-          <p key={stat} className="text-sm text-emerald-300/90">
-            {stat}
-          </p>
+          <TooltipStatLine key={stat.text} line={stat} valueClassName="text-emerald-300/90" />
         ))}
 
         {content.levelRestriction ? (
@@ -62,9 +88,11 @@ export function EquipmentTooltip({ content, left, top, tooltipRef }: EquipmentTo
         ) : null}
 
         {content.enchantmentStatLines?.map((line, lineIndex) => (
-          <p key={`enchant-stat-${lineIndex}`} className="text-sm text-amber-300/95">
-            {line}
-          </p>
+          <TooltipStatLine
+            key={`enchant-stat-${lineIndex}`}
+            line={line}
+            valueClassName="text-amber-300/95"
+          />
         ))}
 
         {content.infoLines?.map((line) => (

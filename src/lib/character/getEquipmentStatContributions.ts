@@ -52,6 +52,17 @@ function addEquipmentItemContributions(
   }
 }
 
+/** Flat bonuses and ratings from one equipment instance (base stats, item bonuses, gems, enchant). */
+export function getEquipmentItemStatContributions(
+  item: Extract<Item, { type: 'equipment' }>,
+  itemsById: Record<string, Item>,
+): EquipmentStatContributions {
+  const bonuses = createEmptyCharacterBonusStatTotals()
+  const ratings = createEmptyCharacterRatingStatTotals()
+  addEquipmentItemContributions(bonuses, ratings, item, itemsById)
+  return { bonuses, ratings }
+}
+
 /** Sums flat bonuses and secondary ratings from worn gear, gems, and enchantments. */
 export function getEquipmentStatContributions(
   equipment: CharacterEquipment,

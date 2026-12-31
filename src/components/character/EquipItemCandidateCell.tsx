@@ -3,6 +3,7 @@ import { ItemTierBadge } from '@/components/items/ItemTierBadge'
 import { itemIconUrl } from '@/lib/inventory/itemIconUrl'
 import { getItemRarity } from '@/lib/items/getItemRarity'
 import { itemRarityBorderClassName } from '@/lib/items/itemRarityBorderClassName'
+import type { EquipmentTooltipEquipCompareContext } from '@/types/items/equipmentTooltipContext'
 import type { Item } from '@/types/items/item'
 
 type EquipItemCandidateCellProps = {
@@ -11,6 +12,7 @@ type EquipItemCandidateCellProps = {
   selected: boolean
   onToggle: () => void
   overlayLabel?: string
+  equipCompare?: EquipmentTooltipEquipCompareContext
 }
 
 export function EquipItemCandidateCell({
@@ -19,6 +21,7 @@ export function EquipItemCandidateCell({
   selected,
   onToggle,
   overlayLabel,
+  equipCompare,
 }: EquipItemCandidateCellProps) {
   const borderClassName = selected
     ? 'border-amber-400'
@@ -26,7 +29,7 @@ export function EquipItemCandidateCell({
   const showStackCount = amount > 1
 
   return (
-    <ItemHoverTooltip item={item}>
+    <ItemHoverTooltip item={item} equipCompare={equipCompare}>
       <button
         type="button"
         onClick={onToggle}

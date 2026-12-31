@@ -64,6 +64,33 @@ items:
     gems:
       - garnet-of-strength
     enchantment: bulwark-rune
+  - id: warden-helm
+    name: Warden Helm
+    subtype: head
+    rarity: epic
+    tier: 2
+    classId: mage
+    requiredLevel: 1
+    icon: helmet
+    sta: 35
+    int: 5
+    gemSlots: 1
+    gems:
+      - garnet-of-strength
+    enchantment: bulwark-rune
+  - id: focus-circlet
+    name: Focus Circlet
+    subtype: head
+    rarity: rare
+    tier: 2
+    classId: mage
+    requiredLevel: 1
+    icon: helmet
+    int: 35
+    dex: 15
+    gemSlots: 1
+    gems:
+      - sapphire-of-focus
   - id: shoulder-pads
     name: Shoulder Pads
     subtype: shoulder
@@ -93,6 +120,34 @@ items:
       - sapphire-of-focus
       - onyx-of-leech
     enchantment: bulwark-rune
+  - id: ironskin-chest
+    name: Ironskin Chest
+    subtype: chest
+    rarity: epic
+    tier: 2
+    classId: mage
+    requiredLevel: 1
+    icon: chest
+    sta: 40
+    int: 5
+    gemSlots: 2
+    gems:
+      - garnet-of-strength
+    enchantment: bulwark-rune
+  - id: spellweave-chest
+    name: Spellweave Chest
+    subtype: chest
+    rarity: rare
+    tier: 2
+    classId: mage
+    requiredLevel: 1
+    icon: chest
+    int: 45
+    dex: 10
+    gemSlots: 2
+    gems:
+      - sapphire-of-focus
+      - onyx-of-leech
   - id: gauntlet
     name: Gauntlet
     subtype: hands
@@ -104,6 +159,19 @@ items:
     int: 20
     sta: 10
     gemSlots: 0
+  - id: spellthread-gloves
+    name: Spellthread Gloves
+    subtype: hands
+    rarity: rare
+    tier: 2
+    classId: mage
+    requiredLevel: 1
+    icon: gauntlet
+    int: 30
+    sta: 5
+    gemSlots: 1
+    gems:
+      - sapphire-of-focus
   - id: greaves
     name: Greaves
     subtype: legs
@@ -133,6 +201,34 @@ items:
       - garnet-of-strength
       - sapphire-of-focus
     enchantment: savage-edge
+  - id: crystal-blade
+    name: Crystal Blade
+    subtype: mainHand
+    rarity: unique
+    tier: 3
+    classId: mage
+    requiredLevel: 1
+    icon: sword
+    int: 35
+    dex: 10
+    gemSlots: 2
+    gems:
+      - sapphire-of-focus
+      - onyx-of-leech
+    enchantment: savage-edge
+  - id: training-sword
+    name: Training Sword
+    subtype: mainHand
+    rarity: common
+    tier: 0
+    classId: mage
+    requiredLevel: 1
+    icon: sword
+    int: 10
+    sta: 5
+    gemSlots: 1
+    gems:
+      - garnet-of-strength
   - id: bow
     name: Bow
     subtype: offHand
@@ -171,6 +267,20 @@ items:
     gemSlots: 1
     gems:
       - garnet-of-strength
+  - id: swift-treads
+    name: Swift Treads
+    subtype: shoes
+    rarity: rare
+    tier: 2
+    classId: mage
+    requiredLevel: 1
+    icon: boots
+    dex: 25
+    int: 10
+    gemSlots: 0
+    stats:
+      - travelSpeed: 4
+      - haste: 90
   - id: trinket
     name: Trinket
     subtype: trinket

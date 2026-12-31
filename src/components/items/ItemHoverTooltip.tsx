@@ -13,12 +13,14 @@ import { selectCharacter } from '@/features/character/characterSlice'
 import { getEquipmentTooltipContent } from '@/lib/items/getEquipmentTooltipContent'
 import { resolveTooltipPosition } from '@/lib/ui/resolveTooltipPosition'
 import type { EquipmentTooltipContent } from '@/types/items/equipmentTooltipContent'
+import type { EquipmentTooltipEquipCompareContext } from '@/types/items/equipmentTooltipContext'
 import type { Item } from '@/types/items/item'
 
 type ItemHoverTooltipProps = {
   item: Item | undefined
   children: ReactNode
   className?: string
+  equipCompare?: EquipmentTooltipEquipCompareContext
 }
 
 type TooltipState = {
@@ -27,7 +29,7 @@ type TooltipState = {
   cursorY: number
 }
 
-export function ItemHoverTooltip({ item, children, className }: ItemHoverTooltipProps) {
+export function ItemHoverTooltip({ item, children, className, equipCompare }: ItemHoverTooltipProps) {
   const character = useAppSelector(selectCharacter)
   const [tooltip, setTooltip] = useState<TooltipState | null>(null)
   const [position, setPosition] = useState({ left: 0, top: 0 })
@@ -60,6 +62,7 @@ export function ItemHoverTooltip({ item, children, className }: ItemHoverTooltip
       classId: character.classId,
       level: character.level,
       itemsById: defaultItemsById,
+      equipCompare,
     })
     if (!content) {
       return

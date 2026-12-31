@@ -30,6 +30,7 @@ Route: `/character` (default home).
 ## Equip flow (modal)
 
 - User picks **one equippable item** from inventory that fits the slot, class, and level rules.
+- While the modal is open, **hovering** a candidate shows **green `(+N)`** / **red `(-N)`** on that item’s stat lines (base, gems, enchant) vs the **currently equipped** piece in that slot. Stats you would **drop** (e.g. Haste on old boots, none on new) appear as `+0 Haste (-50)` without indirect changes like Max HP.
 - User confirms with **Equip** or closes with **X**, backdrop click, or **Escape**.
 - When the slot already has gear, user can **Unequip** to return it to inventory; stats recalculate and the item can appear in the equippable list again without closing the modal.
 - If nothing qualifies, user sees a message that no equippable items are available.
