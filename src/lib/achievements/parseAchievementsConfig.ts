@@ -1,0 +1,71 @@
+import { parse } from 'yaml'
+import { parseAchievementCriteria } from '@/lib/achievements/parseAchievementCriteria'
+import type { Achievement } from '@/types/achievements/achievement'
+import type { AchievementsConfig } from '@/types/achievements/achievementsConfig'
+import type { Monster } from '@/types/monsters/monster'
+
+type RawAchievementsConfig = {
+  achievements?: unknown
+}
+
+type ParseAchievementsConfigOptions = {
+  monstersById: Readonly<Record<string, Monster>>
+}
+
+function isAchievementBase(
+  value: unknown,
+): value is Omit<Achievement, 'criteria'> & { criteria: unknown } {
+  if (typeof value !== 'object' || value === null) {
+    return false
+  }
+
+  const achievement = value as Record<string, unknown>
+  return (
+    typeof achievement.id === 'string' &&
+    achievement.id.length > 0 &&
+    typeof achievement.name === 'string' &&
+    achievement.name.length > 0 &&
+    typeof achievement.description === 'string' &&
+    achievement.description.length > 0 &&
+    typeof achievement.category === 'string' &&
+    achievement.category.length > 0 &&
+    achievement.criteria !== undefined
+  )
+}
+
+export function parseAchievementsConfig(
+  yamlSource: string,
+  options: ParseAchievementsConfigOptions,
+): AchievementsConfig {
+  const parsed = parse(yamlSource) as RawAchievementsConfig
+  const rawAchievements = parsed.achievements
+
+  if (!Array.isArray(rawAchievements)) {
+    throw new Error('achievements.yaml must define an achievements array.')
+  }
+
+  const seenIds = new Set<string>()
+  const achievements: Achievement[] = []
+
+  for (const raw of rawAchievements) {
+    if (!isAchievementBase(raw)) {
+      throw new Error('Each achievement must have id, name, description, category, and criteria.')
+    }
+
+    if (seenIds.has(raw.id)) {
+      throw new Error(`Duplicate achievement id "${raw.id}".`)
+    }
+    seenIds.add(raw.id)
+
+    const criteria = parseAchievementCriteria(raw.criteria, options.monstersById, raw.id)
+    achievements.push({
+      id: raw.id,
+      name: raw.name,
+      description: raw.description,
+      category: raw.category,
+      criteria,
+    })
+  }
+
+  return { achievements }
+}

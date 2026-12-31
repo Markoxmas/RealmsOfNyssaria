@@ -149,6 +149,7 @@ describe('inventoryReducer', () => {
             { itemId: 'monkey-token', amount: 2 },
             { itemId: 'helmet', amount: 1 },
           ],
+          grantedAtMs: 1_000,
         }),
       )
 
@@ -172,6 +173,7 @@ describe('inventoryReducer', () => {
             { itemId: 'palm-log', amount: 6 },
             { itemId: 'ring', amount: 1 },
           ],
+          grantedAtMs: 1_000,
         }),
       )
 

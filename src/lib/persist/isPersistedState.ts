@@ -1,3 +1,4 @@
+import { isPersistedAchievementsState } from '@/lib/persist/isPersistedAchievementsState'
 import { isPersistedCharacterState } from '@/lib/persist/isPersistedCharacterState'
 import { isPersistedInventoryState } from '@/lib/persist/isPersistedInventoryState'
 import { isPersistedProfessionsState } from '@/lib/persist/isPersistedProfessionsState'
@@ -675,6 +676,7 @@ export function isPersistedState(value: unknown): value is PersistedState {
   const settings = state.settings
   const mounts = state.mounts
   const pets = state.pets
+  const achievements = state.achievements
 
   if (state.schemaVersion !== undefined && typeof state.schemaVersion !== 'number') {
     return false
@@ -728,6 +730,10 @@ export function isPersistedState(value: unknown): value is PersistedState {
   }
 
   if (pets !== undefined && !isPetsState(pets)) {
+    return false
+  }
+
+  if (achievements !== undefined && !isPersistedAchievementsState(achievements)) {
     return false
   }
 

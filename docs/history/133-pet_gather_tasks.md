@@ -1,6 +1,6 @@
 # 133 — Pet companion gather tasks and claim flow
 
-**Commit:** · 2026-12-31 · *Timed pet gather tasks, claim loot, and companions activity bar.*
+**Commit:** `194c881` · Thu Dec 31, 2026 · *Add companion pet gather tasks with claim flow and activity bar.*
 
 ## What was done
 

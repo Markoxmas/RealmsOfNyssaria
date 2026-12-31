@@ -16,6 +16,7 @@ describe('store', () => {
 
     expect(Object.keys(state).sort()).toEqual(
       [
+        'achievements',
         'app',
         'bosses',
         'character',

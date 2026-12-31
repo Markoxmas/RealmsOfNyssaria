@@ -352,6 +352,7 @@ describe('characterReducer', () => {
           killCount: 1,
           expAmount: 35,
           questItems: [],
+          grantedAtMs: 1_000,
         }),
       )
 
@@ -377,6 +378,7 @@ describe('characterReducer', () => {
           killCount: 3,
           expAmount: firstKill,
           questItems: [],
+          grantedAtMs: 1_000,
         }),
       )
 
@@ -388,6 +390,7 @@ describe('characterReducer', () => {
           killCount: 2,
           expAmount: secondKill,
           questItems: [],
+          grantedAtMs: 1_000,
         }),
       )
 

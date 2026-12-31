@@ -25,6 +25,7 @@ function battleKills(monsterId: string, killCount: number) {
     killCount,
     expAmount: 0,
     questItems: [],
+    grantedAtMs: 1_000,
   })
 }
 

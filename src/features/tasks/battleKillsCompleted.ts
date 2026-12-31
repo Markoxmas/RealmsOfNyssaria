@@ -8,4 +8,5 @@ export const battleKillsCompleted = createAction<{
   killCount: number
   expAmount: number
   questItems: BattleItemDrop[]
+  grantedAtMs: number
 }>('tasks/battleKillsCompleted')

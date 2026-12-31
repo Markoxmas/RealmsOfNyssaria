@@ -1,5 +1,6 @@
 import { combineReducers, createSlice } from '@reduxjs/toolkit'
 import mapBuilderReducer from '@/dev/features/mapBuilder/mapBuilderSlice'
+import achievementsReducer from '@/features/achievements/achievementsSlice'
 import bossesReducer from '@/features/bosses/bossesSlice'
 import characterReducer from '@/features/character/characterSlice'
 import inventoryReducer from '@/features/inventory/inventorySlice'
@@ -22,6 +23,7 @@ const appSlice = createSlice({
 
 export const rootReducer = combineReducers({
   app: appSlice.reducer,
+  achievements: achievementsReducer,
   bosses: bossesReducer,
   character: characterReducer,
   inventory: inventoryReducer,

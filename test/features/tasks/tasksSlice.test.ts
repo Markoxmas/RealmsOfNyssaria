@@ -920,6 +920,7 @@ describe('tasksReducer', () => {
           killCount: 2,
           expAmount: 60,
           questItems: [],
+          grantedAtMs: 1_000,
         }),
       )
 
@@ -942,6 +943,7 @@ describe('tasksReducer', () => {
           killCount: 4,
           expAmount: 0,
           questItems: [],
+          grantedAtMs: 1_000,
         }),
       )
       state = tasksReducer(
@@ -952,6 +954,7 @@ describe('tasksReducer', () => {
           killCount: 4,
           expAmount: 0,
           questItems: [],
+          grantedAtMs: 1_000,
         }),
       )
 
@@ -995,6 +998,7 @@ describe('tasksReducer', () => {
           killCount: 1,
           expAmount: 500,
           questItems: [],
+          grantedAtMs: 1_000,
         }),
       )
 
@@ -1043,6 +1047,7 @@ describe('tasksReducer', () => {
           killCount: 3,
           expAmount: 0,
           questItems: [],
+          grantedAtMs: 1_000,
         }),
       )
       state = tasksReducer(
@@ -1053,6 +1058,7 @@ describe('tasksReducer', () => {
           killCount: 10,
           expAmount: 0,
           questItems: [],
+          grantedAtMs: 1_000,
         }),
       )
 
@@ -1078,6 +1084,7 @@ describe('tasksReducer', () => {
           killCount: 0,
           expAmount: 0,
           questItems: [],
+          grantedAtMs: 1_000,
         }),
       )
 

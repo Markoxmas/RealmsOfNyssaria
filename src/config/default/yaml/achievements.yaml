@@ -1,0 +1,73 @@
+# Achievement milestones. Criteria kinds extend over time (see docs/plans/001-achievement-system.md).
+achievements:
+  - id: monkey-slayer-i
+    name: Monkey botherer
+    description: Defeat 1 monkey.
+    category: combat
+    criteria:
+      kind: monsterKills
+      monsterId: monkey
+      target: 1
+
+  - id: monkey-slayer-ii
+    name: Monkey nuisance
+    description: Defeat 5 monkeys.
+    category: combat
+    criteria:
+      kind: monsterKills
+      monsterId: monkey
+      target: 5
+
+  - id: monkey-slayer-iii
+    name: Monkey menace
+    description: Defeat 10 monkeys.
+    category: combat
+    criteria:
+      kind: monsterKills
+      monsterId: monkey
+      target: 10
+
+  - id: pirate-hunter-i
+    name: Deck sweeper
+    description: Defeat 1 pirate.
+    category: combat
+    criteria:
+      kind: monsterKills
+      monsterId: pirate
+      target: 1
+
+  - id: pirate-hunter-ii
+    name: Boarding party
+    description: Defeat 5 pirates.
+    category: combat
+    criteria:
+      kind: monsterKills
+      monsterId: pirate
+      target: 5
+
+  - id: pirate-hunter-iii
+    name: Captain's bane
+    description: Defeat 10 pirates.
+    category: combat
+    criteria:
+      kind: monsterKills
+      monsterId: pirate
+      target: 10
+
+  - id: guardian-slayer-i
+    name: Gate crasher
+    description: Defeat 1 dungeon guardian.
+    category: combat
+    criteria:
+      kind: monsterKills
+      monsterId: dungeon-guardian
+      target: 1
+
+  - id: guardian-slayer-ii
+    name: Vault breaker
+    description: Defeat 3 dungeon guardians.
+    category: combat
+    criteria:
+      kind: monsterKills
+      monsterId: dungeon-guardian
+      target: 3

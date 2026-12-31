@@ -204,8 +204,9 @@ Matches `mainNavItems` routes:
 7. **Upgrade** — pick worn or inventory equipment for gemming/enchanting  
 8. **Professions** — gathering/crafting levels and recipes  
 9. **Quests** — kill, gather, craft, collect assignments  
-10. **Book of Knowledge** — tabbed config guide (`src/lib/bookOfKnowledge/`, Map tab complete)  
-11. **Settings** — combat consumable auto-use thresholds (`src/features/settings/`, `/settings`)  
+10. **Achievements** — config-driven milestones (`achievements.yaml`, `src/features/achievements/`, `src/pages/achievements/`, `/achievements`)  
+11. **Book of Knowledge** — tabbed config guide (`src/lib/bookOfKnowledge/`, Map tab complete)  
+12. **Settings** — combat consumable auto-use thresholds (`src/features/settings/`, `/settings`)  
 
 With dev flag: **Map Builder**.
 

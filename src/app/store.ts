@@ -6,6 +6,7 @@ import type { RootState } from '@/app/rootReducer'
 import { combatQueueListener } from '@/app/combatQueueListener'
 import { recalculateCharacterCombatStatsFromStore } from '@/features/character/recalculateCharacterCombatStatsFromStore'
 import { createPersistMiddleware } from '@/lib/persist/createPersistMiddleware'
+import { createInitialAchievementsSliceState } from '@/lib/achievements/createInitialAchievementsState'
 import { loadPersistedState } from '@/lib/persist/loadPersistedState'
 
 const loadedState = persistEnabled ? loadPersistedState() : undefined
@@ -30,6 +31,14 @@ const preloadedState = loadedState
       settings: loadedState.settings,
       ...(loadedState.mounts ? { mounts: loadedState.mounts } : {}),
       ...(loadedState.pets ? { pets: loadedState.pets } : {}),
+      ...(loadedState.achievements
+        ? {
+            achievements: {
+              ...createInitialAchievementsSliceState(),
+              ...loadedState.achievements,
+            },
+          }
+        : {}),
     }
   : undefined
 

@@ -10,6 +10,7 @@ const coreRoutes = [
   '/upgrade',
   '/professions',
   '/quests',
+  '/achievements',
   '/book-of-knowledge',
   '/settings',
 ] as const

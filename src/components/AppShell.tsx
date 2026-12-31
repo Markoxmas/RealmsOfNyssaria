@@ -3,6 +3,7 @@ import { MainNav } from './MainNav'
 import { BattleCharacterSync } from '@/components/tasks/BattleCharacterSync'
 import { CraftLootSync } from '@/components/tasks/CraftLootSync'
 import { PetCollectProgressSync } from '@/components/pets/PetCollectProgressSync'
+import { AchievementUnlockToastHost } from '@/components/achievements/AchievementUnlockToastHost'
 import { GatherLootSync } from '@/components/tasks/GatherLootSync'
 
 export function AppShell() {
@@ -12,6 +13,7 @@ export function AppShell() {
       <GatherLootSync />
       <CraftLootSync />
       <BattleCharacterSync />
+      <AchievementUnlockToastHost />
       <div className="mx-auto flex min-h-0 w-full max-w-7xl flex-1">
         <aside className="hidden w-56 shrink-0 flex-col border-r border-stone-700/60 bg-stone-950/35 md:flex">
           <div className="shrink-0 border-b border-stone-700/60 px-4 py-4 font-serif text-lg tracking-wide text-amber-100/95">

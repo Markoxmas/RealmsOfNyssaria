@@ -1,6 +1,6 @@
 # 001 — Achievement system
 
-**Status:** Not implemented
+**Status:** In progress — monster-kill achievements, counters, persistence, and Achievements page UI shipped; other criteria kinds still planned.
 
 ## Problem (today)
 
@@ -110,7 +110,7 @@ Centralize **kill attribution** in one helper (`recordMonsterKill(monsterId, cou
 - New route e.g. **`/achievements`** and entry in **`mainNavItems`** (side / bottom nav with Character, Tasks, Map, …).
 - Page sections: **category tabs or headings**, list rows with **name**, **description**, **progress bar** (locked), **unlocked date** (unlocked).
 - **Hidden** achievements: show as “???” until unlocked if `hidden: true` in config.
-- Optional toast / Tasks-adjacent **“Achievement unlocked”** banner on unlock — **to be decided**.
+- **Achievement unlocked** toast at top of screen (fade in/out, ~3s) — shipped.
 
 No achievement authoring UI in v1; use YAML + optional dev cheat to reset counters.
 

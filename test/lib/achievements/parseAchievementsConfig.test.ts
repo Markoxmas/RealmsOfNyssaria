@@ -1,0 +1,72 @@
+import { describe, expect, it } from 'vitest'
+import { defaultMonstersById } from '@/config/default/loaders/monsters'
+import { parseAchievementsConfig } from '@/lib/achievements/parseAchievementsConfig'
+
+const validYaml = `
+achievements:
+  - id: monkey-slayer-i
+    name: Monkey botherer
+    description: Defeat 1 monkey.
+    category: combat
+    criteria:
+      kind: monsterKills
+      monsterId: monkey
+      target: 1
+`
+
+describe('parseAchievementsConfig', () => {
+  it('parses valid achievements yaml', () => {
+    const config = parseAchievementsConfig(validYaml, { monstersById: defaultMonstersById })
+
+    expect(config.achievements).toHaveLength(1)
+    expect(config.achievements[0]?.criteria).toEqual({
+      kind: 'monsterKills',
+      monsterId: 'monkey',
+      target: 1,
+    })
+  })
+
+  it('rejects duplicate achievement ids', () => {
+    const yaml = `
+achievements:
+  - id: duplicate
+    name: One
+    description: First
+    category: combat
+    criteria:
+      kind: monsterKills
+      monsterId: monkey
+      target: 1
+  - id: duplicate
+    name: Two
+    description: Second
+    category: combat
+    criteria:
+      kind: monsterKills
+      monsterId: monkey
+      target: 5
+`
+
+    expect(() =>
+      parseAchievementsConfig(yaml, { monstersById: defaultMonstersById }),
+    ).toThrow(/Duplicate/)
+  })
+
+  it('rejects unknown monster ids', () => {
+    const yaml = `
+achievements:
+  - id: bad-monster
+    name: Bad
+    description: Bad
+    category: combat
+    criteria:
+      kind: monsterKills
+      monsterId: missing
+      target: 1
+`
+
+    expect(() =>
+      parseAchievementsConfig(yaml, { monstersById: defaultMonstersById }),
+    ).toThrow(/unknown monster/)
+  })
+})

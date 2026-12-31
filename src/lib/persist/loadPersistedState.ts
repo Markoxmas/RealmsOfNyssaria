@@ -8,6 +8,7 @@ import { sanitizeOwnedMountIds } from '@/lib/mounts/sanitizeOwnedMountIds'
 import { sanitizeActiveCollectTasks } from '@/lib/pets/sanitizeActiveCollectTasks'
 import { sanitizeActivePetBuffAbilityKeys } from '@/lib/pets/sanitizeActivePetBuffAbilityKeys'
 import { sanitizePendingCollectLoot } from '@/lib/pets/sanitizePendingCollectLoot'
+import { sanitizePersistedAchievements } from '@/lib/persist/sanitizePersistedAchievements'
 import { sanitizeOwnedPetIds } from '@/lib/pets/sanitizeOwnedPetIds'
 import { sanitizePetLoadout } from '@/lib/pets/sanitizePetLoadout'
 import { migratePersistedWingsEquipmentSlot } from '@/lib/persist/migratePersistedWingsEquipmentSlot'
@@ -102,6 +103,11 @@ export function loadPersistedState(): PersistedState | undefined {
           })()
         : undefined
 
+    const achievements =
+      state.achievements !== undefined
+        ? sanitizePersistedAchievements(state.achievements)
+        : undefined
+
     return {
       ...(state.schemaVersion !== undefined ? { schemaVersion: state.schemaVersion } : {}),
       map: state.map,
@@ -123,6 +129,7 @@ export function loadPersistedState(): PersistedState | undefined {
       },
       ...(mounts !== undefined ? { mounts } : {}),
       ...(pets !== undefined ? { pets } : {}),
+      ...(achievements !== undefined ? { achievements } : {}),
     }
   } catch {
     return undefined

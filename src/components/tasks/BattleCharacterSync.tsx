@@ -61,6 +61,7 @@ export function BattleCharacterSync() {
               killCount,
               expAmount: killCount * task.expPerKill,
               questItems,
+              grantedAtMs: nowMs,
             }),
           )
 
@@ -104,6 +105,7 @@ export function BattleCharacterSync() {
               killCount: 1,
               expAmount: fight.exp,
               questItems,
+              grantedAtMs: nowMs,
             }),
           )
         }

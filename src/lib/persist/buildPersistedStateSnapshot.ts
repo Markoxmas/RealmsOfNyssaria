@@ -1,4 +1,5 @@
 import type { RootState } from '@/app/rootReducer'
+import { createInitialAchievementsState } from '@/lib/achievements/createInitialAchievementsState'
 import { persistedSchemaVersion, type PersistedState } from '@/types/persist/persistedState'
 
 /** Collects every slice that should round-trip through localStorage. */
@@ -20,5 +21,12 @@ export function buildPersistedStateSnapshot(state: RootState): PersistedState {
     settings: state.settings,
     mounts: state.mounts,
     pets: state.pets,
+    achievements: (() => {
+      const progress = state.achievements ?? createInitialAchievementsState()
+      return {
+        monsterKillCountsByMonsterId: progress.monsterKillCountsByMonsterId,
+        unlockedAtByAchievementId: progress.unlockedAtByAchievementId,
+      }
+    })(),
   }
 }

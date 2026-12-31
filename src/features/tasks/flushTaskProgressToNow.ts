@@ -116,6 +116,7 @@ export function flushTaskProgressToNow(nowMs: number): AppThunk {
             killCount,
             expAmount: killCount * task.expPerKill,
             questItems,
+            grantedAtMs: nowMs,
           }),
         )
 
@@ -156,6 +157,7 @@ export function flushTaskProgressToNow(nowMs: number): AppThunk {
               killCount: 1,
               expAmount: fight.exp,
               questItems,
+              grantedAtMs: nowMs,
             }),
           )
         }

@@ -1,6 +1,6 @@
 # Feature docs
 
-User-facing behavior for each **main nav** area (see `src/lib/mainNavItems.ts`). Files are prefixed **`01`–`12`** in **menu order** so they sort alphabetically. These are **product overviews**, not implementation guides — for code layout use [architecture.md](../architecture.md).
+User-facing behavior for each **main nav** area (see `src/lib/mainNavItems.ts`). Files are prefixed **`01`–`13`** in **menu order** so they sort alphabetically. These are **product overviews**, not implementation guides — for code layout use [architecture.md](../architecture.md).
 
 | Doc | Nav label | Route |
 | --- | --- | --- |
@@ -13,9 +13,10 @@ User-facing behavior for each **main nav** area (see `src/lib/mainNavItems.ts`).
 | [07-upgrade.md](07-upgrade.md) | Upgrade | `/upgrade` |
 | [08-professions.md](08-professions.md) | Professions | `/professions` |
 | [09-quests.md](09-quests.md) | Quests | `/quests`, `/quests/:questId` |
-| [10-book-of-knowledge.md](10-book-of-knowledge.md) | Book of Knowledge | `/book-of-knowledge` |
-| [11-map-builder.md](11-map-builder.md) | Map Builder (dev) | `/dev/map-builder` |
-| [12-settings.md](12-settings.md) | Settings | `/settings` |
+| [10-achievements.md](10-achievements.md) | Achievements | `/achievements` |
+| [11-book-of-knowledge.md](11-book-of-knowledge.md) | Book of Knowledge | `/book-of-knowledge` |
+| [12-map-builder.md](12-map-builder.md) | Map Builder (dev) | `/dev/map-builder` |
+| [13-settings.md](13-settings.md) | Settings | `/settings` |
 
 ## Agent rule (required)
 
