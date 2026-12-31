@@ -1,6 +1,6 @@
 # 138 — Combat death, resurrection queue, and fight time cap
 
-**Commit:** · Wed Dec 31, 2026 · *Add combat death resurrection segments and per-fight time cap.*
+**Commit:** `323b2f3` · Wed Dec 31, 2026 · *Add combat death resurrection segments and per-fight time cap.*
 
 ## What was done
 

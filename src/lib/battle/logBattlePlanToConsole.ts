@@ -75,7 +75,7 @@ export function logBattlePlanToConsole(args: {
   outcome: BattleOutcome
   events: BattleEvent[]
 }): void {
-  if (!import.meta.env.DEV) {
+  if (!import.meta.env.DEV || import.meta.env.MODE === 'test') {
     return
   }
 

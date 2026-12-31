@@ -6,7 +6,6 @@ Notes on **intended refactors and follow-ups** that are not yet implemented. The
 | --- | --- | --- |
 | [007](007-gear-progression-expansion.md) | Gear progression expansion | Compare +N, reforge, sockets, sets, legendaries vs gems/enchants only; pick a coherent long-term gear meta |
 | [008](008-goal-based-queue-tasks.md) | Goal-based queue tasks | Stop when (items, level, gold, shop buy) instead of only fixed kill/gather counts; UX surfaces TBD |
-| [010](010-combat-test-suite-performance.md) | Combat test suite performance | Skills-only sim slowness; unskip reconcile tests; gate battle logs in Vitest |
 | [011](011-reward-rate-buffs.md) | Reward-rate buffs | Configurable EXP / gold / item drop rate modifiers on buff abilities (pets first) |
 | [012](012-reputation-system.md) | Reputation system | Config-defined faction standing (currency-like scores); grants from quests, kills, and similar |
 

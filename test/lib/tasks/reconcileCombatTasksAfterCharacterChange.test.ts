@@ -11,8 +11,7 @@ import { getBattleTaskProgress } from '@/lib/tasks/getBattleTaskProgress'
 import { reconcileCombatTasksAfterCharacterChange } from '@/lib/tasks/reconcileCombatTasksAfterCharacterChange'
 import type { BattleTask } from '@/types/tasks/battleTask'
 
-// Skipped: full multi-kill re-sims are very slow under skills-only combat (no auto-attack fallback).
-describe.skip('reconcileCombatTasksAfterCharacterChange', () => {
+describe('reconcileCombatTasksAfterCharacterChange', () => {
   it('re-simulates a future queued battle when combat stats change', () => {
     const monkey = defaultMonstersById.monkey
     const weakCharacter = createInitialCharacter()
@@ -21,7 +20,7 @@ describe.skip('reconcileCombatTasksAfterCharacterChange', () => {
       id: 'battle-1',
       monsterId: monkey.id,
       monsterName: monkey.name,
-      amount: 8,
+      amount: 2,
       character: characterToBattleCharacter(weakCharacter, skillLoadout),
       monster: monsterToBattleCombatant(monkey),
       monsterExp: monkey.exp,
@@ -66,6 +65,7 @@ describe.skip('reconcileCombatTasksAfterCharacterChange', () => {
       ...defaultBattleQueueConsumableFields(),
       nowMs: 0,
       nextRandom: () => 0.5,
+      skipCombatEstimateRefresh: true,
     }) as [BattleTask]
 
     expect(nextTask.events).not.toEqual(battleTask.events)
@@ -81,7 +81,7 @@ describe.skip('reconcileCombatTasksAfterCharacterChange', () => {
       id: 'battle-2',
       monsterId: monkey.id,
       monsterName: monkey.name,
-      amount: 12,
+      amount: 2,
       character: characterToBattleCharacter(weakCharacter, skillLoadout),
       monster: monsterToBattleCombatant(monkey),
       monsterExp: monkey.exp,
@@ -128,6 +128,7 @@ describe.skip('reconcileCombatTasksAfterCharacterChange', () => {
       ...defaultBattleQueueConsumableFields(),
       nowMs,
       nextRandom: () => 0.5,
+      skipCombatEstimateRefresh: true,
     }) as [BattleTask]
 
     expect(nextTask.grantedKills).toBe(defeatedAtNow)
