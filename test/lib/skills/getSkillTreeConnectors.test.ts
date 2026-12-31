@@ -13,7 +13,7 @@ describe('getSkillTreeConnectors', () => {
       toNodeId: 'warrior-crushing-blow',
     })
     expect(connectors).toContainEqual({
-      fromNodeId: 'warrior-crushing-blow',
+      fromNodeId: 'warrior-arcane-bolt',
       toNodeId: 'warrior-venom-cut',
     })
   })

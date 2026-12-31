@@ -1,6 +1,6 @@
 # 130 — Companions page with pets UI
 
-**Commit:** · 2026-12-31 · *Companions nav with pets loadout UI and mounts tab.*
+**Commit:** `f8de358` · 2026-12-31 · *Add Companions page with pets loadout and mounts tab.*
 
 ## What was done
 

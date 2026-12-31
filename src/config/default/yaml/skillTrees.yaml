@@ -24,7 +24,7 @@ skillTrees:
         type: learn-skill
         skillId: venom-cut
         requires:
-          - nodeId: warrior-crushing-blow
+          - nodeId: warrior-arcane-bolt
             points: 1
 
       - id: warrior-critical-power
@@ -36,7 +36,7 @@ skillTrees:
         icon: powerUp
         description: Each point increases crit rate by 10% and crit damage by 20%.
         requires:
-          - nodeId: warrior-crushing-blow
+          - nodeId: warrior-arcane-bolt
             points: 1
         statBonuses:
           - stat: critRate

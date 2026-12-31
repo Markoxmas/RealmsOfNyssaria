@@ -1,30 +1,57 @@
 import { describe, expect, it } from 'vitest'
 import { learnSkillTreeNode } from '@/features/skills/learnSkillTreeNode'
-import {
-  createAppTestStore,
-  createAppTestStoreWithoutSubclass,
-  runAppThunkOnStore,
-} from '../../helpers/createAppTestStore'
+import { createDefaultConsumableLoadout } from '@/lib/skills/createDefaultConsumableLoadout'
+import { createEmptySkillLoadout } from '@/lib/skills/createEmptySkillLoadout'
+import { createInitialCharacter } from '@/lib/character/createInitialCharacter'
+import { createAppTestStore, runAppThunkOnStore } from '../../helpers/createAppTestStore'
+
+const emptySkillTreeSkillsState = {
+  loadout: createEmptySkillLoadout(),
+  consumableLoadout: createDefaultConsumableLoadout(),
+  skillTreeRanks: {},
+}
 
 describe('learnSkillTreeNode', () => {
   it('does not learn a node before a subclass is chosen', () => {
-    const store = createAppTestStoreWithoutSubclass()
+    const store = createAppTestStore({
+      character: {
+        character: {
+          ...createInitialCharacter(),
+          subclassId: null,
+        },
+      },
+      skills: emptySkillTreeSkillsState,
+    })
+
+    runAppThunkOnStore(store, learnSkillTreeNode('warrior-arcane-bolt'))
+
+    expect(store.getState().skills.skillTreeRanks['warrior-arcane-bolt']).toBeUndefined()
+  })
+
+  it('learns a root node for the character subclass', () => {
+    const store = createAppTestStore({
+      skills: emptySkillTreeSkillsState,
+    })
+
+    runAppThunkOnStore(store, learnSkillTreeNode('warrior-arcane-bolt'))
+
+    expect(store.getState().skills.skillTreeRanks['warrior-arcane-bolt']).toBe(1)
+  })
+
+  it('does not learn a row-2 node before the root', () => {
+    const store = createAppTestStore({
+      skills: emptySkillTreeSkillsState,
+    })
 
     runAppThunkOnStore(store, learnSkillTreeNode('warrior-crushing-blow'))
 
     expect(store.getState().skills.skillTreeRanks['warrior-crushing-blow']).toBeUndefined()
   })
 
-  it('learns a root node for the character subclass', () => {
-    const store = createAppTestStore()
-
-    runAppThunkOnStore(store, learnSkillTreeNode('warrior-crushing-blow'))
-
-    expect(store.getState().skills.skillTreeRanks['warrior-crushing-blow']).toBe(1)
-  })
-
   it('does not learn a child node before its parent', () => {
-    const store = createAppTestStore()
+    const store = createAppTestStore({
+      skills: emptySkillTreeSkillsState,
+    })
 
     runAppThunkOnStore(store, learnSkillTreeNode('warrior-venom-cut'))
 
