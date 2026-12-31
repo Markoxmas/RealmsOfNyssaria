@@ -1,11 +1,11 @@
-import type { PetAbilityType } from '@/types/pets/petAbilityType'
+import type { PetAbility } from '@/types/pets/petAbility'
 
 export type Pet = {
   id: string
   name: string
   /** Basename for `public/assets/pets/<icon>.png`. */
   icon: string
-  ability: PetAbilityType
-  /** Player-facing description of what this pet can do when assigned (tasks not implemented yet). */
   description: string
+  /** Up to three companion capabilities (buff, collect, etc.). */
+  abilities: PetAbility[]
 }

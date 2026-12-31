@@ -36,6 +36,7 @@ export function getCharacterStatRows(character: Character): CharacterStatRow[] {
     { label: 'DEF', value: String(character.def) },
     { label: 'Crit rate', value: formatPercentStat(character.critRate) },
     { label: 'Crit damage', value: formatPercentStat(character.critDamage) },
+    { label: 'Attack speed', value: formatPercentStat(character.atkSpeed) },
     { label: 'Block rate', value: formatPercentStat(character.blockRate) },
     { label: 'Absorb', value: formatPercentStat(character.absorb) },
     { label: 'Shield', value: String(character.shield) },

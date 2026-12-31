@@ -600,6 +600,15 @@ function isPetsState(value: unknown): value is NonNullable<PersistedState['pets'
     return false
   }
 
+  const activeBuffAbilityKeys = pets.activeBuffAbilityKeys
+  if (
+    activeBuffAbilityKeys !== undefined &&
+    (!Array.isArray(activeBuffAbilityKeys) ||
+      !activeBuffAbilityKeys.every((key) => typeof key === 'string' && key.length > 0))
+  ) {
+    return false
+  }
+
   return ownedPetIds.every((id) => typeof id === 'string' && id.length > 0)
 }
 

@@ -1,12 +1,15 @@
-import { getPetAbilityLabel } from '@/lib/pets/getPetAbilityLabel'
+import { PetAbilityRows } from '@/components/pets/PetAbilityRows'
 import { getPetAssetUrl } from '@/lib/pets/getPetAssetUrl'
 import type { Pet } from '@/types/pets/pet'
+import type { PetLoadout } from '@/types/pets/petLoadout'
 
 type PetDetailPanelProps = {
   pet: Pet | null
+  loadout: PetLoadout
+  activeBuffAbilityKeys: string[]
 }
 
-export function PetDetailPanel({ pet }: PetDetailPanelProps) {
+export function PetDetailPanel({ pet, loadout, activeBuffAbilityKeys }: PetDetailPanelProps) {
   if (!pet) {
     return (
       <p className="text-sm text-stone-500">
@@ -16,19 +19,21 @@ export function PetDetailPanel({ pet }: PetDetailPanelProps) {
   }
 
   return (
-    <div className="flex flex-col items-center gap-4 text-center">
+    <div className="flex w-full flex-col items-center gap-4">
       <img
         src={getPetAssetUrl(pet)}
         alt=""
-        className="max-h-44 w-full max-w-xs object-contain"
+        className="max-h-36 w-full max-w-xs object-contain"
       />
-      <h2 className="font-serif text-xl text-amber-50 md:text-2xl">{pet.name}</h2>
-      <p className="text-xs font-medium tracking-wide text-amber-700/90 uppercase">
-        {getPetAbilityLabel(pet.ability)}
-      </p>
-      <p className="w-full rounded-sm border border-stone-700/80 bg-stone-950/60 px-4 py-3 text-sm leading-relaxed text-stone-300">
-        {pet.description}
-      </p>
+      <div className="w-full text-center">
+        <h2 className="font-serif text-xl text-amber-50 md:text-2xl">{pet.name}</h2>
+        <p className="mt-1 text-sm leading-relaxed text-stone-400">{pet.description}</p>
+      </div>
+      <PetAbilityRows
+        pet={pet}
+        loadout={loadout}
+        activeBuffAbilityKeys={activeBuffAbilityKeys}
+      />
     </div>
   )
 }

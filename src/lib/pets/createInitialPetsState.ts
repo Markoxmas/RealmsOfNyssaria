@@ -7,5 +7,6 @@ export function createInitialPetsState(): PetsState {
   return {
     ownedPetIds: defaultPetsConfig.pets.map((pet) => pet.id),
     loadout: createEmptyPetLoadout(),
+    activeBuffAbilityKeys: [],
   }
 }

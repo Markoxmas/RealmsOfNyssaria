@@ -11,9 +11,10 @@ Route: `/companions` (legacy `/mounts` redirects here).
 
 - **Owned pets** appear in a scrollable list on the left; **click** a pet to preview it below the slots, or **drag** it into one of **three active companion slots** on the right.
 - Pets already placed in a slot stay in the roster but appear dimmed.
-- Click a pet in the list or in an active slot to show its **image**, **name**, **companion type** (buff or gatherer), and **description** in the panel below the slots.
+- Click a pet in the list or in an active slot to show its **image**, **name**, **flavor text**, and **ability rows** in the panel below the slots (up to three configured abilities per pet: buff, collect, etc.).
+- For **buff** abilities on a **slotted** pet, use **Activate** / **Deactivate** to apply or remove the stat bonus on your character. Active buffs show as icons on the **Character** page (under your name) and during **battle**; hover an icon for stat details. Buff ability icons live under `public/assets/pets/` (e.g. `buff-ember-surge.png`).
 - Dragging between slots rearranges or swaps assignments; dropping on the slot bar fills the first empty slot.
-- Redux tracks **`ownedPetIds`** and a three-slot **`loadout`**. Until persistence loads a save, **every configured pet is owned** for testing. Pet assignment tasks (buffing, collecting while you work) are not implemented yet.
+- Redux tracks **`ownedPetIds`**, a three-slot **`loadout`**, and **`activeBuffAbilityKeys`** for slotted companion buffs. Until persistence loads a save, **every configured pet is owned** for testing. Collect **tasks** while you work are not implemented yet.
 
 ## Mounts tab
 

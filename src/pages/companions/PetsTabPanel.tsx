@@ -4,11 +4,16 @@ import { PetDetailPanel } from '@/components/pets/PetDetailPanel'
 import { PetList } from '@/components/pets/PetList'
 import { PetLoadoutBar } from '@/components/pets/PetLoadoutBar'
 import { defaultPetsById } from '@/config/default/loaders/pets'
-import { selectOwnedPets, selectPetLoadout } from '@/features/pets/petsSlice'
+import {
+  selectActivePetBuffAbilityKeys,
+  selectOwnedPets,
+  selectPetLoadout,
+} from '@/features/pets/petsSlice'
 
 export function PetsTabPanel() {
   const ownedPets = useAppSelector(selectOwnedPets)
   const loadout = useAppSelector(selectPetLoadout)
+  const activeBuffAbilityKeys = useAppSelector(selectActivePetBuffAbilityKeys)
   const [selectedPetId, setSelectedPetId] = useState<string | null>(null)
   const [selectedSlotIndex, setSelectedSlotIndex] = useState<number | null>(null)
 
@@ -62,7 +67,11 @@ export function PetsTabPanel() {
           onSelectSlotIndex={handleSelectSlotIndex}
         />
         <div className="flex flex-1 items-start justify-center rounded-sm border border-stone-800/80 bg-stone-950/20 p-6">
-          <PetDetailPanel pet={selectedPet} />
+          <PetDetailPanel
+            pet={selectedPet}
+            loadout={loadout}
+            activeBuffAbilityKeys={activeBuffAbilityKeys}
+          />
         </div>
       </div>
     </div>

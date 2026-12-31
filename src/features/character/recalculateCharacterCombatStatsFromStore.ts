@@ -1,17 +1,19 @@
 import type { AppThunk } from '@/app/appThunk'
-import { defaultSkillTreesConfig } from '@/config/default/loaders/skillTrees'
 import { characterCombatStatsRecalculated } from '@/features/character/characterCombatStatsRecalculated'
-import { getSkillTreeStatBonuses } from '@/lib/skills/getSkillTreeStatBonuses'
-
-/** Recomputes character combat stats using current skill-tree ranks. */
+import { getCharacterExtraCombatContributions } from '@/lib/character/getCharacterExtraCombatContributions'
+/** Recomputes character combat stats using skill-tree ranks and active pet buffs. */
 export function recalculateCharacterCombatStatsFromStore(): AppThunk {
   return (dispatch, getState) => {
+    const state = getState()
+    const { extraBonuses, extraRatings } = getCharacterExtraCombatContributions({
+      skillTreeRanks: state.skills.skillTreeRanks,
+      activePetBuffAbilityKeys: state.pets.activeBuffAbilityKeys,
+    })
+
     dispatch(
       characterCombatStatsRecalculated({
-        extraBonuses: getSkillTreeStatBonuses(
-          defaultSkillTreesConfig.skillTrees,
-          getState().skills.skillTreeRanks,
-        ),
+        extraBonuses,
+        extraRatings,
       }),
     )
   }

@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import { defaultPetsConfig } from '@/config/default/loaders/pets'
 import petsReducer, {
+  petBuffAbilityToggled,
   petLoadoutDropped,
   petUnlocked,
   selectOwnedPets,
   selectPetLoadout,
 } from '@/features/pets/petsSlice'
+import { formatActivePetBuffAbilityKey } from '@/types/pets/activePetBuffAbilityKey'
 import { createEmptyPetLoadout } from '@/lib/pets/createEmptyPetLoadout'
 import { createInitialPetsState } from '@/lib/pets/createInitialPetsState'
 import type { PetLoadout } from '@/types/pets/petLoadout'
@@ -16,13 +18,33 @@ describe('petsReducer', () => {
 
     expect(state.ownedPetIds).toHaveLength(defaultPetsConfig.pets.length)
     expect(state.loadout).toEqual(createEmptyPetLoadout())
+    expect(state.activeBuffAbilityKeys).toEqual([])
   })
 
   it('adds a pet when petUnlocked is dispatched', () => {
-    const initial = { ownedPetIds: [] as string[], loadout: createEmptyPetLoadout() }
+    const initial = {
+      ownedPetIds: [] as string[],
+      loadout: createEmptyPetLoadout(),
+      activeBuffAbilityKeys: [],
+    }
     const next = petsReducer(initial, petUnlocked({ petId: 'ember-kit' }))
 
     expect(next.ownedPetIds).toEqual(['ember-kit'])
+  })
+
+  it('toggles a buff when the pet is in the loadout', () => {
+    const initial = {
+      ...createInitialPetsState(),
+      loadout: ['ember-kit', null, null] as PetLoadout,
+    }
+    const activated = petsReducer(
+      initial,
+      petBuffAbilityToggled({ petId: 'ember-kit', abilityId: 'ember-surge' }),
+    )
+
+    expect(activated.activeBuffAbilityKeys).toEqual([
+      formatActivePetBuffAbilityKey('ember-kit', 'ember-surge'),
+    ])
   })
 
   it('updates loadout when petLoadoutDropped is dispatched', () => {
@@ -45,6 +67,7 @@ describe('pet selectors', () => {
     pets: {
       ownedPetIds: ['ember-kit', 'iron-beetle'],
       loadout,
+      activeBuffAbilityKeys: [],
     },
   }
 

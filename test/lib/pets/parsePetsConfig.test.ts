@@ -2,18 +2,25 @@ import { describe, expect, it } from 'vitest'
 import { parsePetsConfig } from '@/lib/pets/parsePetsConfig'
 
 describe('parsePetsConfig', () => {
-  it('parses a valid pets array', () => {
+  it('parses a valid pet with buff abilities', () => {
     const config = parsePetsConfig(`
 pets:
   - id: ember-kit
     name: Ember Kit
     icon: ember-kit
-    ability: buff
-    description: Helps you fight.
+    description: Test pet.
+    abilities:
+      - id: ember-surge
+        type: buff
+        name: Ember Surge
+        description: Faster attacks.
+        icon: buff-ember-surge
+        bonuses:
+          - stat: atkSpeed
+            value: 0.06
 `)
 
-    expect(config.pets).toHaveLength(1)
-    expect(config.pets[0]?.ability).toBe('buff')
+    expect(config.pets[0]?.abilities[0]?.type).toBe('buff')
   })
 
   it('rejects duplicate pet ids', () => {
@@ -22,14 +29,22 @@ pets:
 pets:
   - id: ember-kit
     name: A
-    icon: ember-kit
-    ability: buff
+    icon: a
     description: One
+    abilities:
+      - id: a1
+        type: collect
+        name: A
+        description: A
   - id: ember-kit
     name: B
-    icon: ember-kit
-    ability: collect
+    icon: b
     description: Two
+    abilities:
+      - id: b1
+        type: collect
+        name: B
+        description: B
 `),
     ).toThrow(/unique/)
   })

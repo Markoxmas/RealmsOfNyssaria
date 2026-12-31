@@ -1,36 +1,72 @@
 # Pet companions (player-facing rules: docs/features/05-companions.md).
-# Icons: public/assets/pets/<icon>.png (basename only in YAML).
+# Pet portraits: public/assets/pets/<icon>.png
+# Buff ability icons: public/assets/pets/<ability.icon>.png
 #
-# ability:
-#   buff    — can bolster the character while on assignment (future tasks)
-#   collect — can gather items while the player runs other tasks (future tasks)
+# abilities: up to 3 entries per pet.
+#   type buff    — stat bonuses (fractional atkSpeed, etc.) and/or rating points (haste, etc.)
+#   type collect — gather while you work (task logic not implemented yet)
 pets:
   - id: ember-kit
     name: Ember Kit
     icon: ember-kit-512
-    ability: buff
-    description: Channels warmth into you, increasing damage while on assignment.
+    description: A fiery foxling that can kindle your combat rhythm.
+    abilities:
+      - id: ember-surge
+        type: buff
+        name: Ember Surge
+        description: Kindles your strikes with faster attacks.
+        icon: buff-ember-surge
+        bonuses:
+          - stat: atkSpeed
+            value: 0.06
 
   - id: crystal-wisp
     name: Crystal Wisp
     icon: crystal-wisp-512
-    ability: buff
-    description: Circles nearby, sharpening focus and improving cast speed while helping you.
+    description: A hovering shard-spirit that bends time around your casts.
+    abilities:
+      - id: arcane-haste
+        type: buff
+        name: Arcane Haste
+        description: Spins faster, granting raw Haste rating.
+        icon: buff-arcane-haste
+        ratings:
+          - stat: haste
+            value: 50
 
   - id: starling-familiar
     name: Starling Familiar
     icon: starling-familiar-512
-    ability: buff
-    description: Sings calming notes that bolster your defenses over time.
+    description: A melodic bird that shields you with reinforcing wards.
+    abilities:
+      - id: guard-song
+        type: buff
+        name: Guard Song
+        description: Sings fortifying notes that thicken your absorb.
+        icon: buff-guard-song
+        ratings:
+          - stat: fortitude
+            value: 40
+        bonuses:
+          - stat: absorb
+            value: 0.05
 
   - id: moss-gatherer
     name: Moss Gatherer
     icon: moss-gatherer-512
-    ability: collect
-    description: Scouts reagents and brings back herbs while you work on other tasks.
+    description: A mossy cap critter that snuffles up reagents.
+    abilities:
+      - id: herb-scout
+        type: collect
+        name: Herb scouting
+        description: Scouts herbs and reagents while you work on other tasks.
 
   - id: iron-beetle
     name: Iron Beetle
     icon: iron-beetle-512
-    ability: collect
-    description: Digs scrap and ore from disturbed ground during your activities.
+    description: A stubborn beetle that claws ore from disturbed ground.
+    abilities:
+      - id: scrap-dig
+        type: collect
+        name: Scrap digging
+        description: Digs scrap and ore during your activities.

@@ -17,6 +17,7 @@ import { applyCharacterExpGain } from '@/lib/character/applyCharacterExpGain'
 import { applyCharacterWornEquipmentItem } from '@/lib/character/applyCharacterWornEquipmentItem'
 import { createInitialCharacter } from '@/lib/character/createInitialCharacter'
 import { isSubclassForClass } from '@/lib/character/isSubclassForClass'
+import { createEmptyCharacterRatingStatTotals } from '@/lib/character/createEmptyCharacterRatingStatTotals'
 import { recalculateCharacterCombatStats } from '@/lib/character/recalculateCharacterCombatStats'
 import { cloneItem } from '@/lib/items/cloneItem'
 import { canEnchantEquipmentWith } from '@/lib/upgrade/canEnchantEquipmentWith'
@@ -199,6 +200,7 @@ const characterSlice = createSlice({
       state.character = recalculateCharacterCombatStats(
         state.character,
         action.payload.extraBonuses,
+        action.payload.extraRatings ?? createEmptyCharacterRatingStatTotals(),
       )
 
       const hpGain = state.character.totalHp - previousTotalHp

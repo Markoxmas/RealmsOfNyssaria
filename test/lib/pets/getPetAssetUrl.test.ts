@@ -8,8 +8,8 @@ describe('getPetAssetUrl', () => {
         id: 'ember-kit',
         name: 'Ember Kit',
         icon: 'ember-kit',
-        ability: 'buff',
         description: 'Test',
+        abilities: [],
       }),
     ).toBe('/assets/pets/ember-kit.png')
   })
@@ -20,8 +20,8 @@ describe('getPetAssetUrl', () => {
         id: 'ember-kit',
         name: 'Ember Kit',
         icon: 'ember-kit.png',
-        ability: 'buff',
         description: 'Test',
+        abilities: [],
       }),
     ).toBe('/assets/pets/ember-kit.png')
   })

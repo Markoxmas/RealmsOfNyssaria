@@ -1,6 +1,6 @@
 # 131 — Dark Mage row 2 parents after Arcane Bolt root
 
-**Commit:** · 2026-12-31 · *Point row-2 skill tree nodes at Arcane Bolt, not Crushing Blow.*
+**Commit:** `5b4169e` · 2026-12-31 · *Fix Dark Mage row-2 skill tree parents for Arcane Bolt root.*
 
 ## What was done
 

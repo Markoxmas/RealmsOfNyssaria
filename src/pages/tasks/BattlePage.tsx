@@ -3,10 +3,12 @@ import { Link, Navigate, useParams } from 'react-router-dom'
 import { useAppSelector } from '@/app/hooks'
 import { BattleStatusEffectRow } from '@/components/battle/BattleStatusEffectRow'
 import { CharacterBattleSkillHud } from '@/components/battle/CharacterBattleSkillHud'
+import { CharacterActivePetBuffsRow } from '@/components/character/CharacterActivePetBuffsRow'
 import { CombatantStatus } from '@/components/battle/CombatantStatus'
 import { defaultMonstersById } from '@/config/default/loaders/monsters'
 import { defaultSkillsById } from '@/config/default/loaders/skills'
 import { selectCharacter } from '@/features/character/characterSlice'
+import { selectActivePetBuffAbilityKeys } from '@/features/pets/petsSlice'
 import {
   selectConsumableLoadout,
   selectSkillLoadout,
@@ -32,6 +34,7 @@ export function BattlePage() {
   const character = useAppSelector(selectCharacter)
   const skillLoadout = useAppSelector(selectSkillLoadout)
   const consumableLoadout = useAppSelector(selectConsumableLoadout)
+  const activePetBuffAbilityKeys = useAppSelector(selectActivePetBuffAbilityKeys)
   const inventorySlots = useAppSelector((state) => state.inventory.slots)
   const [nowMs, setNowMs] = useState(() => Date.now())
 
@@ -160,6 +163,7 @@ export function BattlePage() {
             atMaxLevel,
           }}
         >
+          <CharacterActivePetBuffsRow activeBuffAbilityKeys={activePetBuffAbilityKeys} />
           <BattleStatusEffectRow dots={dots.characterDots} buffs={buffs.characterBuffs} />
           <CharacterBattleSkillHud
             events={task.events}
@@ -251,6 +255,7 @@ export function BattlePage() {
           atMaxLevel,
         }}
       >
+        <CharacterActivePetBuffsRow activeBuffAbilityKeys={activePetBuffAbilityKeys} />
         <BattleStatusEffectRow dots={dots.characterDots} buffs={buffs.characterBuffs} />
         <CharacterBattleSkillHud
           events={task.events}

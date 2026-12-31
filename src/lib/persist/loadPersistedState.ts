@@ -5,6 +5,7 @@ import { defaultItemsById } from '@/config/default/loaders/items'
 import { defaultMountsConfig } from '@/config/default/loaders/mounts'
 import { defaultPetsById, defaultPetsConfig } from '@/config/default/loaders/pets'
 import { sanitizeOwnedMountIds } from '@/lib/mounts/sanitizeOwnedMountIds'
+import { sanitizeActivePetBuffAbilityKeys } from '@/lib/pets/sanitizeActivePetBuffAbilityKeys'
 import { sanitizeOwnedPetIds } from '@/lib/pets/sanitizeOwnedPetIds'
 import { sanitizePetLoadout } from '@/lib/pets/sanitizePetLoadout'
 import { migratePersistedWingsEquipmentSlot } from '@/lib/persist/migratePersistedWingsEquipmentSlot'
@@ -79,10 +80,18 @@ export function loadPersistedState(): PersistedState | undefined {
     const knownPetIds = new Set(defaultPetsConfig.pets.map((pet) => pet.id))
     const pets =
       state.pets !== undefined
-        ? {
-            ownedPetIds: sanitizeOwnedPetIds(state.pets.ownedPetIds, knownPetIds),
-            loadout: sanitizePetLoadout(state.pets.loadout, defaultPetsById),
-          }
+        ? (() => {
+            const loadout = sanitizePetLoadout(state.pets.loadout, defaultPetsById)
+            return {
+              ownedPetIds: sanitizeOwnedPetIds(state.pets.ownedPetIds, knownPetIds),
+              loadout,
+              activeBuffAbilityKeys: sanitizeActivePetBuffAbilityKeys(
+                state.pets.activeBuffAbilityKeys,
+                loadout,
+                defaultPetsById,
+              ),
+            }
+          })()
         : undefined
 
     return {

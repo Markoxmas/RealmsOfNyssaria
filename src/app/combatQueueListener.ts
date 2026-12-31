@@ -17,6 +17,7 @@ import {
   skillLoadoutDropped,
   skillTreeNodeLearned,
 } from '@/features/skills/skillsSlice'
+import { petBuffAbilityToggled, petLoadoutDropped } from '@/features/pets/petsSlice'
 import { battleKillsCompleted } from '@/features/tasks/battleKillsCompleted'
 import { flushTaskProgressToNow } from '@/features/tasks/flushTaskProgressToNow'
 import { reconcileCombatTasks } from '@/features/tasks/reconcileCombatTasks'
@@ -39,6 +40,8 @@ combatQueueListener.startListening({
     consumableLoadoutSlotEquipped,
     consumableLoadoutSlotCleared,
     autoUseThresholdsSaved,
+    petBuffAbilityToggled,
+    petLoadoutDropped,
   ),
   effect: async (action, listenerApi) => {
     await listenerApi.delay(0)

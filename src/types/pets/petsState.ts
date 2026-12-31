@@ -1,3 +1,4 @@
+import type { ActivePetBuffAbilityKey } from '@/types/pets/activePetBuffAbilityKey'
 import type { PetLoadout } from '@/types/pets/petLoadout'
 
 export type PetsState = {
@@ -5,4 +6,6 @@ export type PetsState = {
   ownedPetIds: string[]
   /** Up to three active companion slots (drag from roster). */
   loadout: PetLoadout
+  /** Buff abilities the player has activated from slotted pets. */
+  activeBuffAbilityKeys: ActivePetBuffAbilityKey[]
 }

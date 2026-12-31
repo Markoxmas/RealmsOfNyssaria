@@ -12,6 +12,7 @@ describe('getCharacterStatRows', () => {
     expect(rows.find((row) => row.label === 'Max HP')).toBeUndefined()
     expect(rows.find((row) => row.label === 'Max MP')).toBeUndefined()
     expect(rows.find((row) => row.label === 'ATK')?.value).toBe(String(character.atk))
+    expect(rows.find((row) => row.label === 'Attack speed')?.value).toBeDefined()
   })
 
   it('shows base class name when no subclass is chosen', () => {
