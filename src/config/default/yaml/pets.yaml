@@ -4,7 +4,7 @@
 #
 # abilities: up to 3 entries per pet.
 #   type buff    — stat bonuses (fractional atkSpeed, etc.) and/or rating points (haste, etc.)
-#   type collect — gather while you work (task logic not implemented yet)
+#   type collect — intervalSeconds between rolls; drops[].chance must sum to 100
 pets:
   - id: ember-kit
     name: Ember Kit
@@ -60,6 +60,12 @@ pets:
         type: collect
         name: Herb scouting
         description: Scouts herbs and reagents while you work on other tasks.
+        intervalSeconds: 5
+        drops:
+          - itemId: palm-log
+            chance: 70
+          - itemId: sand-ore
+            chance: 30
 
   - id: iron-beetle
     name: Iron Beetle
@@ -70,3 +76,7 @@ pets:
         type: collect
         name: Scrap digging
         description: Digs scrap and ore during your activities.
+        intervalSeconds: 3
+        drops:
+          - itemId: sand-ore
+            chance: 100

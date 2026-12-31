@@ -2,11 +2,13 @@ import { Outlet } from 'react-router-dom'
 import { MainNav } from './MainNav'
 import { BattleCharacterSync } from '@/components/tasks/BattleCharacterSync'
 import { CraftLootSync } from '@/components/tasks/CraftLootSync'
+import { PetCollectProgressSync } from '@/components/pets/PetCollectProgressSync'
 import { GatherLootSync } from '@/components/tasks/GatherLootSync'
 
 export function AppShell() {
   return (
     <div className="flex h-dvh flex-col overflow-hidden bg-[radial-gradient(ellipse_at_top,_#2a3328_0%,_#141816_45%,_#0c0e0d_100%)] text-stone-100">
+      <PetCollectProgressSync />
       <GatherLootSync />
       <CraftLootSync />
       <BattleCharacterSync />

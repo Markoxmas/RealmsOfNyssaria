@@ -1,15 +1,24 @@
 import { PetAbilityRows } from '@/components/pets/PetAbilityRows'
 import { getPetAssetUrl } from '@/lib/pets/getPetAssetUrl'
 import type { Pet } from '@/types/pets/pet'
+import type { ActivePetCollectTask } from '@/types/pets/activePetCollectTask'
 import type { PetLoadout } from '@/types/pets/petLoadout'
 
 type PetDetailPanelProps = {
   pet: Pet | null
   loadout: PetLoadout
   activeBuffAbilityKeys: string[]
+  activeCollectTask: ActivePetCollectTask | undefined
+  nowMs: number
 }
 
-export function PetDetailPanel({ pet, loadout, activeBuffAbilityKeys }: PetDetailPanelProps) {
+export function PetDetailPanel({
+  pet,
+  loadout,
+  activeBuffAbilityKeys,
+  activeCollectTask,
+  nowMs,
+}: PetDetailPanelProps) {
   if (!pet) {
     return (
       <p className="text-sm text-stone-500">
@@ -33,6 +42,8 @@ export function PetDetailPanel({ pet, loadout, activeBuffAbilityKeys }: PetDetai
         pet={pet}
         loadout={loadout}
         activeBuffAbilityKeys={activeBuffAbilityKeys}
+        activeCollectTask={activeCollectTask}
+        nowMs={nowMs}
       />
     </div>
   )

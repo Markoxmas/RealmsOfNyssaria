@@ -5,6 +5,7 @@ import { PetList } from '@/components/pets/PetList'
 import { PetLoadoutBar } from '@/components/pets/PetLoadoutBar'
 import { defaultPetsById } from '@/config/default/loaders/pets'
 import {
+  selectActiveCollectTasksByPetId,
   selectActivePetBuffAbilityKeys,
   selectOwnedPets,
   selectPetLoadout,
@@ -14,8 +15,24 @@ export function PetsTabPanel() {
   const ownedPets = useAppSelector(selectOwnedPets)
   const loadout = useAppSelector(selectPetLoadout)
   const activeBuffAbilityKeys = useAppSelector(selectActivePetBuffAbilityKeys)
+  const activeCollectTasks = useAppSelector(selectActiveCollectTasksByPetId)
   const [selectedPetId, setSelectedPetId] = useState<string | null>(null)
   const [selectedSlotIndex, setSelectedSlotIndex] = useState<number | null>(null)
+  const [nowMs, setNowMs] = useState(() => Date.now())
+
+  useEffect(() => {
+    let frameId = 0
+
+    function tick() {
+      setNowMs(Date.now())
+      frameId = window.requestAnimationFrame(tick)
+    }
+
+    frameId = window.requestAnimationFrame(tick)
+    return () => {
+      window.cancelAnimationFrame(frameId)
+    }
+  }, [])
 
   useEffect(() => {
     if (selectedSlotIndex === null) {
@@ -71,6 +88,10 @@ export function PetsTabPanel() {
             pet={selectedPet}
             loadout={loadout}
             activeBuffAbilityKeys={activeBuffAbilityKeys}
+            activeCollectTask={
+              selectedPet ? activeCollectTasks[selectedPet.id] : undefined
+            }
+            nowMs={nowMs}
           />
         </div>
       </div>

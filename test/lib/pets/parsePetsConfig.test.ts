@@ -36,6 +36,10 @@ pets:
         type: collect
         name: A
         description: A
+        intervalSeconds: 5
+        drops:
+          - itemId: palm-log
+            chance: 100
   - id: ember-kit
     name: B
     icon: b
@@ -45,6 +49,10 @@ pets:
         type: collect
         name: B
         description: B
+        intervalSeconds: 5
+        drops:
+          - itemId: palm-log
+            chance: 100
 `),
     ).toThrow(/unique/)
   })

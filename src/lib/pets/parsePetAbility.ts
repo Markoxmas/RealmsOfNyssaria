@@ -1,6 +1,7 @@
 import { isCharacterBonusStatId } from '@/lib/character/isCharacterBonusStatId'
 import { isCharacterRatingStatId } from '@/lib/character/isCharacterRatingStatId'
 import { isPetAbilityType } from '@/lib/pets/isPetAbilityType'
+import { parsePetCollectDrops } from '@/lib/pets/parsePetCollectDrops'
 import { petMaxAbilities } from '@/types/pets/petLoadoutSlotCount'
 import type { PetAbility } from '@/types/pets/petAbility'
 import type { PetBuffAbility } from '@/types/pets/petBuffAbility'
@@ -68,21 +69,60 @@ function isBuffAbility(value: unknown): value is PetBuffAbility {
   return hasBonus || hasRating
 }
 
+function isPositiveIntervalSeconds(value: unknown): value is number {
+  return typeof value === 'number' && Number.isFinite(value) && value > 0
+}
+
+function parseCollectAbility(value: unknown, petId: string): PetCollectAbility {
+  if (typeof value !== 'object' || value === null) {
+    throw new Error(`Pet "${petId}" collect ability must be an object.`)
+  }
+
+  const ability = value as Record<string, unknown>
+
+  if (
+    ability.type !== 'collect' ||
+    typeof ability.id !== 'string' ||
+    ability.id.length === 0 ||
+    typeof ability.name !== 'string' ||
+    ability.name.length === 0 ||
+    typeof ability.description !== 'string' ||
+    ability.description.length === 0
+  ) {
+    throw new Error(`Pet "${petId}" has an invalid collect ability.`)
+  }
+
+  if (!isPositiveIntervalSeconds(ability.intervalSeconds)) {
+    throw new Error(
+      `Pet "${petId}" collect ability "${ability.id}" requires positive intervalSeconds.`,
+    )
+  }
+
+  const drops = parsePetCollectDrops(ability.drops, String(ability.id), petId)
+
+  return {
+    id: ability.id,
+    type: 'collect',
+    name: ability.name,
+    description: ability.description,
+    intervalMs: Math.round(ability.intervalSeconds * 1000),
+    drops,
+  }
+}
+
 function isCollectAbility(value: unknown): value is PetCollectAbility {
   if (typeof value !== 'object' || value === null) {
     return false
   }
 
   const ability = value as Record<string, unknown>
-
   return (
     ability.type === 'collect' &&
     typeof ability.id === 'string' &&
-    ability.id.length > 0 &&
     typeof ability.name === 'string' &&
-    ability.name.length > 0 &&
     typeof ability.description === 'string' &&
-    ability.description.length > 0
+    isPositiveIntervalSeconds(ability.intervalSeconds) &&
+    Array.isArray(ability.drops)
   )
 }
 
@@ -108,14 +148,37 @@ export function parsePetAbilities(raw: unknown, petId: string): PetAbility[] {
     throw new Error(`Pet "${petId}" abilities must be a non-empty array of at most ${petMaxAbilities} entries.`)
   }
 
-  if (!raw.every(isPetAbility)) {
-    throw new Error(`Pet "${petId}" has invalid abilities.`)
+  const abilities: PetAbility[] = []
+
+  for (const entry of raw) {
+    if (typeof entry !== 'object' || entry === null) {
+      throw new Error(`Pet "${petId}" has invalid abilities.`)
+    }
+
+    const record = entry as Record<string, unknown>
+    if (!isPetAbilityType(record.type)) {
+      throw new Error(`Pet "${petId}" has invalid abilities.`)
+    }
+
+    if (record.type === 'buff') {
+      if (!isBuffAbility(entry)) {
+        throw new Error(`Pet "${petId}" has invalid abilities.`)
+      }
+      abilities.push(entry)
+      continue
+    }
+
+    if (!isCollectAbility(entry)) {
+      throw new Error(`Pet "${petId}" has invalid abilities.`)
+    }
+
+    abilities.push(parseCollectAbility(entry, petId))
   }
 
-  const ids = raw.map((ability) => ability.id)
+  const ids = abilities.map((ability) => ability.id)
   if (new Set(ids).size !== ids.length) {
     throw new Error(`Pet "${petId}" ability ids must be unique.`)
   }
 
-  return raw
+  return abilities
 }

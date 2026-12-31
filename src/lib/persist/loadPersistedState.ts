@@ -5,7 +5,9 @@ import { defaultItemsById } from '@/config/default/loaders/items'
 import { defaultMountsConfig } from '@/config/default/loaders/mounts'
 import { defaultPetsById, defaultPetsConfig } from '@/config/default/loaders/pets'
 import { sanitizeOwnedMountIds } from '@/lib/mounts/sanitizeOwnedMountIds'
+import { sanitizeActiveCollectTasks } from '@/lib/pets/sanitizeActiveCollectTasks'
 import { sanitizeActivePetBuffAbilityKeys } from '@/lib/pets/sanitizeActivePetBuffAbilityKeys'
+import { sanitizePendingCollectLoot } from '@/lib/pets/sanitizePendingCollectLoot'
 import { sanitizeOwnedPetIds } from '@/lib/pets/sanitizeOwnedPetIds'
 import { sanitizePetLoadout } from '@/lib/pets/sanitizePetLoadout'
 import { migratePersistedWingsEquipmentSlot } from '@/lib/persist/migratePersistedWingsEquipmentSlot'
@@ -90,6 +92,12 @@ export function loadPersistedState(): PersistedState | undefined {
                 loadout,
                 defaultPetsById,
               ),
+              activeCollectTasksByPetId: sanitizeActiveCollectTasks(
+                state.pets.activeCollectTasksByPetId,
+                loadout,
+                defaultPetsById,
+              ),
+              pendingCollectLoot: sanitizePendingCollectLoot(state.pets.pendingCollectLoot),
             }
           })()
         : undefined

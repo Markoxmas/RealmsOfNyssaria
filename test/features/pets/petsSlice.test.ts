@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { defaultPetsConfig } from '@/config/default/loaders/pets'
 import petsReducer, {
   petBuffAbilityToggled,
+  petCollectAbilityToggled,
   petLoadoutDropped,
   petUnlocked,
   selectOwnedPets,
@@ -19,6 +20,8 @@ describe('petsReducer', () => {
     expect(state.ownedPetIds).toHaveLength(defaultPetsConfig.pets.length)
     expect(state.loadout).toEqual(createEmptyPetLoadout())
     expect(state.activeBuffAbilityKeys).toEqual([])
+    expect(state.activeCollectTasksByPetId).toEqual({})
+    expect(state.pendingCollectLoot).toEqual({})
   })
 
   it('adds a pet when petUnlocked is dispatched', () => {
@@ -26,6 +29,8 @@ describe('petsReducer', () => {
       ownedPetIds: [] as string[],
       loadout: createEmptyPetLoadout(),
       activeBuffAbilityKeys: [],
+      activeCollectTasksByPetId: {},
+      pendingCollectLoot: {},
     }
     const next = petsReducer(initial, petUnlocked({ petId: 'ember-kit' }))
 
@@ -43,6 +48,53 @@ describe('petsReducer', () => {
     )
 
     expect(activated.activeBuffAbilityKeys).toEqual([
+      formatActivePetBuffAbilityKey('ember-kit', 'ember-surge'),
+    ])
+  })
+
+  it('keeps other pets buffs when gather starts on a different pet', () => {
+    const initial = {
+      ...createInitialPetsState(),
+      loadout: ['ember-kit', 'moss-gatherer', null] as PetLoadout,
+      activeBuffAbilityKeys: [formatActivePetBuffAbilityKey('ember-kit', 'ember-surge')],
+    }
+
+    const gather = petsReducer(
+      initial,
+      petCollectAbilityToggled({
+        petId: 'moss-gatherer',
+        abilityId: 'herb-scout',
+        nowMs: 2_000_000,
+      }),
+    )
+
+    expect(gather.activeCollectTasksByPetId['moss-gatherer']?.abilityId).toBe('herb-scout')
+    expect(gather.activeBuffAbilityKeys).toEqual([
+      formatActivePetBuffAbilityKey('ember-kit', 'ember-surge'),
+    ])
+  })
+
+  it('stops gather when a buff is activated on the same pet', () => {
+    const initial = {
+      ...createInitialPetsState(),
+      loadout: ['ember-kit', null, null] as PetLoadout,
+      activeCollectTasksByPetId: {
+        'ember-kit': {
+          petId: 'ember-kit',
+          abilityId: 'ember-surge',
+          taskStartedAtMs: 1,
+          cycleStartedAtMs: 1,
+        },
+      },
+    }
+
+    const next = petsReducer(
+      initial,
+      petBuffAbilityToggled({ petId: 'ember-kit', abilityId: 'ember-surge' }),
+    )
+
+    expect(next.activeCollectTasksByPetId['ember-kit']).toBeUndefined()
+    expect(next.activeBuffAbilityKeys).toEqual([
       formatActivePetBuffAbilityKey('ember-kit', 'ember-surge'),
     ])
   })
@@ -68,6 +120,8 @@ describe('pet selectors', () => {
       ownedPetIds: ['ember-kit', 'iron-beetle'],
       loadout,
       activeBuffAbilityKeys: [],
+      activeCollectTasksByPetId: {},
+      pendingCollectLoot: {},
     },
   }
 

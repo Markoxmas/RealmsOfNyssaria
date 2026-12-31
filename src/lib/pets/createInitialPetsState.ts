@@ -8,5 +8,7 @@ export function createInitialPetsState(): PetsState {
     ownedPetIds: defaultPetsConfig.pets.map((pet) => pet.id),
     loadout: createEmptyPetLoadout(),
     activeBuffAbilityKeys: [],
+    activeCollectTasksByPetId: {},
+    pendingCollectLoot: {},
   }
 }

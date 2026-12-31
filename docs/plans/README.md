@@ -9,5 +9,6 @@ Notes on **intended refactors and follow-ups** that are not yet implemented. The
 | [008](008-goal-based-queue-tasks.md) | Goal-based queue tasks | Stop when (items, level, gold, shop buy) instead of only fixed kill/gather counts; UX surfaces TBD |
 | [009](009-combat-death-and-resurrection.md) | Combat death & resurrection | On-death policy, resurrect timer, dungeon/boss rules |
 | [010](010-combat-test-suite-performance.md) | Combat test suite performance | Skills-only sim slowness; unskip reconcile tests; gate battle logs in Vitest |
+| [011](011-reward-rate-buffs.md) | Reward-rate buffs | Configurable EXP / gold / item drop rate modifiers on buff abilities (pets first) |
 
 When you start work on a plan, compare with current code in [architecture.md](../architecture.md) and recent [history/](../history/) entries.

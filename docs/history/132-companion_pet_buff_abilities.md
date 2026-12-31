@@ -1,6 +1,6 @@
 # 132 — Companion pet abilities and activatable buffs
 
-**Commit:** · 2026-12-31 · *Pet ability config, activate buffs, character and battle icons.*
+**Commit:** `e80d6ef` · 2026-12-31 · *Pet ability config, activate buffs, character and battle icons.*
 
 ## What was done
 

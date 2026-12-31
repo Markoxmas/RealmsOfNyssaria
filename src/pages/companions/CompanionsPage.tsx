@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { PetCompanionActivityBar } from '@/components/pets/PetCompanionActivityBar'
 import { CompanionsPageTabBar } from '@/components/companions/CompanionsPageTabBar'
 import { MountsTabPanel } from '@/pages/companions/MountsTabPanel'
 import { PetsTabPanel } from '@/pages/companions/PetsTabPanel'
@@ -6,6 +7,21 @@ import type { CompanionsPageTabId } from '@/types/companions/companionsPageTabId
 
 export function CompanionsPage() {
   const [activeTab, setActiveTab] = useState<CompanionsPageTabId>('pets')
+  const [nowMs, setNowMs] = useState(() => Date.now())
+
+  useEffect(() => {
+    let frameId = 0
+
+    function tick() {
+      setNowMs(Date.now())
+      frameId = window.requestAnimationFrame(tick)
+    }
+
+    frameId = window.requestAnimationFrame(tick)
+    return () => {
+      window.cancelAnimationFrame(frameId)
+    }
+  }, [])
 
   return (
     <section className="mx-auto flex w-full max-w-4xl flex-col gap-5">
@@ -17,6 +33,8 @@ export function CompanionsPage() {
       </div>
 
       <CompanionsPageTabBar activeTab={activeTab} onTabChange={setActiveTab} />
+
+      {activeTab === 'pets' ? <PetCompanionActivityBar nowMs={nowMs} /> : null}
 
       <div role="tabpanel">
         {activeTab === 'pets' ? <PetsTabPanel /> : null}

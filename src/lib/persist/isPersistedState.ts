@@ -609,6 +609,34 @@ function isPetsState(value: unknown): value is NonNullable<PersistedState['pets'
     return false
   }
 
+  const activeCollectTasksByPetId = pets.activeCollectTasksByPetId
+  if (
+    activeCollectTasksByPetId !== undefined &&
+    (typeof activeCollectTasksByPetId !== 'object' || activeCollectTasksByPetId === null)
+  ) {
+    return false
+  }
+
+  const pendingCollectLoot = pets.pendingCollectLoot
+  if (pendingCollectLoot !== undefined) {
+    if (typeof pendingCollectLoot !== 'object' || pendingCollectLoot === null) {
+      return false
+    }
+
+    if (
+      !Object.entries(pendingCollectLoot).every(
+        ([itemId, amount]) =>
+          typeof itemId === 'string' &&
+          itemId.length > 0 &&
+          typeof amount === 'number' &&
+          Number.isInteger(amount) &&
+          amount > 0,
+      )
+    ) {
+      return false
+    }
+  }
+
   return ownedPetIds.every((id) => typeof id === 'string' && id.length > 0)
 }
 
