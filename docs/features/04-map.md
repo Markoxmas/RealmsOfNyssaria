@@ -14,7 +14,7 @@ Routes: `/map`, `/map/:partId/place/:row/:col` (activities at a location), `/map
 
 ## Selecting a location
 
-- User **clicks a place dot** on the map to open that location’s **activity** screen.
+- User **clicks a place dot** on the map to open that location’s **activity** screen (including when the **green “you are here” dot** is on the same tile).
 - Places include **Palm Forest** (woodcutting + shop), **Pine Hollow** and **Tidewatch** (woodcutting), **Oasis Camp** (woodcutting), **Monkey's Hut** (monkeys), **Pirate Cove** (pirates), **Highmarket** (shop), **Castle of Dungeons**, **Sandstone Mine**, and **Skull Sanctum** (dragon boss).
 - Starting an activity **away from the character’s current (or queued) position** queues **travel** on the Tasks screen first; travel time is the sum of terrain costs along the shortest-time path, including mount bonuses.
 - If the place cannot be reached with the owned mounts, the place screen shows that message and hides activity controls.

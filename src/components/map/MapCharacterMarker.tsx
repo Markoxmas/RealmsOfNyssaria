@@ -9,7 +9,7 @@ export function MapCharacterMarker({ row, col, tileGridSize }: MapCharacterMarke
 
   return (
     <div
-      className="absolute z-20"
+      className="pointer-events-none absolute z-20"
       style={{
         left: `${col * cellPercent}%`,
         top: `${row * cellPercent}%`,
