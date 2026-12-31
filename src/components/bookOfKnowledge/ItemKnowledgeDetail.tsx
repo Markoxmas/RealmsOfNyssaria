@@ -3,7 +3,7 @@ import { BookOfKnowledgeEntryLink } from '@/components/bookOfKnowledge/BookOfKno
 import { BookOfKnowledgeSectionHeading } from '@/components/bookOfKnowledge/BookOfKnowledgeSectionHeading'
 import { formatBookOfKnowledgeDuration } from '@/lib/bookOfKnowledge/formatBookOfKnowledgeDuration'
 import { formatDropRatePercent } from '@/lib/bookOfKnowledge/formatDropRatePercent'
-import { formatCharacterStatBonus } from '@/lib/items/formatCharacterStatBonus'
+import { formatCharacterItemStatBonus } from '@/lib/items/formatCharacterItemStatBonus'
 import { getMapPlaceTasksHref } from '@/lib/bookOfKnowledge/getBookOfKnowledgeHref'
 import type { ItemKnowledgeEntry } from '@/types/bookOfKnowledge/itemKnowledge'
 
@@ -17,7 +17,7 @@ export function itemKnowledgeListSubtitle(entry: ItemKnowledgeEntry): string {
   }
 
   if (entry.itemType === 'gem' && entry.gemBonus) {
-    return `Gem · ${formatCharacterStatBonus(entry.gemBonus)}`
+    return `Gem · ${formatCharacterItemStatBonus(entry.gemBonus)}`
   }
 
   if (entry.itemType === 'enchantment') {
@@ -50,7 +50,7 @@ export function ItemKnowledgeDetail({ entry }: ItemKnowledgeDetailProps) {
         {entry.gemBonus ? (
           <div>
             <dt className="text-stone-500">Stat bonus</dt>
-            <dd>{formatCharacterStatBonus(entry.gemBonus)}</dd>
+            <dd>{formatCharacterItemStatBonus(entry.gemBonus)}</dd>
           </div>
         ) : null}
         {entry.enchantmentEquipment && entry.enchantmentEquipment.length > 0 ? (
@@ -65,7 +65,7 @@ export function ItemKnowledgeDetail({ entry }: ItemKnowledgeDetailProps) {
             <dd>
               <ul className="list-inside list-disc">
                 {entry.enchantmentBonuses.map((bonus) => (
-                  <li key={bonus.stat}>{formatCharacterStatBonus(bonus)}</li>
+                  <li key={bonus.stat}>{formatCharacterItemStatBonus(bonus)}</li>
                 ))}
               </ul>
             </dd>

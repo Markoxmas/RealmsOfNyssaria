@@ -1,7 +1,9 @@
 import { parse } from 'yaml'
+import { characterRatingStatIds } from '@/lib/character/characterRatingStatIds'
 import { isMapTerrainType } from '@/lib/map/isMapTerrainType'
 import { mapTerrainTypeIds } from '@/types/map/mapTerrainType'
 import type { GameConfig, GameTravelTerrainMinutesPerTile } from '@/types/game/gameTravelConfig'
+import type { GameRatingPerPercentConfig } from '@/types/game/gameRatingConversionConfig'
 
 type RawGameConfig = {
   character?: {
@@ -10,6 +12,7 @@ type RawGameConfig = {
       baseExp?: unknown
       expConst?: unknown
     }
+    ratingPerPercent?: unknown
   }
   inventory?: {
     slotCount?: unknown
@@ -55,6 +58,33 @@ function parseTerrainMinutesPerTile(value: unknown): GameTravelTerrainMinutesPer
   return result
 }
 
+function parseRatingPerPercent(value: unknown): GameRatingPerPercentConfig {
+  if (typeof value !== 'object' || value === null) {
+    throw new Error('Game config must include character.ratingPerPercent.')
+  }
+
+  const raw = value as Record<string, unknown>
+  const result = {} as GameRatingPerPercentConfig
+
+  for (const statId of characterRatingStatIds) {
+    const ratingPerPercent = raw[statId]
+    if (!isPositiveFiniteNumber(ratingPerPercent)) {
+      throw new Error(
+        `Game config character.ratingPerPercent.${statId} must be a positive number.`,
+      )
+    }
+    result[statId] = ratingPerPercent
+  }
+
+  for (const key of Object.keys(raw)) {
+    if (!characterRatingStatIds.includes(key as (typeof characterRatingStatIds)[number])) {
+      throw new Error(`Game config character.ratingPerPercent has unknown key "${key}".`)
+    }
+  }
+
+  return result
+}
+
 function parseCharacterLeveling(raw: RawGameConfig['character']): GameConfig['character'] {
   if (raw?.leveling === undefined) {
     throw new Error('Game config must include character.leveling.')
@@ -77,6 +107,7 @@ function parseCharacterLeveling(raw: RawGameConfig['character']): GameConfig['ch
       baseExp,
       expConst,
     },
+    ratingPerPercent: parseRatingPerPercent(raw.ratingPerPercent),
   }
 }
 

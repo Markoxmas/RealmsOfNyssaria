@@ -1,6 +1,6 @@
 # 127 — Skills-only combat, mage starter, and stats table
 
-**Commit:** · Wed Dec 30, 2026 · *Remove basic attacks; default mage starts combat-ready with Arcane Bolt.*
+**Commit:** `7bda42d` · Wed Dec 30, 2026 · *Remove basic attacks; default mage starts combat-ready with Arcane Bolt.*
 
 ## What was done
 

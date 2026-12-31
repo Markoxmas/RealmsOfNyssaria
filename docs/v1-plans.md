@@ -100,11 +100,9 @@ Entries fill in as you **unlock** content. Includes **search** so you can find e
 
 ## Engine config (shipped)
 
-- **Global game config** — `game.yaml` holds character leveling (`maxLevel`, `baseExp`, `expConst`), inventory `slotCount`, and travel terrain times; per-class starting baselines and attribute growth live in `classes.yaml`. See [history/126-global_game_and_class_config.md](history/126-global_game_and_class_config.md).
+- **Global game config** — `game.yaml` holds character leveling (`maxLevel`, `baseExp`, `expConst`), `character.ratingPerPercent`, inventory `slotCount`, and travel terrain times; per-class starting baselines and attribute growth live in `classes.yaml`. See [history/126-global_game_and_class_config.md](history/126-global_game_and_class_config.md) and [history/128-secondary_rating_stats.md](history/128-secondary_rating_stats.md).
 
-## Stats model (planned)
-
-- **Secondary ratings** — gear grants stats like **Haste** and **Critical Strike** instead of raw `atkSpeed` / `critRate` fractions; `stats.yaml` (or equivalent) defines **mapping curves** from rating totals to combat primaries (attack speed, crit chance, future cast/cooldown haste); see [plans/005-secondary-stats-and-rating-curves.md](plans/005-secondary-stats-and-rating-curves.md).
+- **Secondary ratings** — gear grants integer ratings (Haste, Precision, Ferocity, Fortitude, Vampirism, Resistance) converted to combat fractions via `game.yaml`; skill trees may still add direct crit/speed fractions. See [history/128-secondary_rating_stats.md](history/128-secondary_rating_stats.md).
 
 ## Presentation
 

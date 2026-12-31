@@ -4,10 +4,10 @@ import { parseCharacterStatBonusList } from '@/lib/items/parseCharacterStatBonus
 describe('parseCharacterStatBonusList', () => {
   it('parses an array of single-stat objects', () => {
     expect(
-      parseCharacterStatBonusList([{ def: 3 }, { absorb: -0.02 }]),
+      parseCharacterStatBonusList([{ def: 3 }, { precision: 40 }]),
     ).toEqual([
       { stat: 'def', value: 3 },
-      { stat: 'absorb', value: -0.02 },
+      { stat: 'precision', value: 40 },
     ])
   })
 

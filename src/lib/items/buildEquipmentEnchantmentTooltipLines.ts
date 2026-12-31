@@ -1,4 +1,4 @@
-import { formatCharacterStatBonusTooltipLine } from '@/lib/items/formatCharacterStatBonus'
+import { formatCharacterItemStatBonusTooltipLine } from '@/lib/items/formatCharacterItemStatBonus'
 import type { EquipmentItem, Item } from '@/types/items/item'
 
 /** Stat lines from the equipment piece's applied enchantment, if any. */
@@ -15,5 +15,5 @@ export function buildEquipmentEnchantmentTooltipLines(
     return []
   }
 
-  return enchantmentItem.bonuses.map((bonus) => formatCharacterStatBonusTooltipLine(bonus))
+  return enchantmentItem.bonuses.map((bonus) => formatCharacterItemStatBonusTooltipLine(bonus))
 }

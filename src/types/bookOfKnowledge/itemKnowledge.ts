@@ -1,4 +1,4 @@
-import type { CharacterStatBonus } from '@/types/character/characterStatBonus'
+import type { CharacterItemStatBonus } from '@/types/character/characterItemStatBonus'
 import type { ConsumableResourceId } from '@/types/items/consumableResourceId'
 import type { EquipmentItemSubtype } from '@/types/items/equipmentItemSubtype'
 
@@ -53,8 +53,8 @@ export type ItemKnowledgeEntry = {
   gatherDuration?: number
   gatherExp?: number
   gatherLevel?: number
-  gemBonus?: CharacterStatBonus
-  enchantmentBonuses?: CharacterStatBonus[]
+  gemBonus?: CharacterItemStatBonus
+  enchantmentBonuses?: CharacterItemStatBonus[]
   enchantmentEquipment?: EquipmentItemSubtype[]
   consumableResourceId?: ConsumableResourceId
   consumableRestoreAmount?: number

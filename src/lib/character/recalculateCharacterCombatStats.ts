@@ -1,23 +1,46 @@
+import { defaultGameConfig } from '@/config/default/loaders/game'
 import { defaultItemsById } from '@/config/default/loaders/items'
 import { addCharacterBonusStatTotals } from '@/lib/character/addCharacterBonusStatTotals'
-import { clampCharacterRateStat } from '@/lib/character/clampCharacterRateStat'
+import { addCharacterRatingStatTotals } from '@/lib/character/addCharacterRatingStatTotals'
+import {
+  clampCharacterAbsorbFraction,
+  clampCharacterAtkSpeedFraction,
+  clampCharacterBlockRateFraction,
+  clampCharacterCritRateFraction,
+  clampCharacterNonNegativeFraction,
+} from '@/lib/character/clampCharacterDerivedCombatFraction'
 import { calculateCharacterAtk } from '@/lib/character/calculateCharacterAtk'
 import { calculateCharacterDef } from '@/lib/character/calculateCharacterDef'
 import { calculateCharacterTotalHp } from '@/lib/character/calculateCharacterTotalHp'
 import { calculateCharacterTotalResource } from '@/lib/character/calculateCharacterTotalResource'
+import { convertCharacterRatingTotalsToCombatFractions } from '@/lib/character/convertCharacterRatingTotalsToCombatFractions'
 import { createEmptyCharacterBonusStatTotals } from '@/lib/character/createEmptyCharacterBonusStatTotals'
+import { createEmptyCharacterRatingStatTotals } from '@/lib/character/createEmptyCharacterRatingStatTotals'
 import { getEffectiveAttributes } from '@/lib/character/getEffectiveAttributes'
-import { getEquipmentStatBonuses } from '@/lib/character/getEquipmentStatBonuses'
+import { getEquipmentStatContributions } from '@/lib/character/getEquipmentStatContributions'
 import type { Character } from '@/types/character/character'
 import type { CharacterBonusStatTotals } from '@/types/character/characterBonusStatTotals'
+import type { CharacterRatingStatTotals } from '@/types/character/characterRatingStatTotals'
 
 /** Recomputes combat stats from level, bases, attributes, equipment, gems, and extra bonuses. */
 export function recalculateCharacterCombatStats<T extends Character>(
   character: T,
   extraBonuses: CharacterBonusStatTotals = createEmptyCharacterBonusStatTotals(),
+  extraRatings: CharacterRatingStatTotals = createEmptyCharacterRatingStatTotals(),
 ): T {
-  const bonuses = getEquipmentStatBonuses(character.equipment, defaultItemsById)
+  const equipmentContributions = getEquipmentStatContributions(
+    character.equipment,
+    defaultItemsById,
+  )
+  const bonuses = equipmentContributions.bonuses
+  const ratings = equipmentContributions.ratings
   addCharacterBonusStatTotals(bonuses, extraBonuses)
+  addCharacterRatingStatTotals(ratings, extraRatings)
+
+  const fromRatings = convertCharacterRatingTotalsToCombatFractions(
+    ratings,
+    defaultGameConfig.character.ratingPerPercent,
+  )
   const effective = getEffectiveAttributes({
     str: character.str,
     sta: character.sta,
@@ -75,11 +98,22 @@ export function recalculateCharacterCombatStats<T extends Character>(
     resource,
     atk,
     def,
-    atkSpeed: clampCharacterRateStat(character.baseAtkSpeed + bonuses.atkSpeed),
-    critRate: clampCharacterRateStat(character.baseCritRate + bonuses.critRate),
-    critDamage: character.baseCritDamage + bonuses.critDamage,
-    absorb: character.baseAbsorb + bonuses.absorb,
-    bloodsuck: character.baseBloodsuck + bonuses.bloodsuck,
+    atkSpeed: clampCharacterAtkSpeedFraction(
+      character.baseAtkSpeed + fromRatings.atkSpeed + bonuses.atkSpeed,
+    ),
+    critRate: clampCharacterCritRateFraction(
+      character.baseCritRate + fromRatings.critRate + bonuses.critRate,
+    ),
+    critDamage: clampCharacterNonNegativeFraction(
+      character.baseCritDamage + fromRatings.critDamage + bonuses.critDamage,
+    ),
+    blockRate: clampCharacterBlockRateFraction(fromRatings.blockRate),
+    absorb: clampCharacterAbsorbFraction(
+      character.baseAbsorb + fromRatings.absorb + bonuses.absorb,
+    ),
+    bloodsuck: clampCharacterNonNegativeFraction(
+      character.baseBloodsuck + fromRatings.bloodsuck + bonuses.bloodsuck,
+    ),
     travelSpeed: character.baseTravelSpeed + bonuses.travelSpeed,
   }
 }

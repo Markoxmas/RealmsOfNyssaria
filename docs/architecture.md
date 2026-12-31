@@ -82,7 +82,7 @@ default/
     professions.yaml
     quests.yaml
     mounts.yaml
-    game.yaml             # global balance: character leveling (maxLevel, baseExp, expConst), inventory slotCount, travel terrain times
+    game.yaml             # global balance: character leveling, ratingPerPercent (secondary stat conversion), inventory slotCount, travel terrain times
     map.yaml
     items/              # equipment.yaml, consumables.yaml, profession-items.yaml, quest-items.yaml, …
     mapParts/           # one YAML per part id (e.g. verdant-marches.yaml)

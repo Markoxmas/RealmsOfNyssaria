@@ -35,7 +35,7 @@ describe('getEquipmentTooltipContent', () => {
       itemsById: defaultItemsById,
     })
 
-    expect(content?.gemSlotLines).toEqual(['+5 STR', '+11% Critical Damage', '<empty>'])
+    expect(content?.gemSlotLines).toEqual(['+5 STR', '+55 Ferocity', '<empty>'])
   })
 
   it('shows enchantment stat lines on equipment after restrictions', () => {
@@ -48,7 +48,7 @@ describe('getEquipmentTooltipContent', () => {
       itemsById: defaultItemsById,
     })
 
-    expect(content?.enchantmentStatLines).toEqual(['+8 ATK', '+3% Crit Rate'])
+    expect(content?.enchantmentStatLines).toEqual(['+8 ATK', '+150 Precision'])
   })
 
   it('shows gem stat bonus on hover content', () => {

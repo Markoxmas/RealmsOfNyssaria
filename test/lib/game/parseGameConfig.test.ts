@@ -7,6 +7,13 @@ character:
     maxLevel: 120
     baseExp: 100
     expConst: 1.1
+  ratingPerPercent:
+    haste: 30
+    precision: 50
+    ferocity: 50
+    fortitude: 40
+    vampirism: 25
+    resistance: 40
 
 inventory:
   slotCount: 100
@@ -27,6 +34,8 @@ describe('parseGameConfig', () => {
   it('parses character leveling, inventory, and travel', () => {
     const config = parseGameConfig(baseGameYaml)
     expect(config.character.leveling.maxLevel).toBe(120)
+    expect(config.character.ratingPerPercent.haste).toBe(30)
+    expect(config.character.ratingPerPercent.precision).toBe(50)
     expect(config.character.leveling.baseExp).toBe(100)
     expect(config.inventory.slotCount).toBe(100)
     expect(config.travel.referenceTravelSpeed).toBe(10)
@@ -42,6 +51,13 @@ character:
     maxLevel: 120
     baseExp: 100
     expConst: 1.1
+  ratingPerPercent:
+    haste: 30
+    precision: 50
+    ferocity: 50
+    fortitude: 40
+    vampirism: 25
+    resistance: 40
 inventory:
   slotCount: 100
 travel:

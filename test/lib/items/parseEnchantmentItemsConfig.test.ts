@@ -12,7 +12,7 @@ items:
       - mainHand
     stats:
       - atk: 10
-      - critDamage: 0.15
+      - ferocity: 75
 `
 
     const items = parseEnchantmentItemsConfig(yaml)
@@ -25,7 +25,7 @@ items:
       equipment: ['mainHand'],
       bonuses: [
         { stat: 'atk', value: 10 },
-        { stat: 'critDamage', value: 0.15 },
+        { stat: 'ferocity', value: 75 },
       ],
     })
   })

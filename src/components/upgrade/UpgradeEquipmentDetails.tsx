@@ -1,6 +1,6 @@
 import { defaultItemsById } from '@/config/default/loaders/items'
 import { buildEquipmentEnchantmentTooltipLines } from '@/lib/items/buildEquipmentEnchantmentTooltipLines'
-import { formatCharacterStatBonusTooltipLine } from '@/lib/items/formatCharacterStatBonus'
+import { formatCharacterItemStatBonusTooltipLine } from '@/lib/items/formatCharacterItemStatBonus'
 import {
   emptyEquipmentGemSlotTooltipLabel,
 } from '@/lib/items/buildEquipmentGemSlotTooltipLines'
@@ -24,7 +24,7 @@ function gemLineLabel(item: EquipmentItem, itemsById: Record<string, Item>, slot
     return emptyEquipmentGemSlotTooltipLabel
   }
 
-  return formatCharacterStatBonusTooltipLine(gemItem.bonus)
+  return formatCharacterItemStatBonusTooltipLine(gemItem.bonus)
 }
 
 function lineSelectedClassName(selected: boolean): string {

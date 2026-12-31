@@ -1,6 +1,6 @@
-import { isCharacterBonusStatId } from '@/lib/character/isCharacterBonusStatId'
+import { isCharacterItemStatId } from '@/lib/character/isCharacterItemStatId'
 import { isFiniteStatBonusValue } from '@/lib/items/isFiniteStatBonusValue'
-import type { CharacterStatBonus } from '@/types/character/characterStatBonus'
+import type { CharacterItemStatBonus } from '@/types/character/characterItemStatBonus'
 
 const gemItemMetaKeys: ReadonlySet<string> = new Set(['id', 'name', 'icon', 'type', 'maxStack'])
 
@@ -9,8 +9,8 @@ const gemItemMetaKeys: ReadonlySet<string> = new Set(['id', 'name', 'icon', 'typ
  */
 export function parseSingleCharacterStatBonusFromRecord(
   record: Record<string, unknown>,
-): CharacterStatBonus | null {
-  const statKeys = Object.keys(record).filter((key) => isCharacterBonusStatId(key))
+): CharacterItemStatBonus | null {
+  const statKeys = Object.keys(record).filter((key) => isCharacterItemStatId(key))
 
   if (statKeys.length !== 1) {
     return null

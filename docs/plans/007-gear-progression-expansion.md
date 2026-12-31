@@ -11,7 +11,7 @@
   - Doing the same on **worn** gear with immediate stat recalc.
 - **Progression loop** for a slot: farm a **better drop** → move gems/enchant → repeat. Once BiS-tier gear is found, horizontal grind thins out except chasing **better gems/enchants** and **higher content tier** drops.
 - [v1-plans.md](../v1-plans.md) mentions gear being “**gemmed and upgraded**,” but **upgrade** in code means gem/enchant only — no **+level**, **reforge**, **socket unlock**, or **item evolution** yet.
-- Future systems ([005](005-secondary-stats-and-rating-curves.md) ratings, [001](001-achievement-system.md) full-tier achievements) assume interesting long-term gear goals; today those goals peak at “full sockets + enchant” per piece.
+- Future systems (secondary ratings — [history/128-secondary_rating_stats.md](../history/128-secondary_rating_stats.md); [001](001-achievement-system.md) full-tier achievements) assume interesting long-term gear goals; today those goals peak at “full sockets + enchant” per piece.
 
 ## Goals for expanded progression
 
@@ -52,7 +52,7 @@ Each row is a **potential** system. None are committed until product picks a bun
 
 | Idea | Player action | Progression feel |
 | --- | --- | --- |
-| **Reforge secondaries** | Reroll rating rolls ([005](005-secondary-stats-and-rating-curves.md)) or flat bonus lines | Chase BiS stat distribution without new item id |
+| **Reforge secondaries** | Reroll rating rolls ([128](../history/128-secondary_rating_stats.md)) or flat bonus lines | Chase BiS stat distribution without new item id |
 | **Temper slot** | Pick one stat line to increment per temper (small steps) | Deterministic grind |
 
 **Pros:** Extends life of drops; good for affix-heavy design. **Cons:** RNG frustration; needs preview UI and pity rules.
@@ -118,7 +118,7 @@ Each row is a **potential** system. None are committed until product picks a bun
 + Upgrade level (+N) with smithing materials, optional awaken at cap, **no** random reforge. Gems/enchants stay as today.
 
 **Bundle 2 — “Optimizer” (ARPG chase)**  
-Reforge/temper secondaries ([005](005-secondary-stats-and-rating-curves.md)), socket unlock, **no** +N until later.
+Reforge/temper secondaries ([128](../history/128-secondary_rating_stats.md)), socket unlock, **no** +N until later.
 
 **Bundle 3 — “Collector” (sets & legendaries)**  
 Set bonuses + one empowered legendary slot; minimal +N.
@@ -151,7 +151,7 @@ Phased: (1) +N + costs in YAML → (2) reforge → (3) one set tier → avoid sh
 - [06-upgrade.md](../features/06-upgrade.md) — shipped gem/enchant UX
 - [05-inventory.md](../features/05-inventory.md) — tooltips, equipment instances
 - [history/072-gem_and_enchantment_item_types.md](../history/072-gem_and_enchantment_item_types.md)
-- [005-secondary-stats-and-rating-curves.md](005-secondary-stats-and-rating-curves.md)
+- [128-secondary_rating_stats.md](../history/128-secondary_rating_stats.md)
 - [../history/126-global_game_and_class_config.md](../history/126-global_game_and_class_config.md)
 - [001-achievement-system.md](001-achievement-system.md)
 

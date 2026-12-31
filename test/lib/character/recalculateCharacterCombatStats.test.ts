@@ -35,7 +35,7 @@ describe('recalculateCharacterCombatStats', () => {
     })
 
     expect(equipped.atk).toBeGreaterThan(character.atk)
-    expect(equipped.critDamage).toBeCloseTo(character.baseCritDamage + 0.11)
+    expect(equipped.critDamage).toBeCloseTo(character.baseCritDamage + 0.011)
     expect(equipped.bloodsuck).toBeCloseTo(character.baseBloodsuck + 0.05)
   })
 
@@ -51,6 +51,7 @@ describe('recalculateCharacterCombatStats', () => {
 
     expect(equipped.atk).toBeGreaterThan(character.atk + 5)
     expect(equipped.critRate).toBeCloseTo(character.baseCritRate + 0.03)
+    expect(equipped.absorb).toBeCloseTo(character.baseAbsorb)
   })
 
   it('applies extra skill-tree bonuses on top of equipment bonuses', () => {

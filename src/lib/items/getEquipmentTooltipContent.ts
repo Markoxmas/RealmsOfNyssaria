@@ -3,7 +3,7 @@ import { canEquipItemForLevel } from '@/lib/character/canEquipItemForLevel'
 import { characterClassLabel } from '@/lib/character/characterClassLabel'
 import { buildEquipmentEnchantmentTooltipLines } from '@/lib/items/buildEquipmentEnchantmentTooltipLines'
 import { buildEquipmentGemSlotTooltipLines } from '@/lib/items/buildEquipmentGemSlotTooltipLines'
-import { formatCharacterStatBonusTooltipLine } from '@/lib/items/formatCharacterStatBonus'
+import { formatCharacterItemStatBonusTooltipLine } from '@/lib/items/formatCharacterItemStatBonus'
 import { formatConsumableRestoreLine } from '@/lib/items/formatConsumableRestoreLine'
 import { formatItemTierLabel } from '@/lib/items/formatItemTierLabel'
 import type { EquipmentTooltipContent } from '@/types/items/equipmentTooltipContent'
@@ -20,7 +20,7 @@ export function getEquipmentTooltipContent(
       name: item.name,
       rarity: 'common',
       tierLabel: 'Gem',
-      stats: [formatCharacterStatBonusTooltipLine(item.bonus)],
+      stats: [formatCharacterItemStatBonusTooltipLine(item.bonus)],
     }
   }
 
@@ -29,7 +29,7 @@ export function getEquipmentTooltipContent(
       name: item.name,
       rarity: 'common',
       tierLabel: 'Enchantment',
-      stats: item.bonuses.map((bonus) => formatCharacterStatBonusTooltipLine(bonus)),
+      stats: item.bonuses.map((bonus) => formatCharacterItemStatBonusTooltipLine(bonus)),
       infoLines: [`Valid on: ${item.equipment.join(', ')}`],
     }
   }
@@ -69,7 +69,7 @@ export function getEquipmentTooltipContent(
   }
 
   for (const bonus of item.bonuses) {
-    stats.push(formatCharacterStatBonusTooltipLine(bonus))
+    stats.push(formatCharacterItemStatBonusTooltipLine(bonus))
   }
 
   return {

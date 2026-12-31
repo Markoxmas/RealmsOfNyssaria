@@ -1,6 +1,6 @@
 # Enchantment items (type: enchantment) — one per equipment piece when applied.
 # Required: id, name, icon, equipment (array of equipment subtypes), stats (array of stat entries).
-# Each stats entry is a single-object map, e.g. `- atk: 8` or `- critRate: 0.03`.
+# Each stats entry is a single-object map, e.g. `- atk: 8` or `- precision: 150`.
 # equipment subtype values match equipment items: necklace, ring, head, shoulder, chest,
 #   hands, legs, mainHand, offHand, cloak, shoes, trinket
 items:
@@ -12,7 +12,7 @@ items:
       - offHand
     stats:
       - atk: 8
-      - critRate: 0.03
+      - precision: 150
   - id: bulwark-rune
     name: Bulwark Rune
     icon: enchantement
@@ -23,4 +23,4 @@ items:
       - shoes
     stats:
       - def: 6
-      - absorb: 0.05
+      - resistance: 200

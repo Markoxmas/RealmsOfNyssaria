@@ -1,5 +1,5 @@
 import type { CharacterClassId } from '@/types/character/characterClassId'
-import type { CharacterStatBonus } from '@/types/character/characterStatBonus'
+import type { CharacterItemStatBonus } from '@/types/character/characterItemStatBonus'
 import type { ConsumableResourceId } from '@/types/items/consumableResourceId'
 import type { EquipmentItemSubtype } from '@/types/items/equipmentItemSubtype'
 import type { ItemRarity } from '@/types/items/itemRarity'
@@ -59,7 +59,7 @@ export type EquipmentItem = ItemBase & {
   /** Applied enchantment item id, at most one per piece. */
   enchantment?: string
   /** Direct stat bonuses on the piece, in addition to gems/enchantment. */
-  bonuses: CharacterStatBonus[]
+  bonuses: CharacterItemStatBonus[]
 }
 
 /** Quest objective items (e.g. tokens collected from kills). */
@@ -80,7 +80,7 @@ export type ConsumableItem = ItemBase & {
 /** Socketable gem with a single character stat bonus. */
 export type GemItem = ItemBase & {
   type: 'gem'
-  bonus: CharacterStatBonus
+  bonus: CharacterItemStatBonus
 }
 
 /** Applies to one piece of equipment; may affect multiple stats. */
@@ -88,7 +88,7 @@ export type EnchantmentItem = ItemBase & {
   type: 'enchantment'
   /** Equipment subtypes this enchantment can be applied to. */
   equipment: EquipmentItemSubtype[]
-  bonuses: CharacterStatBonus[]
+  bonuses: CharacterItemStatBonus[]
 }
 
 /** Discriminated union of all item kinds. */

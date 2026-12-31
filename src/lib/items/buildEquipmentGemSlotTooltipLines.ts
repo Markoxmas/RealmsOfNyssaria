@@ -1,4 +1,4 @@
-import { formatCharacterStatBonusTooltipLine } from '@/lib/items/formatCharacterStatBonus'
+import { formatCharacterItemStatBonusTooltipLine } from '@/lib/items/formatCharacterItemStatBonus'
 import type { EquipmentItem, Item } from '@/types/items/item'
 
 export const emptyEquipmentGemSlotTooltipLabel = '<empty>'
@@ -26,7 +26,7 @@ export function buildEquipmentGemSlotTooltipLines(
       continue
     }
 
-    lines.push(formatCharacterStatBonusTooltipLine(gemItem.bonus))
+    lines.push(formatCharacterItemStatBonusTooltipLine(gemItem.bonus))
   }
 
   return lines
