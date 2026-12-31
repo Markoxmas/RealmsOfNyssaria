@@ -1,6 +1,6 @@
 # 136 — Map place dot clickable on current tile
 
-**Commit:** · Thu Dec 31, 2026 · *Fix place markers blocked when standing on the same tile.*
+**Commit:** `4ac1e7f` · Thu Dec 31, 2026 · *Fix map place dots blocked by character marker overlay.*
 
 ## What was done
 
@@ -9,4 +9,4 @@
 
 ## Outcome
 
-At locations like Palm Forest, players can open place activities from the map even when their character marker sits on that city’s tile.
+Clicking a place marker on the tile where your character stands opens the place activity screen again.

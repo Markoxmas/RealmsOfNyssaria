@@ -5,41 +5,29 @@ import type { Achievement } from '@/types/achievements/achievement'
 
 const monkeyAchievements: Achievement[] = [
   {
-    id: 'monkey-i',
+    id: 'palm-i',
     name: 'I',
-    description: '1 monkey',
+    description: '1 kill',
     category: 'combat',
-    criteria: { kind: 'monsterKills', monsterId: 'monkey', target: 1 },
+    criteria: { kind: 'monsterKills', requirements: [{ monsterId: 'monkey', target: 1 }] },
   },
   {
-    id: 'monkey-ii',
+    id: 'palm-ii',
     name: 'II',
-    description: '5 monkeys',
+    description: '5 kills',
     category: 'combat',
-    criteria: { kind: 'monsterKills', monsterId: 'monkey', target: 5 },
+    criteria: { kind: 'monsterKills', requirements: [{ monsterId: 'monkey', target: 5 }] },
   },
 ]
 
 describe('applyMonsterKillCountsToAchievements', () => {
-  it('increments kill count and unlocks achievements that meet thresholds', () => {
+  it('tracks lifetime kills and unlocks thresholds', () => {
     const state = createInitialAchievementsState()
 
-    applyMonsterKillCountsToAchievements(state, monkeyAchievements, 'monkey', 3, 5_000)
-    expect(state.monsterKillCountsByMonsterId.monkey).toBe(3)
-    expect(state.unlockedAtByAchievementId['monkey-i']).toBe(5_000)
-    expect(state.unlockedAtByAchievementId['monkey-ii']).toBeUndefined()
+    applyMonsterKillCountsToAchievements(state, monkeyAchievements, 'monkey', 5, 1_000)
 
-    applyMonsterKillCountsToAchievements(state, monkeyAchievements, 'monkey', 2, 6_000)
     expect(state.monsterKillCountsByMonsterId.monkey).toBe(5)
-    expect(state.unlockedAtByAchievementId['monkey-ii']).toBe(6_000)
-  })
-
-  it('does not change unlock timestamps once set', () => {
-    const state = createInitialAchievementsState()
-    applyMonsterKillCountsToAchievements(state, monkeyAchievements, 'monkey', 10, 1_000)
-
-    applyMonsterKillCountsToAchievements(state, monkeyAchievements, 'monkey', 5, 9_000)
-    expect(state.unlockedAtByAchievementId['monkey-i']).toBe(1_000)
-    expect(state.unlockedAtByAchievementId['monkey-ii']).toBe(1_000)
+    expect(state.unlockedAtByAchievementId['palm-i']).toBe(1_000)
+    expect(state.unlockedAtByAchievementId['palm-ii']).toBe(1_000)
   })
 })

@@ -1,43 +1,36 @@
+import { getAchievementRequirementProgress } from '@/lib/achievements/getAchievementRequirementProgress'
 import type { Achievement } from '@/types/achievements/achievement'
+import type { AchievementProgressContext } from '@/types/achievements/achievementProgressContext'
+import type { AchievementCriteria } from '@/types/achievements/achievementCriteria'
 import type { AchievementsState } from '@/types/achievements/achievementsState'
 
-/** Unlocks achievements whose threshold is met and not yet unlocked. */
+/** Unlocks achievements whose requirements are fully met and not yet unlocked. */
 export function unlockThresholdAchievements(
   state: AchievementsState,
   achievements: Achievement[],
-  getCurrentValue: (achievement: Achievement) => number | null,
+  context: AchievementProgressContext,
   unlockedAtMs: number,
+  criteriaKinds?: ReadonlySet<AchievementCriteria['kind']>,
 ): string[] {
   const newlyUnlockedAchievementIds: string[] = []
 
   for (const achievement of achievements) {
+    if (criteriaKinds && !criteriaKinds.has(achievement.criteria.kind)) {
+      continue
+    }
+
     if (state.unlockedAtByAchievementId[achievement.id] !== undefined) {
       continue
     }
 
-    const currentValue = getCurrentValue(achievement)
-    if (currentValue === null) {
+    const progress = getAchievementRequirementProgress(achievement, state, context)
+    if (!progress.isUnlocked) {
       continue
     }
 
-    const target = getThresholdTarget(achievement)
-    if (target === null) {
-      continue
-    }
-
-    if (currentValue >= target) {
-      state.unlockedAtByAchievementId[achievement.id] = unlockedAtMs
-      newlyUnlockedAchievementIds.push(achievement.id)
-    }
+    state.unlockedAtByAchievementId[achievement.id] = unlockedAtMs
+    newlyUnlockedAchievementIds.push(achievement.id)
   }
 
   return newlyUnlockedAchievementIds
-}
-
-function getThresholdTarget(achievement: Achievement): number | null {
-  if (achievement.criteria.kind === 'monsterKills' || achievement.criteria.kind === 'itemsObtained') {
-    return achievement.criteria.target
-  }
-
-  return null
 }

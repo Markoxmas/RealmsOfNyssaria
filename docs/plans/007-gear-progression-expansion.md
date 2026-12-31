@@ -11,7 +11,7 @@
   - Doing the same on **worn** gear with immediate stat recalc.
 - **Progression loop** for a slot: farm a **better drop** → move gems/enchant → repeat. Once BiS-tier gear is found, horizontal grind thins out except chasing **better gems/enchants** and **higher content tier** drops.
 - [v1-plans.md](../v1-plans.md) mentions gear being “**gemmed and upgraded**,” but **upgrade** in code means gem/enchant only — no **+level**, **reforge**, **socket unlock**, or **item evolution** yet.
-- Future systems (secondary ratings — [history/128-secondary_rating_stats.md](../history/128-secondary_rating_stats.md); [001](001-achievement-system.md) full-tier achievements) assume interesting long-term gear goals; today those goals peak at “full sockets + enchant” per piece.
+- Future systems (secondary ratings — [history/128-secondary_rating_stats.md](../history/128-secondary_rating_stats.md); [10-achievements.md](../features/10-achievements.md) full-tier achievements) assume interesting long-term gear goals; today those goals peak at “full sockets + enchant” per piece.
 
 ## Goals for expanded progression
 
@@ -92,7 +92,7 @@ Each row is a **potential** system. None are committed until product picks a bun
 | **Armory mastery** | Kills while wearing slot type → tiny permanent bonus to that slot | Always-on drip |
 | **Catalyst slots** | Account-wide buff when any piece hits +X | Meta goal across alts (if alts ever exist) |
 
-**Pros:** Never “done” without huge power creep per character. **Cons:** Easy to forget; track in achievements ([001](001-achievement-system.md)).
+**Pros:** Never “done” without huge power creep per character. **Cons:** Easy to forget; track in achievements ([10-achievements.md](../features/10-achievements.md)).
 
 ### G. Cosmetics / presentation (low combat power)
 
@@ -135,7 +135,7 @@ Phased: (1) +N + costs in YAML → (2) reforge → (3) one set tier → avoid sh
 | Tier vs +N | Does +N on tier-1 gear compete with fresh tier-3 drops? |
 | Materials | New profession items vs reuse ore/bars from existing nodes |
 | UI surface | Tabs on `/upgrade` vs new **Forge** route |
-| Achievements | “Max upgrade a weapon,” “Full tier-3 + enchant + 3 gems” ([001](001-achievement-system.md)) |
+| Achievements | “Max upgrade a weapon,” “Full tier-3 + enchant + 3 gems” ([10-achievements.md](../features/10-achievements.md)) |
 | Saves | New fields on `EquipmentItem` (`upgradeLevel`, `reforgeSeed`, …) must persist |
 
 ## Suggested workflow (this plan → implementation plans)
@@ -153,7 +153,7 @@ Phased: (1) +N + costs in YAML → (2) reforge → (3) one set tier → avoid sh
 - [history/072-gem_and_enchantment_item_types.md](../history/072-gem_and_enchantment_item_types.md)
 - [128-secondary_rating_stats.md](../history/128-secondary_rating_stats.md)
 - [../history/126-global_game_and_class_config.md](../history/126-global_game_and_class_config.md)
-- [001-achievement-system.md](001-achievement-system.md)
+- [10-achievements.md](../features/10-achievements.md)
 
 ## Why change
 

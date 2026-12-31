@@ -53,15 +53,16 @@ describe('achievementsReducer', () => {
       const next = achievementsReducer(
         createInitialAchievementsSliceState(),
         achievementItemsObtained({
-          gains: [{ itemId: 'palm-log', amount: 5 }],
+          gains: [{ itemId: 'ring', amount: 1 }],
           obtainedAtMs: 4_000,
         }),
       )
 
       const state = selectAchievementsState({ achievements: next })
-      expect(state.itemObtainCountsByItemId['palm-log']).toBe(5)
-      expect(state.unlockedAtByAchievementId['palm-log-i']).toBe(4_000)
-      expect(state.unlockedAtByAchievementId['palm-log-ii']).toBe(4_000)
+      expect(state.itemObtainCountsByItemId.ring).toBe(1)
+      expect(state.itemObtainCountsByItemType.equipment).toBe(1)
+      expect(state.unlockedAtByAchievementId['ring-from-raiders']).toBe(4_000)
+      expect(state.unlockedAtByAchievementId['equipment-collector-i']).toBe(4_000)
     })
   })
 })

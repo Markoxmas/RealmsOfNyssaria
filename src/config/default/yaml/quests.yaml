@@ -12,8 +12,10 @@
 #   amount: required count (UI shows description + current/amount)
 # rewards: item stacks from the items pack (equipment / profession-items / quest-items)
 # exp: character experience granted on completion
+# mapPartId: optional map part id from map.yaml (regional quest meta achievements)
 quests:
   - id: pirate-trouble
+    mapPartId: verdant-marches
     title: Pirate Trouble
     lore:
       - - text: Smoke hangs over Palm Beach where pirates dragged rowboats through the shallows last night.
@@ -34,6 +36,7 @@ quests:
     exp: 150
 
   - id: timber-for-the-jetty
+    mapPartId: verdant-marches
     title: Timber for the Jetty
     lore:
       - - text: Morning tide pulled planks loose from the old fishing jetty, leaving gaps wide enough for a child to slip through.
@@ -55,6 +58,7 @@ quests:
     exp: 100
 
   - id: forge-the-bars
+    mapPartId: verdant-marches
     title: Forge the Bars
     lore:
       - - text: The forge bell rang twice before dawn—an impatient smith pacing between an empty crucible and a backlog of orders.
@@ -75,6 +79,7 @@ quests:
     exp: 120
 
   - id: monkey-tokens
+    mapPartId: verdant-marches
     title: Monkey Tokens
     lore:
       - - text: A traveling merchant in a bright scarf studies beach monkeys through a spyglass, muttering about carved tokens on their belts.

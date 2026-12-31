@@ -5,6 +5,9 @@ export function createInitialAchievementsState(): AchievementsState {
   return {
     monsterKillCountsByMonsterId: {},
     itemObtainCountsByItemId: {},
+    itemObtainCountsByItemType: {},
+    professionGatherUnitsByProfessionId: {},
+    professionCraftUnitsByProfessionId: {},
     unlockedAtByAchievementId: {},
   }
 }

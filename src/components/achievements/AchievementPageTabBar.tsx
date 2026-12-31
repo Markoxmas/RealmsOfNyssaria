@@ -9,6 +9,9 @@ type AchievementPageTabBarProps = {
 const tabLabels: Record<AchievementPageTabId, string> = {
   monsters: 'Monsters',
   items: 'Items',
+  professions: 'Professions',
+  quests: 'Quests',
+  companions: 'Companions',
 }
 
 export function AchievementPageTabBar({ activeTab, onTabChange }: AchievementPageTabBarProps) {

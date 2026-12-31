@@ -35,6 +35,30 @@ export function isPersistedAchievementsState(value: unknown): value is Achieveme
     return false
   }
 
+  const itemObtainCountsByItemType = achievements.itemObtainCountsByItemType
+  if (
+    itemObtainCountsByItemType !== undefined &&
+    !isNonNegativeIntegerRecord(itemObtainCountsByItemType)
+  ) {
+    return false
+  }
+
+  const professionGatherUnitsByProfessionId = achievements.professionGatherUnitsByProfessionId
+  if (
+    professionGatherUnitsByProfessionId !== undefined &&
+    !isNonNegativeIntegerRecord(professionGatherUnitsByProfessionId)
+  ) {
+    return false
+  }
+
+  const professionCraftUnitsByProfessionId = achievements.professionCraftUnitsByProfessionId
+  if (
+    professionCraftUnitsByProfessionId !== undefined &&
+    !isNonNegativeIntegerRecord(professionCraftUnitsByProfessionId)
+  ) {
+    return false
+  }
+
   return (
     isNonNegativeIntegerRecord(achievements.monsterKillCountsByMonsterId) &&
     Object.entries(unlockedAtByAchievementId as Record<string, unknown>).every(

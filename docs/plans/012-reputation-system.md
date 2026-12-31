@@ -89,7 +89,7 @@ Centralize so battle, dungeon, and boss paths do not triple-apply unless configu
 
 ### Achievements overlap
 
-Achievements plan [001](001-achievement-system.md) may later add **`reputationHeld`** or **`reputationEarned`** criteria; share **reputation ids** between systems so one YAML catalog backs both.
+The achievements system ([features/10-achievements.md](../features/10-achievements.md)) may later add **`reputationHeld`** or **`reputationEarned`** criteria; share **reputation ids** between systems so one YAML catalog backs both.
 
 ## Layers (when implemented)
 
@@ -129,7 +129,7 @@ Achievements plan [001](001-achievement-system.md) may later add **`reputationHe
 - [06-inventory.md](../features/06-inventory.md) — gold as currency
 - [10-achievements.md](../features/10-achievements.md) — separate milestone system
 - [08-quests.md](../features/09-quests.md) — quest completion flow
-- [001-achievement-system.md](001-achievement-system.md) — possible future reputation criteria
+- [10-achievements.md](../features/10-achievements.md) — possible future reputation criteria
 - [architecture.md](../architecture.md) — config → `lib/` → Redux → UI
 
 ## Why change

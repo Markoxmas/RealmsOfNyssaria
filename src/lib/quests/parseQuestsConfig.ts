@@ -89,8 +89,20 @@ function parseQuest(value: unknown): Quest {
   const raw = value as Record<string, unknown>
   const lore = parseQuestLore(raw.lore, String(raw.id))
 
+  const mapPartId =
+    raw.mapPartId === undefined
+      ? undefined
+      : typeof raw.mapPartId === 'string' && raw.mapPartId.length > 0
+        ? raw.mapPartId
+        : undefined
+
+  if (raw.mapPartId !== undefined && mapPartId === undefined) {
+    throw new Error(`Quest "${String(raw.id)}" has invalid mapPartId.`)
+  }
+
   return {
     id: String(raw.id),
+    mapPartId,
     title: String(raw.title),
     description: raw.description as string[],
     lore,

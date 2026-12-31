@@ -1,3 +1,5 @@
+import { createEmptyAchievementProgressContext } from '@/lib/achievements/createEmptyAchievementProgressContext'
+import { unlockThresholdAchievements } from '@/lib/achievements/unlockThresholdAchievements'
 import type { Achievement } from '@/types/achievements/achievement'
 import type { AchievementsState } from '@/types/achievements/achievementsState'
 
@@ -13,29 +15,16 @@ export function applyMonsterKillCountsToAchievements(
     return []
   }
 
-  const newlyUnlockedAchievementIds: string[] = []
   const previous = state.monsterKillCountsByMonsterId[monsterId] ?? 0
   state.monsterKillCountsByMonsterId[monsterId] = previous + killCount
-  const totalKills = state.monsterKillCountsByMonsterId[monsterId] ?? 0
 
-  for (const achievement of achievements) {
-    if (achievement.criteria.kind !== 'monsterKills') {
-      continue
-    }
+  const monsterKinds = new Set(['monsterKills'] as const)
 
-    if (achievement.criteria.monsterId !== monsterId) {
-      continue
-    }
-
-    if (state.unlockedAtByAchievementId[achievement.id] !== undefined) {
-      continue
-    }
-
-    if (totalKills >= achievement.criteria.target) {
-      state.unlockedAtByAchievementId[achievement.id] = unlockedAtMs
-      newlyUnlockedAchievementIds.push(achievement.id)
-    }
-  }
-
-  return newlyUnlockedAchievementIds
+  return unlockThresholdAchievements(
+    state,
+    achievements,
+    createEmptyAchievementProgressContext(),
+    unlockedAtMs,
+    monsterKinds,
+  )
 }

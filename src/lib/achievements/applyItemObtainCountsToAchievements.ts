@@ -1,6 +1,9 @@
+import { defaultItemsById } from '@/config/default/loaders/items'
+import { createEmptyAchievementProgressContext } from '@/lib/achievements/createEmptyAchievementProgressContext'
 import { unlockThresholdAchievements } from '@/lib/achievements/unlockThresholdAchievements'
 import type { Achievement } from '@/types/achievements/achievement'
 import type { AchievementsState } from '@/types/achievements/achievementsState'
+import type { ItemType } from '@/types/items/itemType'
 
 type ItemObtainGain = {
   itemId: string
@@ -25,22 +28,22 @@ export function applyItemObtainCountsToAchievements(
 
     const previous = state.itemObtainCountsByItemId[gain.itemId] ?? 0
     state.itemObtainCountsByItemId[gain.itemId] = previous + gain.amount
+
+    const item = defaultItemsById[gain.itemId]
+    if (item) {
+      const itemType = item.type as ItemType
+      const typePrevious = state.itemObtainCountsByItemType[itemType] ?? 0
+      state.itemObtainCountsByItemType[itemType] = typePrevious + gain.amount
+    }
   }
 
-  const itemAchievements = achievements.filter(
-    (achievement) => achievement.criteria.kind === 'itemsObtained',
-  )
+  const itemKinds = new Set(['itemsObtained', 'itemsObtainedByType'] as const)
 
   return unlockThresholdAchievements(
     state,
-    itemAchievements,
-    (achievement) => {
-      if (achievement.criteria.kind !== 'itemsObtained') {
-        return null
-      }
-
-      return state.itemObtainCountsByItemId[achievement.criteria.itemId] ?? 0
-    },
+    achievements,
+    createEmptyAchievementProgressContext(),
     obtainedAtMs,
+    itemKinds,
   )
 }

@@ -12,6 +12,7 @@
 # exp: character experience granted on completion
 quests:
   - id: pirate-trouble
+    mapPartId: verdant-marches
     title: Pirate Trouble
     description:
       - Pirates have been raiding the palm-lined shores, and the locals are afraid to gather wood.
@@ -27,6 +28,7 @@ quests:
     exp: 150
 
   - id: timber-for-the-jetty
+    mapPartId: verdant-marches
     title: Timber for the Jetty
     description:
       - The fishing jetty is rotting through after the last storm.
@@ -42,6 +44,7 @@ quests:
     exp: 100
 
   - id: forge-the-bars
+    mapPartId: verdant-marches
     title: Forge the Bars
     description:
       - The smith needs practice stock before taking on larger commissions.
@@ -57,6 +60,7 @@ quests:
     exp: 120
 
   - id: monkey-tokens
+    mapPartId: verdant-marches
     title: Monkey Tokens
     description:
       - A curious merchant will trade favors for tokens carried by the beach monkeys.

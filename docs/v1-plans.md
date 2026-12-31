@@ -110,7 +110,7 @@ Entries fill in as you **unlock** content. Includes **search** so you can find e
 
 ## Meta progression (planned)
 
-- **Achievements** — YAML-defined milestones (monster/dungeon/boss kills, quest count, gold held, full tier gear, and similar) with lifetime counters and a dedicated **Achievements** nav page; see [plans/001-achievement-system.md](plans/001-achievement-system.md).
+- **Achievements** — YAML-defined milestones (kills, items, professions, quests, companions, and more) with lifetime counters, requirement lists, unlock toasts, and a dedicated **Achievements** nav page; see [features/10-achievements.md](features/10-achievements.md) and [history/137-achievements_professions_quests_item_types.md](history/137-achievements_professions_quests_item_types.md).
 
 ## Related docs
 

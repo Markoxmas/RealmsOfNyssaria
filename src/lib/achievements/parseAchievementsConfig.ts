@@ -4,6 +4,10 @@ import type { Achievement } from '@/types/achievements/achievement'
 import type { AchievementsConfig } from '@/types/achievements/achievementsConfig'
 import type { Item } from '@/types/items/item'
 import type { Monster } from '@/types/monsters/monster'
+import type { Mount } from '@/types/mounts/mount'
+import type { Pet } from '@/types/pets/pet'
+import type { Profession } from '@/types/professions/profession'
+import type { Quest } from '@/types/quests/quest'
 
 type RawAchievementsConfig = {
   achievements?: unknown
@@ -12,6 +16,11 @@ type RawAchievementsConfig = {
 type ParseAchievementsConfigOptions = {
   monstersById: Readonly<Record<string, Monster>>
   itemsById: Readonly<Record<string, Item>>
+  professionsById: Readonly<Record<string, Profession>>
+  questsById: Readonly<Record<string, Quest>>
+  petsById: Readonly<Record<string, Pet>>
+  mountsById: Readonly<Record<string, Mount>>
+  mapPartIds: ReadonlySet<string>
 }
 
 function isAchievementBase(

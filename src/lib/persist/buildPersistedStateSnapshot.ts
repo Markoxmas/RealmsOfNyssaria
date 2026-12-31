@@ -26,6 +26,9 @@ export function buildPersistedStateSnapshot(state: RootState): PersistedState {
       return {
         monsterKillCountsByMonsterId: progress.monsterKillCountsByMonsterId,
         itemObtainCountsByItemId: progress.itemObtainCountsByItemId,
+        itemObtainCountsByItemType: progress.itemObtainCountsByItemType,
+        professionGatherUnitsByProfessionId: progress.professionGatherUnitsByProfessionId,
+        professionCraftUnitsByProfessionId: progress.professionCraftUnitsByProfessionId,
         unlockedAtByAchievementId: progress.unlockedAtByAchievementId,
       }
     })(),

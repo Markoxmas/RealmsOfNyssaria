@@ -4,7 +4,6 @@ Notes on **intended refactors and follow-ups** that are not yet implemented. The
 
 | # | Plan | Summary |
 | --- | --- | --- |
-| [001](001-achievement-system.md) | Achievement system | Config-driven milestones (kills, dungeons, bosses, quests, gold, gear tier); counters + Achievements nav page |
 | [007](007-gear-progression-expansion.md) | Gear progression expansion | Compare +N, reforge, sockets, sets, legendaries vs gems/enchants only; pick a coherent long-term gear meta |
 | [008](008-goal-based-queue-tasks.md) | Goal-based queue tasks | Stop when (items, level, gold, shop buy) instead of only fixed kill/gather counts; UX surfaces TBD |
 | [009](009-combat-death-and-resurrection.md) | Combat death & resurrection | On-death policy, resurrect timer, dungeon/boss rules |

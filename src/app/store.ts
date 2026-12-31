@@ -4,6 +4,8 @@ import { rootReducer } from '@/app/rootReducer'
 import type { AppThunk } from '@/app/appThunk'
 import type { RootState } from '@/app/rootReducer'
 import { achievementInventoryListener } from '@/app/achievementInventoryListener'
+import { achievementProgressListener } from '@/app/achievementProgressListener'
+import { syncAchievementSnapshotFromState } from '@/features/achievements/syncAchievementSnapshotFromState'
 import { combatQueueListener } from '@/app/combatQueueListener'
 import { recalculateCharacterCombatStatsFromStore } from '@/features/character/recalculateCharacterCombatStatsFromStore'
 import { createPersistMiddleware } from '@/lib/persist/createPersistMiddleware'
@@ -49,6 +51,7 @@ export const store = configureStore({
   middleware: (getDefaultMiddleware) => {
     const middleware = getDefaultMiddleware()
       .prepend(combatQueueListener.middleware)
+      .prepend(achievementProgressListener.middleware)
       .prepend(achievementInventoryListener.middleware)
 
     if (!persistEnabled) {
@@ -60,6 +63,7 @@ export const store = configureStore({
 })
 
 store.dispatch(recalculateCharacterCombatStatsFromStore())
+store.dispatch(syncAchievementSnapshotFromState())
 
 export type { AppThunk, RootState }
 export type AppDispatch = typeof store.dispatch

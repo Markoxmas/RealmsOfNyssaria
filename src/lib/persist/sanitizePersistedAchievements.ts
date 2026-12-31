@@ -1,5 +1,7 @@
 import { defaultAchievementsById } from '@/config/default/loaders/achievements'
+import { isItemType } from '@/lib/items/isItemType'
 import type { AchievementsState } from '@/types/achievements/achievementsState'
+import type { ItemType } from '@/types/items/itemType'
 
 export function sanitizePersistedAchievements(state: AchievementsState): AchievementsState {
   const monsterKillCountsByMonsterId: Record<string, number> = {}
@@ -29,9 +31,43 @@ export function sanitizePersistedAchievements(state: AchievementsState): Achieve
     itemObtainCountsByItemId[itemId] = count
   }
 
+  const itemObtainCountsByItemType: Partial<Record<ItemType, number>> = {}
+  for (const [itemType, count] of Object.entries(state.itemObtainCountsByItemType ?? {})) {
+    if (!isItemType(itemType)) {
+      continue
+    }
+    if (typeof count !== 'number' || !Number.isInteger(count) || count < 0) {
+      continue
+    }
+    itemObtainCountsByItemType[itemType] = count
+  }
+
+  const professionGatherUnitsByProfessionId: Record<string, number> = {}
+  for (const [professionId, count] of Object.entries(
+    state.professionGatherUnitsByProfessionId ?? {},
+  )) {
+    if (typeof count !== 'number' || !Number.isInteger(count) || count < 0) {
+      continue
+    }
+    professionGatherUnitsByProfessionId[professionId] = count
+  }
+
+  const professionCraftUnitsByProfessionId: Record<string, number> = {}
+  for (const [professionId, count] of Object.entries(
+    state.professionCraftUnitsByProfessionId ?? {},
+  )) {
+    if (typeof count !== 'number' || !Number.isInteger(count) || count < 0) {
+      continue
+    }
+    professionCraftUnitsByProfessionId[professionId] = count
+  }
+
   return {
     monsterKillCountsByMonsterId,
     itemObtainCountsByItemId,
+    itemObtainCountsByItemType,
+    professionGatherUnitsByProfessionId,
+    professionCraftUnitsByProfessionId,
     unlockedAtByAchievementId,
   }
 }

@@ -1,4 +1,4 @@
-# Achievement milestones. Criteria kinds extend over time (see docs/plans/001-achievement-system.md).
+# Achievement milestones (player rules: docs/features/10-achievements.md).
 achievements:
   - id: monkey-slayer-i
     name: Monkey botherer
@@ -72,65 +72,184 @@ achievements:
       monsterId: dungeon-guardian
       target: 3
 
-  - id: palm-log-i
-    name: First splinter
-    description: Obtain 1 palm log.
-    category: gathering
+  - id: equipment-collector-i
+    name: Outfitted
+    description: Obtain 1 piece of equipment.
+    category: gear
     criteria:
-      kind: itemsObtained
-      itemId: palm-log
+      kind: itemsObtainedByType
+      itemType: equipment
       target: 1
 
-  - id: palm-log-ii
-    name: Lumber haul
-    description: Obtain 5 palm logs.
-    category: gathering
+  - id: equipment-collector-ii
+    name: Armory visit
+    description: Obtain 5 pieces of equipment.
+    category: gear
     criteria:
-      kind: itemsObtained
-      itemId: palm-log
+      kind: itemsObtainedByType
+      itemType: equipment
       target: 5
 
-  - id: palm-log-iii
-    name: Sawmill dream
-    description: Obtain 10 palm logs.
-    category: gathering
+  - id: consumable-stocker-i
+    name: Pocket potion
+    description: Obtain 3 consumables.
+    category: gear
+    criteria:
+      kind: itemsObtainedByType
+      itemType: consumable
+      target: 3
+
+  - id: ring-from-raiders
+    name: Raider's ring
+    description: Obtain 1 ring (equipment).
+    category: gear
     criteria:
       kind: itemsObtained
-      itemId: palm-log
+      itemId: ring
+      target: 1
+
+  - id: woodcutting-level-ii
+    name: Axe apprentice
+    description: Reach Woodcutting level 2.
+    category: professions
+    criteria:
+      kind: professionLevel
+      professionId: woodcutting
+      target: 2
+
+  - id: woodcutting-gather-i
+    name: First splinter
+    description: Gather 1 woodcutting material (palm logs and related).
+    category: professions
+    criteria:
+      kind: professionGatherUnits
+      professionId: woodcutting
+      target: 1
+
+  - id: woodcutting-gather-ii
+    name: Lumber haul
+    description: Gather 5 woodcutting materials.
+    category: professions
+    criteria:
+      kind: professionGatherUnits
+      professionId: woodcutting
+      target: 5
+
+  - id: woodcutting-gather-iii
+    name: Sawmill dream
+    description: Gather 10 woodcutting materials.
+    category: professions
+    criteria:
+      kind: professionGatherUnits
+      professionId: woodcutting
       target: 10
 
-  - id: monkey-token-i
-    name: Token collector
-    description: Obtain 1 monkey token.
-    category: gathering
-    criteria:
-      kind: itemsObtained
-      itemId: monkey-token
-      target: 1
-
-  - id: monkey-token-ii
-    name: Token stash
-    description: Obtain 5 monkey tokens.
-    category: gathering
-    criteria:
-      kind: itemsObtained
-      itemId: monkey-token
-      target: 5
-
-  - id: sand-ore-i
+  - id: mining-gather-i
     name: Rough prospector
-    description: Obtain 1 sand ore.
-    category: gathering
+    description: Gather 1 mining material (sand ore and related).
+    category: professions
     criteria:
-      kind: itemsObtained
-      itemId: sand-ore
+      kind: professionGatherUnits
+      professionId: mining
       target: 1
 
-  - id: sand-ore-ii
+  - id: mining-gather-ii
     name: Ore pocket
-    description: Obtain 5 sand ore.
-    category: gathering
+    description: Gather 5 mining materials.
+    category: professions
+    criteria:
+      kind: professionGatherUnits
+      professionId: mining
+      target: 5
+
+  - id: smithing-craft-i
+    name: First pour
+    description: Craft 1 smithing product.
+    category: professions
+    criteria:
+      kind: professionCraftUnits
+      professionId: smithing
+      target: 1
+
+  - id: smithing-craft-ii
+    name: Batch temper
+    description: Craft 5 smithing products.
+    category: professions
+    criteria:
+      kind: professionCraftUnits
+      professionId: smithing
+      target: 5
+
+  - id: quest-pirate-trouble
+    name: Beach secured
+    description: Complete the Pirate Trouble quest.
+    category: quests
+    criteria:
+      kind: questCompleted
+      questId: pirate-trouble
+
+  - id: verdant-marches-quests
+    name: Marches diplomat
+    description: Complete every quest in the Verdant Marches map part.
+    category: quests
+    criteria:
+      kind: mapPartQuestsCompleted
+      mapPartId: verdant-marches
+
+  - id: shore-patrol
+    name: Shore patrol
+    description: Defeat monkeys and pirates along the beach.
+    category: combat
+    criteria:
+      kind: monsterKills
+      requirements:
+        - monsterId: monkey
+          target: 3
+        - monsterId: pirate
+          target: 3
+
+  - id: pets-owned-three
+    name: Fuzzy friends
+    description: Own at least 3 pets.
+    category: companions
+    criteria:
+      kind: petsOwnedCount
+      target: 3
+
+  - id: mounts-owned-three
+    name: Stable hand
+    description: Own at least 3 mounts.
+    category: companions
+    criteria:
+      kind: mountsOwnedCount
+      target: 3
+
+  - id: mount-steadfast-courser
+    name: Steady ride
+    description: Own the Steadfast Courser mount.
+    category: companions
+    criteria:
+      kind: mountsOwned
+      mountId: steadfast-courser
+
+  - id: pet-collectors-duo
+    name: Scout team
+    description: Own the Moss Gatherer and Iron Beetle pets.
+    category: companions
+    criteria:
+      kind: petsOwned
+      requirements:
+        - petId: moss-gatherer
+        - petId: iron-beetle
+
+  - id: gear-hunter
+    name: Gear hunter
+    description: Obtain a ring and a necklace.
+    category: gear
     criteria:
       kind: itemsObtained
-      itemId: sand-ore
-      target: 5
+      requirements:
+        - itemId: ring
+          target: 1
+        - itemId: necklace
+          target: 1

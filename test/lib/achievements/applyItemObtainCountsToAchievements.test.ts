@@ -9,14 +9,20 @@ const palmLogAchievements: Achievement[] = [
     name: 'I',
     description: '1 log',
     category: 'gathering',
-    criteria: { kind: 'itemsObtained', itemId: 'palm-log', target: 1 },
+    criteria: {
+      kind: 'itemsObtained',
+      requirements: [{ itemId: 'palm-log', target: 1 }],
+    },
   },
   {
     id: 'palm-ii',
     name: 'II',
     description: '5 logs',
     category: 'gathering',
-    criteria: { kind: 'itemsObtained', itemId: 'palm-log', target: 5 },
+    criteria: {
+      kind: 'itemsObtained',
+      requirements: [{ itemId: 'palm-log', target: 5 }],
+    },
   },
 ]
 
