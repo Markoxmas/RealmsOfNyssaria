@@ -5,6 +5,8 @@ import { getActiveBattleDotsFromEvents } from '@/lib/battle/getActiveBattleDotsF
 import { getBattleViewState } from '@/lib/battle/getBattleViewState'
 import { getCharacterShieldAtEventTime } from '@/lib/battle/getCharacterShieldAtEventTime'
 import { getCharacterSkillRuntimeStateFromEvents } from '@/lib/battle/getCharacterSkillRuntimeStateFromEvents'
+import { applyKillExpRateBonus } from '@/lib/battle/applyKillExpRateBonus'
+import { applyKillGoldRateBonus } from '@/lib/battle/applyKillGoldRateBonus'
 import { rollGoldDrop } from '@/lib/battle/rollGoldDrop'
 import { rollMonsterItemDrops } from '@/lib/battle/rollMonsterItemDrops'
 import { scaleBattleCharacterHpToNewMax } from '@/lib/battle/scaleBattleCharacterHpToNewMax'
@@ -47,13 +49,17 @@ function appendKillRewards(args: {
   itemDrops: MonsterItemDrop[]
   lowGold: number
   highGold: number
+  killGoldRate: number
   nextRandom: () => number
 }): void {
-  const killGold = rollGoldDrop({
-    lowGold: args.lowGold,
-    highGold: args.highGold,
-    random: args.nextRandom(),
-  })
+  const killGold = applyKillGoldRateBonus(
+    rollGoldDrop({
+      lowGold: args.lowGold,
+      highGold: args.highGold,
+      random: args.nextRandom(),
+    }),
+    args.killGoldRate,
+  )
   args.goldTotal.value += killGold
 
   const rolledItems = rollMonsterItemDrops({
@@ -177,7 +183,10 @@ export function resumeBattleTaskSimulation(args: ResumeBattleTaskArgs): BattleTa
 
     battlesCompleted += 1
     fightsLeft -= 1
-    character = applyBattleCharacterExpGain(character, args.monsterExp)
+    character = applyBattleCharacterExpGain(
+      character,
+      applyKillExpRateBonus(args.monsterExp, character.killExpRate),
+    )
 
     events.push({
       at: cursor,
@@ -202,6 +211,7 @@ export function resumeBattleTaskSimulation(args: ResumeBattleTaskArgs): BattleTa
       itemDrops: args.itemDrops,
       lowGold: args.lowGold,
       highGold: args.highGold,
+      killGoldRate: character.killGoldRate,
       nextRandom: args.nextRandom,
     })
 

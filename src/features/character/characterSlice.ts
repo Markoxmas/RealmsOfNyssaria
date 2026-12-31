@@ -201,6 +201,7 @@ const characterSlice = createSlice({
         state.character,
         action.payload.extraBonuses,
         action.payload.extraRatings ?? createEmptyCharacterRatingStatTotals(),
+        action.payload.extraKillRewardRates,
       )
 
       const hpGain = state.character.totalHp - previousTotalHp

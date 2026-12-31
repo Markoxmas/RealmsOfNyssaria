@@ -11,6 +11,7 @@ import { collectConsumableUsesFromEvents } from '@/lib/tasks/collectConsumableUs
 import { getLiveCharacterCombatState } from '@/lib/battle/getLiveCharacterCombatState'
 import { getRealtimeBattleItemDrops } from '@/lib/battle/getRealtimeBattleItemDrops'
 import { getDungeonFightAtIndex } from '@/lib/dungeons/getDungeonFightAtIndex'
+import { computeKillExpRewardAmount } from '@/lib/character/computeKillExpRewardAmount'
 import { getBattleTaskProgress } from '@/lib/tasks/getBattleTaskProgress'
 import { getDungeonTaskProgress } from '@/lib/tasks/getDungeonTaskProgress'
 import type { BossTask } from '@/types/tasks/bossTask'
@@ -29,6 +30,7 @@ export function BattleCharacterSync() {
     function tick() {
       const nowMs = Date.now()
       const state = store.getState()
+      const { character } = state.character
       const tasks = state.tasks.items
 
       for (const task of tasks) {
@@ -59,7 +61,11 @@ export function BattleCharacterSync() {
               taskId: task.id,
               monsterId: task.monsterId,
               killCount,
-              expAmount: killCount * task.expPerKill,
+              expAmount: computeKillExpRewardAmount(
+                task.expPerKill,
+                killCount,
+                character.killExpRate,
+              ),
               questItems,
               grantedAtMs: nowMs,
             }),
@@ -103,7 +109,7 @@ export function BattleCharacterSync() {
               taskId: task.id,
               monsterId: fight.monsterId,
               killCount: 1,
-              expAmount: fight.exp,
+              expAmount: computeKillExpRewardAmount(fight.exp, 1, character.killExpRate),
               questItems,
               grantedAtMs: nowMs,
             }),

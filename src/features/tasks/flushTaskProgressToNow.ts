@@ -10,6 +10,7 @@ import { getLiveCharacterCombatState } from '@/lib/battle/getLiveCharacterCombat
 import { getRealtimeBattleItemDrops } from '@/lib/battle/getRealtimeBattleItemDrops'
 import { getDungeonFightAtIndex } from '@/lib/dungeons/getDungeonFightAtIndex'
 import { scaleCraftStacks } from '@/lib/professions/scaleCraftStacks'
+import { computeKillExpRewardAmount } from '@/lib/character/computeKillExpRewardAmount'
 import { getBattleTaskProgress } from '@/lib/tasks/getBattleTaskProgress'
 import { getCraftTaskProgress } from '@/lib/tasks/getCraftTaskProgress'
 import { getDungeonTaskProgress } from '@/lib/tasks/getDungeonTaskProgress'
@@ -27,6 +28,7 @@ const mapPartPositionsById = getMapPartPositionsById(defaultMapConfig)
 /** Applies pending gather/craft/battle progress immediately (same rules as background sync). */
 export function flushTaskProgressToNow(nowMs: number): AppThunk {
   return (dispatch, getState) => {
+    const { character } = getState().character
     const tasks = getState().tasks.items
 
     for (const task of tasks) {
@@ -114,7 +116,11 @@ export function flushTaskProgressToNow(nowMs: number): AppThunk {
             taskId: task.id,
             monsterId: task.monsterId,
             killCount,
-            expAmount: killCount * task.expPerKill,
+            expAmount: computeKillExpRewardAmount(
+              task.expPerKill,
+              killCount,
+              character.killExpRate,
+            ),
             questItems,
             grantedAtMs: nowMs,
           }),
@@ -155,7 +161,7 @@ export function flushTaskProgressToNow(nowMs: number): AppThunk {
               taskId: task.id,
               monsterId: fight.monsterId,
               killCount: 1,
-              expAmount: fight.exp,
+              expAmount: computeKillExpRewardAmount(fight.exp, 1, character.killExpRate),
               questItems,
               grantedAtMs: nowMs,
             }),

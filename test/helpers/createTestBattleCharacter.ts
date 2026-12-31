@@ -42,6 +42,8 @@ export function createTestBattleCharacter(overrides?: Partial<BattleCharacter>):
     scalingDex: 10,
     scalingInt: 10,
     skillLoadout: defaultTestSkillLoadout(),
+    killExpRate: 0,
+    killGoldRate: 0,
     ...overrides,
   }
 }

@@ -6,6 +6,8 @@ import { getDungeonBattleViewState } from '@/lib/battle/getDungeonBattleViewStat
 import { getCharacterShieldAtEventTime } from '@/lib/battle/getCharacterShieldAtEventTime'
 import { getCharacterSkillRuntimeStateFromEvents } from '@/lib/battle/getCharacterSkillRuntimeStateFromEvents'
 import { monsterToBattleCombatant } from '@/lib/battle/monsterToBattleCombatant'
+import { applyKillExpRateBonus } from '@/lib/battle/applyKillExpRateBonus'
+import { applyKillGoldRateBonus } from '@/lib/battle/applyKillGoldRateBonus'
 import { rollGoldDrop } from '@/lib/battle/rollGoldDrop'
 import { rollMonsterItemDrops } from '@/lib/battle/rollMonsterItemDrops'
 import { scaleBattleCharacterHpToNewMax } from '@/lib/battle/scaleBattleCharacterHpToNewMax'
@@ -141,7 +143,10 @@ export function resumeDungeonTaskSimulation(args: {
     }
 
     battlesCompleted += 1
-    character = applyBattleCharacterExpGain(character, monsterDef.exp)
+    character = applyBattleCharacterExpGain(
+      character,
+      applyKillExpRateBonus(monsterDef.exp, character.killExpRate),
+    )
 
     events.push({
       at: cursor,
@@ -159,11 +164,14 @@ export function resumeDungeonTaskSimulation(args: {
       heal: 0,
     })
 
-    const killGold = rollGoldDrop({
-      lowGold: monsterDef.lowGold,
-      highGold: monsterDef.highGold,
-      random: args.nextRandom(),
-    })
+    const killGold = applyKillGoldRateBonus(
+      rollGoldDrop({
+        lowGold: monsterDef.lowGold,
+        highGold: monsterDef.highGold,
+        random: args.nextRandom(),
+      }),
+      character.killGoldRate,
+    )
 
     const rolledItems = rollMonsterItemDrops({
       drops: monsterDef.drops ?? [],

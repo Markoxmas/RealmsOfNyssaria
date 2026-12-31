@@ -57,5 +57,7 @@ export function characterToBattleCharacter(
       skillLoadout[3],
       skillLoadout[4],
     ],
+    killExpRate: character.killExpRate,
+    killGoldRate: character.killGoldRate,
   }
 }

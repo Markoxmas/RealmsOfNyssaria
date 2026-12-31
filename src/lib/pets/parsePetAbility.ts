@@ -1,4 +1,5 @@
 import { isCharacterBonusStatId } from '@/lib/character/isCharacterBonusStatId'
+import { isCharacterKillRewardRateId } from '@/lib/character/isCharacterKillRewardRateId'
 import { isCharacterRatingStatId } from '@/lib/character/isCharacterRatingStatId'
 import { isPetAbilityType } from '@/lib/pets/isPetAbilityType'
 import { parsePetCollectDrops } from '@/lib/pets/parsePetCollectDrops'
@@ -15,6 +16,19 @@ function isStatBonus(value: unknown): value is { stat: string; value: number } {
   const bonus = value as Record<string, unknown>
   return (
     isCharacterBonusStatId(bonus.stat) &&
+    typeof bonus.value === 'number' &&
+    Number.isFinite(bonus.value)
+  )
+}
+
+function isKillRewardRateBonus(value: unknown): value is { stat: string; value: number } {
+  if (typeof value !== 'object' || value === null) {
+    return false
+  }
+
+  const bonus = value as Record<string, unknown>
+  return (
+    isCharacterKillRewardRateId(bonus.stat) &&
     typeof bonus.value === 'number' &&
     Number.isFinite(bonus.value)
   )
@@ -41,6 +55,7 @@ function isBuffAbility(value: unknown): value is PetBuffAbility {
   const ability = value as Record<string, unknown>
   const bonuses = ability.bonuses
   const ratings = ability.ratings
+  const rewardModifiers = ability.rewardModifiers
 
   if (
     ability.type !== 'buff' ||
@@ -64,9 +79,18 @@ function isBuffAbility(value: unknown): value is PetBuffAbility {
     return false
   }
 
+  if (
+    rewardModifiers !== undefined &&
+    (!Array.isArray(rewardModifiers) || !rewardModifiers.every(isKillRewardRateBonus))
+  ) {
+    return false
+  }
+
   const hasBonus = Array.isArray(bonuses) && bonuses.length > 0
   const hasRating = Array.isArray(ratings) && ratings.length > 0
-  return hasBonus || hasRating
+  const hasReward =
+    Array.isArray(rewardModifiers) && rewardModifiers.length > 0
+  return hasBonus || hasRating || hasReward
 }
 
 function isPositiveIntervalSeconds(value: unknown): value is number {

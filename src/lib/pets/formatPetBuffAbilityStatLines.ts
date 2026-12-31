@@ -1,4 +1,5 @@
 import { characterBonusStatLabel } from '@/lib/character/characterBonusStatLabel'
+import { characterKillRewardRateLabel } from '@/lib/character/characterKillRewardRateLabel'
 import { characterRatingStatLabel } from '@/lib/character/characterRatingStatLabel'
 import type { CharacterBonusStatId } from '@/types/character/characterBonusStatId'
 import type { PetBuffAbility } from '@/types/pets/petBuffAbility'
@@ -33,6 +34,11 @@ export function formatPetBuffAbilityStatLines(ability: PetBuffAbility): string[]
     lines.push(
       usePercent ? formatPercentBonus(bonus.stat, bonus.value) : formatFlatBonus(bonus.stat, bonus.value),
     )
+  }
+
+  for (const modifier of ability.rewardModifiers ?? []) {
+    const percent = Math.round(modifier.value * 1000) / 10
+    lines.push(`+${percent}% ${characterKillRewardRateLabel(modifier.stat)}`)
   }
 
   for (const rating of ability.ratings ?? []) {

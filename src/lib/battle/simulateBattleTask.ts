@@ -1,4 +1,6 @@
 import { estimateCollectBattleLimit } from '@/lib/battle/estimateCollectBattleLimit'
+import { applyKillExpRateBonus } from '@/lib/battle/applyKillExpRateBonus'
+import { applyKillGoldRateBonus } from '@/lib/battle/applyKillGoldRateBonus'
 import { rollGoldDrop } from '@/lib/battle/rollGoldDrop'
 import { rollMonsterItemDrops } from '@/lib/battle/rollMonsterItemDrops'
 import { simulateBattle } from '@/lib/battle/simulateBattle'
@@ -95,7 +97,10 @@ export function simulateBattleTask(args: {
     }
 
     battlesCompleted += 1
-    character = applyBattleCharacterExpGain(character, args.monsterExp)
+    character = applyBattleCharacterExpGain(
+      character,
+      applyKillExpRateBonus(args.monsterExp, character.killExpRate),
+    )
 
     // Record post-kill stats so level-ups (max HP / HP gain) are visible before the next fight.
     events.push({
@@ -114,11 +119,14 @@ export function simulateBattleTask(args: {
       heal: 0,
     })
 
-    const killGold = rollGoldDrop({
-      lowGold: args.lowGold,
-      highGold: args.highGold,
-      random: args.nextRandom(),
-    })
+    const killGold = applyKillGoldRateBonus(
+      rollGoldDrop({
+        lowGold: args.lowGold,
+        highGold: args.highGold,
+        random: args.nextRandom(),
+      }),
+      character.killGoldRate,
+    )
     gold += killGold
 
     const rolledItems = rollMonsterItemDrops({

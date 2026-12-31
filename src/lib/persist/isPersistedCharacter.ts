@@ -102,6 +102,13 @@ export function isPersistedCharacter(value: unknown): value is Character {
     return false
   }
 
+  if (
+    (character.killExpRate !== undefined && !isFiniteNumber(character.killExpRate)) ||
+    (character.killGoldRate !== undefined && !isFiniteNumber(character.killGoldRate))
+  ) {
+    return false
+  }
+
   if (typeof character.equipment !== 'object' || character.equipment === null) {
     return false
   }

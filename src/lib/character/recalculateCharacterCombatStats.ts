@@ -21,13 +21,21 @@ import { getEquipmentStatContributions } from '@/lib/character/getEquipmentStatC
 import type { Character } from '@/types/character/character'
 import type { CharacterBonusStatTotals } from '@/types/character/characterBonusStatTotals'
 import type { CharacterRatingStatTotals } from '@/types/character/characterRatingStatTotals'
-
+import type { CharacterKillRewardRateTotals } from '@/types/character/characterKillRewardRateTotals'
 /** Recomputes combat stats from level, bases, attributes, equipment, gems, and extra bonuses. */
 export function recalculateCharacterCombatStats<T extends Character>(
   character: T,
   extraBonuses: CharacterBonusStatTotals = createEmptyCharacterBonusStatTotals(),
   extraRatings: CharacterRatingStatTotals = createEmptyCharacterRatingStatTotals(),
+  extraKillRewardRates?: CharacterKillRewardRateTotals,
 ): T {
+  const resolvedKillRewardRates =
+    extraKillRewardRates ??
+    ({
+      killExpRate: character.killExpRate ?? 0,
+      killGoldRate: character.killGoldRate ?? 0,
+    } satisfies CharacterKillRewardRateTotals)
+
   const equipmentContributions = getEquipmentStatContributions(
     character.equipment,
     defaultItemsById,
@@ -115,5 +123,7 @@ export function recalculateCharacterCombatStats<T extends Character>(
       character.baseBloodsuck + fromRatings.bloodsuck + bonuses.bloodsuck,
     ),
     travelSpeed: character.baseTravelSpeed + bonuses.travelSpeed,
+    killExpRate: resolvedKillRewardRates.killExpRate,
+    killGoldRate: resolvedKillRewardRates.killGoldRate,
   }
 }

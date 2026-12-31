@@ -23,6 +23,31 @@ pets:
     expect(config.pets[0]?.abilities[0]?.type).toBe('buff')
   })
 
+  it('parses reward modifiers on buff abilities', () => {
+    const config = parsePetsConfig(`
+pets:
+  - id: test-pet
+    name: Test
+    icon: test
+    description: Test.
+    abilities:
+      - id: lucky
+        type: buff
+        name: Lucky
+        description: More gold.
+        icon: buff-lucky
+        rewardModifiers:
+          - stat: killGoldRate
+            value: 5
+`)
+
+    const ability = config.pets[0]?.abilities[0]
+    expect(ability?.type).toBe('buff')
+    if (ability?.type === 'buff') {
+      expect(ability.rewardModifiers?.[0]?.stat).toBe('killGoldRate')
+    }
+  })
+
   it('rejects duplicate pet ids', () => {
     expect(() =>
       parsePetsConfig(`

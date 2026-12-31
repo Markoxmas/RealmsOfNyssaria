@@ -5,7 +5,7 @@ import { getCharacterExtraCombatContributions } from '@/lib/character/getCharact
 export function recalculateCharacterCombatStatsFromStore(): AppThunk {
   return (dispatch, getState) => {
     const state = getState()
-    const { extraBonuses, extraRatings } = getCharacterExtraCombatContributions({
+    const { extraBonuses, extraRatings, extraKillRewardRates } = getCharacterExtraCombatContributions({
       skillTreeRanks: state.skills.skillTreeRanks,
       activePetBuffAbilityKeys: state.pets.activeBuffAbilityKeys,
     })
@@ -14,6 +14,7 @@ export function recalculateCharacterCombatStatsFromStore(): AppThunk {
       characterCombatStatsRecalculated({
         extraBonuses,
         extraRatings,
+        extraKillRewardRates,
       }),
     )
   }

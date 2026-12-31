@@ -3,16 +3,20 @@ import { addCharacterRatingStatTotals } from '@/lib/character/addCharacterRating
 import { addCharacterStatBonusesToTotals } from '@/lib/character/addCharacterStatBonusesToTotals'
 import { createEmptyCharacterBonusStatTotals } from '@/lib/character/createEmptyCharacterBonusStatTotals'
 import { createEmptyCharacterRatingStatTotals } from '@/lib/character/createEmptyCharacterRatingStatTotals'
+import { addCharacterKillRewardRateBonusesToTotals } from '@/lib/character/addCharacterKillRewardRateBonusesToTotals'
+import { createEmptyCharacterKillRewardRateTotals } from '@/lib/character/createEmptyCharacterKillRewardRateTotals'
 import { findPetBuffAbility } from '@/lib/pets/findPetBuffAbility'
 import { parseActivePetBuffAbilityKey } from '@/types/pets/activePetBuffAbilityKey'
 import type { ActivePetBuffAbilityKey } from '@/types/pets/activePetBuffAbilityKey'
 import type { Pet } from '@/types/pets/pet'
 import type { CharacterBonusStatTotals } from '@/types/character/characterBonusStatTotals'
 import type { CharacterRatingStatTotals } from '@/types/character/characterRatingStatTotals'
+import type { CharacterKillRewardRateTotals } from '@/types/character/characterKillRewardRateTotals'
 
 export type PetBuffCombatContributions = {
   bonuses: CharacterBonusStatTotals
   ratings: CharacterRatingStatTotals
+  killRewardRates: CharacterKillRewardRateTotals
 }
 
 export function getActivePetBuffCombatContributions(
@@ -21,6 +25,7 @@ export function getActivePetBuffCombatContributions(
 ): PetBuffCombatContributions {
   const bonuses = createEmptyCharacterBonusStatTotals()
   const ratings = createEmptyCharacterRatingStatTotals()
+  const killRewardRates = createEmptyCharacterKillRewardRateTotals()
 
   for (const key of activeBuffAbilityKeys) {
     const parsed = parseActivePetBuffAbilityKey(key)
@@ -47,9 +52,11 @@ export function getActivePetBuffCombatContributions(
         ratings[rating.stat] += rating.value
       }
     }
+
+    addCharacterKillRewardRateBonusesToTotals(killRewardRates, ability.rewardModifiers)
   }
 
-  return { bonuses, ratings }
+  return { bonuses, ratings, killRewardRates }
 }
 
 export function addPetBuffCombatContributions(

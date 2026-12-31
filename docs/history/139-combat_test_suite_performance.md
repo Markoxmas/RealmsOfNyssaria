@@ -1,6 +1,6 @@
 # 139 — Combat test suite performance
 
-**Commit:** · Thu Jan 1, 2027 · *Speed up combat reconcile tests and silence battle logs in Vitest.*
+**Commit:** `5646283` · Thu Jan 1, 2027 · *Speed up combat reconcile tests and silence battle logs in Vitest.*
 
 ## What was done
 

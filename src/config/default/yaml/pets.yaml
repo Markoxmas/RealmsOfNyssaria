@@ -3,7 +3,7 @@
 # Buff ability icons: public/assets/pets/<ability.icon>.png
 #
 # abilities: up to 3 entries per pet.
-#   type buff    — stat bonuses (fractional atkSpeed, etc.) and/or rating points (haste, etc.)
+#   type buff    — stat bonuses, rating points, and/or rewardModifiers (killExpRate, killGoldRate; 5 = +500%)
 #   type collect — intervalSeconds between rolls; drops[].chance must sum to 100
 pets:
   - id: ember-kit
@@ -50,6 +50,14 @@ pets:
         bonuses:
           - stat: absorb
             value: 0.05
+      - id: mentors-chorus
+        type: buff
+        name: Mentor's Chorus
+        description: Warms battle experience from every monster slain.
+        icon: buff-arcane-haste
+        rewardModifiers:
+          - stat: killExpRate
+            value: 5
 
   - id: moss-gatherer
     name: Moss Gatherer
@@ -80,3 +88,11 @@ pets:
         drops:
           - itemId: sand-ore
             chance: 100
+      - id: coin-hoard
+        type: buff
+        name: Coin Hoard
+        description: Magnetizes extra coin from each monster you defeat.
+        icon: buff-guard-song
+        rewardModifiers:
+          - stat: killGoldRate
+            value: 5

@@ -7,10 +7,13 @@ import type { ActivePetBuffAbilityKey } from '@/types/pets/activePetBuffAbilityK
 import type { SkillTreeRanks } from '@/types/skills/skillTreeRanks'
 import type { CharacterBonusStatTotals } from '@/types/character/characterBonusStatTotals'
 import type { CharacterRatingStatTotals } from '@/types/character/characterRatingStatTotals'
+import type { CharacterKillRewardRateTotals } from '@/types/character/characterKillRewardRateTotals'
+import { createEmptyCharacterKillRewardRateTotals } from '@/lib/character/createEmptyCharacterKillRewardRateTotals'
 
 export type CharacterExtraCombatContributions = {
   extraBonuses: CharacterBonusStatTotals
   extraRatings: CharacterRatingStatTotals
+  extraKillRewardRates: CharacterKillRewardRateTotals
 }
 
 export function getCharacterExtraCombatContributions(args: {
@@ -27,8 +30,13 @@ export function getCharacterExtraCombatContributions(args: {
   )
   addCharacterBonusStatTotals(extraBonuses, petContributions.bonuses)
 
+  const extraKillRewardRates = createEmptyCharacterKillRewardRateTotals()
+  extraKillRewardRates.killExpRate = petContributions.killRewardRates.killExpRate
+  extraKillRewardRates.killGoldRate = petContributions.killRewardRates.killGoldRate
+
   return {
     extraBonuses,
     extraRatings: petContributions.ratings,
+    extraKillRewardRates,
   }
 }

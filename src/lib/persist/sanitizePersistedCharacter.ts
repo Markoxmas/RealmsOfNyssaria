@@ -52,8 +52,19 @@ export function sanitizePersistedCharacter(value: unknown): PersistedCharacterSt
     subclassId = null
   }
 
+  const killExpRate =
+    typeof rawCharacter.killExpRate === 'number' && Number.isFinite(rawCharacter.killExpRate)
+      ? rawCharacter.killExpRate
+      : 0
+  const killGoldRate =
+    typeof rawCharacter.killGoldRate === 'number' && Number.isFinite(rawCharacter.killGoldRate)
+      ? rawCharacter.killGoldRate
+      : 0
+
   const hydrated = recalculateCharacterCombatStats({
     ...rawCharacter,
+    killExpRate,
+    killGoldRate,
     subclassId,
     equipment: sanitizeEquipment(rawCharacter.equipment),
     hp: Math.min(rawCharacter.hp, rawCharacter.totalHp),

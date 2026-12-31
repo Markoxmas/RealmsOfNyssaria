@@ -65,6 +65,8 @@ export function createInitialCharacter(): Character {
     bloodsuck: starting.baseBloodsuck,
     baseTravelSpeed,
     travelSpeed: baseTravelSpeed,
+    killExpRate: 0,
+    killGoldRate: 0,
     equipment: createEmptyEquipment(),
     mapLocation: { ...defaultCharacterMapLocation },
   })

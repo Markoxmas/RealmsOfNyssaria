@@ -15,4 +15,13 @@ describe('getActivePetBuffCombatContributions', () => {
     expect(bonuses.atkSpeed).toBeCloseTo(0.06)
     expect(ratings.haste).toBe(50)
   })
+
+  it('sums kill reward modifiers from active buff keys', () => {
+    const keys = [formatActivePetBuffAbilityKey('starling-familiar', 'mentors-chorus')]
+
+    const { killRewardRates } = getActivePetBuffCombatContributions(keys, defaultPetsById)
+
+    expect(killRewardRates.killExpRate).toBe(5)
+    expect(killRewardRates.killGoldRate).toBe(0)
+  })
 })

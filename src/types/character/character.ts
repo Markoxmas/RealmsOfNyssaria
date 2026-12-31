@@ -93,6 +93,15 @@ export type Character = {
   /** Effective map travel speed including gear and other bonuses. */
   travelSpeed: number
 
+  /**
+   * Additive bonus to monster-kill EXP only (5 = +500%); from buffs, not shown on Character page.
+   */
+  killExpRate: number
+  /**
+   * Additive bonus to monster-kill gold rolls only (5 = +500%); from buffs, not shown on Character page.
+   */
+  killGoldRate: number
+
   equipment: CharacterEquipment
 
   /** Current map part and tile within that part (0-based grid indices). */

@@ -1,4 +1,6 @@
 import { monsterToBattleCombatant } from '@/lib/battle/monsterToBattleCombatant'
+import { applyKillExpRateBonus } from '@/lib/battle/applyKillExpRateBonus'
+import { applyKillGoldRateBonus } from '@/lib/battle/applyKillGoldRateBonus'
 import { rollGoldDrop } from '@/lib/battle/rollGoldDrop'
 import { rollMonsterItemDrops } from '@/lib/battle/rollMonsterItemDrops'
 import { simulateBattle } from '@/lib/battle/simulateBattle'
@@ -82,7 +84,10 @@ export function simulateDungeonTask(args: {
       }
 
       battlesCompleted += 1
-      character = applyBattleCharacterExpGain(character, monster.exp)
+      character = applyBattleCharacterExpGain(
+        character,
+        applyKillExpRateBonus(monster.exp, character.killExpRate),
+      )
 
       events.push({
         at: cursor,
@@ -100,11 +105,14 @@ export function simulateDungeonTask(args: {
         heal: 0,
       })
 
-      const killGold = rollGoldDrop({
-        lowGold: monster.lowGold,
-        highGold: monster.highGold,
-        random: args.nextRandom(),
-      })
+      const killGold = applyKillGoldRateBonus(
+        rollGoldDrop({
+          lowGold: monster.lowGold,
+          highGold: monster.highGold,
+          random: args.nextRandom(),
+        }),
+        character.killGoldRate,
+      )
       gold += killGold
 
       const rolledItems = rollMonsterItemDrops({
