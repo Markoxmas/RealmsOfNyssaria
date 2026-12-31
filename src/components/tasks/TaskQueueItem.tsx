@@ -3,6 +3,7 @@ import { BossTaskQueueItem } from '@/components/tasks/BossTaskQueueItem'
 import { CraftTaskQueueItem } from '@/components/tasks/CraftTaskQueueItem'
 import { DungeonTaskQueueItem } from '@/components/tasks/DungeonTaskQueueItem'
 import { GatherTaskQueueItem } from '@/components/tasks/GatherTaskQueueItem'
+import { ResurrectionTaskQueueItem } from '@/components/tasks/ResurrectionTaskQueueItem'
 import { TravelTaskQueueItem } from '@/components/tasks/TravelTaskQueueItem'
 import { TaskQueueItemFrame } from '@/components/tasks/TaskQueueItemFrame'
 import type { TaskCancelRewardsSummary } from '@/types/tasks/taskCancelRewardsSummary'
@@ -27,6 +28,8 @@ export function TaskQueueItem({ task, nowMs, onCancelRewardsSummary }: TaskQueue
     content = <CraftTaskQueueItem task={task} nowMs={nowMs} />
   } else if (task.kind === 'travel') {
     content = <TravelTaskQueueItem task={task} nowMs={nowMs} />
+  } else if (task.kind === 'resurrection') {
+    content = <ResurrectionTaskQueueItem task={task} nowMs={nowMs} />
   } else {
     content = <GatherTaskQueueItem task={task} nowMs={nowMs} />
   }

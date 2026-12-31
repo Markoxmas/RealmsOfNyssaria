@@ -1,1 +1,5 @@
-export type BattleOutcome = 'characterWon' | 'monsterWon' | 'maxEventsReached'
+export type BattleOutcome =
+  | 'characterWon'
+  | 'monsterWon'
+  | 'maxEventsReached'
+  | 'timeLimitReached'

@@ -4,6 +4,7 @@ import { useAppSelector } from '@/app/hooks'
 import { BattleStatusEffectRow } from '@/components/battle/BattleStatusEffectRow'
 import { CharacterBattleSkillHud } from '@/components/battle/CharacterBattleSkillHud'
 import { CharacterActivePetBuffsRow } from '@/components/character/CharacterActivePetBuffsRow'
+import { BattleDeathStatusBanner } from '@/components/battle/BattleDeathStatusBanner'
 import { CombatantStatus } from '@/components/battle/CombatantStatus'
 import { defaultMonstersById } from '@/config/default/loaders/monsters'
 import { defaultSkillsById } from '@/config/default/loaders/skills'
@@ -25,6 +26,8 @@ import { getGameClass } from '@/lib/character/getGameClass'
 import { expRequiredForCharacterLevel } from '@/lib/game/expRequiredForCharacterLevel'
 import { isCharacterAtMaxLevel } from '@/lib/game/isCharacterAtMaxLevel'
 import { getMonsterPortraitUrl } from '@/lib/monsters/getMonsterPortraitUrl'
+import { getResurrectionCountdownAfterTask } from '@/lib/tasks/getResurrectionCountdownAfterTask'
+import { getResurrectionTaskProgress } from '@/lib/tasks/getResurrectionTaskProgress'
 
 export function BattlePage() {
   const { taskId } = useParams()
@@ -36,6 +39,7 @@ export function BattlePage() {
   const consumableLoadout = useAppSelector(selectConsumableLoadout)
   const activePetBuffAbilityKeys = useAppSelector(selectActivePetBuffAbilityKeys)
   const inventorySlots = useAppSelector((state) => state.inventory.slots)
+  const queueItems = useAppSelector((state) => state.tasks.items)
   const [nowMs, setNowMs] = useState(() => Date.now())
 
   useEffect(() => {
@@ -74,11 +78,7 @@ export function BattlePage() {
     playbackBattleIndex,
   )
 
-  if (
-    !taskId ||
-    !task ||
-    (task.kind !== 'battle' && task.kind !== 'dungeon' && task.kind !== 'boss')
-  ) {
+  if (!taskId || !task) {
     return <Navigate to="/tasks" replace />
   }
 
@@ -87,6 +87,63 @@ export function BattlePage() {
   const gameClass = getGameClass(character.classId)
   const combatResource = gameClass.combatResource
   const characterPortraitUrl = getCharacterPortraitUrl(gameClass.image)
+
+  if (task.kind === 'resurrection') {
+    const progress = getResurrectionTaskProgress(task, nowMs)
+    const taskMonster = defaultMonstersById[task.monsterId]
+    const taskMonsterPortraitUrl = taskMonster
+      ? getMonsterPortraitUrl(taskMonster.image)
+      : undefined
+    const monsterMaxHp = taskMonster?.hp ?? 0
+
+    return (
+      <section className="mx-auto flex w-full max-w-lg flex-col gap-5">
+        <div>
+          <Link
+            to="/tasks"
+            className="text-sm text-stone-400 transition-colors hover:text-amber-100"
+          >
+            ← Back to tasks
+          </Link>
+          <h1 className="mt-3 font-serif text-2xl text-amber-50 md:text-3xl">Battle</h1>
+          <p className="mt-1 text-sm text-stone-400">Waiting to fight {task.monsterName} again</p>
+        </div>
+
+        <BattleDeathStatusBanner remainingMs={progress.remainingMs} />
+
+        <CombatantStatus
+          name={task.monsterName}
+          portraitUrl={taskMonsterPortraitUrl}
+          hp={monsterMaxHp}
+          totalHp={monsterMaxHp}
+          detail="Enemy unchanged while you recover"
+        />
+
+        <CombatantStatus
+          name={task.characterName}
+          portraitUrl={characterPortraitUrl}
+          hp={0}
+          totalHp={task.characterTotalHp}
+          resource={{
+            label: combatResource.name,
+            resource: 0,
+            totalResource: task.characterTotalResource,
+            barColor: combatResource.barColor,
+          }}
+          exp={{
+            level: character.level,
+            exp: character.exp,
+            expToLevel,
+            atMaxLevel,
+          }}
+        />
+      </section>
+    )
+  }
+
+  if (task.kind !== 'battle' && task.kind !== 'dungeon' && task.kind !== 'boss') {
+    return <Navigate to="/tasks" replace />
+  }
 
   if (task.kind === 'dungeon') {
     const view = getDungeonBattleViewState(task, nowMs)
@@ -182,6 +239,11 @@ export function BattlePage() {
   }
 
   const view = getBattleViewState(task, nowMs)
+  const resurrectionRemainingMs = getResurrectionCountdownAfterTask(queueItems, task.id, nowMs)
+  const showDeathBanner =
+    view.characterHp <= 0 &&
+    resurrectionRemainingMs !== null &&
+    resurrectionRemainingMs >= 0
   const taskMonster = defaultMonstersById[task.monsterId]
   const taskMonsterPortraitUrl = taskMonster
     ? getMonsterPortraitUrl(taskMonster.image)
@@ -224,6 +286,10 @@ export function BattlePage() {
           {view.isComplete ? ' · Finished' : ''}
         </p>
       </div>
+
+      {showDeathBanner && resurrectionRemainingMs !== null ? (
+        <BattleDeathStatusBanner remainingMs={resurrectionRemainingMs} />
+      ) : null}
 
       <CombatantStatus
         name={task.monsterName}

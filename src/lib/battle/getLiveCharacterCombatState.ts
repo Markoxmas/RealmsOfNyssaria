@@ -17,6 +17,22 @@ export function getLiveCharacterCombatState(
   tasks: TaskItem[],
   nowMs: number,
 ): LiveCharacterCombatState | null {
+  const activeResurrection = tasks.find(
+    (task): task is Extract<TaskItem, { kind: 'resurrection' }> =>
+      task.kind === 'resurrection' &&
+      nowMs >= task.startedAt &&
+      nowMs < task.endsAt,
+  )
+
+  if (activeResurrection) {
+    return {
+      hp: 0,
+      totalHp: activeResurrection.characterTotalHp,
+      resource: 0,
+      totalResource: activeResurrection.characterTotalResource,
+    }
+  }
+
   const combatTasks = tasks
     .filter(
       (task) => task.kind === 'battle' || task.kind === 'dungeon' || task.kind === 'boss',

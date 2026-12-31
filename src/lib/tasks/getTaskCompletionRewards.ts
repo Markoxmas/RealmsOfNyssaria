@@ -33,6 +33,13 @@ export function getTaskCompletionRewards(task: TaskItem): TaskCompletionRewards 
       return getCraftTaskCompletionRewards(task)
     case 'travel':
       return getTravelTaskCompletionRewards(task)
+    case 'resurrection':
+      return {
+        sourceLabel: `Resurrecting: ${task.monsterName}`,
+        gold: 0,
+        items: [],
+        professionExp: [],
+      }
     case 'battle':
     case 'dungeon':
     case 'boss':

@@ -14,6 +14,7 @@ import type { BossTask } from '@/types/tasks/bossTask'
 import type { CraftTask } from '@/types/tasks/craftTask'
 import type { DungeonTask } from '@/types/tasks/dungeonTask'
 import type { GatherTask } from '@/types/tasks/gatherTask'
+import type { ResurrectionTask } from '@/types/tasks/resurrectionTask'
 import type { TravelTask } from '@/types/tasks/travelTask'
 import type { TaskItem } from '@/types/tasks/taskItem'
 
@@ -279,7 +280,8 @@ function isBattleTask(value: unknown): value is BattleTask {
     task.events.every(isBattleEvent) &&
     (task.outcome === 'characterWon' ||
       task.outcome === 'monsterWon' ||
-      task.outcome === 'maxEventsReached') &&
+      task.outcome === 'maxEventsReached' ||
+      task.outcome === 'timeLimitReached') &&
     typeof dropsRecord.gold === 'number' &&
     Number.isInteger(dropsRecord.gold) &&
     dropsRecord.gold >= 0 &&
@@ -351,7 +353,8 @@ function isDungeonTask(value: unknown): value is DungeonTask {
     task.events.every(isBattleEvent) &&
     (task.outcome === 'characterWon' ||
       task.outcome === 'monsterWon' ||
-      task.outcome === 'maxEventsReached') &&
+      task.outcome === 'maxEventsReached' ||
+      task.outcome === 'timeLimitReached') &&
     typeof dropsRecord.gold === 'number' &&
     Number.isInteger(dropsRecord.gold) &&
     dropsRecord.gold >= 0 &&
@@ -407,7 +410,8 @@ function isBossTask(value: unknown): value is BossTask {
     task.events.every(isBattleEvent) &&
     (task.outcome === 'characterWon' ||
       task.outcome === 'monsterWon' ||
-      task.outcome === 'maxEventsReached') &&
+      task.outcome === 'maxEventsReached' ||
+      task.outcome === 'timeLimitReached') &&
     typeof dropsRecord.gold === 'number' &&
     Number.isInteger(dropsRecord.gold) &&
     dropsRecord.gold >= 0 &&
@@ -440,6 +444,32 @@ function isQuestEntry(value: unknown): value is QuestEntry {
   )
 }
 
+function isResurrectionTask(value: unknown): value is ResurrectionTask {
+  if (typeof value !== 'object' || value === null) {
+    return false
+  }
+
+  const task = value as Record<string, unknown>
+
+  return (
+    task.kind === 'resurrection' &&
+    typeof task.id === 'string' &&
+    task.id.length > 0 &&
+    typeof task.monsterId === 'string' &&
+    typeof task.monsterName === 'string' &&
+    typeof task.characterName === 'string' &&
+    typeof task.characterTotalHp === 'number' &&
+    Number.isFinite(task.characterTotalHp) &&
+    typeof task.characterTotalResource === 'number' &&
+    Number.isFinite(task.characterTotalResource) &&
+    typeof task.startedAt === 'number' &&
+    Number.isFinite(task.startedAt) &&
+    typeof task.endsAt === 'number' &&
+    Number.isFinite(task.endsAt) &&
+    task.endsAt >= task.startedAt
+  )
+}
+
 function isTaskItem(value: unknown): value is TaskItem {
   return (
     isGatherTask(value) ||
@@ -447,7 +477,8 @@ function isTaskItem(value: unknown): value is TaskItem {
     isBattleTask(value) ||
     isDungeonTask(value) ||
     isBossTask(value) ||
-    isTravelTask(value)
+    isTravelTask(value) ||
+    isResurrectionTask(value)
   )
 }
 

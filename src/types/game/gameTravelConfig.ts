@@ -1,4 +1,5 @@
 import type { GameCharacterLevelingConfig } from '@/types/game/gameCharacterLevelingConfig'
+import type { GameCombatConfig } from '@/types/game/gameCombatConfig'
 import type { GameInventoryConfig } from '@/types/game/gameInventoryConfig'
 import type { GameRatingPerPercentConfig } from '@/types/game/gameRatingConversionConfig'
 import type { MapTerrainType } from '@/types/map/mapTerrainType'
@@ -12,6 +13,7 @@ export type GameTravelConfig = {
 }
 
 export type GameConfig = {
+  combat: GameCombatConfig
   character: {
     leveling: GameCharacterLevelingConfig
     /** Rating points required per +1% on mapped combat stats. */

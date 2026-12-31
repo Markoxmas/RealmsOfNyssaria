@@ -1,3 +1,4 @@
+import { restoreBattleCharacterAfterResurrection } from '@/lib/battle/restoreBattleCharacterAfterResurrection'
 import { defaultMonstersById } from '@/config/default/loaders/monsters'
 import { getBattleViewState } from '@/lib/battle/getBattleViewState'
 import { monsterToBattleCombatant } from '@/lib/battle/monsterToBattleCombatant'
@@ -182,6 +183,15 @@ export function rescheduleQueueFromIndex({
       task.startedAt = cursor
       task.endsAt = cursor + durationMs
       cursor = task.endsAt
+      continue
+    }
+
+    if (task.kind === 'resurrection') {
+      const durationMs = task.endsAt - task.startedAt
+      task.startedAt = cursor
+      task.endsAt = cursor + durationMs
+      cursor = task.endsAt
+      battleCharacter = restoreBattleCharacterAfterResurrection(battleCharacter)
       continue
     }
 

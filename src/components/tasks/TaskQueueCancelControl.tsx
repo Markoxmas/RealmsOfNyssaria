@@ -21,7 +21,7 @@ export function TaskQueueCancelControl({
   const dispatch = useAppDispatch()
   const [isConfirmOpen, setIsConfirmOpen] = useState(false)
 
-  if (task.kind === 'travel' || isTaskComplete(task, nowMs)) {
+  if (task.kind === 'travel' || task.kind === 'resurrection' || isTaskComplete(task, nowMs)) {
     return null
   }
 

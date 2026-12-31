@@ -1,4 +1,6 @@
+import { defaultGameConfig } from '@/config/default/loaders/game'
 import { defaultSkillsById, defaultSkillsConfig } from '@/config/default/loaders/skills'
+import { getCombatMaxSingleFightDurationMs } from '@/lib/game/getCombatMaxSingleFightDurationMs'
 import { applyIncomingDamage } from '@/lib/battle/applyIncomingDamage'
 import { applyCriticalDamage } from '@/lib/battle/applyCriticalDamage'
 import { rollCriticalHit } from '@/lib/battle/rollCriticalHit'
@@ -85,5 +87,6 @@ export function simulateBattle(args: {
       }),
     rollProcChance: () => args.nextRandom(),
     consumables: args.consumables,
+    maxFightDurationMs: getCombatMaxSingleFightDurationMs(defaultGameConfig),
   })
 }

@@ -1,6 +1,6 @@
 # 137 — Achievements: professions, quests, companions, requirement lists
 
-**Commit:** · Thu Dec 31, 2026 · *Expand achievements with tabs, requirement lists, and companions milestones.*
+**Commit:** `62ddc9a` · Wed Dec 31, 2026 · *Expand achievements with tabs, requirement lists, and companions milestones.*
 
 ## What was done
 

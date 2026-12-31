@@ -148,6 +148,8 @@ export function runBattleSimulation(args: RunBattleSimulationArgs): BattleResult
 
   const events: BattleEvent[] = []
   let endedAt = args.startedAt
+  const maxFightDurationMs = args.maxFightDurationMs
+  let hitFightTimeLimit = false
 
   while (
     character.hp > 0 &&
@@ -171,6 +173,15 @@ export function runBattleSimulation(args: RunBattleSimulationArgs): BattleResult
       break
     }
 
+    if (
+      maxFightDurationMs !== undefined &&
+      upcoming.at - args.startedAt > maxFightDurationMs
+    ) {
+      endedAt = args.startedAt + maxFightDurationMs
+      hitFightTimeLimit = true
+      break
+    }
+
     resolveBattleSimulationStep({
       simulation: args,
       character,
@@ -181,6 +192,15 @@ export function runBattleSimulation(args: RunBattleSimulationArgs): BattleResult
       events,
     })
     endedAt = upcoming.at
+
+    if (
+      maxFightDurationMs !== undefined &&
+      endedAt - args.startedAt >= maxFightDurationMs
+    ) {
+      endedAt = args.startedAt + maxFightDurationMs
+      hitFightTimeLimit = true
+      break
+    }
   }
 
   let outcome: BattleResult['outcome']
@@ -188,6 +208,8 @@ export function runBattleSimulation(args: RunBattleSimulationArgs): BattleResult
     outcome = 'characterWon'
   } else if (character.hp <= 0) {
     outcome = 'monsterWon'
+  } else if (hitFightTimeLimit) {
+    outcome = 'timeLimitReached'
   } else {
     outcome = 'maxEventsReached'
   }

@@ -29,7 +29,7 @@ export function cancelQueuedTask(taskId: string): AppThunk<CancelQueuedTaskResul
       return { showRewardsSummary: false, rewards: null }
     }
 
-    if (task.kind === 'travel') {
+    if (task.kind === 'travel' || task.kind === 'resurrection') {
       return { showRewardsSummary: false, rewards: null }
     }
 

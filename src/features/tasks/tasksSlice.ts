@@ -11,6 +11,10 @@ import {
   type TaskQueueTravelContext,
 } from '@/lib/tasks/appendTravelBeforeActivity'
 import { rescheduleQueueFromIndex } from '@/lib/tasks/rescheduleQueueFromIndex'
+import { defaultGameConfig } from '@/config/default/loaders/game'
+import { getCombatResurrectionDurationMs } from '@/lib/game/getCombatResurrectionDurationMs'
+import { buildBattleFarmQueueSegments } from '@/lib/tasks/buildBattleFarmQueueSegments'
+import { createBattleTaskFromSimulation } from '@/lib/tasks/createBattleTaskFromSimulation'
 import { simulateBattleTask } from '@/lib/battle/simulateBattleTask'
 import { simulateDungeonTask } from '@/lib/battle/simulateDungeonTask'
 import { getDungeonTotalFights } from '@/lib/dungeons/getDungeonTotalFights'
@@ -27,7 +31,6 @@ import type { SkillLoadout } from '@/types/skills/skillLoadout'
 import type { InventorySlot } from '@/types/inventory/inventorySlot'
 import { consumableInventorySynced } from '@/features/tasks/consumableInventorySynced'
 import type { BattleCombatant } from '@/types/battle/battleCombatant'
-import type { BattleTask } from '@/types/tasks/battleTask'
 import type { BossTask } from '@/types/tasks/bossTask'
 import type { DungeonTask } from '@/types/tasks/dungeonTask'
 import type { Monster } from '@/types/monsters/monster'
@@ -206,82 +209,111 @@ const tasksSlice = createSlice({
         autoUseResourceThresholdPercent: action.payload.autoUseResourceThresholdPercent,
       })
 
+      const resurrectionDurationMs = getCombatResurrectionDurationMs(defaultGameConfig)
+
       for (const entry of action.payload.monsters) {
         if (entry.amount <= 0 || character.hp <= 0) {
           continue
         }
 
-        const simulation = simulateBattleTask({
-          id: crypto.randomUUID(),
-          monsterId: entry.monsterId,
-          monsterName: entry.monsterName,
-          amount: entry.amount,
-          character,
-          monster: entry.monster,
-          monsterExp: entry.monsterExp,
-          lowGold: entry.lowGold,
-          highGold: entry.highGold,
-          itemDrops: entry.itemDrops,
-          startedAt: cursor,
-          nextRandom: () => Math.random(),
-          collectUntil: entry.collectUntil
-            ? {
-                itemId: entry.collectUntil.itemId,
-                amount: entry.collectUntil.amount,
-              }
-            : undefined,
-          consumables,
-        })
+        const collectGoal = entry.collectUntil
+          ? {
+              itemId: entry.collectUntil.itemId,
+              itemName: entry.collectUntil.itemName,
+              amount: entry.collectUntil.amount,
+              inventoryBaseline: entry.collectUntil.inventoryBaseline,
+            }
+          : undefined
 
-        if (simulation.battlesCompleted <= 0) {
+        if (collectGoal) {
+          const simulation = simulateBattleTask({
+            id: crypto.randomUUID(),
+            monsterId: entry.monsterId,
+            monsterName: entry.monsterName,
+            amount: entry.amount,
+            character,
+            monster: entry.monster,
+            monsterExp: entry.monsterExp,
+            lowGold: entry.lowGold,
+            highGold: entry.highGold,
+            itemDrops: entry.itemDrops,
+            startedAt: cursor,
+            nextRandom: () => Math.random(),
+            collectUntil: {
+              itemId: collectGoal.itemId,
+              amount: collectGoal.amount,
+            },
+            consumables,
+          })
+
+          if (simulation.battlesCompleted <= 0) {
+            character = simulation.characterAtEnd
+            cursor = simulation.endedAt
+            continue
+          }
+
+          const battleTask = createBattleTaskFromSimulation({
+            simulation,
+            segmentKillCount: simulation.amount,
+            monster: entry.monster,
+            expPerKill: entry.monsterExp,
+            characterName: action.payload.characterName,
+            characterTotalHp: action.payload.characterTotalHp,
+            characterHpAtStart: character.hp,
+            characterTotalResource: action.payload.characterTotalResource,
+            characterResourceAtStart: character.resource ?? 0,
+            activityLocation,
+            collectGoal,
+          })
+
+          syncCombatTaskEstimateEpoch({
+            task: battleTask,
+            character: action.payload.estimationCharacter,
+            skillLoadout: action.payload.skillLoadout,
+            nowMs: action.payload.queuedAt,
+            collectCollectedAmount: 0,
+          })
+
+          state.items.push(battleTask)
           character = simulation.characterAtEnd
           cursor = simulation.endedAt
           continue
         }
 
-        const battleTask: BattleTask = {
-          kind: 'battle',
-          id: simulation.id,
-          monsterId: simulation.monsterId,
-          monsterName: simulation.monsterName,
-          amount: simulation.amount,
-          monsterMaxHp: entry.monster.hp,
-          expPerKill: entry.monsterExp,
-          grantedKills: 0,
-          consumableInventoryEventCursor: -1,
+        const segments = buildBattleFarmQueueSegments({
+          monsterId: entry.monsterId,
+          monsterName: entry.monsterName,
+          amount: entry.amount,
+          monster: entry.monster,
+          monsterExp: entry.monsterExp,
+          lowGold: entry.lowGold,
+          highGold: entry.highGold,
+          itemDrops: entry.itemDrops,
+          character,
+          cursor,
+          resurrectionDurationMs,
+          consumables,
+          nextRandom: () => Math.random(),
+          createId: () => crypto.randomUUID(),
           characterName: action.payload.characterName,
           characterTotalHp: action.payload.characterTotalHp,
-          characterHpAtStart: character.hp,
           characterTotalResource: action.payload.characterTotalResource,
-          characterResourceAtStart: character.resource ?? 0,
-          startedAt: simulation.startedAt,
-          endsAt: simulation.endedAt,
-          events: simulation.events,
-          outcome: simulation.outcome,
-          drops: simulation.drops,
-          dropsByKill: simulation.dropsByKill,
-          collectGoal: entry.collectUntil
-            ? {
-                itemId: entry.collectUntil.itemId,
-                itemName: entry.collectUntil.itemName,
-                amount: entry.collectUntil.amount,
-                inventoryBaseline: entry.collectUntil.inventoryBaseline,
-              }
-            : undefined,
           activityLocation,
-        }
-
-        syncCombatTaskEstimateEpoch({
-          task: battleTask,
-          character: action.payload.estimationCharacter,
-          skillLoadout: action.payload.skillLoadout,
-          nowMs: action.payload.queuedAt,
-          collectCollectedAmount: 0,
         })
 
-        state.items.push(battleTask)
-        character = simulation.characterAtEnd
-        cursor = simulation.endedAt
+        for (const battleTask of segments.battleTasks) {
+          syncCombatTaskEstimateEpoch({
+            task: battleTask,
+            character: action.payload.estimationCharacter,
+            skillLoadout: action.payload.skillLoadout,
+            nowMs: action.payload.queuedAt,
+            collectCollectedAmount: 0,
+          })
+        }
+
+        state.items.push(...segments.tasks)
+        character = segments.character
+        cursor = segments.cursor
       }
 
       state.combatProfileFingerprint = getBattleCombatProfileFingerprint(

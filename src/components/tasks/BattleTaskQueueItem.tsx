@@ -75,7 +75,11 @@ export function BattleTaskQueueItem({ task, nowMs }: BattleTaskQueueItemProps) {
                 <h2 className="font-serif text-lg text-amber-50">Battle: {task.monsterName}</h2>
                 <p className="mt-1 text-sm text-stone-300">
                   {progress.defeated}/{progress.amount} defeated
-                  {progress.isComplete ? ' · Complete' : ''}
+                  {progress.isComplete
+                    ? task.outcome === 'timeLimitReached'
+                      ? ' · Ended (fight time limit)'
+                      : ' · Complete'
+                    : ''}
                 </p>
               </>
             )}

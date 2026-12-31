@@ -6,6 +6,10 @@ import type { GameConfig, GameTravelTerrainMinutesPerTile } from '@/types/game/g
 import type { GameRatingPerPercentConfig } from '@/types/game/gameRatingConversionConfig'
 
 type RawGameConfig = {
+  combat?: {
+    resurrectionSeconds?: unknown
+    maxSingleFightSeconds?: unknown
+  }
   character?: {
     leveling?: {
       maxLevel?: unknown
@@ -124,6 +128,24 @@ function parseInventory(raw: RawGameConfig['inventory']): GameConfig['inventory'
   return { slotCount }
 }
 
+function parseCombat(raw: RawGameConfig['combat']): GameConfig['combat'] {
+  if (raw === undefined) {
+    throw new Error('Game config must include a "combat" section.')
+  }
+
+  const resurrectionSeconds = raw.resurrectionSeconds
+  if (!isPositiveInteger(resurrectionSeconds)) {
+    throw new Error('Game config combat.resurrectionSeconds must be a positive integer.')
+  }
+
+  const maxSingleFightSeconds = raw.maxSingleFightSeconds
+  if (!isPositiveInteger(maxSingleFightSeconds)) {
+    throw new Error('Game config combat.maxSingleFightSeconds must be a positive integer.')
+  }
+
+  return { resurrectionSeconds, maxSingleFightSeconds }
+}
+
 export function parseGameConfig(yamlText: string): GameConfig {
   const raw = parse(yamlText) as RawGameConfig
 
@@ -137,6 +159,7 @@ export function parseGameConfig(yamlText: string): GameConfig {
   }
 
   return {
+    combat: parseCombat(raw.combat),
     character: parseCharacterLeveling(raw.character),
     inventory: parseInventory(raw.inventory),
     travel: {

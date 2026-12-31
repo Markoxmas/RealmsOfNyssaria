@@ -41,4 +41,6 @@ export type RunBattleSimulationArgs = {
   }) => IncomingDamageResult
   rollProcChance: () => number
   consumables?: BattleConsumableSimState
+  /** Wall-clock sim duration cap for this encounter; omit for no time limit. */
+  maxFightDurationMs?: number
 }

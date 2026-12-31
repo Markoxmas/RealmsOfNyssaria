@@ -2,6 +2,10 @@ import { describe, expect, it } from 'vitest'
 import { parseGameConfig } from '@/lib/game/parseGameConfig'
 
 const baseGameYaml = `
+combat:
+  resurrectionSeconds: 60
+  maxSingleFightSeconds: 3600
+
 character:
   leveling:
     maxLevel: 120
@@ -33,6 +37,8 @@ travel:
 describe('parseGameConfig', () => {
   it('parses character leveling, inventory, and travel', () => {
     const config = parseGameConfig(baseGameYaml)
+    expect(config.combat.resurrectionSeconds).toBe(60)
+    expect(config.combat.maxSingleFightSeconds).toBe(3600)
     expect(config.character.leveling.maxLevel).toBe(120)
     expect(config.character.ratingPerPercent.haste).toBe(30)
     expect(config.character.ratingPerPercent.precision).toBe(50)
@@ -46,6 +52,9 @@ describe('parseGameConfig', () => {
   it('requires every map terrain type', () => {
     expect(() =>
       parseGameConfig(`
+combat:
+  resurrectionSeconds: 60
+  maxSingleFightSeconds: 3600
 character:
   leveling:
     maxLevel: 120

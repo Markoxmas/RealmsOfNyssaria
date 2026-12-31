@@ -1,3 +1,4 @@
+import { restoreBattleCharacterAfterResurrection } from '@/lib/battle/restoreBattleCharacterAfterResurrection'
 import { characterToBattleCharacter } from '@/lib/battle/characterToBattleCharacter'
 import { getBattleViewState } from '@/lib/battle/getBattleViewState'
 import { getDungeonBattleViewState } from '@/lib/battle/getDungeonBattleViewState'
@@ -51,6 +52,12 @@ export function getBattleCharacterChainStart(args: {
 
   for (let index = 0; index < args.fromIndex; index += 1) {
     const task = args.items[index]
+
+    if (task.kind === 'resurrection' && args.nowMs >= task.endsAt) {
+      battleCharacter = restoreBattleCharacterAfterResurrection(battleCharacter)
+      continue
+    }
+
     if (task.kind !== 'battle' && task.kind !== 'dungeon' && task.kind !== 'boss') {
       continue
     }

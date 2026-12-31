@@ -1,4 +1,6 @@
+import { defaultGameConfig } from '@/config/default/loaders/game'
 import { defaultSkillsById, defaultSkillsConfig } from '@/config/default/loaders/skills'
+import { getCombatMaxSingleFightDurationMs } from '@/lib/game/getCombatMaxSingleFightDurationMs'
 import { applyExpectedIncomingDamage } from '@/lib/battle/applyExpectedIncomingDamage'
 import { rollSkillVarianceDamage } from '@/lib/battle/rollSkillVarianceDamage'
 import { runBattleSimulation } from '@/lib/battle/runBattleSimulation'
@@ -84,5 +86,6 @@ export function simulateBattleDeterministic(args: {
         blockRate: character.blockRate,
       }),
     rollProcChance: () => 0.5,
+    maxFightDurationMs: getCombatMaxSingleFightDurationMs(defaultGameConfig),
   })
 }

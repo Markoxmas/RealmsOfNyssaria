@@ -13,6 +13,7 @@ export function getPartialTaskCompletionRewards(task: TaskItem): TaskCompletionR
     case 'craft':
       return getCraftTaskCompletionRewards(task, task.grantedAmount)
     case 'travel':
+    case 'resurrection':
       return getTaskCompletionRewards(task)
     case 'battle':
     case 'dungeon':

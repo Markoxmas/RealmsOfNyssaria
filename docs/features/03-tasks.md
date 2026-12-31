@@ -54,6 +54,9 @@ Routes: `/tasks`, `/tasks/:taskId/battle` (live battle view for combat tasks).
 - User can **open the battle view** while the task is running (link from the task row).
 - When complete, user opens a **loot modal** to collect **gold and item drops** into inventory.
 - Some battle tasks are **quest collect** tasks: progress tracks **quest items collected** into inventory vs a goal, not only kill count.
+- When the character **dies** mid-farm (fixed kill-count battles only; not quest collect), the queue splits: the **battle segment completes** at the death (kills so far can be claimed like any finished battle), a **resurrection** wait runs for `game.yaml` `combat.resurrectionSeconds` (non-cancelable), then a **new battle task** continues the remaining kills (re-simulated). Resurrection rows sit in queue order between the battle segments they connect.
+- **Resurrection tasks cannot be canceled** (same as travel). When resurrection finishes, dismiss the row by clicking it (no loot).
+- A **single monster encounter** cannot run longer than `game.yaml` `combat.maxSingleFightSeconds` (1 hour by default). If neither side wins by then (e.g. heal stalemates), the fight **stops with no kill**: the battle segment ends with only rewards for kills already finished; remaining queued kills on that farm are **not** simulated and the queue moves on (no resurrection).
 
 ## Dungeon tasks
 
@@ -76,4 +79,5 @@ Routes: `/tasks`, `/tasks/:taskId/battle` (live battle view for combat tasks).
 - Active **DoTs** and **buffs** appear as small icons with a remaining-seconds timer on the monster or character they are affecting, in a **single horizontal row** (scrolls horizontally if needed). A self-buff stays visible on the character between kills while it lasts.
 - **Floating combat numbers** rise from the center of each HP bar when hits and heals occur: **red** damage values (larger, faster motion with a shake for **critical** strikes) and **green** heal values (e.g. bloodsuck).
 - Dungeons show **which fight** in the chain is active (e.g. 2/5).
+- After death in a battle segment, the battle view shows **You died** and a **resurrecting** countdown when the following resurrection task is active (or open the resurrection row’s battle link for the full-screen wait).
 - User can navigate **back to Tasks** from the battle page.
