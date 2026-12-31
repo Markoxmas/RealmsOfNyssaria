@@ -1,0 +1,1 @@
+export const petLoadoutSlotCount = 3

@@ -1,4 +1,4 @@
-# Mount definitions for map travel (player-facing rules: docs/features/05-mounts.md).
+# Mount definitions for map travel (player-facing rules: docs/features/05-companions.md).
 # Icons: public/assets/mounts/<icon>.jpeg (basename only in YAML).
 #
 # type:

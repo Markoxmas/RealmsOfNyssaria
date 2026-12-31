@@ -5,7 +5,7 @@ const coreRoutes = [
   '/skills',
   '/tasks',
   '/map',
-  '/mounts',
+  '/companions',
   '/inventory',
   '/upgrade',
   '/professions',

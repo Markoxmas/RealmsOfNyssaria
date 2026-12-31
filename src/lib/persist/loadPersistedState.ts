@@ -3,7 +3,10 @@ import { isPersistedState } from '@/lib/persist/isPersistedState'
 import { persistedStateStorageKey } from '@/lib/persist/persistedStateStorageKey'
 import { defaultItemsById } from '@/config/default/loaders/items'
 import { defaultMountsConfig } from '@/config/default/loaders/mounts'
+import { defaultPetsById, defaultPetsConfig } from '@/config/default/loaders/pets'
 import { sanitizeOwnedMountIds } from '@/lib/mounts/sanitizeOwnedMountIds'
+import { sanitizeOwnedPetIds } from '@/lib/pets/sanitizeOwnedPetIds'
+import { sanitizePetLoadout } from '@/lib/pets/sanitizePetLoadout'
 import { migratePersistedWingsEquipmentSlot } from '@/lib/persist/migratePersistedWingsEquipmentSlot'
 import { sanitizePersistedCharacter } from '@/lib/persist/sanitizePersistedCharacter'
 import { sanitizePersistedInventory } from '@/lib/persist/sanitizePersistedInventory'
@@ -73,6 +76,15 @@ export function loadPersistedState(): PersistedState | undefined {
           }
         : undefined
 
+    const knownPetIds = new Set(defaultPetsConfig.pets.map((pet) => pet.id))
+    const pets =
+      state.pets !== undefined
+        ? {
+            ownedPetIds: sanitizeOwnedPetIds(state.pets.ownedPetIds, knownPetIds),
+            loadout: sanitizePetLoadout(state.pets.loadout, defaultPetsById),
+          }
+        : undefined
+
     return {
       ...(state.schemaVersion !== undefined ? { schemaVersion: state.schemaVersion } : {}),
       map: state.map,
@@ -93,6 +105,7 @@ export function loadPersistedState(): PersistedState | undefined {
         ),
       },
       ...(mounts !== undefined ? { mounts } : {}),
+      ...(pets !== undefined ? { pets } : {}),
     }
   } catch {
     return undefined

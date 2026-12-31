@@ -7,8 +7,6 @@ import skillsReducer, {
 } from '@/features/skills/skillsSlice'
 import { getStarterSkillPointBonus } from '@/features/skills/getStarterSkillPointBonus'
 import { createDefaultConsumableLoadout } from '@/lib/skills/createDefaultConsumableLoadout'
-import { createEmptySkillLoadout } from '@/lib/skills/createEmptySkillLoadout'
-
 const starterBonus = getStarterSkillPointBonus()
 
 describe('skillsSlice', () => {

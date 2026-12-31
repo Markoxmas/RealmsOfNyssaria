@@ -8,7 +8,7 @@ User-facing behavior for each **main nav** area (see `src/lib/mainNavItems.ts`).
 | [02-skills.md](02-skills.md) | Skills | `/skills` |
 | [03-tasks.md](03-tasks.md) | Tasks | `/tasks` (+ battle sub-routes) |
 | [04-map.md](04-map.md) | Map | `/map` (+ place activities) |
-| [05-mounts.md](05-mounts.md) | Mounts | `/mounts` |
+| [05-companions.md](05-companions.md) | Companions | `/companions` |
 | [06-inventory.md](06-inventory.md) | Inventory | `/inventory` |
 | [07-upgrade.md](07-upgrade.md) | Upgrade | `/upgrade` |
 | [08-professions.md](08-professions.md) | Professions | `/professions` |

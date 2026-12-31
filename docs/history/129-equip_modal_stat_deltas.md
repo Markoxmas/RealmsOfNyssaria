@@ -1,6 +1,6 @@
 # 129 — Equip modal stat deltas and alternate test gear
 
-**Commit:** · · *Slot-local equip comparison on hover tooltips; alternate mage gear for testing.*
+**Commit:** `c888ad8` · 2026-12-31 · *Add equip-modal tooltip stat deltas vs worn gear in slot.*
 
 ## What was done
 

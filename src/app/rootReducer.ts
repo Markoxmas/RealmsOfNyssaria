@@ -5,6 +5,7 @@ import characterReducer from '@/features/character/characterSlice'
 import inventoryReducer from '@/features/inventory/inventorySlice'
 import mapReducer from '@/features/map/mapSlice'
 import mountsReducer from '@/features/mounts/mountsSlice'
+import petsReducer from '@/features/pets/petsSlice'
 import professionsReducer from '@/features/professions/professionsSlice'
 import questsReducer from '@/features/quests/questsSlice'
 import shopsReducer from '@/features/shops/shopsSlice'
@@ -26,6 +27,7 @@ export const rootReducer = combineReducers({
   inventory: inventoryReducer,
   map: mapReducer,
   mounts: mountsReducer,
+  pets: petsReducer,
   mapBuilder: mapBuilderReducer,
   professions: professionsReducer,
   quests: questsReducer,

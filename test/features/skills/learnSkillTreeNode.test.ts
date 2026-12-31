@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest'
-import { subclassChosen } from '@/features/character/subclassChosen'
 import { learnSkillTreeNode } from '@/features/skills/learnSkillTreeNode'
 import {
   createAppTestStore,

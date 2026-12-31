@@ -8,6 +8,7 @@ import type { ConsumableLoadout } from '@/types/skills/consumableLoadout'
 import type { SkillLoadout } from '@/types/skills/skillLoadout'
 import type { SkillTreeRanks } from '@/types/skills/skillTreeRanks'
 import type { MountsState } from '@/types/mounts/mountsState'
+import type { PetsState } from '@/types/pets/petsState'
 import type { TaskItem } from '@/types/tasks/taskItem'
 
 export const persistedSchemaVersion = 1
@@ -54,4 +55,5 @@ export type PersistedState = {
     autoUseResourceThresholdPercent: number
   }
   mounts?: MountsState
+  pets?: PetsState
 }

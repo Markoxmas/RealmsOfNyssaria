@@ -1,6 +1,5 @@
-import { configureStore } from '@reduxjs/toolkit'
+import { combineReducers, configureStore } from '@reduxjs/toolkit'
 import type { AppDispatch, AppThunk, RootState } from '@/app/store'
-import type { PreloadedState } from '@reduxjs/toolkit'
 import characterReducer from '@/features/character/characterSlice'
 import inventoryReducer from '@/features/inventory/inventorySlice'
 import mountsReducer from '@/features/mounts/mountsSlice'
@@ -12,29 +11,22 @@ import tasksReducer from '@/features/tasks/tasksSlice'
 import { createInitialCharacter } from '@/lib/character/createInitialCharacter'
 import { createEmptyInventoryState } from '@/lib/inventory/createStarterInventoryState'
 
-type TestRootState = {
-  character: ReturnType<typeof characterReducer>
-  inventory: ReturnType<typeof inventoryReducer>
-  mounts: ReturnType<typeof mountsReducer>
-  professions: ReturnType<typeof professionsReducer>
-  quests: ReturnType<typeof questsReducer>
-  settings: ReturnType<typeof settingsReducer>
-  skills: ReturnType<typeof skillsReducer>
-  tasks: ReturnType<typeof tasksReducer>
-}
+const testRootReducer = combineReducers({
+  character: characterReducer,
+  inventory: inventoryReducer,
+  mounts: mountsReducer,
+  professions: professionsReducer,
+  quests: questsReducer,
+  settings: settingsReducer,
+  skills: skillsReducer,
+  tasks: tasksReducer,
+})
 
-export function createAppTestStore(preloadedState?: PreloadedState<TestRootState>) {
+type TestRootState = ReturnType<typeof testRootReducer>
+
+export function createAppTestStore(preloadedState?: Partial<TestRootState>) {
   return configureStore({
-    reducer: {
-      character: characterReducer,
-      inventory: inventoryReducer,
-      mounts: mountsReducer,
-      professions: professionsReducer,
-      quests: questsReducer,
-      settings: settingsReducer,
-      skills: skillsReducer,
-      tasks: tasksReducer,
-    },
+    reducer: testRootReducer,
     preloadedState: {
       inventory: createEmptyInventoryState(),
       ...preloadedState,

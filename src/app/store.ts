@@ -29,6 +29,7 @@ const preloadedState = loadedState
       },
       settings: loadedState.settings,
       ...(loadedState.mounts ? { mounts: loadedState.mounts } : {}),
+      ...(loadedState.pets ? { pets: loadedState.pets } : {}),
     }
   : undefined
 

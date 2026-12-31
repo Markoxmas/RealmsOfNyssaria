@@ -574,6 +574,35 @@ function isMountsState(value: unknown): value is NonNullable<PersistedState['mou
   return ownedMountIds.every((id) => typeof id === 'string' && id.length > 0)
 }
 
+function isPetLoadout(value: unknown): value is NonNullable<PersistedState['pets']>['loadout'] {
+  if (!Array.isArray(value) || value.length !== 3) {
+    return false
+  }
+
+  return value.every(
+    (entry) => entry === null || (typeof entry === 'string' && entry.length > 0),
+  )
+}
+
+function isPetsState(value: unknown): value is NonNullable<PersistedState['pets']> {
+  if (typeof value !== 'object' || value === null) {
+    return false
+  }
+
+  const pets = value as Record<string, unknown>
+  const ownedPetIds = pets.ownedPetIds
+
+  if (!Array.isArray(ownedPetIds)) {
+    return false
+  }
+
+  if (!isPetLoadout(pets.loadout)) {
+    return false
+  }
+
+  return ownedPetIds.every((id) => typeof id === 'string' && id.length > 0)
+}
+
 function isBossesState(value: unknown): value is PersistedState['bosses'] {
   if (typeof value !== 'object' || value === null) {
     return false
@@ -608,6 +637,7 @@ export function isPersistedState(value: unknown): value is PersistedState {
   const professions = state.professions
   const settings = state.settings
   const mounts = state.mounts
+  const pets = state.pets
 
   if (state.schemaVersion !== undefined && typeof state.schemaVersion !== 'number') {
     return false
@@ -657,6 +687,10 @@ export function isPersistedState(value: unknown): value is PersistedState {
   }
 
   if (mounts !== undefined && !isMountsState(mounts)) {
+    return false
+  }
+
+  if (pets !== undefined && !isPetsState(pets)) {
     return false
   }
 

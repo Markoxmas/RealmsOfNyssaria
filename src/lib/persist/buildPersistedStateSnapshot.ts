@@ -19,5 +19,6 @@ export function buildPersistedStateSnapshot(state: RootState): PersistedState {
     skills: state.skills,
     settings: state.settings,
     mounts: state.mounts,
+    pets: state.pets,
   }
 }

@@ -199,7 +199,7 @@ Matches `mainNavItems` routes:
 2. **Skills** — subclass picker, skill tree unlocks, learned catalog, five-slot skill loadout, and three consumable slots (`/skills`)  
 3. **Tasks** — action queue and offline catch-up via timestamps  
 4. **Map** — multi-part world; places open task selection  
-5. **Mounts** — owned-mount catalog (`src/features/mounts/`, `src/pages/mounts/`, `/mounts`)  
+5. **Companions** — pets loadout and owned-mount catalog (`src/features/pets/`, `src/features/mounts/`, `src/pages/companions/`, `/companions`)  
 6. **Inventory** — items and gold  
 7. **Upgrade** — pick worn or inventory equipment for gemming/enchanting  
 8. **Professions** — gathering/crafting levels and recipes  

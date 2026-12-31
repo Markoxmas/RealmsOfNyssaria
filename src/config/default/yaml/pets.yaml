@@ -1,0 +1,36 @@
+# Pet companions (player-facing rules: docs/features/05-companions.md).
+# Icons: public/assets/pets/<icon>.png (basename only in YAML).
+#
+# ability:
+#   buff    — can bolster the character while on assignment (future tasks)
+#   collect — can gather items while the player runs other tasks (future tasks)
+pets:
+  - id: ember-kit
+    name: Ember Kit
+    icon: ember-kit-512
+    ability: buff
+    description: Channels warmth into you, increasing damage while on assignment.
+
+  - id: crystal-wisp
+    name: Crystal Wisp
+    icon: crystal-wisp-512
+    ability: buff
+    description: Circles nearby, sharpening focus and improving cast speed while helping you.
+
+  - id: starling-familiar
+    name: Starling Familiar
+    icon: starling-familiar-512
+    ability: buff
+    description: Sings calming notes that bolster your defenses over time.
+
+  - id: moss-gatherer
+    name: Moss Gatherer
+    icon: moss-gatherer-512
+    ability: collect
+    description: Scouts reagents and brings back herbs while you work on other tasks.
+
+  - id: iron-beetle
+    name: Iron Beetle
+    icon: iron-beetle-512
+    ability: collect
+    description: Digs scrap and ore from disturbed ground during your activities.
