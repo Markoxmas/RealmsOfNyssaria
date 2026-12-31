@@ -1,6 +1,6 @@
 # 134 — Monster kill achievements page and unlock toasts
 
-**Commit:** · Thu Dec 31, 2026 · *Add config-driven monster kill achievements with unlock toasts.*
+**Commit:** `c9130e5` · Thu Dec 31, 2026 · *Add config-driven monster kill achievements with unlock toasts.*
 
 ## What was done
 

@@ -3,6 +3,7 @@ import { persistEnabled } from '@/app/persistEnabled'
 import { rootReducer } from '@/app/rootReducer'
 import type { AppThunk } from '@/app/appThunk'
 import type { RootState } from '@/app/rootReducer'
+import { achievementInventoryListener } from '@/app/achievementInventoryListener'
 import { combatQueueListener } from '@/app/combatQueueListener'
 import { recalculateCharacterCombatStatsFromStore } from '@/features/character/recalculateCharacterCombatStatsFromStore'
 import { createPersistMiddleware } from '@/lib/persist/createPersistMiddleware'
@@ -46,7 +47,9 @@ export const store = configureStore({
   reducer: rootReducer,
   preloadedState,
   middleware: (getDefaultMiddleware) => {
-    const middleware = getDefaultMiddleware().prepend(combatQueueListener.middleware)
+    const middleware = getDefaultMiddleware()
+      .prepend(combatQueueListener.middleware)
+      .prepend(achievementInventoryListener.middleware)
 
     if (!persistEnabled) {
       return middleware

@@ -4,6 +4,7 @@ import type { AchievementsSliceState } from '@/types/achievements/achievementsSl
 export function createInitialAchievementsState(): AchievementsState {
   return {
     monsterKillCountsByMonsterId: {},
+    itemObtainCountsByItemId: {},
     unlockedAtByAchievementId: {},
   }
 }

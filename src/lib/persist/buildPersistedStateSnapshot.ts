@@ -25,6 +25,7 @@ export function buildPersistedStateSnapshot(state: RootState): PersistedState {
       const progress = state.achievements ?? createInitialAchievementsState()
       return {
         monsterKillCountsByMonsterId: progress.monsterKillCountsByMonsterId,
+        itemObtainCountsByItemId: progress.itemObtainCountsByItemId,
         unlockedAtByAchievementId: progress.unlockedAtByAchievementId,
       }
     })(),

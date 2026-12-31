@@ -10,5 +10,6 @@ Notes on **intended refactors and follow-ups** that are not yet implemented. The
 | [009](009-combat-death-and-resurrection.md) | Combat death & resurrection | On-death policy, resurrect timer, dungeon/boss rules |
 | [010](010-combat-test-suite-performance.md) | Combat test suite performance | Skills-only sim slowness; unskip reconcile tests; gate battle logs in Vitest |
 | [011](011-reward-rate-buffs.md) | Reward-rate buffs | Configurable EXP / gold / item drop rate modifiers on buff abilities (pets first) |
+| [012](012-reputation-system.md) | Reputation system | Config-defined faction standing (currency-like scores); grants from quests, kills, and similar |
 
 When you start work on a plan, compare with current code in [architecture.md](../architecture.md) and recent [history/](../history/) entries.

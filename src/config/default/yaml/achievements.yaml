@@ -71,3 +71,66 @@ achievements:
       kind: monsterKills
       monsterId: dungeon-guardian
       target: 3
+
+  - id: palm-log-i
+    name: First splinter
+    description: Obtain 1 palm log.
+    category: gathering
+    criteria:
+      kind: itemsObtained
+      itemId: palm-log
+      target: 1
+
+  - id: palm-log-ii
+    name: Lumber haul
+    description: Obtain 5 palm logs.
+    category: gathering
+    criteria:
+      kind: itemsObtained
+      itemId: palm-log
+      target: 5
+
+  - id: palm-log-iii
+    name: Sawmill dream
+    description: Obtain 10 palm logs.
+    category: gathering
+    criteria:
+      kind: itemsObtained
+      itemId: palm-log
+      target: 10
+
+  - id: monkey-token-i
+    name: Token collector
+    description: Obtain 1 monkey token.
+    category: gathering
+    criteria:
+      kind: itemsObtained
+      itemId: monkey-token
+      target: 1
+
+  - id: monkey-token-ii
+    name: Token stash
+    description: Obtain 5 monkey tokens.
+    category: gathering
+    criteria:
+      kind: itemsObtained
+      itemId: monkey-token
+      target: 5
+
+  - id: sand-ore-i
+    name: Rough prospector
+    description: Obtain 1 sand ore.
+    category: gathering
+    criteria:
+      kind: itemsObtained
+      itemId: sand-ore
+      target: 1
+
+  - id: sand-ore-ii
+    name: Ore pocket
+    description: Obtain 5 sand ore.
+    category: gathering
+    criteria:
+      kind: itemsObtained
+      itemId: sand-ore
+      target: 5

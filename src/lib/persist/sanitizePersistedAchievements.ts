@@ -21,8 +21,17 @@ export function sanitizePersistedAchievements(state: AchievementsState): Achieve
     unlockedAtByAchievementId[achievementId] = unlockedAtMs
   }
 
+  const itemObtainCountsByItemId: Record<string, number> = {}
+  for (const [itemId, count] of Object.entries(state.itemObtainCountsByItemId ?? {})) {
+    if (typeof count !== 'number' || !Number.isInteger(count) || count < 0) {
+      continue
+    }
+    itemObtainCountsByItemId[itemId] = count
+  }
+
   return {
     monsterKillCountsByMonsterId,
+    itemObtainCountsByItemId,
     unlockedAtByAchievementId,
   }
 }

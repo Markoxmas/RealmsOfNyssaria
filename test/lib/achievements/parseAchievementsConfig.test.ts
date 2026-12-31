@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { defaultItemsById } from '@/config/default/loaders/items'
 import { defaultMonstersById } from '@/config/default/loaders/monsters'
 import { parseAchievementsConfig } from '@/lib/achievements/parseAchievementsConfig'
 
@@ -16,7 +17,10 @@ achievements:
 
 describe('parseAchievementsConfig', () => {
   it('parses valid achievements yaml', () => {
-    const config = parseAchievementsConfig(validYaml, { monstersById: defaultMonstersById })
+    const config = parseAchievementsConfig(validYaml, {
+      monstersById: defaultMonstersById,
+      itemsById: defaultItemsById,
+    })
 
     expect(config.achievements).toHaveLength(1)
     expect(config.achievements[0]?.criteria).toEqual({
@@ -48,8 +52,36 @@ achievements:
 `
 
     expect(() =>
-      parseAchievementsConfig(yaml, { monstersById: defaultMonstersById }),
+      parseAchievementsConfig(yaml, {
+        monstersById: defaultMonstersById,
+        itemsById: defaultItemsById,
+      }),
     ).toThrow(/Duplicate/)
+  })
+
+  it('parses itemsObtained criteria', () => {
+    const yaml = `
+achievements:
+  - id: log-i
+    name: Logs
+    description: Obtain logs
+    category: gathering
+    criteria:
+      kind: itemsObtained
+      itemId: palm-log
+      target: 1
+`
+
+    const achievement = parseAchievementsConfig(yaml, {
+      monstersById: defaultMonstersById,
+      itemsById: defaultItemsById,
+    }).achievements[0]
+
+    expect(achievement?.criteria).toEqual({
+      kind: 'itemsObtained',
+      itemId: 'palm-log',
+      target: 1,
+    })
   })
 
   it('rejects unknown monster ids', () => {
@@ -66,7 +98,10 @@ achievements:
 `
 
     expect(() =>
-      parseAchievementsConfig(yaml, { monstersById: defaultMonstersById }),
+      parseAchievementsConfig(yaml, {
+        monstersById: defaultMonstersById,
+        itemsById: defaultItemsById,
+      }),
     ).toThrow(/unknown monster/)
   })
 })

@@ -27,6 +27,14 @@ export function isPersistedAchievementsState(value: unknown): value is Achieveme
     return false
   }
 
+  const itemObtainCountsByItemId = achievements.itemObtainCountsByItemId
+  if (
+    itemObtainCountsByItemId !== undefined &&
+    !isNonNegativeIntegerRecord(itemObtainCountsByItemId)
+  ) {
+    return false
+  }
+
   return (
     isNonNegativeIntegerRecord(achievements.monsterKillCountsByMonsterId) &&
     Object.entries(unlockedAtByAchievementId as Record<string, unknown>).every(

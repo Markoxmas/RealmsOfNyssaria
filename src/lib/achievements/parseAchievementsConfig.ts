@@ -2,6 +2,7 @@ import { parse } from 'yaml'
 import { parseAchievementCriteria } from '@/lib/achievements/parseAchievementCriteria'
 import type { Achievement } from '@/types/achievements/achievement'
 import type { AchievementsConfig } from '@/types/achievements/achievementsConfig'
+import type { Item } from '@/types/items/item'
 import type { Monster } from '@/types/monsters/monster'
 
 type RawAchievementsConfig = {
@@ -10,6 +11,7 @@ type RawAchievementsConfig = {
 
 type ParseAchievementsConfigOptions = {
   monstersById: Readonly<Record<string, Monster>>
+  itemsById: Readonly<Record<string, Item>>
 }
 
 function isAchievementBase(
@@ -57,7 +59,7 @@ export function parseAchievementsConfig(
     }
     seenIds.add(raw.id)
 
-    const criteria = parseAchievementCriteria(raw.criteria, options.monstersById, raw.id)
+    const criteria = parseAchievementCriteria(raw.criteria, options, raw.id)
     achievements.push({
       id: raw.id,
       name: raw.name,

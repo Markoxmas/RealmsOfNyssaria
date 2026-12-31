@@ -1,7 +1,9 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
 import { defaultAchievementsConfig } from '@/config/default/loaders/achievements'
+import { achievementItemsObtained } from '@/features/achievements/achievementItemsObtained'
+import { applyItemObtainCountsToAchievements } from '@/lib/achievements/applyItemObtainCountsToAchievements'
 import { applyMonsterKillCountsToAchievements } from '@/lib/achievements/applyMonsterKillCountsToAchievements'
-import { createAchievementUnlockToasts } from '@/lib/achievements/createAchievementUnlockToasts'
+import { appendAchievementUnlockToasts } from '@/lib/achievements/appendAchievementUnlockToasts'
 import { createInitialAchievementsSliceState } from '@/lib/achievements/createInitialAchievementsState'
 import { battleKillsCompleted } from '@/features/tasks/battleKillsCompleted'
 import type { AchievementsSliceState } from '@/types/achievements/achievementsSliceState'
@@ -29,15 +31,21 @@ const achievementsSlice = createSlice({
         action.payload.grantedAtMs,
       )
 
-      if (newlyUnlockedAchievementIds.length === 0) {
-        return
-      }
-
-      const toasts = createAchievementUnlockToasts(
+      appendAchievementUnlockToasts(
+        state,
         newlyUnlockedAchievementIds,
         action.payload.grantedAtMs,
       )
-      state.pendingUnlockToasts.push(...toasts)
+    })
+    builder.addCase(achievementItemsObtained, (state, action) => {
+      const newlyUnlockedAchievementIds = applyItemObtainCountsToAchievements(
+        state,
+        defaultAchievementsConfig.achievements,
+        action.payload.gains,
+        action.payload.obtainedAtMs,
+      )
+
+      appendAchievementUnlockToasts(state, newlyUnlockedAchievementIds, action.payload.obtainedAtMs)
     })
   },
 })
