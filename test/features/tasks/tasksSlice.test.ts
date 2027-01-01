@@ -810,6 +810,7 @@ describe('tasksReducer', () => {
         state,
         craftUnitsCompleted({
           taskId: 'task-id-1',
+          craftId: 'sand-bar',
           professionId: 'smithing',
           amount: 1,
           exp: 40,
@@ -851,6 +852,7 @@ describe('tasksReducer', () => {
         state,
         craftUnitsCompleted({
           taskId: 'task-id-1',
+          craftId: 'sand-bar',
           professionId: 'smithing',
           amount: 2,
           exp: 40,
@@ -862,6 +864,7 @@ describe('tasksReducer', () => {
         state,
         craftUnitsCompleted({
           taskId: 'task-id-1',
+          craftId: 'sand-bar',
           professionId: 'smithing',
           amount: 3,
           exp: 40,

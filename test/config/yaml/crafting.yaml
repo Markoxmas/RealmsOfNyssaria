@@ -8,6 +8,9 @@ crafts:
     level: 1
     duration: 2000
     exp: 40
+    reputationOnCraft:
+      - reputationId: deep-mine-consortium
+        amount: 600
     materials:
       - id: sand-ore
         amount: 1

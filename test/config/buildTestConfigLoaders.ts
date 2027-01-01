@@ -17,6 +17,7 @@ import { parseEquipmentItemsConfig } from '@/lib/items/parseEquipmentItemsConfig
 import { parseGemItemsConfig } from '@/lib/items/parseGemItemsConfig'
 import { parseProfessionItemsConfig } from '@/lib/items/parseProfessionItemsConfig'
 import { parseQuestItemsConfig } from '@/lib/items/parseQuestItemsConfig'
+import { defaultKnownReputationIds } from '@/config/default/loaders/reputationIds'
 import { parseMonstersConfig } from '@/lib/monsters/parseMonstersConfig'
 import { parseQuestsConfig } from '@/lib/quests/parseQuestsConfig'
 import { parseCraftsConfig } from '@/lib/professions/parseCraftsConfig'
@@ -33,7 +34,9 @@ export function buildTestConfigLoaders() {
   const knownClassIds = new Set(defaultClassesConfig.classes.map((gameClass) => gameClass.id))
 
   const defaultItemsConfig = mergeItemsConfig([
-    parseProfessionItemsConfig(professionItemsYaml),
+    parseProfessionItemsConfig(professionItemsYaml, {
+      knownReputationIds: defaultKnownReputationIds,
+    }),
     parseQuestItemsConfig(questItemsYaml),
     parseEquipmentItemsConfig(equipmentYaml, { knownClassIds }),
     parseGemItemsConfig(gemItemsYaml),
@@ -45,7 +48,10 @@ export function buildTestConfigLoaders() {
     defaultItemsConfig.items.map((item) => [item.id, item]),
   )
 
-  const defaultCraftsConfig = parseCraftsConfig(craftingYaml, defaultItemsById)
+  const defaultCraftsConfig = parseCraftsConfig(craftingYaml, {
+    itemsById: defaultItemsById,
+    knownReputationIds: defaultKnownReputationIds,
+  })
   const defaultCraftsById: Record<string, Craft> = Object.fromEntries(
     defaultCraftsConfig.crafts.map((craft) => [craft.id, craft]),
   )
@@ -60,6 +66,8 @@ export function buildTestConfigLoaders() {
 
   const defaultMonstersConfig = parseMonstersConfig(monstersYaml, {
     knownItemIds: new Set(defaultItemsConfig.items.map((item) => item.id)),
+    knownSkillIds: new Set(['crushing-blow']),
+    knownReputationIds: defaultKnownReputationIds,
   })
   const defaultMonstersById: Record<string, Monster> = Object.fromEntries(
     defaultMonstersConfig.monsters.map((monster) => [monster.id, monster]),
@@ -69,6 +77,7 @@ export function buildTestConfigLoaders() {
     itemsById: defaultItemsById,
     monstersById: defaultMonstersById,
     craftsById: defaultCraftsById,
+    knownReputationIds: defaultKnownReputationIds,
   })
   const defaultQuestsById: Record<string, Quest> = Object.fromEntries(
     defaultQuestsConfig.quests.map((quest) => [quest.id, quest]),

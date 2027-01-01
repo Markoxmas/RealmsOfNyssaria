@@ -123,6 +123,7 @@ describe('inventoryReducer', () => {
         state,
         craftUnitsCompleted({
           taskId: 'craft-1',
+          craftId: 'sand-bar',
           professionId: 'smithing',
           amount: 1,
           exp: 40,

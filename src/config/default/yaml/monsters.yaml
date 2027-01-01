@@ -3,6 +3,7 @@
 # lowGold / highGold: inclusive gold drop range per kill.
 # exp: experience granted to the character per kill.
 # drops: item ids from the items pack with dropRate in [0, 1] rolled independently per kill.
+# reputationOnKill: optional standing grants per kill (reputationId + amount; negative = loss).
 # respawn: optional seconds until the monster can be fought again after a kill (bosses).
 # skills: priority skill ids from skills.yaml (slot 1 first, max 5).
 monsters:
@@ -19,6 +20,11 @@ monsters:
     exp: 30
     skills:
       - crushing-blow
+    reputationOnKill:
+      - reputationId: palm-beach-pirates
+        amount: 600
+      - reputationId: canopy-sanctuary
+        amount: -600
     drops:
       - id: monkey-token
         dropRate: 1

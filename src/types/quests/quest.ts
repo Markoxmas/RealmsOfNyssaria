@@ -1,6 +1,7 @@
 import type { QuestAssignment } from '@/types/quests/questAssignment'
 import type { QuestLorePage } from '@/types/quests/questLoreBlock'
 import type { QuestReward } from '@/types/quests/questReward'
+import type { ReputationGrant } from '@/types/reputation/reputationGrant'
 
 export type Quest = {
   id: string
@@ -15,4 +16,6 @@ export type Quest = {
   rewards: QuestReward[]
   /** Character experience granted on quest completion. */
   exp: number
+  /** Standing grants on quest turn-in. */
+  reputationRewards?: ReputationGrant[]
 }

@@ -1,4 +1,5 @@
 import type { MonsterItemDrop } from '@/types/monsters/monsterItemDrop'
+import type { ReputationGrant } from '@/types/reputation/reputationGrant'
 
 export type Monster = {
   id: string
@@ -27,4 +28,6 @@ export type Monster = {
   drops?: MonsterItemDrop[]
   /** Priority skill ids (slot 1 first, max 5) used in combat. */
   skills: string[]
+  /** Standing changes applied once per kill (× kill count in battle). */
+  reputationOnKill?: ReputationGrant[]
 }

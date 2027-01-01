@@ -12,6 +12,7 @@
 #   amount: required count (UI shows description + current/amount)
 # rewards: item stacks from the items pack (equipment / profession-items / quest-items)
 # exp: character experience granted on completion
+# reputationRewards: optional standing grants on turn-in (reputationId + amount).
 # mapPartId: optional map part id from map.yaml (regional quest meta achievements)
 quests:
   - id: pirate-trouble
@@ -34,6 +35,11 @@ quests:
       - id: ring
         amount: 1
     exp: 150
+    reputationRewards:
+      - reputationId: kingdom-crown
+        amount: 2400
+      - reputationId: palm-beach-pirates
+        amount: -1200
 
   - id: timber-for-the-jetty
     mapPartId: verdant-marches

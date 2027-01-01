@@ -86,6 +86,7 @@ export function flushTaskProgressToNow(nowMs: number): AppThunk {
           dispatch(
             craftUnitsCompleted({
               taskId: task.id,
+              craftId: task.craftId,
               professionId: task.professionId,
               amount,
               exp: task.expPerCraft * amount,

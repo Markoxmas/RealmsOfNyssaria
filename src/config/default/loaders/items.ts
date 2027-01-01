@@ -10,12 +10,15 @@ import { parseConsumableItemsConfig } from '@/lib/items/parseConsumableItemsConf
 import { parseEnchantmentItemsConfig } from '@/lib/items/parseEnchantmentItemsConfig'
 import { parseEquipmentItemsConfig } from '@/lib/items/parseEquipmentItemsConfig'
 import { parseGemItemsConfig } from '@/lib/items/parseGemItemsConfig'
+import { defaultKnownReputationIds } from '@/config/default/loaders/reputationIds'
 import { parseProfessionItemsConfig } from '@/lib/items/parseProfessionItemsConfig'
 import { parseQuestItemsConfig } from '@/lib/items/parseQuestItemsConfig'
 import type { Item } from '@/types/items/item'
 
 export const defaultItemsConfig = mergeItemsConfig([
-  parseProfessionItemsConfig(professionItemsYaml),
+  parseProfessionItemsConfig(professionItemsYaml, {
+    knownReputationIds: defaultKnownReputationIds,
+  }),
   parseQuestItemsConfig(questItemsYaml),
   parseEquipmentItemsConfig(equipmentYaml, { knownClassIds: defaultCharacterClassIds }),
   parseGemItemsConfig(gemItemsYaml),

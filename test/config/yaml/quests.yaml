@@ -26,6 +26,11 @@ quests:
       - id: ring
         amount: 1
     exp: 150
+    reputationRewards:
+      - reputationId: kingdom-crown
+        amount: 2400
+      - reputationId: palm-beach-pirates
+        amount: -1200
 
   - id: timber-for-the-jetty
     mapPartId: verdant-marches

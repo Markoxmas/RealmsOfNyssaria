@@ -19,6 +19,11 @@ monsters:
     exp: 30
     skills:
       - crushing-blow
+    reputationOnKill:
+      - reputationId: palm-beach-pirates
+        amount: 600
+      - reputationId: canopy-sanctuary
+        amount: -600
     drops:
       - id: monkey-token
         dropRate: 1

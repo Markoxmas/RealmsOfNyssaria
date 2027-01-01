@@ -1,4 +1,5 @@
 import { parse } from 'yaml'
+import { parseReputationGrants } from '@/lib/reputation/parseReputationGrants'
 import type { Monster } from '@/types/monsters/monster'
 import type { MonsterItemDrop } from '@/types/monsters/monsterItemDrop'
 import type { MonstersConfig } from '@/types/monsters/monstersConfig'
@@ -87,9 +88,27 @@ function isMonster(value: unknown): value is Monster {
   )
 }
 
+function attachMonsterReputation(
+  monster: Monster,
+  raw: Record<string, unknown>,
+  knownReputationIds?: ReadonlySet<string>,
+): Monster {
+  const reputationOnKill = parseReputationGrants(raw.reputationOnKill, {
+    knownReputationIds,
+    sourceLabel: `Monster "${monster.id}"`,
+    fieldName: 'reputationOnKill',
+  })
+
+  return reputationOnKill ? { ...monster, reputationOnKill } : monster
+}
+
 export function parseMonstersConfig(
   yamlText: string,
-  options?: { knownItemIds?: ReadonlySet<string>; knownSkillIds?: ReadonlySet<string> },
+  options?: {
+    knownItemIds?: ReadonlySet<string>
+    knownSkillIds?: ReadonlySet<string>
+    knownReputationIds?: ReadonlySet<string>
+  },
 ): MonstersConfig {
   const raw = parse(yamlText) as RawMonstersConfig
 
@@ -126,7 +145,11 @@ export function parseMonstersConfig(
     }
   }
 
+  const monsters = raw.monsters.map((entry) =>
+    attachMonsterReputation(entry, entry as Record<string, unknown>, options?.knownReputationIds),
+  )
+
   return {
-    monsters: raw.monsters,
+    monsters,
   }
 }

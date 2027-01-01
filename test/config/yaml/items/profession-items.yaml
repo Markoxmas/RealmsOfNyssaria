@@ -18,6 +18,9 @@ items:
     level: 1
     icon: palmLog
     maxStack: 9999
+    reputationOnGather:
+      - reputationId: strand-merchants
+        amount: 600
   - id: super-palm-log
     name: Super Palm Log
     subtype: woodcutting

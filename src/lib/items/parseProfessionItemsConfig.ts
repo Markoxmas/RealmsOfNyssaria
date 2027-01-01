@@ -1,6 +1,7 @@
 import { parse } from 'yaml'
 import { assertUniqueItemIds } from '@/lib/items/assertUniqueItemIds'
 import { parseItemBaseFields } from '@/lib/items/parseItemBaseFields'
+import { parseReputationGrants } from '@/lib/reputation/parseReputationGrants'
 import type { ProfessionItem } from '@/types/items/item'
 
 type RawProfessionItemsConfig = {
@@ -19,7 +20,14 @@ function isNonNegativeInteger(value: unknown): value is number {
   return typeof value === 'number' && Number.isInteger(value) && value >= 0
 }
 
-function parseProfessionItem(value: unknown): ProfessionItem | null {
+type ParseProfessionItemsConfigOptions = {
+  knownReputationIds?: ReadonlySet<string>
+}
+
+function parseProfessionItem(
+  value: unknown,
+  options: ParseProfessionItemsConfigOptions,
+): ProfessionItem | null {
   const base = parseItemBaseFields(value)
   if (!base) {
     return null
@@ -52,6 +60,14 @@ function parseProfessionItem(value: unknown): ProfessionItem | null {
   const hasExp = item.exp !== undefined
   const hasLevel = item.level !== undefined
 
+  const reputationOnGather = parseReputationGrants(item.reputationOnGather, {
+    knownReputationIds: options.knownReputationIds,
+    sourceLabel: `Profession item "${base.id}"`,
+    fieldName: 'reputationOnGather',
+  })
+
+  const reputationFields = reputationOnGather ? { reputationOnGather } : {}
+
   // Gather fields are all-or-nothing.
   if (hasDuration || hasExp || hasLevel) {
     if (
@@ -69,6 +85,7 @@ function parseProfessionItem(value: unknown): ProfessionItem | null {
       duration: item.duration,
       exp: item.exp,
       level: item.level,
+      ...reputationFields,
     }
   }
 
@@ -76,10 +93,14 @@ function parseProfessionItem(value: unknown): ProfessionItem | null {
     ...base,
     type: 'profession',
     subtype: item.subtype,
+    ...reputationFields,
   }
 }
 
-export function parseProfessionItemsConfig(yamlText: string): ProfessionItem[] {
+export function parseProfessionItemsConfig(
+  yamlText: string,
+  options: ParseProfessionItemsConfigOptions = {},
+): ProfessionItem[] {
   const raw = parse(yamlText) as RawProfessionItemsConfig
 
   if (!Array.isArray(raw.items)) {
@@ -87,7 +108,7 @@ export function parseProfessionItemsConfig(yamlText: string): ProfessionItem[] {
   }
 
   const items = raw.items.map((entry, index) => {
-    const item = parseProfessionItem(entry)
+    const item = parseProfessionItem(entry, options)
     if (!item) {
       throw new Error(`Profession items config entry at index ${index} is invalid.`)
     }

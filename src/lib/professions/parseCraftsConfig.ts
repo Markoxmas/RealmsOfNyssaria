@@ -1,4 +1,5 @@
 import { parse } from 'yaml'
+import { parseReputationGrants } from '@/lib/reputation/parseReputationGrants'
 import type { Craft } from '@/types/professions/craft'
 import type { CraftStack } from '@/types/professions/craftStack'
 import type { CraftsConfig } from '@/types/professions/craftsConfig'
@@ -55,10 +56,28 @@ function isCraft(value: unknown): value is Craft {
   )
 }
 
+function attachCraftReputation(
+  craft: Craft,
+  raw: Record<string, unknown>,
+  knownReputationIds?: ReadonlySet<string>,
+): Craft {
+  const reputationOnCraft = parseReputationGrants(raw.reputationOnCraft, {
+    knownReputationIds,
+    sourceLabel: `Craft "${craft.id}"`,
+    fieldName: 'reputationOnCraft',
+  })
+
+  return reputationOnCraft ? { ...craft, reputationOnCraft } : craft
+}
+
 export function parseCraftsConfig(
   yamlText: string,
-  itemsById?: Readonly<Record<string, Item>>,
+  options?: {
+    itemsById?: Readonly<Record<string, Item>>
+    knownReputationIds?: ReadonlySet<string>
+  },
 ): CraftsConfig {
+  const itemsById = options?.itemsById
   const raw = parse(yamlText) as RawCraftsConfig
 
   if (!Array.isArray(raw.crafts) || !raw.crafts.every(isCraft)) {
@@ -80,7 +99,11 @@ export function parseCraftsConfig(
     }
   }
 
+  const crafts = raw.crafts.map((entry) =>
+    attachCraftReputation(entry, entry as Record<string, unknown>, options?.knownReputationIds),
+  )
+
   return {
-    crafts: raw.crafts,
+    crafts,
   }
 }

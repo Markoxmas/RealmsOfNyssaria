@@ -3,11 +3,15 @@
 # duration: milliseconds per craft.
 # level: minimum profession level to unlock.
 # exp: profession experience granted per craft.
+# reputationOnCraft: optional standing grants per completed craft (reputationId + amount).
 crafts:
   - id: sand-bar
     level: 1
     duration: 2000
     exp: 40
+    reputationOnCraft:
+      - reputationId: deep-mine-consortium
+        amount: 600
     materials:
       - id: sand-ore
         amount: 1

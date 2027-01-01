@@ -1,6 +1,6 @@
 # 142 — Reputation tab and faction config
 
-**Commit:** · Fri Jan 1, 2027 · *Add reputation tab with faction standing UI.*
+**Commit:** `4c77128` · Fri Jan 1, 2027 · *Add reputation tab with faction standing UI.*
 
 ## What was done
 

@@ -3,6 +3,7 @@ import type { CharacterItemStatBonus } from '@/types/character/characterItemStat
 import type { ConsumableResourceId } from '@/types/items/consumableResourceId'
 import type { EquipmentItemSubtype } from '@/types/items/equipmentItemSubtype'
 import type { ItemRarity } from '@/types/items/itemRarity'
+import type { ReputationGrant } from '@/types/reputation/reputationGrant'
 
 /** Shared fields present on every item. */
 export type ItemBase = {
@@ -25,6 +26,8 @@ export type ProfessionItem = ItemBase & {
   exp?: number
   /** Minimum profession level required to gather this item. */
   level?: number
+  /** Standing changes per gathered unit (× gather amount). */
+  reputationOnGather?: ReputationGrant[]
 }
 
 /** Profession item that can be gathered (all gather fields present). */

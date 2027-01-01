@@ -26,12 +26,14 @@ describe('parseCraftsConfig', () => {
   it('validates item ids when itemsById is provided', () => {
     expect(() =>
       parseCraftsConfig(validYaml, {
-        'sand-ore': {
-          id: 'sand-ore',
-          name: 'Sand Ore',
-          icon: 'sandOre',
-          type: 'profession',
-          subtype: 'mining',
+        itemsById: {
+          'sand-ore': {
+            id: 'sand-ore',
+            name: 'Sand Ore',
+            icon: 'sandOre',
+            type: 'profession',
+            subtype: 'mining',
+          },
         },
       }),
     ).toThrow('references unknown item "sand-bar"')

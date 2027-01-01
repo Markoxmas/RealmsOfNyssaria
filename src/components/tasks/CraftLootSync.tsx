@@ -31,6 +31,7 @@ export function CraftLootSync() {
           dispatch(
             craftUnitsCompleted({
               taskId: task.id,
+              craftId: task.craftId,
               professionId: task.professionId,
               amount,
               exp: task.expPerCraft * amount,

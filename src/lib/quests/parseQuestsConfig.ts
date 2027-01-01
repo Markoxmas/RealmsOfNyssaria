@@ -1,6 +1,7 @@
 import { parse } from 'yaml'
 import { isQuestAssignmentType } from '@/lib/quests/isQuestAssignmentType'
 import { parseQuestLore } from '@/lib/quests/parseQuestLore'
+import { parseReputationGrants } from '@/lib/reputation/parseReputationGrants'
 import type { Craft } from '@/types/professions/craft'
 import type { Item } from '@/types/items/item'
 import type { Monster } from '@/types/monsters/monster'
@@ -17,6 +18,7 @@ type ParseQuestsConfigOptions = {
   itemsById?: Readonly<Record<string, Item>>
   monstersById?: Readonly<Record<string, Monster>>
   craftsById?: Readonly<Record<string, Craft>>
+  knownReputationIds?: ReadonlySet<string>
 }
 
 function isPositiveInteger(value: unknown): value is number {
@@ -81,7 +83,7 @@ function isQuestBase(value: unknown): value is Omit<Quest, 'lore'> & { lore?: un
   )
 }
 
-function parseQuest(value: unknown): Quest {
+function parseQuest(value: unknown, options: ParseQuestsConfigOptions): Quest {
   if (!isQuestBase(value)) {
     throw new Error('Invalid quest entry in quests config.')
   }
@@ -100,6 +102,12 @@ function parseQuest(value: unknown): Quest {
     throw new Error(`Quest "${String(raw.id)}" has invalid mapPartId.`)
   }
 
+  const reputationRewards = parseReputationGrants(raw.reputationRewards, {
+    knownReputationIds: options.knownReputationIds,
+    sourceLabel: `Quest "${String(raw.id)}"`,
+    fieldName: 'reputationRewards',
+  })
+
   return {
     id: String(raw.id),
     mapPartId,
@@ -109,6 +117,7 @@ function parseQuest(value: unknown): Quest {
     assignments: raw.assignments as Quest['assignments'],
     rewards: raw.rewards as Quest['rewards'],
     exp: raw.exp as number,
+    ...(reputationRewards ? { reputationRewards } : {}),
   }
 }
 
@@ -156,7 +165,7 @@ export function parseQuestsConfig(
 
   let quests: Quest[]
   try {
-    quests = raw.quests.map(parseQuest)
+    quests = raw.quests.map((entry) => parseQuest(entry, options))
   } catch {
     throw new Error('Quests config "quests" must be an array of quests.')
   }

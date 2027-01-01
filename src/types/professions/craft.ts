@@ -1,4 +1,5 @@
 import type { CraftStack } from '@/types/professions/craftStack'
+import type { ReputationGrant } from '@/types/reputation/reputationGrant'
 
 export type Craft = {
   id: string
@@ -10,4 +11,6 @@ export type Craft = {
   exp: number
   materials: CraftStack[]
   output: CraftStack[]
+  /** Standing changes per completed craft (× craft amount). */
+  reputationOnCraft?: ReputationGrant[]
 }

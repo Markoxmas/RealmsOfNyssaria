@@ -8,6 +8,7 @@
 # Crafted profession items omit gather fields; recipes live in crafting.yaml.
 # icon: asset name under public/assets/items/ (always .png).
 # maxStack is optional (default 9999).
+# reputationOnGather: optional standing grants per gathered unit (reputationId + amount).
 # Tier is equipment-only and must not appear here.
 items:
   - id: palm-log
@@ -18,6 +19,9 @@ items:
     level: 1
     icon: palmLog
     maxStack: 9999
+    reputationOnGather:
+      - reputationId: strand-merchants
+        amount: 600
   - id: super-palm-log
     name: Super Palm Log
     subtype: woodcutting
