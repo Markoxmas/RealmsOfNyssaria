@@ -1,6 +1,6 @@
 # 143 — Reputation grants from YAML content
 
-**Commit:** · Fri Jan 1, 2027 · *Wire reputation grants from kills, gather, craft, and quests.*
+**Commit:** `f769de5` · Fri Jan 1, 2027 · *Wire reputation grants from kills, gather, craft, and quests.*
 
 ## What was done
 

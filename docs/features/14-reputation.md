@@ -15,10 +15,10 @@ Route: **Character** page → **Reputation** tab (`/character?tab=reputation`).
 
 ## Reputation tab UI
 
-- User sees one card per configured faction: **name**, **description**, current **standing label**, total **reputation points**, and a **progress bar** toward the next tier (full bar at Exalted).
+- At the top, a **standing tier legend**: eight labeled segments (Hated through Exalted) on a single bar from **red** (hostile) through **neutral** gray to **green** (exalted), matching the tier names on each faction card.
+- User sees one card per configured faction: **name**, **description**, current **standing label**, total **reputation points**, and a **progress bar** toward the next tier (full bar at Exalted). Each card **background and border** use the same hue as the matching tier on the legend (red hostile → green exalted).
 - Default world factions include Palm Beach Pirates, Strand Merchants, Canopy Sanctuary, Kingdom of Kings, Deep Mine Consortium, and Mariners' Circle.
 
 ## Related
 
 - [01-character.md](01-character.md) — Character page tabs
-- Plan [012-reputation-system.md](../plans/012-reputation-system.md) — future grants and content hooks
