@@ -16,7 +16,7 @@ export function resolveBoss(
 
   if (!isBossMonster(monster)) {
     throw new Error(
-      `Monster "${bossId}" is referenced as a boss but has no respawn property.`,
+      `Monster "${bossId}" is referenced as a boss but has no respawnInterval.`,
     )
   }
 

@@ -8,6 +8,7 @@ import { sanitizeOwnedMountIds } from '@/lib/mounts/sanitizeOwnedMountIds'
 import { sanitizeActiveCollectTasks } from '@/lib/pets/sanitizeActiveCollectTasks'
 import { sanitizeActivePetBuffAbilityKeys } from '@/lib/pets/sanitizeActivePetBuffAbilityKeys'
 import { sanitizePendingCollectLoot } from '@/lib/pets/sanitizePendingCollectLoot'
+import { sanitizeBossesState } from '@/lib/bosses/sanitizeBossesState'
 import { sanitizePersistedAchievements } from '@/lib/persist/sanitizePersistedAchievements'
 import { sanitizePersistedReputation } from '@/lib/persist/sanitizePersistedReputation'
 import { sanitizeOwnedPetIds } from '@/lib/pets/sanitizeOwnedPetIds'
@@ -120,7 +121,7 @@ export function loadPersistedState(): PersistedState | undefined {
       ...(professions ? { professions } : {}),
       tasks: state.tasks,
       quests: state.quests,
-      bosses: state.bosses ?? { availableAtById: {} },
+      bosses: sanitizeBossesState(state.bosses),
       shops: state.shops ?? { byInstanceId: {} },
       skills: { loadout: skillsLoadout, consumableLoadout, skillTreeRanks },
       settings: {

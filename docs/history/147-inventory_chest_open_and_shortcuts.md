@@ -1,6 +1,6 @@
 # 147 — Inventory chest open and shortcuts
 
-**Commit:** · Fri Jan 1, 2027 · *Add chest opening and inventory double-click shortcuts.*
+**Commit:** `a2a3500` · Fri Jan 1, 2027 · *Add chest opening and inventory double-click shortcuts.*
 
 ## What was done
 

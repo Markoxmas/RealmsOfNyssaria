@@ -7,11 +7,11 @@ describe('resolveBoss', () => {
     expect(resolveBoss(undefined, defaultMonstersById)).toBeUndefined()
   })
 
-  it('returns a boss monster with respawn', () => {
+  it('returns a boss monster with respawnInterval', () => {
     const boss = resolveBoss('dragon', defaultMonstersById)
 
     expect(boss?.id).toBe('dragon')
-    expect(boss?.respawn).toBeGreaterThan(0)
+    expect(boss?.respawnInterval.amount).toBeGreaterThan(0)
   })
 
   it('throws for unknown ids or non-boss monsters', () => {

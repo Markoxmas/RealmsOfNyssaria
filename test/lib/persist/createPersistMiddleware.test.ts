@@ -25,7 +25,7 @@ describe('createPersistMiddleware', () => {
       professions: { progressById: { woodcutting: { level: 2, exp: 10 } } },
       tasks: { items: [], combatProfileFingerprint: 'fp' },
       quests: { byId: { 'pirate-trouble': { status: 'ongoing', killsByTargetId: {} } } },
-      bosses: { availableAtById: { dragon: 99_000 } },
+      bosses: { lastCreditedIntervalIndexById: { dragon: 42 } },
       shops: { byInstanceId: {} },
       skills: {
         loadout: ['arcane-bolt', null, null, null, null],

@@ -38,7 +38,7 @@ describe('loadPersistedState', () => {
 
     expect(loadPersistedState()).toEqual({
       ...legacy,
-      bosses: { availableAtById: {} },
+      bosses: { lastCreditedIntervalIndexById: {} },
     })
   })
 

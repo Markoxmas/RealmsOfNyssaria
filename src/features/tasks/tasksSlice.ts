@@ -11,6 +11,7 @@ import {
   type TaskQueueTravelContext,
 } from '@/lib/tasks/appendTravelBeforeActivity'
 import { rescheduleQueueFromIndex } from '@/lib/tasks/rescheduleQueueFromIndex'
+import { isBossRespawnInterval } from '@/lib/bosses/isBossRespawnInterval'
 import { defaultGameConfig } from '@/config/default/loaders/game'
 import { getCombatResurrectionDurationMs } from '@/lib/game/getCombatResurrectionDurationMs'
 import { buildBattleFarmQueueSegments } from '@/lib/tasks/buildBattleFarmQueueSegments'
@@ -33,6 +34,7 @@ import { consumableInventorySynced } from '@/features/tasks/consumableInventoryS
 import type { BattleCombatant } from '@/types/battle/battleCombatant'
 import type { BossTask } from '@/types/tasks/bossTask'
 import type { DungeonTask } from '@/types/tasks/dungeonTask'
+import type { BossRespawnInterval } from '@/types/bosses/bossRespawnInterval'
 import type { Monster } from '@/types/monsters/monster'
 import type { MonsterItemDrop } from '@/types/monsters/monsterItemDrop'
 import type { TaskItem } from '@/types/tasks/taskItem'
@@ -130,7 +132,7 @@ type BossQueuedPayload = {
   lowGold: number
   highGold: number
   itemDrops: MonsterItemDrop[]
-  respawnSeconds: number
+  respawnInterval: BossRespawnInterval
   queuedAt: number
   travel?: TaskQueueTravelContext
 }
@@ -421,7 +423,7 @@ const tasksSlice = createSlice({
       )
     },
     bossQueued(state, action: PayloadAction<BossQueuedPayload>) {
-      if (action.payload.respawnSeconds <= 0 || action.payload.character.hp <= 0) {
+      if (!isBossRespawnInterval(action.payload.respawnInterval) || action.payload.character.hp <= 0) {
         return
       }
 
@@ -485,7 +487,7 @@ const tasksSlice = createSlice({
         amount: 1,
         monsterMaxHp: action.payload.monster.hp,
         expPerKill: action.payload.monsterExp,
-        respawnSeconds: action.payload.respawnSeconds,
+        respawnInterval: action.payload.respawnInterval,
         grantedKills: 0,
         consumableInventoryEventCursor: -1,
         characterName: action.payload.characterName,

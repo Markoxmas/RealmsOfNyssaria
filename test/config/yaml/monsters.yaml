@@ -3,7 +3,7 @@
 # lowGold / highGold: inclusive gold drop range per kill.
 # exp: experience granted to the character per kill.
 # drops: item ids from the items pack with dropRate in [0, 1] rolled independently per kill.
-# respawn: optional seconds until the monster can be fought again after a kill (bosses).
+# respawnInterval: optional grid-aligned boss reset (unit: hour | day, amount: positive integer).
 # skills: priority skill ids from skills.yaml (slot 1 first, max 5).
 monsters:
   - id: monkey
@@ -100,7 +100,9 @@ monsters:
     lowGold: 40
     highGold: 80
     exp: 500
-    respawn: 30
+    respawnInterval:
+      unit: hour
+      amount: 1
     skills:
       - crushing-blow
     drops:

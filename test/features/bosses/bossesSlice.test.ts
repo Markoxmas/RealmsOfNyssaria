@@ -1,34 +1,42 @@
 import { describe, expect, it } from 'vitest'
-import bossesReducer, {
-  selectBossAvailableAt,
-  selectBossRemainingMs,
-} from '@/features/bosses/bossesSlice'
+import { defaultGameConfig } from '@/config/default/loaders/game'
+import bossesReducer, { selectBossRemainingMs } from '@/features/bosses/bossesSlice'
 import { bossDefeated } from '@/features/bosses/bossDefeated'
+import { getBossKillCreditIntervalIndex } from '@/lib/bosses/getBossKillCreditIntervalIndex'
+import { getBossRespawnIntervalMs } from '@/lib/bosses/getBossRespawnIntervalMs'
 
-const emptyBossesState = { availableAtById: {} }
+const emptyBossesState = { lastCreditedIntervalIndexById: {} }
+const hourlyInterval = { unit: 'hour' as const, amount: 1 }
+const rootDayMs = defaultGameConfig.scheduling.rootDayMs
+const hourMs = getBossRespawnIntervalMs(hourlyInterval)
 
 describe('bossesReducer', () => {
   describe('bossDefeated', () => {
-    it('stores the next available time from defeat time plus respawn seconds', () => {
+    it('stores the interval index from fight start time', () => {
+      const fightStartedAtMs = new Date(2027, 0, 1, 1, 30).getTime()
       const next = bossesReducer(
         emptyBossesState,
         bossDefeated({
           bossId: 'dragon',
-          defeatedAt: 10_000,
-          respawnSeconds: 30,
+          fightStartedAtMs,
+          respawnInterval: hourlyInterval,
         }),
       )
 
-      expect(next.availableAtById.dragon).toBe(40_000)
+      const expectedIndex = getBossKillCreditIntervalIndex(fightStartedAtMs, rootDayMs, hourMs)
+      expect(next.lastCreditedIntervalIndexById.dragon).toBe(expectedIndex)
     })
 
-    it('updates the available time when the same boss is defeated again', () => {
+    it('updates the credited interval when the same boss is defeated again', () => {
+      const firstStart = new Date(2027, 0, 1, 1, 0).getTime()
+      const secondStart = new Date(2027, 0, 1, 3, 0).getTime()
+
       const afterFirst = bossesReducer(
         emptyBossesState,
         bossDefeated({
           bossId: 'dragon',
-          defeatedAt: 10_000,
-          respawnSeconds: 30,
+          fightStartedAtMs: firstStart,
+          respawnInterval: hourlyInterval,
         }),
       )
 
@@ -36,73 +44,59 @@ describe('bossesReducer', () => {
         afterFirst,
         bossDefeated({
           bossId: 'dragon',
-          defeatedAt: 50_000,
-          respawnSeconds: 60,
+          fightStartedAtMs: secondStart,
+          respawnInterval: hourlyInterval,
         }),
       )
 
-      expect(next.availableAtById.dragon).toBe(110_000)
-    })
-
-    it('does not change state when respawnSeconds is zero', () => {
-      const next = bossesReducer(
-        emptyBossesState,
-        bossDefeated({
-          bossId: 'dragon',
-          defeatedAt: 10_000,
-          respawnSeconds: 0,
-        }),
+      expect(next.lastCreditedIntervalIndexById.dragon).toBe(
+        getBossKillCreditIntervalIndex(secondStart, rootDayMs, hourMs),
       )
-
-      expect(next).toEqual(emptyBossesState)
     })
-
-    it('does not change state when respawnSeconds is negative', () => {
-      const next = bossesReducer(
-        emptyBossesState,
-        bossDefeated({
-          bossId: 'dragon',
-          defeatedAt: 10_000,
-          respawnSeconds: -5,
-        }),
-      )
-
-      expect(next).toEqual(emptyBossesState)
-    })
-  })
-})
-
-describe('selectBossAvailableAt', () => {
-  it('returns the stored available timestamp for a boss', () => {
-    const root = { bosses: { availableAtById: { dragon: 40_000 } } }
-
-    expect(selectBossAvailableAt(root, 'dragon')).toBe(40_000)
-  })
-
-  it('returns undefined when the boss has no respawn entry', () => {
-    const root = { bosses: { availableAtById: {} } }
-
-    expect(selectBossAvailableAt(root, 'dragon')).toBeUndefined()
   })
 })
 
 describe('selectBossRemainingMs', () => {
-  it('returns remaining milliseconds until the boss is available', () => {
-    const root = { bosses: { availableAtById: { dragon: 40_000 } } }
+  it('returns remaining milliseconds until the next interval boundary', () => {
+    const fightStartedAtMs = new Date(2027, 0, 1, 1, 30).getTime()
+    const afterFirst = bossesReducer(
+      emptyBossesState,
+      bossDefeated({
+        bossId: 'dragon',
+        fightStartedAtMs,
+        respawnInterval: hourlyInterval,
+      }),
+    )
 
-    expect(selectBossRemainingMs(root, 'dragon', 25_000)).toBe(15_000)
+    const at135Ms = new Date(2027, 0, 1, 1, 35).getTime()
+    const nextBoundaryMs = new Date(2027, 0, 1, 2, 0).getTime()
+
+    expect(
+      selectBossRemainingMs({ bosses: afterFirst }, 'dragon', at135Ms, hourlyInterval),
+    ).toBe(nextBoundaryMs - at135Ms)
   })
 
-  it('returns zero when the boss is already available', () => {
-    const root = { bosses: { availableAtById: { dragon: 40_000 } } }
+  it('returns zero when the boss is available in a later interval', () => {
+    const fightStartedAtMs = new Date(2027, 0, 1, 1, 59).getTime()
+    const afterFirst = bossesReducer(
+      emptyBossesState,
+      bossDefeated({
+        bossId: 'dragon',
+        fightStartedAtMs,
+        respawnInterval: hourlyInterval,
+      }),
+    )
 
-    expect(selectBossRemainingMs(root, 'dragon', 40_000)).toBe(0)
-    expect(selectBossRemainingMs(root, 'dragon', 50_000)).toBe(0)
+    const afterBoundaryMs = new Date(2027, 0, 1, 2, 4).getTime()
+
+    expect(
+      selectBossRemainingMs({ bosses: afterFirst }, 'dragon', afterBoundaryMs, hourlyInterval),
+    ).toBe(0)
   })
 
-  it('returns zero when no respawn entry exists', () => {
-    const root = { bosses: { availableAtById: {} } }
+  it('returns zero when no credit exists', () => {
+    const root = { bosses: { lastCreditedIntervalIndexById: {} } }
 
-    expect(selectBossRemainingMs(root, 'dragon', 10_000)).toBe(0)
+    expect(selectBossRemainingMs(root, 'dragon', 10_000, hourlyInterval)).toBe(0)
   })
 })

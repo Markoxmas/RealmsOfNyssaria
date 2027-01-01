@@ -22,7 +22,7 @@ The game is driven by a shared **engine** that accepts a **world config**. Rules
 ## Map
 
 - The world map is made of **parts** arranged in an **X × X** grid of parts.
-- You move between adjacent parts (**up / down / left / right**).
+- You move between adjacent parts (**up / down / left / right**). A **world overview** to see all parts and jump the map view in one step is planned in [plans/010-world-map-overview.md](plans/010-world-map-overview.md).
 - Each part shows **locations** as clickable dots.
 - You **travel** between locations; travel takes time and is queued like other actions. Routes use **A\*** shortest-time pathfinding around blocked tiles, with owned **mount** bonuses and sea/mountain mount requirements.
 - Locations determine what you can do there (combat, gathering, quests, shops, and so on).
@@ -43,7 +43,8 @@ Combat is resolved by the engine into a calculated sequence of events, then opti
 
 - **Monster fights** (map locations): the location lists **specific monsters**; you choose **which monster** and **how many** kills to queue. Each battle task repeats that same monster (not a random pick from the location pool). Combat damage and drops are still random.
 - **Dungeon**: a fixed chain of monsters you must defeat in order.
-- **Boss**: larger fights with a **respawn timer**; typically longer encounters.
+- **Boss**: larger fights with a **calendar-aligned respawn interval** (hour/day grids from `game.yaml` `scheduling.rootDay`); one credited kill per interval.
+- **Raid** (planned): like a dungeon (**ordered trash and bosses**), but **cleared fights stay dead** for the current **reset cycle**, you can **die and retry** without losing that progress, and the **whole instance resets** on an interval — see [plans/009-raids.md](plans/009-raids.md).
 
 ### Combat skills (v1 target)
 
@@ -79,7 +80,7 @@ Players collect materials, queue crafts/gathers, and improve profession skill th
 - **Shops** — map places can host a merchant. Stock is a configured slot grid, rolled from per-slot item probabilities, gold costs, and amounts, and rerolled daily, weekly (on a configured weekday), or monthly (1st). Stackable offers can sell more than one unit; unstackable gear sells as 1. Palm Forest and Highmarket have the daily example shop. The player selects a slot and buys it once per refresh if they have enough gold and inventory space. Player behavior: [features/04-map.md](features/04-map.md).
 - **Rarity**: generated as white / green / blue / purple.
 - **Tier**: e.g. tier 1, tier 2, tier 3 (and beyond as content grows).
-- Equipped gear can be **gemmed** and **enchanted** on the Upgrade screen today; broader **gear progression** (+item level, reforge, extra sockets, sets, legendaries, etc.) is explored in [plans/007-gear-progression-expansion.md](plans/007-gear-progression-expansion.md).
+- Equipped gear can be **gemmed** and **enchanted** on the Upgrade screen today; broader **gear progression** (gem combining, item **fusion**, transform quests, and multi-tier full-set climbing) is described in [plans/007-gear-progression-expansion.md](plans/007-gear-progression-expansion.md).
 
 ## Quests
 

@@ -2,6 +2,7 @@ import type { GameCharacterLevelingConfig } from '@/types/game/gameCharacterLeve
 import type { GameCombatConfig } from '@/types/game/gameCombatConfig'
 import type { GameInventoryConfig } from '@/types/game/gameInventoryConfig'
 import type { GameRatingPerPercentConfig } from '@/types/game/gameRatingConversionConfig'
+import type { GameSchedulingConfig } from '@/types/game/gameSchedulingConfig'
 import type { MapTerrainType } from '@/types/map/mapTerrainType'
 
 export type GameTravelTerrainMinutesPerTile = Record<MapTerrainType, number>
@@ -13,6 +14,7 @@ export type GameTravelConfig = {
 }
 
 export type GameConfig = {
+  scheduling: GameSchedulingConfig
   combat: GameCombatConfig
   character: {
     leveling: GameCharacterLevelingConfig

@@ -306,7 +306,7 @@ describe('tasksReducer', () => {
           lowGold: dragon.lowGold,
           highGold: dragon.highGold,
           itemDrops: dragon.drops ?? [],
-          respawnSeconds: dragon.respawn ?? 30,
+          respawnInterval: dragon.respawnInterval ?? { unit: 'hour', amount: 1 },
           queuedAt: 0,
         }),
       )
@@ -320,7 +320,7 @@ describe('tasksReducer', () => {
 
       expect(task.monsterId).toBe('dragon')
       expect(task.amount).toBe(1)
-      expect(task.respawnSeconds).toBe(30)
+      expect(task.respawnInterval).toEqual({ unit: 'hour', amount: 1 })
       expect(task.grantedKills).toBe(0)
     })
 
@@ -341,7 +341,7 @@ describe('tasksReducer', () => {
         lowGold: dragon.lowGold,
         highGold: dragon.highGold,
         itemDrops: dragon.drops ?? [],
-        respawnSeconds: 30,
+        respawnInterval: { unit: 'hour' as const, amount: 1 },
         queuedAt: 0,
       }
 
@@ -988,7 +988,7 @@ describe('tasksReducer', () => {
           lowGold: dragon.lowGold,
           highGold: dragon.highGold,
           itemDrops: dragon.drops ?? [],
-          respawnSeconds: 30,
+          respawnInterval: { unit: 'hour', amount: 1 },
           queuedAt: 0,
         }),
       )

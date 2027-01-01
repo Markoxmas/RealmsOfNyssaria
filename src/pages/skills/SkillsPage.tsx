@@ -32,8 +32,8 @@ export function SkillsPage() {
         {activeTab === 'skills' ? (
           <div className="flex flex-col gap-6">
             <SkillLoadoutBar />
-            <ConsumableLoadoutBar />
             <SkillCatalogGrid skills={knownSkills} />
+            <ConsumableLoadoutBar />
           </div>
         ) : null}
       </div>

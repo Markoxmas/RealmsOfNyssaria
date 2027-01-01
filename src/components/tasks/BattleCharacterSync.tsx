@@ -14,8 +14,7 @@ import { getDungeonFightAtIndex } from '@/lib/dungeons/getDungeonFightAtIndex'
 import { computeKillExpRewardAmount } from '@/lib/character/computeKillExpRewardAmount'
 import { getBattleTaskProgress } from '@/lib/tasks/getBattleTaskProgress'
 import { getDungeonTaskProgress } from '@/lib/tasks/getDungeonTaskProgress'
-import type { BossTask } from '@/types/tasks/bossTask'
-
+import type { BattleEvent } from '@/types/battle/battleEvent'
 /**
  * Syncs battle/dungeon/boss kill experience, quest item drops, and live HP onto the character
  * (including offline catch-up). Mount once near the app root.
@@ -75,8 +74,8 @@ export function BattleCharacterSync() {
             dispatch(
               bossDefeated({
                 bossId: task.monsterId,
-                defeatedAt: getBossDefeatedAt(task),
-                respawnSeconds: task.respawnSeconds,
+                fightStartedAtMs: task.startedAt,
+                respawnInterval: task.respawnInterval,
               }),
             )
           }
@@ -151,7 +150,7 @@ export function BattleCharacterSync() {
 }
 
 function syncConsumableInventoryForTask(args: {
-  task: { id: string; events: BossTask['events']; consumableInventoryEventCursor?: number }
+  task: { id: string; events: BattleEvent[]; consumableInventoryEventCursor?: number }
   nowMs: number
   dispatch: AppDispatch
 }) {
@@ -193,12 +192,3 @@ function syncConsumableInventoryForTask(args: {
   )
 }
 
-function getBossDefeatedAt(task: BossTask): number {
-  for (const event of task.events) {
-    if (event.monsterHp <= 0) {
-      return event.at
-    }
-  }
-
-  return task.endsAt
-}

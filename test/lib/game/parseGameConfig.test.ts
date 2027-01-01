@@ -2,6 +2,9 @@ import { describe, expect, it } from 'vitest'
 import { parseGameConfig } from '@/lib/game/parseGameConfig'
 
 const baseGameYaml = `
+scheduling:
+  rootDay: '2026-12-31'
+
 combat:
   resurrectionSeconds: 60
   maxSingleFightSeconds: 3600
@@ -37,6 +40,8 @@ travel:
 describe('parseGameConfig', () => {
   it('parses character leveling, inventory, and travel', () => {
     const config = parseGameConfig(baseGameYaml)
+    expect(config.scheduling.rootDay).toBe('2026-12-31')
+    expect(config.scheduling.rootDayMs).toBe(new Date(2026, 11, 31, 0, 0, 0, 0).getTime())
     expect(config.combat.resurrectionSeconds).toBe(60)
     expect(config.combat.maxSingleFightSeconds).toBe(3600)
     expect(config.character.leveling.maxLevel).toBe(120)
@@ -52,6 +57,8 @@ describe('parseGameConfig', () => {
   it('requires every map terrain type', () => {
     expect(() =>
       parseGameConfig(`
+scheduling:
+  rootDay: '2026-12-31'
 combat:
   resurrectionSeconds: 60
   maxSingleFightSeconds: 3600

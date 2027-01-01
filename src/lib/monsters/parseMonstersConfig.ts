@@ -1,4 +1,5 @@
 import { parse } from 'yaml'
+import { isBossRespawnInterval } from '@/lib/bosses/isBossRespawnInterval'
 import { parseReputationGrants } from '@/lib/reputation/parseReputationGrants'
 import type { Monster } from '@/types/monsters/monster'
 import type { MonsterItemDrop } from '@/types/monsters/monsterItemDrop'
@@ -44,10 +45,7 @@ function isMonster(value: unknown): value is Monster {
     monster.drops === undefined ||
     (Array.isArray(monster.drops) && monster.drops.every(isMonsterItemDrop))
   const hasValidRespawn =
-    monster.respawn === undefined ||
-    (typeof monster.respawn === 'number' &&
-      Number.isInteger(monster.respawn) &&
-      monster.respawn > 0)
+    monster.respawnInterval === undefined || isBossRespawnInterval(monster.respawnInterval)
   const hasValidSkills = isMonsterSkillIds(monster.skills)
 
   return (

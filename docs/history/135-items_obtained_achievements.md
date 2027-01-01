@@ -8,7 +8,7 @@
 - **Lifetime stats** — `itemObtainCountsByItemId` in achievements state (not reduced by selling or consuming); persistence updated.
 - **Inventory listener** — `achievementInventoryListener` maps gather, craft, loot, quests, shops, and `inventoryItemsAdded` into `achievementItemsObtained` for progress and unlock toasts.
 - **UI** — **Monsters** / **Items** tabs on the Achievements page; hide-completed and overall bar unchanged.
-- **Plan** — [012-reputation-system.md](../plans/012-reputation-system.md) for future faction standing (currency-like scores from quests, kills, etc.).
+- **Reputation** — Shipped later ([144-reputation_tier_legend_and_card_colors.md](144-reputation_tier_legend_and_card_colors.md)); plan file removed when implemented.
 
 ## Outcome
 

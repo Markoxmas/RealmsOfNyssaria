@@ -21,7 +21,6 @@ import { getMapPartPositionsById } from '@/lib/map/getMapPartPositionsById'
 import { defaultMapConfig } from '@/config/default/loaders/map'
 import { isTravelTaskInProgress } from '@/lib/tasks/getTaskActivityLocation'
 import { getTravelTaskProgress } from '@/lib/tasks/getTravelTaskProgress'
-import type { BossTask } from '@/types/tasks/bossTask'
 
 const mapPartPositionsById = getMapPartPositionsById(defaultMapConfig)
 
@@ -131,8 +130,8 @@ export function flushTaskProgressToNow(nowMs: number): AppThunk {
           dispatch(
             bossDefeated({
               bossId: task.monsterId,
-              defeatedAt: getBossDefeatedAt(task),
-              respawnSeconds: task.respawnSeconds,
+              fightStartedAtMs: task.startedAt,
+              respawnInterval: task.respawnInterval,
             }),
           )
         }
@@ -192,14 +191,4 @@ export function flushTaskProgressToNow(nowMs: number): AppThunk {
       }
     }
   }
-}
-
-function getBossDefeatedAt(task: BossTask): number {
-  for (const event of task.events) {
-    if (event.monsterHp <= 0) {
-      return event.at
-    }
-  }
-
-  return task.endsAt
 }

@@ -11,7 +11,7 @@ export function minimalPersistedState(
     map: { row: 0, col: 0 },
     tasks: { items: [] },
     quests: { byId: {} },
-    bosses: { availableAtById: {} },
+    bosses: { lastCreditedIntervalIndexById: {} },
     shops: { byInstanceId: {} },
     skills: {
       loadout: createEmptySkillLoadout(),
@@ -34,7 +34,7 @@ export function minimalPersistedStateWithBattleTask(): PersistedState {
         'pirate-trouble': { status: 'ongoing', killsByTargetId: { pirate: 2 } },
       },
     },
-    bosses: { availableAtById: { dragon: 40_000 } },
+    bosses: { lastCreditedIntervalIndexById: { dragon: 10 } },
     map: { row: 1, col: 2 },
   })
 }

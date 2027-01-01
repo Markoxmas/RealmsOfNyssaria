@@ -1,9 +1,14 @@
 import { createSlice } from '@reduxjs/toolkit'
+import { defaultGameConfig } from '@/config/default/loaders/game'
 import { bossDefeated } from '@/features/bosses/bossDefeated'
+import { getBossKillCreditIntervalIndex } from '@/lib/bosses/getBossKillCreditIntervalIndex'
+import { getBossRespawnIntervalMs } from '@/lib/bosses/getBossRespawnIntervalMs'
+import { getBossRespawnRemainingMs } from '@/lib/bosses/getBossRespawnRemainingMs'
+import type { BossRespawnInterval } from '@/types/bosses/bossRespawnInterval'
 import type { BossesState } from '@/types/bosses/bossesState'
 
 const initialState: BossesState = {
-  availableAtById: {},
+  lastCreditedIntervalIndexById: {},
 }
 
 const bossesSlice = createSlice({
@@ -12,32 +17,39 @@ const bossesSlice = createSlice({
   reducers: {},
   extraReducers: (builder) => {
     builder.addCase(bossDefeated, (state, action) => {
-      const { bossId, defeatedAt, respawnSeconds } = action.payload
-      if (respawnSeconds <= 0) {
+      const { bossId, fightStartedAtMs, respawnInterval } = action.payload
+      const rootDayMs = defaultGameConfig.scheduling.rootDayMs
+      const intervalMs = getBossRespawnIntervalMs(respawnInterval)
+      if (intervalMs <= 0) {
         return
       }
 
-      state.availableAtById[bossId] = defeatedAt + respawnSeconds * 1000
+      const creditedIndex = getBossKillCreditIntervalIndex(
+        fightStartedAtMs,
+        rootDayMs,
+        intervalMs,
+      )
+      state.lastCreditedIntervalIndexById[bossId] = creditedIndex
     })
   },
 })
 
-export const selectBossAvailableAt = (
+export const selectBossLastCreditedIntervalIndex = (
   state: { bosses: BossesState },
   bossId: string,
-): number | undefined => state.bosses.availableAtById[bossId]
+): number | undefined => state.bosses.lastCreditedIntervalIndexById[bossId]
 
-export const selectBossRemainingMs = (
+export function selectBossRemainingMs(
   state: { bosses: BossesState },
   bossId: string,
   nowMs: number,
-): number => {
-  const availableAt = state.bosses.availableAtById[bossId]
-  if (availableAt === undefined) {
-    return 0
-  }
+  respawnInterval: BossRespawnInterval,
+): number {
+  const lastCreditedIndex = selectBossLastCreditedIntervalIndex(state, bossId)
+  const rootDayMs = defaultGameConfig.scheduling.rootDayMs
+  const intervalMs = getBossRespawnIntervalMs(respawnInterval)
 
-  return Math.max(0, availableAt - nowMs)
+  return getBossRespawnRemainingMs(nowMs, lastCreditedIndex, rootDayMs, intervalMs)
 }
 
 export default bossesSlice.reducer

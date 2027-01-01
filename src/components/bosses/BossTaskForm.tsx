@@ -32,7 +32,7 @@ export function BossTaskForm({ boss, place }: BossTaskFormProps) {
   const tasks = useAppSelector(selectTasks)
   const [nowMs, setNowMs] = useState(() => Date.now())
   const remainingMs = useAppSelector((state) =>
-    selectBossRemainingMs(state, boss.id, nowMs),
+    selectBossRemainingMs(state, boss.id, nowMs, boss.respawnInterval),
   )
   const alreadyQueued = tasks.some(
     (task) => task.kind === 'boss' && task.monsterId === boss.id,
@@ -82,7 +82,7 @@ export function BossTaskForm({ boss, place }: BossTaskFormProps) {
         lowGold: boss.lowGold,
         highGold: boss.highGold,
         itemDrops: boss.drops ?? [],
-        respawnSeconds: boss.respawn,
+        respawnInterval: boss.respawnInterval,
       }),
     )
 

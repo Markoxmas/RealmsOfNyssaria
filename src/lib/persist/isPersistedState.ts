@@ -1,3 +1,4 @@
+import { isBossRespawnInterval } from '@/lib/bosses/isBossRespawnInterval'
 import { isPersistedAchievementsState } from '@/lib/persist/isPersistedAchievementsState'
 import { isPersistedReputationState } from '@/lib/persist/isPersistedReputationState'
 import { isPersistedCharacterState } from '@/lib/persist/isPersistedCharacterState'
@@ -392,9 +393,7 @@ function isBossTask(value: unknown): value is BossTask {
     typeof task.expPerKill === 'number' &&
     Number.isInteger(task.expPerKill) &&
     task.expPerKill >= 0 &&
-    typeof task.respawnSeconds === 'number' &&
-    Number.isInteger(task.respawnSeconds) &&
-    task.respawnSeconds > 0 &&
+    isBossRespawnInterval(task.respawnInterval) &&
     typeof task.grantedKills === 'number' &&
     Number.isInteger(task.grantedKills) &&
     task.grantedKills >= 0 &&
@@ -679,14 +678,18 @@ function isBossesState(value: unknown): value is PersistedState['bosses'] {
   }
 
   const bosses = value as Record<string, unknown>
-  const availableAtById = bosses.availableAtById
+  const lastCreditedIntervalIndexById = bosses.lastCreditedIntervalIndexById
 
-  if (typeof availableAtById !== 'object' || availableAtById === null) {
+  if (typeof lastCreditedIntervalIndexById !== 'object' || lastCreditedIntervalIndexById === null) {
     return false
   }
 
-  return Object.values(availableAtById as Record<string, unknown>).every(
-    (availableAt) => typeof availableAt === 'number' && Number.isFinite(availableAt),
+  return Object.entries(lastCreditedIntervalIndexById as Record<string, unknown>).every(
+    ([bossId, intervalIndex]) =>
+      typeof bossId === 'string' &&
+      bossId.length > 0 &&
+      typeof intervalIndex === 'number' &&
+      Number.isInteger(intervalIndex),
   )
 }
 

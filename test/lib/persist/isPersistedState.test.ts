@@ -74,7 +74,7 @@ describe('isPersistedState', () => {
     expect(
       isPersistedState({
         ...minimalPersistedState(),
-        bosses: { availableAtById: { dragon: Number.NaN } },
+        bosses: { lastCreditedIntervalIndexById: { dragon: Number.NaN } },
       }),
     ).toBe(false)
   })

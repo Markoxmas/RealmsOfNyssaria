@@ -1,3 +1,5 @@
+import type { BossRespawnInterval } from '@/types/bosses/bossRespawnInterval'
+
 export type MonsterMapLocation = {
   regionId: string
   regionName: string
@@ -27,7 +29,7 @@ export type MonsterKnowledgeEntry = {
   lowGold: number
   highGold: number
   exp: number
-  respawn?: number
+  respawnInterval?: BossRespawnInterval
   drops: MonsterKnowledgeDrop[]
   locations: MonsterMapLocation[]
   searchText: string

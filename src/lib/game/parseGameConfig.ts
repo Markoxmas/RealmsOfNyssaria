@@ -2,10 +2,14 @@ import { parse } from 'yaml'
 import { characterRatingStatIds } from '@/lib/character/characterRatingStatIds'
 import { isMapTerrainType } from '@/lib/map/isMapTerrainType'
 import { mapTerrainTypeIds } from '@/types/map/mapTerrainType'
+import { parseSchedulingRootDay } from '@/lib/game/parseSchedulingRootDay'
 import type { GameConfig, GameTravelTerrainMinutesPerTile } from '@/types/game/gameTravelConfig'
 import type { GameRatingPerPercentConfig } from '@/types/game/gameRatingConversionConfig'
 
 type RawGameConfig = {
+  scheduling?: {
+    rootDay?: unknown
+  }
   combat?: {
     resurrectionSeconds?: unknown
     maxSingleFightSeconds?: unknown
@@ -158,7 +162,14 @@ export function parseGameConfig(yamlText: string): GameConfig {
     throw new Error('Game config travel.referenceTravelSpeed must be a positive number.')
   }
 
+  if (raw.scheduling?.rootDay === undefined) {
+    throw new Error('Game config must include scheduling.rootDay.')
+  }
+
+  const scheduling = parseSchedulingRootDay(raw.scheduling.rootDay)
+
   return {
+    scheduling,
     combat: parseCombat(raw.combat),
     character: parseCharacterLeveling(raw.character),
     inventory: parseInventory(raw.inventory),

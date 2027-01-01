@@ -1,3 +1,4 @@
+import type { BossRespawnInterval } from '@/types/bosses/bossRespawnInterval'
 import type { MonsterItemDrop } from '@/types/monsters/monsterItemDrop'
 import type { ReputationGrant } from '@/types/reputation/reputationGrant'
 
@@ -20,10 +21,10 @@ export type Monster = {
   /** Experience granted to the character per kill. */
   exp: number
   /**
-   * Optional respawn time in seconds after a kill.
-   * When set, this monster is a boss and can only be fought once per respawn window.
+   * Optional grid-aligned respawn interval.
+   * When set, this monster is a boss and can only be credited once per interval window.
    */
-  respawn?: number
+  respawnInterval?: BossRespawnInterval
   /** Optional item drop table rolled independently per kill. */
   drops?: MonsterItemDrop[]
   /** Priority skill ids (slot 1 first, max 5) used in combat. */

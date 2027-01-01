@@ -27,7 +27,7 @@ Route: `/skills`.
 
 ## Skills tab
 
-- The **Skills** tab shows the **five-slot loadout**, **three consumable slots** below it, and an icon grid of **learned** skills only. Skills from other subclass trees do not appear.
+- The **Skills** tab shows the **five-slot loadout**, an icon grid of **learned** skills only (directly under the loadout for drag-and-drop), then **three consumable slots** below that. Skills from other subclass trees do not appear.
 - Skills that have not been unlocked in the tree do not appear in the catalog and cannot be placed in the loadout.
 
 ## Loadout

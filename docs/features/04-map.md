@@ -31,6 +31,9 @@ Routes: `/map`, `/map/:partId/place/:row/:col` (activities at a location), `/map
 ### Boss
 
 - User can queue a **boss fight** task when a boss is configured at this place.
+- Each boss has a **grid-aligned respawn interval** in config (`respawnInterval`: `hour` or `day` plus `amount`, e.g. every 1 hour). Intervals are anchored to **`scheduling.rootDay`** in `game.yaml` (local midnight on that date).
+- You get **one credited kill per interval**. After a kill, the place shows a countdown until the **next interval boundary** (not “defeat time + duration”).
+- If a fight **starts** in one interval and the kill lands after the boundary, it still counts for the interval when the fight started—you can queue again right away in the new interval.
 
 ### Dungeons
 

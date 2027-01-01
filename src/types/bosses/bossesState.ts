@@ -1,4 +1,7 @@
 export type BossesState = {
-  /** Unix ms when each boss becomes available again. Missing / past = available. */
-  availableAtById: Record<string, number>
+  /**
+   * Last interval index (from scheduling root + boss respawnInterval) a kill was credited for.
+   * Missing entry = never credited / can fight.
+   */
+  lastCreditedIntervalIndexById: Record<string, number>
 }

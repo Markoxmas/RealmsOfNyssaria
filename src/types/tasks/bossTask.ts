@@ -1,3 +1,4 @@
+import type { BossRespawnInterval } from '@/types/bosses/bossRespawnInterval'
 import type { BattleEvent } from '@/types/battle/battleEvent'
 import type { BattleOutcome } from '@/types/battle/battleOutcome'
 import type { BattleKillDrops } from '@/types/tasks/battleKillDrops'
@@ -15,8 +16,8 @@ export type BossTask = {
   monsterMaxHp: number
   /** Experience granted when the boss is defeated. */
   expPerKill: number
-  /** Seconds until the boss can be fought again after a kill. */
-  respawnSeconds: number
+  /** Grid-aligned respawn schedule snapshot from monster config at queue time. */
+  respawnInterval: BossRespawnInterval
   /** How many kills have already granted experience / quest drops (0 or 1). */
   grantedKills: number
   consumableInventoryEventCursor?: number

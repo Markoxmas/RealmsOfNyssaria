@@ -62,7 +62,7 @@ export function buildMonsterKnowledgeEntries(
         lowGold: monster.lowGold,
         highGold: monster.highGold,
         exp: monster.exp,
-        respawn: monster.respawn,
+        respawnInterval: monster.respawnInterval,
         drops,
         locations,
       }

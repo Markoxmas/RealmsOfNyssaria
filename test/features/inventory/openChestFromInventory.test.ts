@@ -1,9 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import { configureStore } from '@reduxjs/toolkit'
+import type { AppDispatch, AppThunk } from '@/app/store'
 import { defaultChestsByItemId } from '@/config/default/loaders/chests'
 import { defaultItemsById } from '@/config/default/loaders/items'
 import inventoryReducer, { inventoryItemsAdded } from '@/features/inventory/inventorySlice'
 import { openChestFromInventory } from '@/features/inventory/openChestFromInventory'
+
+function runAppThunk<TResult>(store: ReturnType<typeof configureStore>, thunk: AppThunk<TResult>) {
+  return (store.dispatch as AppDispatch)(thunk)
+}
 
 describe('openChestFromInventory', () => {
   it('has mock chest config for tests', () => {
@@ -21,7 +26,8 @@ describe('openChestFromInventory', () => {
       )
     expect(inventorySlotIndex).toBeGreaterThanOrEqual(0)
 
-    const grants = store.dispatch(
+    const grants = runAppThunk(
+      store,
       openChestFromInventory({
         inventorySlotIndex,
         chestItemId: 'palm-beach-loot-chest',

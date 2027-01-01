@@ -1,6 +1,10 @@
 # Global game parameters (see docs/history/126-global_game_and_class_config.md).
 # Per-terrain travel time. A* uses these costs with mount bonuses.
 
+scheduling:
+  # Local midnight on this date anchors interval grids (boss respawn, etc.).
+  rootDay: '2026-12-31'
+
 combat:
   resurrectionSeconds: 60
   maxSingleFightSeconds: 3600

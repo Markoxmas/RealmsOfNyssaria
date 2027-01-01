@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { BookOfKnowledgeEntryLink } from '@/components/bookOfKnowledge/BookOfKnowledgeEntryLink'
 import { BookOfKnowledgeSectionHeading } from '@/components/bookOfKnowledge/BookOfKnowledgeSectionHeading'
+import { formatBossRespawnIntervalLabel } from '@/lib/bosses/formatBossRespawnIntervalLabel'
 import { formatDropRatePercent } from '@/lib/bookOfKnowledge/formatDropRatePercent'
 import { getMapPlaceTasksHref } from '@/lib/bookOfKnowledge/getBookOfKnowledgeHref'
 import type { MonsterKnowledgeEntry } from '@/types/bookOfKnowledge/monsterKnowledge'
@@ -48,10 +49,10 @@ export function MonsterKnowledgeDetail({ entry }: MonsterKnowledgeDetailProps) {
           <dt className="text-stone-500">Experience</dt>
           <dd>{entry.exp}</dd>
         </div>
-        {entry.respawn !== undefined ? (
+        {entry.respawnInterval !== undefined ? (
           <div>
             <dt className="text-stone-500">Boss respawn</dt>
-            <dd>{entry.respawn}s</dd>
+            <dd>{formatBossRespawnIntervalLabel(entry.respawnInterval)}</dd>
           </div>
         ) : null}
       </dl>
