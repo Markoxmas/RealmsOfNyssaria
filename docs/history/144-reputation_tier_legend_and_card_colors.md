@@ -1,6 +1,6 @@
 # 144 — Reputation tier legend and card colors
 
-**Commit:** · Fri Jan 1, 2027 · *Add reputation tier legend and tier-colored faction cards.*
+**Commit:** `4dcb861` · Fri Jan 1, 2027 · *Add reputation tier legend and tier-colored faction cards.*
 
 ## What was done
 

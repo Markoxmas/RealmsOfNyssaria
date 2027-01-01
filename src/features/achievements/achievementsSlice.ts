@@ -1,5 +1,6 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
-import { defaultAchievementsConfig } from '@/config/default/loaders/achievements'
+import { defaultAchievementsById, defaultAchievementsConfig } from '@/config/default/loaders/achievements'
+import { achievementRewardClaimed } from '@/features/achievements/achievementRewardClaimed'
 import { achievementItemsObtained } from '@/features/achievements/achievementItemsObtained'
 import { achievementSnapshotProgressSynced } from '@/features/achievements/achievementSnapshotProgressSynced'
 import { applyItemObtainCountsToAchievements } from '@/lib/achievements/applyItemObtainCountsToAchievements'
@@ -93,6 +94,22 @@ const achievementsSlice = createSlice({
       )
 
       appendUnlockToastsForIds(state, newlyUnlockedAchievementIds, action.payload.syncedAtMs)
+    })
+    builder.addCase(achievementRewardClaimed, (state, action) => {
+      const { achievementId, itemId, amount, claimedAtMs } = action.payload
+      if (state.rewardsClaimedAtByAchievementId[achievementId] !== undefined) {
+        return
+      }
+      if (state.unlockedAtByAchievementId[achievementId] === undefined) {
+        return
+      }
+
+      const rewardItem = defaultAchievementsById[achievementId]?.rewardItem
+      if (!rewardItem || rewardItem.id !== itemId || rewardItem.amount !== amount) {
+        return
+      }
+
+      state.rewardsClaimedAtByAchievementId[achievementId] = claimedAtMs
     })
   },
 })

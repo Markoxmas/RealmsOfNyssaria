@@ -1,5 +1,6 @@
 import { parse } from 'yaml'
 import { parseAchievementCriteria } from '@/lib/achievements/parseAchievementCriteria'
+import { parseAchievementItemReward } from '@/lib/achievements/parseAchievementItemReward'
 import type { Achievement } from '@/types/achievements/achievement'
 import type { AchievementsConfig } from '@/types/achievements/achievementsConfig'
 import type { Item } from '@/types/items/item'
@@ -69,12 +70,19 @@ export function parseAchievementsConfig(
     seenIds.add(raw.id)
 
     const criteria = parseAchievementCriteria(raw.criteria, options, raw.id)
+    const rawRecord = raw as Record<string, unknown>
+    const rewardItem =
+      rawRecord.rewardItem === undefined
+        ? undefined
+        : parseAchievementItemReward(rawRecord.rewardItem, raw.id, options.itemsById)
+
     achievements.push({
       id: raw.id,
       name: raw.name,
       description: raw.description,
       category: raw.category,
       criteria,
+      rewardItem,
     })
   }
 

@@ -3,7 +3,7 @@
 Route: **Character** page → **Achievements** tab (`/character?tab=achievements`). There is no separate side-nav entry; `/achievements` redirects here.
 
 - The **Achievements** tab shows an overall completion bar (unlocked count / total from config) and a scrollable list of achievement cards.
-- Achievements are defined in `achievements.yaml` (id, name, description, category, criteria).
+- Achievements are defined in `achievements.yaml` (id, name, description, category, criteria). An optional **`rewardItem`** (`id`, `amount`) references a configured item; after unlock, the card shows the item icon and a **Claim** button that adds the stack to inventory once (claim state is saved; the reward row then disappears).
 - **Criteria kinds (v1):**
   - **Monster kills** — `monsterId`, `target`
   - **Specific item obtained** — `itemId`, `target`

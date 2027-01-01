@@ -10,16 +10,24 @@ type LootStackCellProps = {
   icon: string
   amount: number
   item?: Item
+  size?: 'default' | 'compact'
 }
 
 /** Inventory-style stack cell used for loot previews. */
-export function LootStackCell({ name, icon, amount, item }: LootStackCellProps) {
+export function LootStackCell({
+  name,
+  icon,
+  amount,
+  item,
+  size = 'default',
+}: LootStackCellProps) {
   const borderClassName = itemRarityBorderClassName(getItemRarity(item))
+  const sizeClassName = size === 'compact' ? 'w-10 p-0.5' : 'w-16 p-1'
 
   return (
     <ItemHoverTooltip item={item}>
       <div
-        className={`relative aspect-square w-16 rounded-sm border bg-stone-950/40 p-1 ${borderClassName}`}
+        className={`relative aspect-square rounded-sm border bg-stone-950/40 ${sizeClassName} ${borderClassName}`}
         aria-label={amount > 1 ? `${name} x${amount}` : name}
       >
         <img

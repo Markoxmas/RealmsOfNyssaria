@@ -5,6 +5,7 @@ import achievementsReducer, {
 } from '@/features/achievements/achievementsSlice'
 import { createInitialAchievementsSliceState } from '@/lib/achievements/createInitialAchievementsState'
 import { achievementItemsObtained } from '@/features/achievements/achievementItemsObtained'
+import { achievementRewardClaimed } from '@/features/achievements/achievementRewardClaimed'
 import { battleKillsCompleted } from '@/features/tasks/battleKillsCompleted'
 
 describe('achievementsReducer', () => {
@@ -63,6 +64,50 @@ describe('achievementsReducer', () => {
       expect(state.itemObtainCountsByItemType.equipment).toBe(1)
       expect(state.unlockedAtByAchievementId['ring-from-raiders']).toBe(4_000)
       expect(state.unlockedAtByAchievementId['equipment-collector-i']).toBe(4_000)
+    })
+  })
+
+  describe('achievementRewardClaimed', () => {
+    it('records claim when achievement is unlocked and reward matches config', () => {
+      const initial = {
+        ...createInitialAchievementsSliceState(),
+        unlockedAtByAchievementId: { 'monkey-slayer-i': 1_000 },
+      }
+      const next = achievementsReducer(
+        initial,
+        achievementRewardClaimed({
+          achievementId: 'monkey-slayer-i',
+          itemId: 'monkey-token',
+          amount: 1,
+          claimedAtMs: 5_000,
+        }),
+      )
+
+      const state = selectAchievementsState({ achievements: next })
+      expect(state.rewardsClaimedAtByAchievementId['monkey-slayer-i']).toBe(5_000)
+    })
+
+    it('ignores duplicate or invalid claims', () => {
+      const initial = {
+        ...createInitialAchievementsSliceState(),
+        unlockedAtByAchievementId: { 'monkey-slayer-i': 1_000 },
+        rewardsClaimedAtByAchievementId: { 'monkey-slayer-i': 4_000 },
+      }
+      const next = achievementsReducer(
+        initial,
+        achievementRewardClaimed({
+          achievementId: 'monkey-slayer-i',
+          itemId: 'monkey-token',
+          amount: 1,
+          claimedAtMs: 5_000,
+        }),
+      )
+
+      expect(
+        selectAchievementsState({ achievements: next }).rewardsClaimedAtByAchievementId[
+          'monkey-slayer-i'
+        ],
+      ).toBe(4_000)
     })
   })
 })

@@ -7,4 +7,5 @@ export type AchievementsState = {
   professionGatherUnitsByProfessionId: Record<string, number>
   professionCraftUnitsByProfessionId: Record<string, number>
   unlockedAtByAchievementId: Record<string, number>
+  rewardsClaimedAtByAchievementId: Record<string, number>
 }

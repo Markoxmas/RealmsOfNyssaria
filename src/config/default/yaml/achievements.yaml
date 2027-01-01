@@ -8,6 +8,9 @@ achievements:
       kind: monsterKills
       monsterId: monkey
       target: 1
+    rewardItem:
+      id: monkey-token
+      amount: 1
 
   - id: monkey-slayer-ii
     name: Monkey nuisance
@@ -26,6 +29,9 @@ achievements:
       kind: monsterKills
       monsterId: monkey
       target: 10
+    rewardItem:
+      id: ring
+      amount: 1
 
   - id: pirate-hunter-i
     name: Deck sweeper

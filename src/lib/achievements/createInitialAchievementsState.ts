@@ -9,6 +9,7 @@ export function createInitialAchievementsState(): AchievementsState {
     professionGatherUnitsByProfessionId: {},
     professionCraftUnitsByProfessionId: {},
     unlockedAtByAchievementId: {},
+    rewardsClaimedAtByAchievementId: {},
   }
 }
 

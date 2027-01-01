@@ -27,6 +27,14 @@ export function isPersistedAchievementsState(value: unknown): value is Achieveme
     return false
   }
 
+  const rewardsClaimedAtByAchievementId = achievements.rewardsClaimedAtByAchievementId
+  if (
+    rewardsClaimedAtByAchievementId !== undefined &&
+    !isNonNegativeIntegerRecord(rewardsClaimedAtByAchievementId)
+  ) {
+    return false
+  }
+
   const itemObtainCountsByItemId = achievements.itemObtainCountsByItemId
   if (
     itemObtainCountsByItemId !== undefined &&

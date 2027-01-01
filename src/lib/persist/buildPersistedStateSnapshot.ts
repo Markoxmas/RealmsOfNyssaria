@@ -31,6 +31,7 @@ export function buildPersistedStateSnapshot(state: RootState): PersistedState {
         professionGatherUnitsByProfessionId: progress.professionGatherUnitsByProfessionId,
         professionCraftUnitsByProfessionId: progress.professionCraftUnitsByProfessionId,
         unlockedAtByAchievementId: progress.unlockedAtByAchievementId,
+        rewardsClaimedAtByAchievementId: progress.rewardsClaimedAtByAchievementId,
       }
     })(),
     reputation: (() => {

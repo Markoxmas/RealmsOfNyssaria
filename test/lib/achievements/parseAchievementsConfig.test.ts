@@ -136,6 +136,45 @@ achievements:
     })
   })
 
+  it('parses optional rewardItem', () => {
+    const yaml = `
+achievements:
+  - id: rewarded
+    name: Rewarded
+    description: Has loot
+    category: combat
+    criteria:
+      kind: monsterKills
+      monsterId: monkey
+      target: 1
+    rewardItem:
+      id: monkey-token
+      amount: 3
+`
+
+    const config = parseAchievementsConfig(yaml, parseOptions)
+    expect(config.achievements[0]?.rewardItem).toEqual({ id: 'monkey-token', amount: 3 })
+  })
+
+  it('rejects unknown rewardItem ids', () => {
+    const yaml = `
+achievements:
+  - id: bad-reward
+    name: Bad
+    description: Bad
+    category: combat
+    criteria:
+      kind: monsterKills
+      monsterId: monkey
+      target: 1
+    rewardItem:
+      id: not-an-item
+      amount: 1
+`
+
+    expect(() => parseAchievementsConfig(yaml, parseOptions)).toThrow(/unknown item/)
+  })
+
   it('rejects unknown monster ids', () => {
     const yaml = `
 achievements:

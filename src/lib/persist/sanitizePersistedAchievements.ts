@@ -23,6 +23,22 @@ export function sanitizePersistedAchievements(state: AchievementsState): Achieve
     unlockedAtByAchievementId[achievementId] = unlockedAtMs
   }
 
+  const rewardsClaimedAtByAchievementId: Record<string, number> = {}
+  for (const [achievementId, claimedAtMs] of Object.entries(
+    state.rewardsClaimedAtByAchievementId ?? {},
+  )) {
+    if (!defaultAchievementsById[achievementId]) {
+      continue
+    }
+    if (!defaultAchievementsById[achievementId]?.rewardItem) {
+      continue
+    }
+    if (typeof claimedAtMs !== 'number' || !Number.isFinite(claimedAtMs)) {
+      continue
+    }
+    rewardsClaimedAtByAchievementId[achievementId] = claimedAtMs
+  }
+
   const itemObtainCountsByItemId: Record<string, number> = {}
   for (const [itemId, count] of Object.entries(state.itemObtainCountsByItemId ?? {})) {
     if (typeof count !== 'number' || !Number.isInteger(count) || count < 0) {
@@ -69,5 +85,6 @@ export function sanitizePersistedAchievements(state: AchievementsState): Achieve
     professionGatherUnitsByProfessionId,
     professionCraftUnitsByProfessionId,
     unlockedAtByAchievementId,
+    rewardsClaimedAtByAchievementId,
   }
 }

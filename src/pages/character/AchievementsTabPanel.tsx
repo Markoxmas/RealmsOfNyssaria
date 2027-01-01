@@ -96,6 +96,9 @@ export function AchievementsTabPanel() {
                   achievementsState,
                   progressContext,
                 )}
+                isRewardClaimed={Boolean(
+                  achievementsState.rewardsClaimedAtByAchievementId[achievement.id],
+                )}
               />
             </li>
           ))
