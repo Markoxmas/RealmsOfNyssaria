@@ -1,6 +1,6 @@
 # 140 — Pet kill reward rate buffs
 
-**Commit:** · Thu Jan 1, 2027 · *Add kill EXP and gold rate stats from pet buffs.*
+**Commit:** `34544ed` · Thu Jan 1, 2027 · *Add kill EXP and gold rate stats from pet buffs.*
 
 ## What was done
 

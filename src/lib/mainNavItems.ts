@@ -10,7 +10,6 @@ const coreNavItems = [
   { to: '/upgrade', label: 'Upgrade', shortLabel: 'Upgr' },
   { to: '/professions', label: 'Professions', shortLabel: 'Prof' },
   { to: '/quests', label: 'Quests', shortLabel: 'Quests' },
-  { to: '/achievements', label: 'Achievements', shortLabel: 'Achv.' },
   { to: '/book-of-knowledge', label: 'Book of Knowledge', shortLabel: 'Book' },
   { to: '/settings', label: 'Settings', shortLabel: 'Set' },
 ] as const

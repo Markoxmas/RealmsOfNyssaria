@@ -1,8 +1,8 @@
 # Achievements
 
-Route: `/achievements`
+Route: **Character** page → **Achievements** tab (`/character?tab=achievements`). There is no separate side-nav entry; `/achievements` redirects here.
 
-- **Achievements** nav opens a page with an overall completion bar (unlocked count / total from config) and a scrollable list of achievement cards.
+- The **Achievements** tab shows an overall completion bar (unlocked count / total from config) and a scrollable list of achievement cards.
 - Achievements are defined in `achievements.yaml` (id, name, description, category, criteria).
 - **Criteria kinds (v1):**
   - **Monster kills** — `monsterId`, `target`

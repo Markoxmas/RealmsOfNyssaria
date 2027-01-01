@@ -1,10 +1,11 @@
 # Character
 
-Route: `/character` (default home).
+Route: `/character` (default home). Optional query: `/character?tab=achievements`. Legacy `/achievements` redirects to the achievements tab.
 
 ## Overview
 
-- User sees their **character name** as the page title.
+- **Character** nav opens a page with two tabs: **Character** (default) and **Achievements**.
+- On the **Character** tab, the user sees their **character name** as the main heading.
 - Stats and bars reflect **Redux character state**; they update when equipment, combat, or progression changes (including after battles sync HP/EXP).
 - When **`persistEnabled`** is `true`, the full character snapshot (level, EXP, attributes, worn gear with gems/enchants, map location, HP/shield/class resource) is **saved to `localStorage`** and restored on reload; combat stats are **recomputed on load** from equipment and skill-tree bonuses.
 

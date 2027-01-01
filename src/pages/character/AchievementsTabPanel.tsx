@@ -14,7 +14,7 @@ import { getAchievementPageTabId } from '@/lib/achievements/getAchievementPageTa
 import { getAchievementProgress } from '@/lib/achievements/getAchievementProgress'
 import type { AchievementPageTabId } from '@/types/achievements/achievementPageTabId'
 
-export function AchievementsPage() {
+export function AchievementsTabPanel() {
   const achievementsState = useAppSelector(selectAchievementsState)
   const professionProgressById = useAppSelector((state) => state.professions.progressById)
   const questEntriesById = useAppSelector(selectQuestEntries)
@@ -59,15 +59,11 @@ export function AchievementsPage() {
   }, [achievementsState, activeTab, hideCompleted, progressContext])
 
   return (
-    <section className="mx-auto flex h-full w-full max-w-3xl flex-col gap-5">
-      <div>
-        <h1 className="font-serif text-2xl text-amber-50 md:text-3xl">Achievements</h1>
-        <p className="mt-1 text-sm text-stone-400">
-          Lifetime milestones for combat, items, professions, quests, and companions. Selling or
-          using items
-          does not reduce obtain progress.
-        </p>
-      </div>
+    <div className="flex min-h-0 flex-1 flex-col gap-5">
+      <p className="text-sm text-stone-400">
+        Lifetime milestones for combat, items, professions, quests, and companions. Selling or
+        using items does not reduce obtain progress.
+      </p>
 
       <AchievementOverallProgress unlockedCount={unlockedCount} totalCount={totalCount} />
 
@@ -105,6 +101,6 @@ export function AchievementsPage() {
           ))
         )}
       </ul>
-    </section>
+    </div>
   )
 }
