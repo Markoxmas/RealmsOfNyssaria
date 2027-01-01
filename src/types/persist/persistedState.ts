@@ -9,6 +9,7 @@ import type { SkillLoadout } from '@/types/skills/skillLoadout'
 import type { SkillTreeRanks } from '@/types/skills/skillTreeRanks'
 import type { MountsState } from '@/types/mounts/mountsState'
 import type { AchievementsState } from '@/types/achievements/achievementsState'
+import type { ReputationState } from '@/types/reputation/reputationState'
 import type { PetsState } from '@/types/pets/petsState'
 import type { TaskItem } from '@/types/tasks/taskItem'
 
@@ -58,4 +59,5 @@ export type PersistedState = {
   mounts?: MountsState
   pets?: PetsState
   achievements?: AchievementsState
+  reputation?: ReputationState
 }

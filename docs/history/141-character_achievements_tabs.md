@@ -1,6 +1,6 @@
 # 141 — Character page achievements tab
 
-**Commit:** · Thu Jan 1, 2027 · *Merge achievements into Character page tabs.*
+**Commit:** `827dcc6` · Thu Jan 1, 2027 · *Merge achievements into Character page tabs.*
 
 ## What was done
 

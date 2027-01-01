@@ -1,5 +1,6 @@
 import type { RootState } from '@/app/rootReducer'
 import { createInitialAchievementsState } from '@/lib/achievements/createInitialAchievementsState'
+import { createInitialReputationState } from '@/lib/reputation/createInitialReputationState'
 import { persistedSchemaVersion, type PersistedState } from '@/types/persist/persistedState'
 
 /** Collects every slice that should round-trip through localStorage. */
@@ -30,6 +31,12 @@ export function buildPersistedStateSnapshot(state: RootState): PersistedState {
         professionGatherUnitsByProfessionId: progress.professionGatherUnitsByProfessionId,
         professionCraftUnitsByProfessionId: progress.professionCraftUnitsByProfessionId,
         unlockedAtByAchievementId: progress.unlockedAtByAchievementId,
+      }
+    })(),
+    reputation: (() => {
+      const progress = state.reputation ?? createInitialReputationState()
+      return {
+        pointsByReputationId: progress.pointsByReputationId,
       }
     })(),
   }

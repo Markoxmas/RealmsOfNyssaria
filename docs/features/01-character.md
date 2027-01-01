@@ -1,10 +1,10 @@
 # Character
 
-Route: `/character` (default home). Optional query: `/character?tab=achievements`. Legacy `/achievements` redirects to the achievements tab.
+Route: `/character` (default home). Optional query: `/character?tab=achievements` or `/character?tab=reputation`. Legacy `/achievements` redirects to the achievements tab.
 
 ## Overview
 
-- **Character** nav opens a page with two tabs: **Character** (default) and **Achievements**.
+- **Character** nav opens a page with three tabs: **Character** (default), **Achievements**, and **Reputation**.
 - On the **Character** tab, the user sees their **character name** as the main heading.
 - Stats and bars reflect **Redux character state**; they update when equipment, combat, or progression changes (including after battles sync HP/EXP).
 - When **`persistEnabled`** is `true`, the full character snapshot (level, EXP, attributes, worn gear with gems/enchants, map location, HP/shield/class resource) is **saved to `localStorage`** and restored on reload; combat stats are **recomputed on load** from equipment and skill-tree bonuses.
@@ -44,3 +44,7 @@ Route: `/character` (default home). Optional query: `/character?tab=achievements
 
 - User sees a **stats table**: one **Class** row shows the **subclass** display name when chosen on the Skills page, otherwise the base class name (e.g. Mage). **Max HP** and **max combat resource** are not listed here—they appear on the HP and resource bars. Other rows include STR/STA/INT/DEX (with equipment bonuses where applicable), ATK, DEF, crit, **attack speed**, block, absorb, shield, bloodsuck, and **travel speed** (default 10).
 - Values update when gear or underlying combat stats change. **Socketed gems**, enchantments, and equipment grant **flat** stats (attributes, ATK/DEF, travel speed) or **secondary ratings** (Haste, Precision, Ferocity, Fortitude, Vampirism, Resistance). Ratings sum on the character and convert to attack speed, crit, block, absorb, and bloodsuck using **`game.yaml`** `character.ratingPerPercent`; **skill-tree nodes** can still add combat fractions directly. Hard caps in code: attack speed and crit rate **100%**, block and absorb **80%**; crit damage and bloodsuck have **no upper cap**.
+
+## Reputation tab
+
+See [14-reputation.md](14-reputation.md) for standing tiers, config, and UI behavior.

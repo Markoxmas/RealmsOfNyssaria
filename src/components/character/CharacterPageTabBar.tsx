@@ -9,6 +9,7 @@ type CharacterPageTabBarProps = {
 const tabLabels: Record<CharacterPageTabId, string> = {
   character: 'Character',
   achievements: 'Achievements',
+  reputation: 'Reputation',
 }
 
 export function CharacterPageTabBar({ activeTab, onTabChange }: CharacterPageTabBarProps) {

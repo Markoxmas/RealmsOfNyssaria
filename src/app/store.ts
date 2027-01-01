@@ -10,6 +10,7 @@ import { combatQueueListener } from '@/app/combatQueueListener'
 import { recalculateCharacterCombatStatsFromStore } from '@/features/character/recalculateCharacterCombatStatsFromStore'
 import { createPersistMiddleware } from '@/lib/persist/createPersistMiddleware'
 import { createInitialAchievementsSliceState } from '@/lib/achievements/createInitialAchievementsState'
+import { createInitialReputationState } from '@/lib/reputation/createInitialReputationState'
 import { loadPersistedState } from '@/lib/persist/loadPersistedState'
 
 const loadedState = persistEnabled ? loadPersistedState() : undefined
@@ -39,6 +40,14 @@ const preloadedState = loadedState
             achievements: {
               ...createInitialAchievementsSliceState(),
               ...loadedState.achievements,
+            },
+          }
+        : {}),
+      ...(loadedState.reputation
+        ? {
+            reputation: {
+              ...createInitialReputationState(),
+              ...loadedState.reputation,
             },
           }
         : {}),

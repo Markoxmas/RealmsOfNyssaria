@@ -27,6 +27,7 @@ describe('store', () => {
         'mapBuilder',
         'professions',
         'quests',
+        'reputation',
         'settings',
         'shops',
         'skills',

@@ -17,6 +17,7 @@ User-facing behavior for each **main nav** area (see `src/lib/mainNavItems.ts`).
 | [11-book-of-knowledge.md](11-book-of-knowledge.md) | Book of Knowledge | `/book-of-knowledge` |
 | [12-map-builder.md](12-map-builder.md) | Map Builder (dev) | `/dev/map-builder` |
 | [13-settings.md](13-settings.md) | Settings | `/settings` |
+| [14-reputation.md](14-reputation.md) | *(Character tab)* | `/character?tab=reputation` |
 
 ## Agent rule (required)
 

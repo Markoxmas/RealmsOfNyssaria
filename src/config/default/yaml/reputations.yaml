@@ -1,0 +1,34 @@
+# Standing tiers use WoW-style labels (Hated → Exalted).
+# levelThresholds: minimum points required for each of the 8 tiers (strictly increasing).
+# Negative totals allow hostile standings; quests and kills will grant/steal points later.
+
+reputations:
+  - id: palm-beach-pirates
+    name: Palm Beach Pirates
+    description: Raiders and smugglers who haunt the shallows of the Verdant Marches. Earning their trust opens black-market favors; crossing them draws cutlass reprisals.
+    levelThresholds: [-36000, -6000, -3000, 0, 3000, 9000, 21000, 42000]
+
+  - id: strand-merchants
+    name: Strand Merchants
+    description: Traveling traders who barter ore, cloth, and curios along Palm Beach. They remember who keeps the monkey tokens flowing.
+    levelThresholds: [-36000, -6000, -3000, 0, 3000, 9000, 21000, 42000]
+
+  - id: canopy-sanctuary
+    name: Canopy Sanctuary
+    description: The ape councils who claim the jungle treetops as sacred ground. They despise those who slaughter their monkey kin for sport or profit.
+    levelThresholds: [-36000, -6000, -3000, 0, 3000, 9000, 21000, 42000]
+
+  - id: kingdom-crown
+    name: Kingdom of Kings
+    description: The crown's lawkeepers and garrison captains who hold the central kingdom. Bounties cleared and taxes paid improve standing with the court.
+    levelThresholds: [-36000, -6000, -3000, 0, 3000, 9000, 21000, 42000]
+
+  - id: deep-mine-consortium
+    name: Deep Mine Consortium
+    description: Forge masters and tunnel wardens beneath the Mines of the Deep. Ore delivered intact and guardians defeated earn their respect.
+    levelThresholds: [-36000, -6000, -3000, 0, 3000, 9000, 21000, 42000]
+
+  - id: mariners-circle
+    name: Mariners' Circle
+    description: Harbor pilots, rope crews, and long-haul captains who tie the coastal roads together. Aid their convoys and gossip favors their docks.
+    levelThresholds: [-36000, -6000, -3000, 0, 3000, 9000, 21000, 42000]

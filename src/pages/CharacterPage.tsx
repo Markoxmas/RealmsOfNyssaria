@@ -4,6 +4,7 @@ import { CharacterPageTabBar } from '@/components/character/CharacterPageTabBar'
 import { parseCharacterPageTab } from '@/lib/character/parseCharacterPageTab'
 import { AchievementsTabPanel } from '@/pages/character/AchievementsTabPanel'
 import { CharacterTabPanel } from '@/pages/character/CharacterTabPanel'
+import { ReputationTabPanel } from '@/pages/character/ReputationTabPanel'
 import type { CharacterPageTabId } from '@/types/character/characterPageTabId'
 
 export function CharacterPage() {
@@ -29,7 +30,9 @@ export function CharacterPage() {
         <p className="mt-1 text-sm text-stone-400">
           {activeTab === 'character'
             ? 'Equipment, stats, and active companion buffs.'
-            : 'Track lifetime milestones and completion progress.'}
+            : activeTab === 'achievements'
+              ? 'Track lifetime milestones and completion progress.'
+              : 'Faction standing and reputation progress.'}
         </p>
       </div>
 
@@ -38,6 +41,7 @@ export function CharacterPage() {
       <div role="tabpanel" className="flex min-h-0 flex-1 flex-col">
         {activeTab === 'character' ? <CharacterTabPanel /> : null}
         {activeTab === 'achievements' ? <AchievementsTabPanel /> : null}
+        {activeTab === 'reputation' ? <ReputationTabPanel /> : null}
       </div>
     </section>
   )
