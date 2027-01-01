@@ -100,6 +100,11 @@ export function buildItemKnowledgeEntries(args: BuildItemKnowledgeEntriesArgs): 
           consumableResourceId: item.resourceId,
           consumableRestoreAmount: item.restoreAmount,
         }
+      } else if (item.type === 'chest') {
+        entry = {
+          ...base,
+          itemType: 'chest',
+        }
       } else {
         entry = {
           ...base,

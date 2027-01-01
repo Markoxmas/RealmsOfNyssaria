@@ -1,0 +1,12 @@
+chests:
+  - itemId: palm-beach-loot-chest
+    rolls:
+      - - id: gold
+          dropRate: 0.4
+          amount: 75
+        - id: ring
+          dropRate: 0.6
+          amount: 1
+      - - id: monkey-token
+          dropRate: 1
+          amount: 1

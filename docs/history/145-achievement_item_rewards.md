@@ -1,6 +1,6 @@
 # 145 — Achievement item rewards
 
-**Commit:** · Fri Jan 1, 2027 · *Add claimable item rewards on achievements.*
+**Commit:** `db6b06f` · Fri Jan 1, 2027 · *Add claimable item rewards on achievements.*
 
 ## What was done
 

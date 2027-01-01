@@ -1,0 +1,6 @@
+items:
+  - id: palm-beach-loot-chest
+    name: Palm Beach Loot Chest
+    icon: loot-chest
+    type: chest
+    maxStack: 20

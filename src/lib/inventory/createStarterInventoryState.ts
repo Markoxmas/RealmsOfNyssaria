@@ -7,9 +7,16 @@ import type { InventorySlot } from '@/types/inventory/inventorySlot'
 import type { Item } from '@/types/items/item'
 
 const starterConsumableAmount = 100
+const starterChestAmount = 5
 
 function starterAmountForItem(item: Item): number {
-  return item.type === 'consumable' ? starterConsumableAmount : 1
+  if (item.type === 'consumable') {
+    return starterConsumableAmount
+  }
+  if (item.type === 'chest') {
+    return starterChestAmount
+  }
+  return 1
 }
 
 export type InventoryStateShape = {

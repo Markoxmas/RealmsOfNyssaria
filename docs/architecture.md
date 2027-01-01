@@ -81,10 +81,11 @@ default/
     dungeons.yaml
     professions.yaml
     quests.yaml
+    chests.yaml           # loot tables for chest items (itemId → weighted rolls)
     mounts.yaml
     game.yaml             # global balance: character leveling, ratingPerPercent (secondary stat conversion), inventory slotCount, travel terrain times
     map.yaml
-    items/              # equipment.yaml, consumables.yaml, profession-items.yaml, quest-items.yaml, …
+    items/              # equipment.yaml, consumables.yaml, chest-items.yaml, profession-items.yaml, quest-items.yaml, …
     mapParts/           # one YAML per part id (e.g. verdant-marches.yaml)
   loaders/
     classes.ts
@@ -92,6 +93,7 @@ default/
     currency.ts
     crafting.ts
     items.ts            # merges items/*.yaml
+    chests.ts           # parses chests.yaml; validates chest item loot tables
     monsters.ts
     skills.ts
     skillTrees.ts

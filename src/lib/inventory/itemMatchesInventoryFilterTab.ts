@@ -13,7 +13,7 @@ export function itemMatchesInventoryFilterTab(item: Item, tabId: InventoryFilter
     case 'upgrade':
       return item.type === 'gem' || item.type === 'enchantment'
     case 'quest':
-      return item.type === 'quest'
+      return item.type === 'quest' || item.type === 'chest'
     default: {
       const _exhaustive: never = tabId
       return _exhaustive

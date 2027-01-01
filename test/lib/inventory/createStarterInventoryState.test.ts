@@ -12,13 +12,14 @@ describe('createStarterInventoryState', () => {
     expect(state.slots.every((slot) => slot === null)).toBe(true)
   })
 
-  it('places one of each config item except consumables (100 each)', () => {
+  it('places starter stacks for each config item', () => {
     const state = createStarterInventoryState()
     const itemIds = Object.keys(defaultItemsById)
 
     for (const itemId of itemIds) {
       const template = defaultItemsById[itemId]
-      const expectedAmount = template.type === 'consumable' ? 100 : 1
+      const expectedAmount =
+        template.type === 'consumable' ? 100 : template.type === 'chest' ? 5 : 1
       const total = state.slots.reduce(
         (sum, slot) => (slot?.item.id === itemId ? sum + slot.amount : sum),
         0,

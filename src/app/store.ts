@@ -1,4 +1,5 @@
 import { configureStore } from '@reduxjs/toolkit'
+import '@/config/default/loaders/chests'
 import { persistEnabled } from '@/app/persistEnabled'
 import { rootReducer } from '@/app/rootReducer'
 import type { AppThunk } from '@/app/appThunk'

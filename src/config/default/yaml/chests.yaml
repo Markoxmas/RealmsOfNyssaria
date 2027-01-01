@@ -1,0 +1,66 @@
+# Chest loot tables (one row per chest item id from items/chest-items.yaml).
+#
+# rolls: each top-level entry under rolls is one independent roll. For each roll, exactly
+# one outcome is chosen from that group using dropRate weights (0–1; a group often sums to 1).
+#
+# Each outcome object:
+#   id — item id from the items pack, or currency id `gold` from currency.yaml
+#   dropRate — chance weight for this outcome within the roll group
+#   amount — stack count for items, or gold pieces for currency outcomes
+chests:
+  - itemId: palm-beach-loot-chest
+    rolls:
+      - - id: gold
+          dropRate: 0.4
+          amount: 75
+        - id: ring
+          dropRate: 0.2
+          amount: 1
+        - id: helmet
+          dropRate: 0.2
+          amount: 1
+        - id: food-ration
+          dropRate: 0.2
+          amount: 3
+      - - id: gold
+          dropRate: 0.55
+          amount: 30
+        - id: monkey-token
+          dropRate: 0.45
+          amount: 1
+
+  - itemId: marches-supply-chest
+    rolls:
+      - - id: food-ration
+          dropRate: 0.4
+          amount: 5
+        - id: food-hearty-meal
+          dropRate: 0.35
+          amount: 2
+        - id: mana-draught
+          dropRate: 0.25
+          amount: 3
+      - - id: gold
+          dropRate: 0.5
+          amount: 40
+        - id: palm-log
+          dropRate: 0.5
+          amount: 4
+
+  - itemId: deep-mine-crate
+    rolls:
+      - - id: gold
+          dropRate: 0.35
+          amount: 90
+        - id: sand-ore
+          dropRate: 0.35
+          amount: 6
+        - id: sand-bar
+          dropRate: 0.3
+          amount: 2
+      - - id: ring
+          dropRate: 0.15
+          amount: 1
+        - id: gold
+          dropRate: 0.85
+          amount: 25

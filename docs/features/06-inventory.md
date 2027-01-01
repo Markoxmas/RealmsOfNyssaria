@@ -5,7 +5,7 @@ Route: `/inventory`.
 ## Overview
 
 - User sees **fixed-size inventory** with pagination (slots per page shown in the header).
-- **Category tabs** above the slot grid (**Equipment**, **Profession**, **Consumable**, **Upgrade**, **Quest**) filter which items are shown. With no tab selected, every slot (including empty) is visible. A selected tab shows only **filled** slots whose item type matches (Upgrade = gems and enchantments). Click the active tab again to clear the filter. Pagination applies to the filtered list; the header shows the filtered count.
+- **Category tabs** above the slot grid (**Equipment**, **Profession**, **Consumable**, **Upgrade**, **Quest**) filter which items are shown. With no tab selected, every slot (including empty) is visible. A selected tab shows only **filled** slots whose item type matches (Upgrade = gems and enchantments; Quest = quest tokens and **chest** items). Click the active tab again to clear the filter. Pagination applies to the filtered list; the header shows the filtered count.
 - Slot contents and **gold** come from Redux; each filled slot stores a **runtime copy** of the item (created from config when the item enters inventory). Socketed gems and enchantments live **on that equipment object**, not as a separate overlay.
 - When **`persistEnabled`** is `true`, **gold and all bag slots** persist to `localStorage` and override dev **`starterInventoryEnabled`** on reload; unknown item ids are dropped on load.
 - Contents update when tasks complete, loot is collected, crafting consumes or produces items, equipping moves items, quests complete, or a shop item is bought.
@@ -19,7 +19,8 @@ Route: `/inventory`.
 ## Gold
 
 - User sees **total gold** carried in inventory, with a gold marker beside the amount.
-- A new game starts with **10000 gold**. With **`starterInventoryEnabled`** (dev default), the bag gets **one** of every config item and **100** of each **consumable**; seeded armor and accessories are restricted to **mage** so they match the default test character (ranger **Bow** is the main exception). Extra **alternate mage gear** (e.g. Ironskin Chest vs Spellweave Chest, Crystal Blade vs Training Sword) supports equip-modal stat comparisons.
+- **Chest** items (`items/chest-items.yaml`) list openable containers; weighted loot per chest is in **`chests.yaml`** (`rolls`: each inner array is one roll that picks a single outcome). Opening chests in the UI is not implemented yet.
+- A new game starts with **10000 gold**. With **`starterInventoryEnabled`** (dev default), the bag gets **one** of every config item, **100** of each **consumable**, and **5** of each **chest**; seeded armor and accessories are restricted to **mage** so they match the default test character (ranger **Bow** is the main exception). Extra **alternate mage gear** (e.g. Ironskin Chest vs Spellweave Chest, Crystal Blade vs Training Sword) supports equip-modal stat comparisons.
 - Buying a shop offer **subtracts** that slot’s gold cost and adds the offered amount of the item.
 
 ## Pagination

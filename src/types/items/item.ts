@@ -71,6 +71,11 @@ export type QuestItem = ItemBase & {
   subtype?: string
 }
 
+/** Openable containers; loot tables live in chests.yaml keyed by this item id. */
+export type ChestItem = ItemBase & {
+  type: 'chest'
+}
+
 /** Food and potions that restore HP or a class combat resource (use logic: plan 009). */
 export type ConsumableItem = ItemBase & {
   type: 'consumable'
@@ -99,6 +104,7 @@ export type Item =
   | ProfessionItem
   | EquipmentItem
   | QuestItem
+  | ChestItem
   | GemItem
   | EnchantmentItem
   | ConsumableItem

@@ -45,7 +45,7 @@ export type ItemSource =
 export type ItemKnowledgeEntry = {
   id: string
   name: string
-  itemType: 'profession' | 'quest' | 'gem' | 'enchantment' | 'consumable'
+  itemType: 'profession' | 'quest' | 'gem' | 'enchantment' | 'consumable' | 'chest'
   icon: string
   maxStack?: number
   professionId?: string

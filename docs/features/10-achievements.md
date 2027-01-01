@@ -7,7 +7,7 @@ Route: **Character** page → **Achievements** tab (`/character?tab=achievements
 - **Criteria kinds (v1):**
   - **Monster kills** — `monsterId`, `target`
   - **Specific item obtained** — `itemId`, `target`
-  - **Item type obtained** — `itemType` (equipment, consumable, profession, quest, gem, enchantment), `target`
+  - **Item type obtained** — `itemType` (equipment, consumable, profession, quest, gem, enchantment, chest), `target`
   - **Profession level** — `professionId`, `target` (level)
   - **Profession gather units** — `professionId`, `target` (finished gather task units for that profession’s listed materials)
   - **Profession craft units** — `professionId`, `target` (finished craft units for that profession)

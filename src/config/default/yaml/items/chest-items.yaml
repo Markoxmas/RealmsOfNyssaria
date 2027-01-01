@@ -1,0 +1,23 @@
+# Chest items (type: chest) — loot tables are defined per item id in chests.yaml.
+# Required: id, name, icon
+# icon: asset name under public/assets/items/ (always .png).
+# Chest containers use loot-chest.png (not the equipment body-slot chest.png).
+# maxStack is optional (default 9999).
+items:
+  - id: palm-beach-loot-chest
+    name: Palm Beach Loot Chest
+    icon: loot-chest
+    type: chest
+    maxStack: 20
+
+  - id: marches-supply-chest
+    name: Marches Supply Chest
+    icon: loot-chest
+    type: chest
+    maxStack: 20
+
+  - id: deep-mine-crate
+    name: Deep Mine Crate
+    icon: loot-chest
+    type: chest
+    maxStack: 20

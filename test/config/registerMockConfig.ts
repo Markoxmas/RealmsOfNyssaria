@@ -56,3 +56,12 @@ vi.mock('@/config/default/loaders/quests', () => ({
     return getTestConfig().defaultQuestsById
   },
 }))
+
+vi.mock('@/config/default/loaders/chests', () => ({
+  get defaultChestsConfig() {
+    return getTestConfig().defaultChestsConfig
+  },
+  get defaultChestsByItemId() {
+    return getTestConfig().defaultChestsByItemId
+  },
+}))
