@@ -93,6 +93,10 @@ function parseEquipmentItem(
     return null
   }
 
+  if (item.fusion !== undefined && !isPositiveInteger(item.fusion)) {
+    return null
+  }
+
   if (
     !isOptionalAttributeStat(item.str) ||
     !isOptionalAttributeStat(item.sta) ||
@@ -169,6 +173,9 @@ function parseEquipmentItem(
   }
   if (typeof item.enchantment === 'string') {
     equipmentItem.enchantment = item.enchantment
+  }
+  if (typeof item.fusion === 'number') {
+    equipmentItem.fusion = item.fusion
   }
 
   return equipmentItem

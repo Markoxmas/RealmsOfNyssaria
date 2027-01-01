@@ -1,6 +1,6 @@
 # 148 — Boss grid-aligned respawn intervals
 
-**Commit:** · Fri Jan 1, 2027 · *Align boss respawn to hour/day intervals from scheduling root day.*
+**Commit:** `5712be5` · Fri Jan 1, 2027 · *Align boss respawn to grid intervals and refresh map/plan docs.*
 
 ## What was done
 

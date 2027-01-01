@@ -3,6 +3,7 @@ import inventoryReducer from '@/features/inventory/inventorySlice'
 import { equipmentEnchanted } from '@/features/inventory/equipmentEnchanted'
 import { equipmentEnchantmentExtracted } from '@/features/inventory/equipmentEnchantmentExtracted'
 import { equipmentGemExtracted } from '@/features/inventory/equipmentGemExtracted'
+import { equipmentFused } from '@/features/inventory/equipmentFused'
 import { equipmentGemInserted } from '@/features/inventory/equipmentGemInserted'
 import { createEmptyInventoryState } from '@/lib/inventory/createStarterInventoryState'
 import {
@@ -103,6 +104,45 @@ describe('inventory equipment customization', () => {
       expect(next.slots[0].item.enchantment).toBeUndefined()
     }
     expect(next.slots.some((slot) => slot?.item.id === 'savage-edge')).toBe(true)
+  })
+
+  it('fuses a duplicate into keeper equipment and increments fusion level', () => {
+    const initial = { ...createEmptyInventoryState() }
+    initial.slots[0] = testInventorySlot('crystal-blade', 1)
+    initial.slots[1] = testInventorySlot('crystal-blade', 1)
+
+    const next = inventoryReducer(
+      initial,
+      equipmentFused({
+        location: { kind: 'inventory', inventorySlotIndex: 0 },
+        equipmentItemId: 'crystal-blade',
+        donorInventorySlotIndex: 1,
+        donorItemId: 'crystal-blade',
+      }),
+    )
+
+    expect(next.slots[1]).toBeNull()
+    expect(next.slots[0]?.item.type).toBe('equipment')
+    if (next.slots[0]?.item.type === 'equipment') {
+      expect(next.slots[0].item.fusionLevel).toBe(1)
+    }
+  })
+
+  it('consumes a donor from inventory when fusing into worn gear without changing other bag equipment', () => {
+    const initial = { ...createEmptyInventoryState() }
+    initial.slots[1] = testInventorySlot('crystal-blade', 1)
+
+    const next = inventoryReducer(
+      initial,
+      equipmentFused({
+        location: { kind: 'equipped', slotId: 'mainHand' },
+        equipmentItemId: 'crystal-blade',
+        donorInventorySlotIndex: 1,
+        donorItemId: 'crystal-blade',
+      }),
+    )
+
+    expect(next.slots[1]).toBeNull()
   })
 
   it('consumes a gem from inventory when socketing worn gear without changing bag equipment', () => {

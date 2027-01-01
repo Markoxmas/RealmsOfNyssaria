@@ -4,6 +4,7 @@
 #   ring equips in ring1 or ring2.
 # rarity: common | uncommon | rare | epic | unique
 #   common=white, uncommon=green, rare=blue, epic=purple, unique=red
+# fusion: optional positive integer — max times identical items can be fused into this template
 # tier: non-negative integer (0+). Tier 0 is not shown in UI; T1+ show as badges / tooltip.
 # icon: asset name under public/assets/items/ (always .png).
 # Equipment is always unstackable (maxStack is not configured).
@@ -206,6 +207,7 @@ items:
     subtype: mainHand
     rarity: unique
     tier: 3
+    fusion: 4
     classId: mage
     requiredLevel: 1
     icon: sword

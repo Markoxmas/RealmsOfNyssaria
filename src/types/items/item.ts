@@ -61,6 +61,10 @@ export type EquipmentItem = ItemBase & {
   gems: string[]
   /** Applied enchantment item id, at most one per piece. */
   enchantment?: string
+  /** Config-only: maximum times identical items can be fused into this template. */
+  fusion?: number
+  /** Runtime: how many fuses have been applied to this instance. */
+  fusionLevel?: number
   /** Direct stat bonuses on the piece, in addition to gems/enchantment. */
   bonuses: CharacterItemStatBonus[]
 }

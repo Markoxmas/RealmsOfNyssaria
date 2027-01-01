@@ -1,9 +1,9 @@
+import { defaultGameConfig } from '@/config/default/loaders/game'
 import { defaultItemsById } from '@/config/default/loaders/items'
 import { buildEquipmentEnchantmentTooltipLines } from '@/lib/items/buildEquipmentEnchantmentTooltipLines'
 import { formatCharacterItemStatBonusTooltipLine } from '@/lib/items/formatCharacterItemStatBonus'
-import {
-  emptyEquipmentGemSlotTooltipLabel,
-} from '@/lib/items/buildEquipmentGemSlotTooltipLines'
+import { emptyEquipmentGemSlotTooltipLabel } from '@/lib/items/buildEquipmentGemSlotTooltipLines'
+import { scaleSocketedGemBonusForFusion } from '@/lib/upgrade/scaleSocketedGemBonusForFusion'
 import type { EquipmentItem, Item } from '@/types/items/item'
 import type { UpgradeExtractSelection } from '@/types/upgrade/upgradeExtractSelection'
 
@@ -24,7 +24,10 @@ function gemLineLabel(item: EquipmentItem, itemsById: Record<string, Item>, slot
     return emptyEquipmentGemSlotTooltipLabel
   }
 
-  return formatCharacterItemStatBonusTooltipLine(gemItem.bonus)
+  const fusionStatIncreasePercent = defaultGameConfig.equipment.fusionStatIncreasePercent
+  return formatCharacterItemStatBonusTooltipLine(
+    scaleSocketedGemBonusForFusion(gemItem.bonus, item, fusionStatIncreasePercent),
+  )
 }
 
 function lineSelectedClassName(selected: boolean): string {

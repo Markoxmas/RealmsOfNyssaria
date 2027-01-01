@@ -25,6 +25,9 @@ type RawGameConfig = {
   inventory?: {
     slotCount?: unknown
   }
+  equipment?: {
+    fusionStatIncreasePercent?: unknown
+  }
   travel?: {
     referenceTravelSpeed?: unknown
     terrainMinutesPerTile?: unknown
@@ -119,6 +122,21 @@ function parseCharacterLeveling(raw: RawGameConfig['character']): GameConfig['ch
   }
 }
 
+function parseEquipment(raw: RawGameConfig['equipment']): GameConfig['equipment'] {
+  if (raw === undefined) {
+    throw new Error('Game config must include an "equipment" section.')
+  }
+
+  const fusionStatIncreasePercent = raw.fusionStatIncreasePercent
+  if (!isPositiveFiniteNumber(fusionStatIncreasePercent)) {
+    throw new Error(
+      'Game config equipment.fusionStatIncreasePercent must be a positive number.',
+    )
+  }
+
+  return { fusionStatIncreasePercent }
+}
+
 function parseInventory(raw: RawGameConfig['inventory']): GameConfig['inventory'] {
   if (raw === undefined) {
     throw new Error('Game config must include an "inventory" section.')
@@ -173,6 +191,7 @@ export function parseGameConfig(yamlText: string): GameConfig {
     combat: parseCombat(raw.combat),
     character: parseCharacterLeveling(raw.character),
     inventory: parseInventory(raw.inventory),
+    equipment: parseEquipment(raw.equipment),
     travel: {
       referenceTravelSpeed,
       terrainMinutesPerTile: parseTerrainMinutesPerTile(raw.travel.terrainMinutesPerTile),

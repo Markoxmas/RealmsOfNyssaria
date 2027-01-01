@@ -26,6 +26,10 @@ character:
 inventory:
   slotCount: 100
 
+equipment:
+  # Percent added to each base stat on the piece per fusion level (floored to a whole number).
+  fusionStatIncreasePercent: 10
+
 travel:
   # Minutes per tile at referenceTravelSpeed; gear/mounts scale via character travelSpeed.
   referenceTravelSpeed: 10

@@ -41,6 +41,12 @@ function isPersistedEquipmentItem(value: Record<string, unknown>): boolean {
     Array.isArray(value.gems) &&
     value.gems.every((gemId) => typeof gemId === 'string') &&
     (value.enchantment === undefined || typeof value.enchantment === 'string') &&
+    (value.fusion === undefined ||
+      (typeof value.fusion === 'number' && Number.isInteger(value.fusion) && value.fusion > 0)) &&
+    (value.fusionLevel === undefined ||
+      (typeof value.fusionLevel === 'number' &&
+        Number.isInteger(value.fusionLevel) &&
+        value.fusionLevel >= 0)) &&
     Array.isArray(value.bonuses) &&
     value.bonuses.every(isPersistedCharacterStatBonus)
   )

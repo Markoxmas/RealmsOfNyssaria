@@ -69,6 +69,23 @@ items:
     expect(items[0]?.gems).toEqual(['garnet-of-strength', 'sapphire-of-focus'])
   })
 
+  it('parses an optional fusion cap', () => {
+    const yaml = `
+items:
+  - id: fuse-weapon
+    name: Fuse Weapon
+    subtype: mainHand
+    rarity: unique
+    tier: 1
+    icon: sword
+    fusion: 4
+`
+
+    const items = parseEquipment(yaml)
+
+    expect(items[0]?.fusion).toBe(4)
+  })
+
   it('parses an optional enchantment id', () => {
     const yaml = `
 items:

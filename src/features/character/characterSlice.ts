@@ -8,6 +8,7 @@ import { equipmentUnequipped } from '@/features/character/equipmentUnequipped'
 import { equipmentEnchanted } from '@/features/inventory/equipmentEnchanted'
 import { equipmentEnchantmentExtracted } from '@/features/inventory/equipmentEnchantmentExtracted'
 import { equipmentGemExtracted } from '@/features/inventory/equipmentGemExtracted'
+import { equipmentFused } from '@/features/inventory/equipmentFused'
 import { equipmentGemInserted } from '@/features/inventory/equipmentGemInserted'
 import { questCompleted } from '@/features/quests/questCompleted'
 import { battleKillsCompleted } from '@/features/tasks/battleKillsCompleted'
@@ -21,6 +22,10 @@ import { createEmptyCharacterRatingStatTotals } from '@/lib/character/createEmpt
 import { recalculateCharacterCombatStats } from '@/lib/character/recalculateCharacterCombatStats'
 import { cloneItem } from '@/lib/items/cloneItem'
 import { canEnchantEquipmentWith } from '@/lib/upgrade/canEnchantEquipmentWith'
+import {
+  canFuseEquipment,
+  getEquipmentFusionLevel,
+} from '@/lib/upgrade/getEquipmentFusionCap'
 import { canInsertGemIntoEquipment } from '@/lib/upgrade/canInsertGemIntoEquipment'
 import { compactEquipmentGemSockets } from '@/lib/upgrade/compactEquipmentGemSockets'
 import { repackEquipmentGemsAfterExtract } from '@/lib/upgrade/repackEquipmentGemsAfterExtract'
@@ -178,6 +183,28 @@ const characterSlice = createSlice({
       state.character = applyCharacterWornEquipmentItem(state.character, location.slotId, {
         ...equipped.item,
         enchantment: undefined,
+      })
+    })
+    builder.addCase(equipmentFused, (state, action) => {
+      const { location } = action.payload
+      if (location.kind !== 'equipped') {
+        return
+      }
+
+      const equipped = state.character.equipment[location.slotId]
+      if (
+        !equipped ||
+        equipped.item.type !== 'equipment' ||
+        equipped.item.id !== action.payload.equipmentItemId ||
+        !canFuseEquipment(equipped.item, defaultItemsById)
+      ) {
+        return
+      }
+
+      const nextFusionLevel = getEquipmentFusionLevel(equipped.item) + 1
+      state.character = applyCharacterWornEquipmentItem(state.character, location.slotId, {
+        ...equipped.item,
+        fusionLevel: nextFusionLevel,
       })
     })
     builder.addCase(battleKillsCompleted, (state, action) => {

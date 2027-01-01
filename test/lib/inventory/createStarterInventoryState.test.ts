@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { starterFusionTestEnabled } from '@/app/starterFusionTestEnabled'
 import { defaultItemsById } from '@/config/default/loaders/items'
 import {
   createEmptyInventoryState,
@@ -18,8 +19,11 @@ describe('createStarterInventoryState', () => {
 
     for (const itemId of itemIds) {
       const template = defaultItemsById[itemId]
-      const expectedAmount =
+      let expectedAmount =
         template.type === 'consumable' ? 100 : template.type === 'chest' ? 5 : 1
+      if (starterFusionTestEnabled && itemId === 'crystal-blade') {
+        expectedAmount += 4
+      }
       const total = state.slots.reduce(
         (sum, slot) => (slot?.item.id === itemId ? sum + slot.amount : sum),
         0,

@@ -1,4 +1,5 @@
 import { formatCharacterItemStatBonusTooltipLine } from '@/lib/items/formatCharacterItemStatBonus'
+import { scaleSocketedGemBonusForFusion } from '@/lib/upgrade/scaleSocketedGemBonusForFusion'
 import type { EquipmentItem, Item } from '@/types/items/item'
 
 export const emptyEquipmentGemSlotTooltipLabel = '<empty>'
@@ -7,6 +8,7 @@ export const emptyEquipmentGemSlotTooltipLabel = '<empty>'
 export function buildEquipmentGemSlotTooltipLines(
   item: EquipmentItem,
   itemsById: Record<string, Item>,
+  fusionStatIncreasePercent = 0,
 ): string[] {
   if (item.gemSlots === 0) {
     return []
@@ -26,7 +28,11 @@ export function buildEquipmentGemSlotTooltipLines(
       continue
     }
 
-    lines.push(formatCharacterItemStatBonusTooltipLine(gemItem.bonus))
+    lines.push(
+      formatCharacterItemStatBonusTooltipLine(
+        scaleSocketedGemBonusForFusion(gemItem.bonus, item, fusionStatIncreasePercent),
+      ),
+    )
   }
 
   return lines

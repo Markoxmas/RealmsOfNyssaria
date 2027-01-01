@@ -21,10 +21,13 @@ import {
 import { equipmentEnchanted } from '@/features/inventory/equipmentEnchanted'
 import { equipmentEnchantmentExtracted } from '@/features/inventory/equipmentEnchantmentExtracted'
 import { equipmentGemExtracted } from '@/features/inventory/equipmentGemExtracted'
+import { equipmentFused } from '@/features/inventory/equipmentFused'
 import { equipmentGemInserted } from '@/features/inventory/equipmentGemInserted'
 import { cloneItem } from '@/lib/items/cloneItem'
 import { instantiateItemFromTemplate } from '@/lib/items/instantiateItemFromTemplate'
+import { canFuseDonorIntoKeeperEquipment } from '@/lib/upgrade/canFuseDonorIntoKeeperEquipment'
 import { compactEquipmentGemSockets } from '@/lib/upgrade/compactEquipmentGemSockets'
+import { getEquipmentFusionLevel } from '@/lib/upgrade/getEquipmentFusionCap'
 import { repackEquipmentGemsAfterExtract } from '@/lib/upgrade/repackEquipmentGemsAfterExtract'
 import { removeAmountFromSlot } from '@/lib/inventory/removeAmountFromSlot'
 import { removeItemsFromSlots } from '@/lib/inventory/removeItemsFromSlots'
@@ -283,6 +286,79 @@ function applyEquipmentEnchantmentExtracted(
   placeItemTemplate(state, payload.enchantmentId, 1)
 }
 
+function applyEquipmentFused(
+  state: InventoryState,
+  payload: {
+    location: UpgradeEquipmentLocation
+    equipmentItemId: string
+    donorInventorySlotIndex: number
+    donorItemId: string
+  },
+) {
+  const donorSlot = state.slots[payload.donorInventorySlotIndex]
+  if (
+    !donorSlot ||
+    donorSlot.item.id !== payload.donorItemId ||
+    donorSlot.amount < 1 ||
+    donorSlot.item.type !== 'equipment'
+  ) {
+    return
+  }
+
+  if (payload.location.kind === 'inventory') {
+    const equipmentSlot = state.slots[payload.location.inventorySlotIndex]
+    if (
+      !equipmentSlot ||
+      equipmentSlot.item.id !== payload.equipmentItemId ||
+      equipmentSlot.amount < 1 ||
+      equipmentSlot.item.type !== 'equipment' ||
+      !canFuseDonorIntoKeeperEquipment({
+        keeper: equipmentSlot.item,
+        donor: donorSlot.item,
+        keeperLocation: payload.location,
+        donorInventorySlotIndex: payload.donorInventorySlotIndex,
+        itemsById: defaultItemsById,
+      })
+    ) {
+      return
+    }
+  } else if (donorSlot.item.id !== payload.equipmentItemId) {
+    return
+  }
+
+  const donorRemoval = removeAmountFromSlot({
+    slots: state.slots,
+    slotIndex: payload.donorInventorySlotIndex,
+    itemId: payload.donorItemId,
+    amount: 1,
+  })
+  if (donorRemoval.removedAmount !== 1) {
+    return
+  }
+
+  state.slots = donorRemoval.slots
+
+  if (payload.location.kind !== 'inventory') {
+    return
+  }
+
+  const equipmentSlot = state.slots[payload.location.inventorySlotIndex]
+  if (
+    !equipmentSlot ||
+    equipmentSlot.item.id !== payload.equipmentItemId ||
+    equipmentSlot.amount < 1 ||
+    equipmentSlot.item.type !== 'equipment'
+  ) {
+    return
+  }
+
+  const nextFusionLevel = getEquipmentFusionLevel(equipmentSlot.item) + 1
+  state.slots = updateEquipmentSlotItem(state.slots, payload.location.inventorySlotIndex, {
+    ...equipmentSlot.item,
+    fusionLevel: nextFusionLevel,
+  })
+}
+
 const inventorySlice = createSlice({
   name: 'inventory',
   initialState,
@@ -405,6 +481,9 @@ const inventorySlice = createSlice({
     })
     builder.addCase(equipmentEnchantmentExtracted, (state, action) => {
       applyEquipmentEnchantmentExtracted(state, action.payload)
+    })
+    builder.addCase(equipmentFused, (state, action) => {
+      applyEquipmentFused(state, action.payload)
     })
     builder.addCase(chestOpened, (state, action) => {
       const removal = removeAmountFromSlot({

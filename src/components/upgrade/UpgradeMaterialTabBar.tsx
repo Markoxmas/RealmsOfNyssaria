@@ -3,21 +3,31 @@ import { upgradeMaterialTabIds, type UpgradeMaterialTabId } from '@/types/upgrad
 const upgradeMaterialTabLabels: Record<UpgradeMaterialTabId, string> = {
   gems: 'Gems',
   enchantments: 'Enchantments',
+  fuse: 'Fuse',
 }
 
 type UpgradeMaterialTabBarProps = {
   activeTab: UpgradeMaterialTabId
+  fusionAvailable: boolean
   onTabChange: (tabId: UpgradeMaterialTabId) => void
 }
 
-export function UpgradeMaterialTabBar({ activeTab, onTabChange }: UpgradeMaterialTabBarProps) {
+export function UpgradeMaterialTabBar({
+  activeTab,
+  fusionAvailable,
+  onTabChange,
+}: UpgradeMaterialTabBarProps) {
+  const visibleTabIds = upgradeMaterialTabIds.filter(
+    (tabId) => tabId !== 'fuse' || fusionAvailable,
+  )
+
   return (
     <div
       role="tablist"
       aria-label="Upgrade materials"
       className="flex flex-wrap gap-2 border-b border-stone-700/60 pb-3"
     >
-      {upgradeMaterialTabIds.map((tabId) => {
+      {visibleTabIds.map((tabId) => {
         const selected = tabId === activeTab
         return (
           <button

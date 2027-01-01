@@ -11,6 +11,12 @@ import { appendEquipCompareMissingStatLossLines } from '@/lib/items/appendEquipC
 import { buildEquipmentTooltipStatLine } from '@/lib/items/buildEquipmentTooltipStatLine'
 import { formatCharacterItemStatBonusTooltipLine } from '@/lib/items/formatCharacterItemStatBonus'
 import { formatConsumableRestoreLine } from '@/lib/items/formatConsumableRestoreLine'
+import { defaultGameConfig } from '@/config/default/loaders/game'
+import { formatEquipmentDisplayName } from '@/lib/items/formatEquipmentDisplayName'
+import {
+  getFusionScaledEquipmentBonuses,
+  getFusionScaledEquipmentPrimaryAttributes,
+} from '@/lib/upgrade/scaleEquipmentStatForFusionLevel'
 import { formatItemTierLabel } from '@/lib/items/formatItemTierLabel'
 import type { EquipmentSlotEquipCompareDelta } from '@/lib/character/getEquipmentSlotEquipCompareDeltaByStatId'
 import type { CharacterItemStatId } from '@/types/character/characterItemStatId'
@@ -83,37 +89,46 @@ export function getEquipmentTooltipContent(
 
   const deltasByStatId = resolveEquipCompareDeltas(item, context)
   const tierLabel = formatItemTierLabel(item.tier) ?? undefined
-  const gemSlotLineTexts = buildEquipmentGemSlotTooltipLines(item, context.itemsById)
+  const fusionStatIncreasePercent = defaultGameConfig.equipment.fusionStatIncreasePercent
+  const gemSlotLineTexts = buildEquipmentGemSlotTooltipLines(
+    item,
+    context.itemsById,
+    fusionStatIncreasePercent,
+  )
   const enchantmentStatTexts = buildEquipmentEnchantmentTooltipLines(item, context.itemsById)
+  const scaledAttributes = getFusionScaledEquipmentPrimaryAttributes(
+    item,
+    fusionStatIncreasePercent,
+  )
   const stats: EquipmentTooltipStatLine[] = []
   const shownStatIds = new Set<CharacterItemStatId>()
 
-  if (item.str !== undefined && item.str > 0) {
+  if (scaledAttributes.str !== undefined && scaledAttributes.str > 0) {
     shownStatIds.add('str')
     stats.push(
-      buildEquipmentTooltipStatLine(`+${item.str} STR`, 'str', deltasByStatId),
+      buildEquipmentTooltipStatLine(`+${scaledAttributes.str} STR`, 'str', deltasByStatId),
     )
   }
-  if (item.sta !== undefined && item.sta > 0) {
+  if (scaledAttributes.sta !== undefined && scaledAttributes.sta > 0) {
     shownStatIds.add('sta')
     stats.push(
-      buildEquipmentTooltipStatLine(`+${item.sta} STA`, 'sta', deltasByStatId),
+      buildEquipmentTooltipStatLine(`+${scaledAttributes.sta} STA`, 'sta', deltasByStatId),
     )
   }
-  if (item.int !== undefined && item.int > 0) {
+  if (scaledAttributes.int !== undefined && scaledAttributes.int > 0) {
     shownStatIds.add('int')
     stats.push(
-      buildEquipmentTooltipStatLine(`+${item.int} INT`, 'int', deltasByStatId),
+      buildEquipmentTooltipStatLine(`+${scaledAttributes.int} INT`, 'int', deltasByStatId),
     )
   }
-  if (item.dex !== undefined && item.dex > 0) {
+  if (scaledAttributes.dex !== undefined && scaledAttributes.dex > 0) {
     shownStatIds.add('dex')
     stats.push(
-      buildEquipmentTooltipStatLine(`+${item.dex} DEX`, 'dex', deltasByStatId),
+      buildEquipmentTooltipStatLine(`+${scaledAttributes.dex} DEX`, 'dex', deltasByStatId),
     )
   }
 
-  for (const bonus of item.bonuses) {
+  for (const bonus of getFusionScaledEquipmentBonuses(item, fusionStatIncreasePercent)) {
     shownStatIds.add(bonus.stat)
     stats.push(
       buildEquipmentTooltipStatLine(
@@ -155,7 +170,7 @@ export function getEquipmentTooltipContent(
   appendEquipCompareMissingStatLossLines(stats, shownStatIds, deltasByStatId)
 
   return {
-    name: item.name,
+    name: formatEquipmentDisplayName(item, context.itemsById),
     rarity: item.rarity,
     tierLabel,
     gemSlotLines: gemSlotLines.length > 0 ? gemSlotLines : undefined,

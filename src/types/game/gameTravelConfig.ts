@@ -1,4 +1,5 @@
 import type { GameCharacterLevelingConfig } from '@/types/game/gameCharacterLevelingConfig'
+import type { GameEquipmentConfig } from '@/types/game/gameEquipmentConfig'
 import type { GameCombatConfig } from '@/types/game/gameCombatConfig'
 import type { GameInventoryConfig } from '@/types/game/gameInventoryConfig'
 import type { GameRatingPerPercentConfig } from '@/types/game/gameRatingConversionConfig'
@@ -22,5 +23,6 @@ export type GameConfig = {
     ratingPerPercent: GameRatingPerPercentConfig
   }
   inventory: GameInventoryConfig
+  equipment: GameEquipmentConfig
   travel: GameTravelConfig
 }

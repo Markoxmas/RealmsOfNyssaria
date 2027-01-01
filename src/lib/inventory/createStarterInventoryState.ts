@@ -1,3 +1,4 @@
+import { starterFusionTestEnabled } from '@/app/starterFusionTestEnabled'
 import { defaultItemsById } from '@/config/default/loaders/items'
 import { addItemsToSlots } from '@/lib/inventory/addItemsToSlots'
 import { getItemMaxStack } from '@/lib/inventory/getItemMaxStack'
@@ -51,6 +52,19 @@ export function createStarterInventoryState(): InventoryStateShape {
       maxStack: getItemMaxStack(item),
     })
     slots = result.slots
+  }
+
+  if (starterFusionTestEnabled) {
+    const crystalBlade = instantiateItemFromTemplate('crystal-blade', defaultItemsById)
+    if (crystalBlade) {
+      const extra = addItemsToSlots({
+        slots,
+        item: crystalBlade,
+        amount: 4,
+        maxStack: getItemMaxStack(crystalBlade),
+      })
+      slots = extra.slots
+    }
   }
 
   return { slots, gold: 10_000 }

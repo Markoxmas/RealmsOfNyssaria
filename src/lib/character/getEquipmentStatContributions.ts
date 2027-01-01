@@ -1,4 +1,10 @@
+import { defaultGameConfig } from '@/config/default/loaders/game'
 import { addCharacterItemStatBonusToContributions } from '@/lib/character/addCharacterItemStatBonusToContributions'
+import {
+  getFusionScaledEquipmentBonuses,
+  getFusionScaledEquipmentPrimaryAttributes,
+} from '@/lib/upgrade/scaleEquipmentStatForFusionLevel'
+import { scaleSocketedGemBonusForFusion } from '@/lib/upgrade/scaleSocketedGemBonusForFusion'
 import { createEmptyCharacterBonusStatTotals } from '@/lib/character/createEmptyCharacterBonusStatTotals'
 import { createEmptyCharacterRatingStatTotals } from '@/lib/character/createEmptyCharacterRatingStatTotals'
 import { equipmentSlotIds } from '@/lib/character/equipmentSlotIds'
@@ -17,28 +23,37 @@ function addEquipmentItemContributions(
   ratings: CharacterRatingStatTotals,
   item: Extract<Item, { type: 'equipment' }>,
   itemsById: Record<string, Item>,
+  fusionStatIncreasePercent: number,
 ): void {
-  if (item.str !== undefined) {
-    bonuses.str += item.str
+  const scaledAttributes = getFusionScaledEquipmentPrimaryAttributes(
+    item,
+    fusionStatIncreasePercent,
+  )
+  if (scaledAttributes.str !== undefined) {
+    bonuses.str += scaledAttributes.str
   }
-  if (item.sta !== undefined) {
-    bonuses.sta += item.sta
+  if (scaledAttributes.sta !== undefined) {
+    bonuses.sta += scaledAttributes.sta
   }
-  if (item.int !== undefined) {
-    bonuses.int += item.int
+  if (scaledAttributes.int !== undefined) {
+    bonuses.int += scaledAttributes.int
   }
-  if (item.dex !== undefined) {
-    bonuses.dex += item.dex
+  if (scaledAttributes.dex !== undefined) {
+    bonuses.dex += scaledAttributes.dex
   }
 
-  for (const bonus of item.bonuses) {
+  for (const bonus of getFusionScaledEquipmentBonuses(item, fusionStatIncreasePercent)) {
     addCharacterItemStatBonusToContributions(bonuses, ratings, bonus)
   }
 
   for (const gemId of item.gems) {
     const gemItem = itemsById[gemId]
     if (gemItem?.type === 'gem') {
-      addCharacterItemStatBonusToContributions(bonuses, ratings, gemItem.bonus)
+      addCharacterItemStatBonusToContributions(
+        bonuses,
+        ratings,
+        scaleSocketedGemBonusForFusion(gemItem.bonus, item, fusionStatIncreasePercent),
+      )
     }
   }
 
@@ -56,10 +71,11 @@ function addEquipmentItemContributions(
 export function getEquipmentItemStatContributions(
   item: Extract<Item, { type: 'equipment' }>,
   itemsById: Record<string, Item>,
+  fusionStatIncreasePercent: number = defaultGameConfig.equipment.fusionStatIncreasePercent,
 ): EquipmentStatContributions {
   const bonuses = createEmptyCharacterBonusStatTotals()
   const ratings = createEmptyCharacterRatingStatTotals()
-  addEquipmentItemContributions(bonuses, ratings, item, itemsById)
+  addEquipmentItemContributions(bonuses, ratings, item, itemsById, fusionStatIncreasePercent)
   return { bonuses, ratings }
 }
 
@@ -77,7 +93,13 @@ export function getEquipmentStatContributions(
       continue
     }
 
-    addEquipmentItemContributions(bonuses, ratings, slot.item, itemsById)
+    addEquipmentItemContributions(
+      bonuses,
+      ratings,
+      slot.item,
+      itemsById,
+      defaultGameConfig.equipment.fusionStatIncreasePercent,
+    )
   }
 
   return { bonuses, ratings }

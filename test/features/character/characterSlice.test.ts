@@ -9,6 +9,7 @@ import { subclassChosen } from '@/features/character/subclassChosen'
 import { equipmentEquipped } from '@/features/character/equipmentEquipped'
 import { equipmentUnequipped } from '@/features/character/equipmentUnequipped'
 import { equipmentEnchanted } from '@/features/inventory/equipmentEnchanted'
+import { equipmentFused } from '@/features/inventory/equipmentFused'
 import { equipmentGemInserted } from '@/features/inventory/equipmentGemInserted'
 import { questCompleted } from '@/features/quests/questCompleted'
 import { battleKillsCompleted } from '@/features/tasks/battleKillsCompleted'
@@ -337,6 +338,34 @@ describe('characterReducer', () => {
 
       expect(next.character.equipment.head?.item.enchantment).toBe('bulwark-rune')
       expect(next.character.def).toBeGreaterThan(defBefore)
+    })
+  })
+
+  describe('equipmentFused', () => {
+    it('increments fusion level on worn gear', () => {
+      const blade = testEquipmentInstance('crystal-blade', {})
+      let state = characterState()
+      state = characterReducer(
+        state,
+        equipmentEquipped({
+          slotId: 'mainHand',
+          inventorySlotIndex: 0,
+          equipmentItem: blade,
+          replacedItem: null,
+        }),
+      )
+
+      const next = characterReducer(
+        state,
+        equipmentFused({
+          location: { kind: 'equipped', slotId: 'mainHand' },
+          equipmentItemId: 'crystal-blade',
+          donorInventorySlotIndex: 1,
+          donorItemId: 'crystal-blade',
+        }),
+      )
+
+      expect(next.character.equipment.mainHand?.item.fusionLevel).toBe(1)
     })
   })
 
