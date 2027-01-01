@@ -9,9 +9,14 @@ import type { InventorySlot } from '@/types/inventory/inventorySlot'
 type InventorySlotCellProps = {
   index: number
   slot: InventorySlot
+  onDoubleClickFilledSlot?: (inventorySlotIndex: number) => void
 }
 
-export function InventorySlotCell({ index, slot }: InventorySlotCellProps) {
+export function InventorySlotCell({
+  index,
+  slot,
+  onDoubleClickFilledSlot,
+}: InventorySlotCellProps) {
   if (slot === null) {
     return (
       <div
@@ -27,11 +32,25 @@ export function InventorySlotCell({ index, slot }: InventorySlotCellProps) {
   // Stackable items always show a count so single quest/profession stacks stay visible.
   const showAmount = maxStack > 1 || slot.amount > 1
 
+  const supportsDoubleClick =
+    onDoubleClickFilledSlot !== undefined &&
+    (item.type === 'equipment' || item.type === 'chest')
+
+  function handleDoubleClick() {
+    if (!supportsDoubleClick) {
+      return
+    }
+    onDoubleClickFilledSlot(index)
+  }
+
   return (
     <ItemHoverTooltip item={item} className="aspect-square">
       <div
-        className={`relative size-full rounded-sm border bg-stone-950/40 p-1 ${borderClassName}`}
+        className={`relative size-full rounded-sm border bg-stone-950/40 p-1 ${borderClassName}${
+          supportsDoubleClick ? ' cursor-pointer' : ''
+        }`}
         aria-label={`Inventory slot ${index + 1}, ${item.name} x${slot.amount}`}
+        onDoubleClick={supportsDoubleClick ? handleDoubleClick : undefined}
       >
         <img
           src={itemIconUrl(item.icon)}

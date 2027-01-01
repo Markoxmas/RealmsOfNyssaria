@@ -11,6 +11,7 @@ import { battleKillsCompleted } from '@/features/tasks/battleKillsCompleted'
 import { shopSlotPurchased } from '@/features/shops/shopsSlice'
 import { battleLootCollected } from '@/features/tasks/battleLootCollected'
 import { craftUnitsCompleted } from '@/features/tasks/craftUnitsCompleted'
+import { chestOpened } from '@/features/inventory/chestOpened'
 import { gatherUnitsCompleted } from '@/features/tasks/gatherUnitsCompleted'
 import { inventorySlotCount } from '@/lib/inventory/inventorySlotCount'
 import type { InventorySlot } from '@/types/inventory/inventorySlot'
@@ -342,6 +343,32 @@ describe('inventoryReducer', () => {
 
       expect(state.gold).toBe(40)
       expect(itemAmountInSlots(state.slots, 'sword')).toBe(0)
+    })
+  })
+
+  describe('chestOpened', () => {
+    it('consumes one chest and applies rolled grants', () => {
+      let state = emptyInventoryState()
+      state = inventoryReducer(
+        state,
+        inventoryItemsAdded({ itemId: 'palm-beach-loot-chest', amount: 2 }),
+      )
+
+      state = inventoryReducer(
+        state,
+        chestOpened({
+          inventorySlotIndex: 0,
+          chestItemId: 'palm-beach-loot-chest',
+          grants: [
+            { kind: 'gold', amount: 40 },
+            { kind: 'item', itemId: 'ring', amount: 1 },
+          ],
+        }),
+      )
+
+      expect(itemAmountInSlots(state.slots, 'palm-beach-loot-chest')).toBe(1)
+      expect(selectInventoryGold({ inventory: state })).toBe(40)
+      expect(itemAmountInSlots(state.slots, 'ring')).toBe(1)
     })
   })
 })

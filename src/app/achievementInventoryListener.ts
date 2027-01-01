@@ -2,6 +2,7 @@ import { createListenerMiddleware, isAnyOf } from '@reduxjs/toolkit'
 import type { AppDispatch } from '@/app/appThunk'
 import type { RootState } from '@/app/rootReducer'
 import { achievementItemsObtained } from '@/features/achievements/achievementItemsObtained'
+import { chestOpened } from '@/features/inventory/chestOpened'
 import { inventoryItemsAdded } from '@/features/inventory/inventorySlice'
 import { shopSlotPurchased } from '@/features/shops/shopsSlice'
 import { questCompleted } from '@/features/quests/questCompleted'
@@ -24,6 +25,7 @@ achievementInventoryListener.startListening({
     deferredCombatLootGranted,
     questCompleted,
     shopSlotPurchased,
+    chestOpened,
   ),
   effect: (action, listenerApi) => {
     const gains = getItemGainsFromInventoryAction(action).filter((gain) => gain.amount > 0)

@@ -9,6 +9,7 @@ import { battleKillsCompleted } from '@/features/tasks/battleKillsCompleted'
 import { consumableInventorySynced } from '@/features/tasks/consumableInventorySynced'
 import { battleLootCollected } from '@/features/tasks/battleLootCollected'
 import { deferredCombatLootGranted } from '@/features/tasks/deferredCombatLootGranted'
+import { chestOpened } from '@/features/inventory/chestOpened'
 import { craftUnitsCompleted } from '@/features/tasks/craftUnitsCompleted'
 import { gatherUnitsCompleted } from '@/features/tasks/gatherUnitsCompleted'
 import { addItemsToSlots } from '@/lib/inventory/addItemsToSlots'
@@ -404,6 +405,29 @@ const inventorySlice = createSlice({
     })
     builder.addCase(equipmentEnchantmentExtracted, (state, action) => {
       applyEquipmentEnchantmentExtracted(state, action.payload)
+    })
+    builder.addCase(chestOpened, (state, action) => {
+      const removal = removeAmountFromSlot({
+        slots: state.slots,
+        slotIndex: action.payload.inventorySlotIndex,
+        itemId: action.payload.chestItemId,
+        amount: 1,
+      })
+
+      if (removal.removedAmount !== 1) {
+        return
+      }
+
+      state.slots = removal.slots
+
+      for (const grant of action.payload.grants) {
+        if (grant.kind === 'gold') {
+          state.gold += grant.amount
+          continue
+        }
+
+        placeItemTemplate(state, grant.itemId, grant.amount)
+      }
     })
     builder.addCase(shopSlotPurchased, (state, action) => {
       if (action.payload.amount < 1 || state.gold < action.payload.goldCost) {

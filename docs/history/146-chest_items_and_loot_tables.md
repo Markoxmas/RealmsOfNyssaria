@@ -1,6 +1,6 @@
 # 146 — Chest items and loot tables
 
-**Commit:** · Fri Jan 1, 2027 · *Add chest items with weighted loot tables in config.*
+**Commit:** `4e50123` · Fri Jan 1, 2027 · *Add chest items with weighted loot tables in config.*
 
 ## What was done
 

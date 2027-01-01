@@ -19,7 +19,8 @@ Route: `/inventory`.
 ## Gold
 
 - User sees **total gold** carried in inventory, with a gold marker beside the amount.
-- **Chest** items (`items/chest-items.yaml`) list openable containers; weighted loot per chest is in **`chests.yaml`** (`rolls`: each inner array is one roll that picks a single outcome). Opening chests in the UI is not implemented yet.
+- **Chest** items (`items/chest-items.yaml`) list openable containers; weighted loot per chest is in **`chests.yaml`** (`rolls`: each inner array is one roll that picks a single outcome). **Double-click** a chest stack to **open** one; a modal shows **only that batch’s** loot and offers **Open 1**, **Open 10** (hidden if fewer than 10 remain), and **Open all**—each choice closes the modal and opens a **fresh** one with loot from just that batch (same stack until empty).
+- **Double-click** an **equipment** stack in the bag to **equip** it when your class and level allow (rings fill the first empty ring slot, otherwise replace ring 1).
 - A new game starts with **10000 gold**. With **`starterInventoryEnabled`** (dev default), the bag gets **one** of every config item, **100** of each **consumable**, and **5** of each **chest**; seeded armor and accessories are restricted to **mage** so they match the default test character (ranger **Bow** is the main exception). Extra **alternate mage gear** (e.g. Ironskin Chest vs Spellweave Chest, Crystal Blade vs Training Sword) supports equip-modal stat comparisons.
 - Buying a shop offer **subtracts** that slot’s gold cost and adds the offered amount of the item.
 

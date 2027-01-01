@@ -1,4 +1,5 @@
 import type { UnknownAction } from '@reduxjs/toolkit'
+import { chestOpened } from '@/features/inventory/chestOpened'
 import { inventoryItemsAdded } from '@/features/inventory/inventorySlice'
 import { shopSlotPurchased } from '@/features/shops/shopsSlice'
 import { questCompleted } from '@/features/quests/questCompleted'
@@ -57,6 +58,12 @@ export function getItemGainsFromInventoryAction(
 
   if (shopSlotPurchased.match(action)) {
     return [{ itemId: action.payload.itemId, amount: action.payload.amount }]
+  }
+
+  if (chestOpened.match(action)) {
+    return action.payload.grants.flatMap((grant) =>
+      grant.kind === 'item' ? [{ itemId: grant.itemId, amount: grant.amount }] : [],
+    )
   }
 
   return []
