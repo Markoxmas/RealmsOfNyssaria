@@ -1,6 +1,6 @@
 # 149 — Equipment fusion and stat scaling on Upgrade
 
-**Commit:** · Sat Jan 2, 2027 · *Add Upgrade fuse flow, config-driven fusion stat growth, and dev Crystal Blade stacks.*
+**Commit:** `e885f6e` · Sat Jan 2, 2027 · *Add equipment fusion on Upgrade with config-driven stat scaling.*
 
 ## What was done
 
